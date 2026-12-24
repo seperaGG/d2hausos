@@ -27,7 +27,7 @@ struct QUESTFXLIGHT
 typedef long double QUESTSFXX87;
 
 typedef float(__stdcall *PFNQUESTSFXANGLE)(int nAngle);
-#define QuestsFXCosine ((PFNQUESTSFXANGLE)FogD2QSSocketCosineRaw)
+#define QuestsFXCosine ((PFNQUESTSFXANGLE)D2QSSocketCosineRaw)
 
 int sgnDenOfEvilLightFrame = -1;
 int sgnDiabloLightFrame = -1;
@@ -90,16 +90,16 @@ static void __fastcall QuestsFXOnCairnStones(void)
 	ptPlayer = UnitGetControlUnit();
 	if (!ptPlayer)
 		return;
-	hRoom = D2CommonUnitGetPathRoom(ptPlayer);
+	hRoom = UnitGetPathRoom_018(ptPlayer);
 	if (!hRoom)
 		return;
-	ptObject = (UNIT *)D2CommonUnitFindsTestUnitNearRoom(hRoom, 2, 17);
+	ptObject = (UNIT *)UnitFindsTestUnitNearRoom_1qo(hRoom, 2, 17);
 	if (!ptObject)
 		return;
-	nX = D2CommonUnitGetX(ptObject);
-	nY = D2CommonUnitGetY(ptObject);
+	nX = UnitGetX_ypi(ptObject);
+	nY = UnitGetY_a1(ptObject);
 	MissileSpawnAtPosition(ptPlayer, MISSILE_CAIRNSTONES, nX, nY, 1);
-	ptMissile = (const MISSILESTXT *)D2CommonMissileTblsGetMissile(MISSILE_CAIRNSTONES);
+	ptMissile = (const MISSILESTXT *)MissileTblsGetMissile_ga(MISSILE_CAIRNSTONES);
 	nHold = ptMissile->Range - 2 * ptMissile->Param1;
 	QuestsFXStartLight(ptMissile->Param1, nHold, ptMissile->Param1, LEVEL_ACT_1_WILDERNESS_3);
 }
@@ -117,15 +117,15 @@ static void __fastcall QuestsFXOnHoradricStaff(void)
 	ptPlayer = UnitGetControlUnit();
 	if (!ptPlayer)
 		return;
-	hRoom = D2CommonUnitGetPathRoom(ptPlayer);
+	hRoom = UnitGetPathRoom_018(ptPlayer);
 	if (!hRoom)
 		return;
-	ptObject = (UNIT *)D2CommonUnitFindsTestUnitNearRoom(hRoom, 2, 152);
+	ptObject = (UNIT *)UnitFindsTestUnitNearRoom_1qo(hRoom, 2, 152);
 	if (!ptObject)
 		return;
 	SoundSongScheduleQuest(3582, 0, 725, 1, 0, 0, 0);
-	nX = D2CommonUnitGetX(ptObject);
-	nY = D2CommonUnitGetY(ptObject);
+	nX = UnitGetX_ypi(ptObject);
+	nY = UnitGetY_a1(ptObject);
 	ptMissile = MissileSpawnAtPosition(ptPlayer, MISSILE_HORADRICSTAFF, nX, nY, 1);
 	if (ptMissile)
 	{
@@ -145,13 +145,13 @@ static void __fastcall QuestsFXOnTaintedSun(void)
 	ptPlayer = UnitGetPlayer();
 	if (!ptPlayer)
 		return;
-	hRoom = D2CommonUnitGetPathRoom(ptPlayer);
-	ptObject = (UNIT *)D2CommonUnitFindsTestUnitNearRoom(hRoom, 2, 149);
+	hRoom = UnitGetPathRoom_018(ptPlayer);
+	ptObject = (UNIT *)UnitFindsTestUnitNearRoom_1qo(hRoom, 2, 149);
 	if (!ptObject)
 		return;
-	ptMissile = MissileSpawnAtPosition(ptPlayer, MISSILE_TAINTEDSUNCONTROL, D2CommonUnitGetX(ptObject), D2CommonUnitGetY(ptObject), 1);
+	ptMissile = MissileSpawnAtPosition(ptPlayer, MISSILE_TAINTEDSUNCONTROL, UnitGetX_ypi(ptObject), UnitGetY_a1(ptObject), 1);
 	if (ptMissile)
-		D2CommonMissileSetScratchSecond(ptMissile, ptObject->dwId);
+		MissileSetScratchSecond_hj5(ptMissile, ptObject->dwId);
 }
 
 static void __fastcall QuestsFXOnDiabloAppears(void)
@@ -164,13 +164,13 @@ static void __fastcall QuestsFXOnDiabloAppears(void)
 	ptPlayer = UnitGetPlayer();
 	if (!ptPlayer)
 		return;
-	hRoom = D2CommonUnitGetPathRoom(ptPlayer);
+	hRoom = UnitGetPathRoom_018(ptPlayer);
 	if (!hRoom)
 		return;
-	if (D2CommonDungeonRoomGetLevelId(hRoom) != 108)
+	if (DungeonRoomGetLevelId_r3(hRoom) != 108)
 		return;
-	nX = D2CommonUnitGetX(ptPlayer);
-	nY = D2CommonUnitGetY(ptPlayer);
+	nX = UnitGetX_ypi(ptPlayer);
+	nY = UnitGetY_a1(ptPlayer);
 	MissileSpawnAtPosition(ptPlayer, MISSILE_DIABLO_APPEARS, nX, nY, 1);
 	GfxLoadMonsterClassSets(243, 1);
 }
@@ -184,21 +184,21 @@ static void __fastcall QuestsFXOnHellforge(void)
 	ptPlayer = UnitGetControlUnit();
 	if (!ptPlayer)
 		return;
-	hRoom = D2CommonUnitGetPathRoom(ptPlayer);
+	hRoom = UnitGetPathRoom_018(ptPlayer);
 	if (!hRoom)
 		return;
-	ptObject = (UNIT *)D2CommonUnitFindsTestUnitNearRoom(hRoom, 2, 376);
+	ptObject = (UNIT *)UnitFindsTestUnitNearRoom_1qo(hRoom, 2, 376);
 	if (!ptObject)
 		return;
 	SoundSongScheduleQuest(3581, 0, 350, 0, 0, 0, 0);
 	SoundInstCreateOrReuse(29, ptObject, 0, 0, 0);
-	nX = D2CommonUnitGetX(ptObject);
-	nY = D2CommonUnitGetY(ptObject);
+	nX = UnitGetX_ypi(ptObject);
+	nY = UnitGetY_a1(ptObject);
 	ptMissile = MissileSpawnAtPosition(ptPlayer, MISSILE_HFCONTROL, nX, nY, 1);
 	if (!ptMissile)
 		return;
-	D2CommonMissileSetScratchFirst(ptMissile, ptObject->dwId);
-	D2CommonMissileSetScratchSecond(ptMissile, 0);
+	MissileSetScratchFirst_4s(ptMissile, ptObject->dwId);
+	MissileSetScratchSecond_hj5(ptMissile, 0);
 }
 
 static void __fastcall QuestsFXOnDiabloDeathLight(void)
@@ -236,7 +236,7 @@ void __fastcall QuestsFXOnBloodravenDeath(UNIT *ptUnit)
 	tArgs.nLevel = 1;
 	ptMissile = MissileSpawnFromArgs(&tArgs);
 	if (ptMissile)
-		D2CommonMissileSetScratchFirst(ptMissile, 50);
+		MissileSetScratchFirst_4s(ptMissile, 50);
 	memset(&tArgs, 0, sizeof(tArgs));
 	tArgs.dwMissile = 296;
 	tArgs.hSource = ptUnit;
@@ -253,16 +253,16 @@ void __fastcall QuestsFXOnCountessDeath(UNIT *ptUnit)
 	UNIT *ptObject, *ptMissile;
 	int nX, nY;
 
-	ptObject = (UNIT *)D2CommonUnitFindsTestUnitNearRoom(D2CommonUnitGetPathRoom(ptUnit), 2, 371);
+	ptObject = (UNIT *)UnitFindsTestUnitNearRoom_1qo(UnitGetPathRoom_018(ptUnit), 2, 371);
 	if (ptObject)
 	{
-		nX = D2CommonUnitGetX(ptObject);
-		nY = D2CommonUnitGetY(ptObject);
+		nX = UnitGetX_ypi(ptObject);
+		nY = UnitGetY_a1(ptObject);
 	}
 	else
 	{
-		nX = D2CommonUnitGetX(ptUnit) - 15;
-		nY = D2CommonUnitGetY(ptUnit) - 15;
+		nX = UnitGetX_ypi(ptUnit) - 15;
+		nY = UnitGetY_a1(ptUnit) - 15;
 	}
 	memset(&tArgs, 0, sizeof(tArgs));
 	tArgs.dwFlags = 1056;
@@ -275,7 +275,7 @@ void __fastcall QuestsFXOnCountessDeath(UNIT *ptUnit)
 	MissileSpawnFromArgs(&tArgs);
 	ptMissile = MissileSpawnAtPosition(ptUnit, MISSILE_TOWERCHESTSPAWNER, nX, nY, 1);
 	if (ptMissile)
-		D2CommonMissileSetScratchSecond(ptMissile, 0);
+		MissileSetScratchSecond_hj5(ptMissile, 0);
 }
 
 void __fastcall QuestsFXOnCompellingOrbDeath(UNIT *ptUnit)
@@ -284,17 +284,17 @@ void __fastcall QuestsFXOnCompellingOrbDeath(UNIT *ptUnit)
 	UNIT *ptObject, *ptMissile;
 	int nX, nY;
 
-	ptObject = (UNIT *)D2CommonUnitFindsTestUnitNearRoom(D2CommonUnitGetPathRoom(ptUnit), 2, 386);
+	ptObject = (UNIT *)UnitFindsTestUnitNearRoom_1qo(UnitGetPathRoom_018(ptUnit), 2, 386);
 	if (ptObject)
 	{
 		SoundSongScheduleQuest(3579, 0, 350, 0, 0, 0, 0);
-		nX = D2CommonUnitGetX(ptObject);
-		nY = D2CommonUnitGetY(ptObject);
+		nX = UnitGetX_ypi(ptObject);
+		nY = UnitGetY_a1(ptObject);
 	}
 	else
 	{
-		nX = D2CommonUnitGetX(ptUnit) - 15;
-		nY = D2CommonUnitGetY(ptUnit) - 15;
+		nX = UnitGetX_ypi(ptUnit) - 15;
+		nY = UnitGetY_a1(ptUnit) - 15;
 	}
 	memset(&tArgs, 0, sizeof(tArgs));
 	tArgs.dwFlags = 1056;
@@ -306,7 +306,7 @@ void __fastcall QuestsFXOnCompellingOrbDeath(UNIT *ptUnit)
 	tArgs.nLevel = 1;
 	ptMissile = MissileSpawnFromArgs(&tArgs);
 	if (ptMissile && ptObject)
-		D2CommonMissileSetScratchFirst(ptMissile, ptObject->dwId);
+		MissileSetScratchFirst_4s(ptMissile, ptObject->dwId);
 }
 
 void __fastcall QuestsFXOnMephistoDeath(UNIT *ptUnit)
@@ -322,8 +322,8 @@ void __fastcall QuestsFXOnMephistoDeath(UNIT *ptUnit)
 	ptMissile = MissileSpawnFromArgs(&tArgs);
 	if (ptMissile)
 	{
-		D2CommonMissileSetScratchFirst(ptMissile, 75);
-		D2CommonMissileSetScratchSecond(ptMissile, 75);
+		MissileSetScratchFirst_4s(ptMissile, 75);
+		MissileSetScratchSecond_hj5(ptMissile, 75);
 	}
 	memset(&tArgs, 0, sizeof(tArgs));
 	tArgs.hSource = ptUnit;
@@ -356,7 +356,7 @@ void __fastcall QuestsFXOnRadamentDeath(UNIT *ptUnit)
 	UNIT *ptPlayer;
 
 	ptPlayer = UnitGetControlUnit();
-	MissileSpawnAtPosition(ptPlayer, MISSILE_RADAMENTDEATH, D2CommonUnitGetX(ptUnit), D2CommonUnitGetY(ptUnit), 1);
+	MissileSpawnAtPosition(ptPlayer, MISSILE_RADAMENTDEATH, UnitGetX_ypi(ptUnit), UnitGetY_a1(ptUnit), 1);
 }
 
 void __fastcall QuestsFXOnMaggotQueenSequence(UNIT *ptUnit)
@@ -364,7 +364,7 @@ void __fastcall QuestsFXOnMaggotQueenSequence(UNIT *ptUnit)
 	UNIT *ptPlayer;
 
 	ptPlayer = UnitGetControlUnit();
-	MissileSpawnAtPosition(ptPlayer, MISSILE_QUEENDEATHCENTER, D2CommonUnitGetX(ptUnit), D2CommonUnitGetY(ptUnit), 1);
+	MissileSpawnAtPosition(ptPlayer, MISSILE_QUEENDEATHCENTER, UnitGetX_ypi(ptUnit), UnitGetY_a1(ptUnit), 1);
 }
 
 void __fastcall QuestsFXOnDurielDeath(UNIT *ptUnit)
@@ -372,7 +372,7 @@ void __fastcall QuestsFXOnDurielDeath(UNIT *ptUnit)
 	UNIT *ptPlayer;
 
 	ptPlayer = UnitGetControlUnit();
-	MissileSpawnAtPosition(ptPlayer, MISSILE_DURIELDEATHCONTROL, D2CommonUnitGetX(ptUnit), D2CommonUnitGetY(ptUnit), 1);
+	MissileSpawnAtPosition(ptPlayer, MISSILE_DURIELDEATHCONTROL, UnitGetX_ypi(ptUnit), UnitGetY_a1(ptUnit), 1);
 }
 
 void __fastcall QuestsFXOnIzualDeath(UNIT *ptUnit)
@@ -397,7 +397,7 @@ int __fastcall QuestsFXGetRoomLight(DWORD hRoom, BYTE *pbRed, BYTE *pbGreen, BYT
 {
 	int nLevel;
 
-	nLevel = (int)D2CommonDungeonRoomGetLevelId(hRoom);
+	nLevel = (int)DungeonRoomGetLevelId_r3(hRoom);
 	if (nLevel != 8)
 	{
 		if (nLevel > 106 && nLevel <= 108)
@@ -432,7 +432,7 @@ void __fastcall QuestsFXUpdateNewRoom(GAMEROOM *hRoom)
 {
 #line 630
 	D2ASSERT(hRoom);
-	if (D2CommonDungeonRoomGetLevelId(hRoom) == 8 && sgfDenOfEvilLightDone)
+	if (DungeonRoomGetLevelId_r3(hRoom) == 8 && sgfDenOfEvilLightDone)
 		QuestsFXAddDenOfEvilMissiles(hRoom);
 }
 
@@ -453,18 +453,18 @@ static void __fastcall QuestsFXAddDenOfEvilMissiles(GAMEROOM *hRoom)
 	tArgs.hSource = ptPlayer;
 	tArgs.nLevel = 1;
 	tArgs.dwMissile = 287;
-	D2CommonDungeonRoomCopyRects(hRoom, atCoords);
+	DungeonRoomCopyRects_d2(hRoom, atCoords);
 	nMade = 0;
 	pSeed = &ptPlayer->tSeed;
 	for (nTry = 0; nMade < 3; nTry++)
 	{
 		if (nTry >= 25)
 			break;
-		nX = atCoords[0].nX + (atCoords[0].nWidth ? (int)D2CommonSeedRand(pSeed, atCoords[0].nWidth) : 0);
-		nY = atCoords[0].nY + (atCoords[0].nHeight ? (int)D2CommonSeedRand(pSeed, atCoords[0].nHeight) : 0);
+		nX = atCoords[0].nX + (atCoords[0].nWidth ? (int)SeedRand_0fv(pSeed, atCoords[0].nWidth) : 0);
+		nY = atCoords[0].nY + (atCoords[0].nHeight ? (int)SeedRand_0fv(pSeed, atCoords[0].nHeight) : 0);
 		tArgs.nX = nX;
 		tArgs.nY = nY;
-		if (!D2CommonCollisnTestPoint(hRoom, nX, nY, 5))
+		if (!CollisnTestPoint_gu6(hRoom, nX, nY, 5))
 			MissileSpawnFromArgs(&tArgs);
 		else
 			nMade--;
@@ -482,8 +482,8 @@ void __fastcall QuestsFXUpdate(void)
 
 	if (sgtQuestLight.dwActive)
 	{
-		D2CommonEnvGetColor(ghAct, &sgtQuestLight.bRed, &sgtQuestLight.bGreen, &sgtQuestLight.bBlue);
-		nIntensity = D2CommonEnvGetIntensity(ghAct);
+		EnvGetColor_0v(ghAct, &sgtQuestLight.bRed, &sgtQuestLight.bGreen, &sgtQuestLight.bBlue);
+		nIntensity = EnvGetIntensity_sbc(ghAct);
 		if (sgtQuestLight.nFrame < sgtQuestLight.nRiseFrames)
 		{
 			sgtQuestLight.nIntensity = (int)(__int64)((QUESTSFXX87)QuestsFXCosine(sgtQuestLight.nAngle) * nIntensity);
@@ -500,7 +500,7 @@ void __fastcall QuestsFXUpdate(void)
 		hRoom = UnitGetControlRoom();
 		nLevel = 0;
 		if (hRoom)
-			nLevel = (int)D2CommonDungeonRoomGetLevelId(hRoom);
+			nLevel = (int)DungeonRoomGetLevelId_r3(hRoom);
 		if (sgtQuestLight.nFrame > sgtQuestLight.nTotalFrames || nLevel != sgtQuestLight.nLevelId)
 		{
 			memset(&sgtQuestLight, 0, sizeof(sgtQuestLight));
@@ -512,9 +512,9 @@ void __fastcall QuestsFXUpdate(void)
 		if (sgnDenOfEvilLightFrame >= 30)
 		{
 			sgfDenOfEvilLightDone = 1;
-			for (ptRoom = (GAMEROOM *)D2CommonDungeonActGetFirstRoom(ghAct); ptRoom; ptRoom = ptRoom->ptActNext)
+			for (ptRoom = (GAMEROOM *)DungeonActGetFirstRoom_2a(ghAct); ptRoom; ptRoom = ptRoom->ptActNext)
 			{
-				if (D2CommonDungeonRoomGetLevelId(ptRoom) == 8)
+				if (DungeonRoomGetLevelId_r3(ptRoom) == 8)
 					QuestsFXAddDenOfEvilMissiles(ptRoom);
 			}
 		}

@@ -2,7 +2,7 @@
 #include <windows.h>
 #include "D2gfxLinkNames.h"
 #include <stdlib.h>
-#include "D2Macros.h"
+#include "Macros.h"
 
 BOOL __fastcall WindowCenter(HWND hwndSlave, HWND hwndMaster);
 

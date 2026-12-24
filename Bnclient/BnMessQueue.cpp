@@ -48,7 +48,6 @@ BOOL __fastcall BnMessQueueAdd(int nKind, const BYTE *pbData, DWORD dwLength)
 	ptNew->dwBytes = dwLength;
 	ptNew->nKind = nKind;
 	ptNew->ptNext = NULL;
-	D2_OPAQUE(ptNew->dwBytes);
 #line 70
 	D2ASSERT(ptNew->dwBytes <= arrsize(ptNew->szText));
 	EnterCriticalSection(&sgtQueueLock);
@@ -67,7 +66,7 @@ BOOL __fastcall BnMessQueueAddText(int nKind, const char *pszText)
 
 #line 94
 	ptNew = (BNMESSAGE *)D2ALLOC2(sizeof(BNMESSAGE));
-	StormSStrCopy(ptNew->szText, pszText, sizeof(ptNew->szText));
+	SStrCopy(ptNew->szText, pszText, sizeof(ptNew->szText));
 	ptNew->dwBytes = strlen(ptNew->szText) + 1;
 	ptNew->nKind = nKind;
 	ptNew->ptNext = NULL;

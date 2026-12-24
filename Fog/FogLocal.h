@@ -23,12 +23,12 @@ void __stdcall QServerClose(struct QSERVER *ptServer, SOCKET hSocket, const char
 
 #define FogErrorManagerHalt(pszMessage, pszFile, nLine) \
 	ErrorManagerHalt((const char *)(pszMessage), (const char *)(pszFile), (int)(nLine))
-#define FogErrorManagerAssertRaw ErrorManagerAssert
-#define FogErrorManagerHaltRaw ErrorManagerHalt
-#define FogErrorManagerWarnRaw ErrorManagerWarn
-#define FogErrorManagerAllocRaw(nSize, pszFile, nLine, nUnused) \
+#define ErrorManagerAssertRaw ErrorManagerAssert
+#define ErrorManagerHaltRaw ErrorManagerHalt
+#define ErrorManagerWarnRaw ErrorManagerWarn
+#define ErrorManagerAllocRaw(nSize, pszFile, nLine, nUnused) \
 	ErrorManagerAlloc((int)(nSize), (const char *)(pszFile), (int)(nLine), (int)(nUnused))
-#define FogErrorManagerFreeRaw(pMemory, pszFile, nLine, nUnused) \
+#define ErrorManagerFreeRaw(pMemory, pszFile, nLine, nUnused) \
 	ErrorManagerFree((void *)(pMemory), (const char *)(pszFile), (int)(nLine), (int)(nUnused))
 #define FogDataArraysSprintf DataArraysSprintf
 

@@ -199,7 +199,7 @@ int __stdcall GuildsWriteRoster(PTGUILDDATA hGuildData, BYTE *pbBuffer, int nSiz
 	ptGR = (GUILDROSTER *)pbBuffer;
 	ptGR->bMembers = hGuildData->bMembers;
 	if (!sgtGuildStrPack.nPackedBits)
-		FogStringPackCreate(&sgtGuildStrPack, 6, GUILD_NAME_ALPHABET);
+		StringPackCreate(&sgtGuildStrPack, 6, GUILD_NAME_ALPHABET);
 	wSize = (WORD)(hGuildData->bMembers * sizeof(GUILDROSTERENTRY) + 3);
 	if ((int)wSize > nSize)
 		return 0;
@@ -207,7 +207,7 @@ int __stdcall GuildsWriteRoster(PTGUILDDATA hGuildData, BYTE *pbBuffer, int nSiz
 	i = 0;
 	for (pNode = hGuildData->ptMemberList; pNode != NULL && i < (int)hGuildData->bMembers; pNode = pNode->ptNext)
 	{
-		FogStringPackPack(&sgtGuildStrPack, pNode->szName, ptGR->atMembers[i].abName, sizeof(ptGR->atMembers[i].abName), FALSE);
+		StringPackPack(&sgtGuildStrPack, pNode->szName, ptGR->atMembers[i].abName, sizeof(ptGR->atMembers[i].abName), FALSE);
 		ptGR->atMembers[i].bMemberId = pNode->bMemberId;
 		ptGR->atMembers[i].field_0d = pNode->field_11;
 		ptGR->atMembers[i].field_0e = pNode->field_12;
@@ -383,10 +383,10 @@ static __inline void GuildsUnpackRoster(PTGUILDDATA ptGuild)
 	D2ASSERT(ptGR->bMembers <= MAX_GUILD_MEMBERS);
 	ptGuild->bMembers = ptGR->bMembers;
 	if (!sgtGuildStrPack.nPackedBits)
-		FogStringPackCreate(&sgtGuildStrPack, 6, GUILD_NAME_ALPHABET);
+		StringPackCreate(&sgtGuildStrPack, 6, GUILD_NAME_ALPHABET);
 	for (i = 0; i < (int)ptGuild->bMembers; i++)
 	{
-		FogStringPackUnpack(&sgtGuildStrPack, szName, ptGR->atMembers[i].abName, sizeof(ptGR->atMembers[i].abName), sizeof(szName));
+		StringPackUnpack(&sgtGuildStrPack, szName, ptGR->atMembers[i].abName, sizeof(ptGR->atMembers[i].abName), sizeof(szName));
 		GuildsAddMember(ptGuild, szName, ptGR->atMembers[i].bMemberId, ptGR->atMembers[i].field_0d, ptGR->atMembers[i].field_0e, ptGR->atMembers[i].field_10, ptGR->atMembers[i].field_12);
 	}
 #line 632

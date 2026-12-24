@@ -31,10 +31,10 @@ BOOL __fastcall BnMessQueueSendRegistration(void)
 {
 	BNMSG1E tMessage;
 
-	StormSRegLoadValue("Configuration", "Registration Version", 2, &tMessage.dwVersion);
-	StormSRegLoadValue("Configuration", "Registration Authority", 2, &tMessage.dwAuthority);
-	StormSRegLoadValue("Configuration", "Client ID", 2, &tMessage.dwClientId);
-	StormSRegLoadValue("Configuration", "Client Token", 2, &tMessage.dwClientToken);
+	SRegLoadValue("Configuration", "Registration Version", 2, &tMessage.dwVersion);
+	SRegLoadValue("Configuration", "Registration Authority", 2, &tMessage.dwAuthority);
+	SRegLoadValue("Configuration", "Client ID", 2, &tMessage.dwClientId);
+	SRegLoadValue("Configuration", "Client Token", 2, &tMessage.dwClientToken);
 	tMessage.dwOne = 1;
 	tMessage.szTexts[0] = 0;
 	tMessage.szTexts[1] = 0;
@@ -60,7 +60,7 @@ BOOL __fastcall BnMessQueueSendSecondLogin(const char *pszAccount, const char *p
 	DWORD dwLength;
 
 	BnConnectClearMessage(41);
-	StormSStrCopy(szPassword, pszPassword, sizeof(szPassword));
+	SStrCopy(szPassword, pszPassword, sizeof(szPassword));
 	dwLength = SStrLen(szPassword);
 	CharLowerBuffA(szPassword, dwLength);
 	tHashed.dwTick = GetTickCount();
@@ -69,6 +69,6 @@ BOOL __fastcall BnMessQueueSendSecondLogin(const char *pszAccount, const char *p
 	tMessage.dwTick = tHashed.dwTick;
 	tMessage.dwNonce = tHashed.dwNonce;
 	GridHash(tMessage.abHash, &tHashed, sizeof(tHashed));
-	BnConnectSend(41, &tMessage, StormSStrCopy(tMessage.szAccount, pszAccount, sizeof(tMessage.szAccount)) + offsetof(BNMSG29, szAccount) + 1);
+	BnConnectSend(41, &tMessage, SStrCopy(tMessage.szAccount, pszAccount, sizeof(tMessage.szAccount)) + offsetof(BNMSG29, szAccount) + 1);
 	return TRUE;
 }

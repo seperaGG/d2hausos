@@ -5,6 +5,6 @@
 __inline void ITEMSGetItemDimensions(UNIT *hItem, BYTE *pbInvWidth, BYTE *pbInvHeight)
 {
 #line 1225
-	D2CommonITEMSGetTypeInvWidthHeight(hItem, pbInvWidth, pbInvHeight, D2_CMNITEMS_FILE, __LINE__);
+	ITEMSGetTypeInvWidthHeight_04(hItem, pbInvWidth, pbInvHeight, D2_CMNITEMS_FILE, __LINE__);
 }
 #endif

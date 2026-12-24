@@ -1,7 +1,7 @@
 #define D2_THIS_FILE "C:\\D2\\Source\\D2Sound\\Src\\D2Sound.cpp"
 #include <string.h>
 #include "D2Sound.h"
-#include "D2Macros.h"
+#include "Macros.h"
 #include "D2soundImports.h"
 
 static BOOL sgfKeepSoundBuffers = TRUE;
@@ -33,8 +33,8 @@ BOOL CALLBACK D2SoundEnumDriversCallback(LPGUID lpGuid, LPCSTR pszDescription, L
 {
 	if (!lpGuid || sgfDriverSeen)
 		return TRUE;
-	FogErrorManagerLog("\tDriver: %s", pszDescription);
-	FogErrorManagerLog("\tModule: %s", pszModule);
+	ErrorManagerLog("\tDriver: %s", pszDescription);
+	ErrorManagerLog("\tModule: %s", pszModule);
 	if (!strcmp(pszModule, "EMU10K1.VXD"))
 		sgfDriverEmu10k1 = TRUE;
 	if (!strcmp(pszModule, "es197x.vxd"))
@@ -56,8 +56,8 @@ void __fastcall D2SoundInit(void)
 	DWORD dwMinor;
 	DWORD dwBuild;
 
-	FogErrorManagerLog("\n----------------------------------------------\n");
-	FogErrorManagerLog("Initializing sound engine...");
+	ErrorManagerLog("\n----------------------------------------------\n");
+	ErrorManagerLog("Initializing sound engine...");
 	sgfDriverSeen = FALSE;
 	DirectSoundEnumerateA(D2SoundEnumDriversCallback, NULL);
 	if (sgfDriverEmu10k1)
@@ -66,7 +66,7 @@ void __fastcall D2SoundInit(void)
 		strcat(szPath, "\\SYSTEM\\EMU10K1.VXD");
 		if (D2SoundUtilGetDriverVersion(szPath, &dwMajor, &dwMinor, &dwBuild))
 		{
-			FogErrorManagerLog("\tVersion of EMU10K1.VXD driver: %i.%i.%i", dwMajor, dwMinor, dwBuild);
+			ErrorManagerLog("\tVersion of EMU10K1.VXD driver: %i.%i.%i", dwMajor, dwMinor, dwBuild);
 			if (dwMajor == 4)
 			{
 				if (dwMinor == 6)
@@ -88,7 +88,7 @@ void __fastcall D2SoundInit(void)
 		strcat(szPath, "\\SYSTEM\\CRLDS3D.VXD");
 		if (D2SoundUtilGetDriverVersion(szPath, &dwMajor, &dwMinor, &dwBuild))
 		{
-			FogErrorManagerLog("\tVersion of CRLDS3D.VXD driver: %i.%i.%i", dwMajor, dwMinor, dwBuild);
+			ErrorManagerLog("\tVersion of CRLDS3D.VXD driver: %i.%i.%i", dwMajor, dwMinor, dwBuild);
 			if (dwMajor < 4 || (dwMajor == 4 && (dwMinor < 12 || (dwMinor == 12 && dwBuild < 1035))))
 				sgfBadDriver = TRUE;
 		}
@@ -109,11 +109,11 @@ void __fastcall D2SoundInit(void)
 				sgfEaxWanted = FALSE;
 				D2SoundCreateDevice();
 				if (!sgfSoundInitialized)
-					FogErrorManagerLog("\tCouldn't initialize DirectSound");
+					ErrorManagerLog("\tCouldn't initialize DirectSound");
 			}
 		}
 	}
-	FogErrorManagerLog("\n----------------------------------------------\n");
+	ErrorManagerLog("\n----------------------------------------------\n");
 }
 
 static void __fastcall D2SoundCreateDevice(void)
@@ -135,14 +135,14 @@ static void __fastcall D2SoundCreateDevice(void)
 	hResult = DirectSoundCreate(NULL, &sglpDirectSound, NULL);
 	if (FAILED(hResult))
 	{
-		FogErrorManagerLog("DirectSound error: %s returned on DirectSoundCreate", D2SoundErrorString(hResult));
+		ErrorManagerLog("DirectSound error: %s returned on DirectSoundCreate", D2SoundErrorString(hResult));
 		D2SoundShutdown();
 		return;
 	}
-	hResult = sglpDirectSound->SetCooperativeLevel((HWND)WindowGetHandle(), DSSCL_PRIORITY);
+	hResult = sglpDirectSound->SetCooperativeLevel(D2GfxWindowGetHandle(), DSSCL_PRIORITY);
 	if (FAILED(hResult))
 	{
-		FogErrorManagerLog("DirectSound error: %s returned on SetCooperativeLevel", D2SoundErrorString(hResult));
+		ErrorManagerLog("DirectSound error: %s returned on SetCooperativeLevel", D2SoundErrorString(hResult));
 		D2SoundShutdown();
 		return;
 	}
@@ -228,28 +228,28 @@ static void __fastcall D2SoundCreateDevice(void)
 		if (sgfEaxWanted)
 		{
 			if (sgeEax == SOUNDEAX_1)
-				FogErrorManagerLog("\tDirectSound3D with EAX initialized");
+				ErrorManagerLog("\tDirectSound3D with EAX initialized");
 			else
-				FogErrorManagerLog("\tDirectSound3D with EAX 2 initialized");
+				ErrorManagerLog("\tDirectSound3D with EAX 2 initialized");
 		}
 		else
-			FogErrorManagerLog("\tDirectSound3D initialized");
-		FogErrorManagerLog("\tHardware 3D buffers: %i", sgtCaps.dwMaxHw3DAllBuffers);
+			ErrorManagerLog("\tDirectSound3D initialized");
+		ErrorManagerLog("\tHardware 3D buffers: %i", sgtCaps.dwMaxHw3DAllBuffers);
 	}
 	if (sgtCaps.dwFlags & DSCAPS_EMULDRIVER)
-		FogErrorManagerLog("\tDirectSound is emulated");
+		ErrorManagerLog("\tDirectSound is emulated");
 	sgfSoundInitialized = TRUE;
 }
 
 void __cdecl operator delete(void *pMemory)
 {
 	if (pMemory)
-		StormSMemFree(pMemory, "delete", -1, 0);
+		SMemFree(pMemory, "delete", -1, 0);
 }
 
 void * __cdecl operator new(unsigned int nSize)
 {
-	return StormSMemAlloc(nSize, "new", -1, 0);
+	return SMemAlloc(nSize, "new", -1, 0);
 }
 
 void __fastcall D2SoundShutdown(void)
@@ -358,7 +358,7 @@ void __fastcall D2SoundSetEnvironment(D2SOUNDENVIRONMENT *ptEnvironment)
 	{
 		if (sgeEax == SOUNDEAX_1)
 		{
-			float fGain = (float)D2SoundUtilMillibelsToGain((float)ptEnvironment->lRoomVol);
+			float fGain = D2SoundUtilMillibelsToGain((float)ptEnvironment->lRoomVol);
 			sglpPropertySet->Set(gtGuidEax1, 1, NULL, 0, &ptEnvironment->dwEnviron, 4);
 			sglpPropertySet->Set(gtGuidEax1, 2, NULL, 0, &fGain, 4);
 			sglpPropertySet->Set(gtGuidEax1, 3, NULL, 0, &ptEnvironment->dwDecayTime, 4);

@@ -1,3 +1,3 @@
 LIBRARY D2gfx
 EXPORTS
-    ?WindowGetHandle@@YIPAXXZ @10029 NONAME
+    ?D2GfxWindowGetHandle@@YIPAUHWND__@@XZ @10029 NONAME

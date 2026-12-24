@@ -281,7 +281,7 @@ static __inline void ItemTblsSetName(PTITEMSTXT ptStats)
 	szCode[0] = ((char *)&ptStats->code)[0] == ' ' ? 0 : ((char *)&ptStats->code)[0];
 	szCode[1] = ((char *)&ptStats->code)[1] == ' ' ? 0 : ((char *)&ptStats->code)[1];
 	szCode[2] = ((char *)&ptStats->code)[2] == ' ' ? 0 : ((char *)&ptStats->code)[2];
-	(void)D2LangUnicodestrncpy(ptStats->wszName, D2LangStrGetStringByKey(szCode), 64);
+	(void)D2LangUnicodestrncpy(ptStats->wszName, StrGetStringByKey(szCode), 64);
 }
 
 int __fastcall ItemTblsLoadItems(void *pBuffer1, int nBufferSize1, void *pBuffer2, int nBufferSize2, void *pBuffer3, int nBufferSize3)
@@ -641,13 +641,13 @@ void __fastcall ItemTblsLoadMagicAffixes(void *pBuffer1, int nBufferSize1, void 
 	pString = NULL;
 	for (i = 0; i < (DWORD)nSuffixes; i++)
 	{
-		ptSuffixes[i].wNameString = D2LangStrGetStringIndexByKey(ptSuffixes[i].name, &pString);
+		ptSuffixes[i].wNameString = StrGetStringIdByKey(ptSuffixes[i].name, &pString);
 		ItemTblsResolveMagicMods(&ptSuffixes[i]);
 	}
 	ptPrefixes = (PTMAGICAFFIXTXT)DataTblsAllocAndTokenize(tDesc, (char *)pBuffer2, nBufferSize2, &nPrefixes, sizeof(MAGICAFFIXTXT));
 	for (i = 0; i < (DWORD)nPrefixes; i++)
 	{
-		ptPrefixes[i].wNameString = D2LangStrGetStringIndexByKey(ptPrefixes[i].name, &pString);
+		ptPrefixes[i].wNameString = StrGetStringIdByKey(ptPrefixes[i].name, &pString);
 		ItemTblsResolveMagicMods(&ptPrefixes[i]);
 	}
 	nRows = nPrefixes + nSuffixes;
@@ -765,10 +765,10 @@ void __fastcall ItemTblsLoadRareAffixes(void *pBuffer1, int nBufferSize1, void *
 	ptSuffixes = (PTRAREAFFIXTXT)DataTblsAllocAndTokenize(tDesc, (char *)pBuffer1, nBufferSize1, &nSuffixes, sizeof(RAREAFFIXTXT));
 	pString = NULL;
 	for (i = 0; i < (DWORD)nSuffixes; i++)
-		ptSuffixes[i].wNameString = D2LangStrGetStringIndexByKey(ptSuffixes[i].name, &pString);
+		ptSuffixes[i].wNameString = StrGetStringIdByKey(ptSuffixes[i].name, &pString);
 	ptPrefixes = (PTRAREAFFIXTXT)DataTblsAllocAndTokenize(tDesc, (char *)pBuffer2, nBufferSize2, &nPrefixes, sizeof(RAREAFFIXTXT));
 	for (i = 0; i < (DWORD)nPrefixes; i++)
-		ptPrefixes[i].wNameString = D2LangStrGetStringIndexByKey(ptPrefixes[i].name, &pString);
+		ptPrefixes[i].wNameString = StrGetStringIdByKey(ptPrefixes[i].name, &pString);
 	nRows = nSuffixes + nPrefixes;
 #line 1184
 	ptItemMods = (PTRAREAFFIXTXT)D2ALLOCPOOL(NULL, nRows * sizeof(RAREAFFIXTXT));
@@ -872,7 +872,7 @@ int __fastcall ItemTblsLoadUniqueItems(void *pBuffer, int nBufferSize)
 	pString = NULL;
 	for (i = 0; i < (DWORD)nRows; i++)
 	{
-		ptUniqueItems[i].wNameString = D2LangStrGetStringIndexByKey(ptUniqueItems[i].name, &pString);
+		ptUniqueItems[i].wNameString = StrGetStringIdByKey(ptUniqueItems[i].name, &pString);
 		ptMods = &ptUniqueItems[i];
 #line 1239
 		D2ASSERT(ptMods);
@@ -1042,14 +1042,14 @@ PTSETITEMSTXT __fastcall ItemTblsLoadSetItems(void *pBuffer, int nBufferSize)
 	pString = NULL;
 	for (i = 0; i < (DWORD)nRows; i++)
 	{
-		ptSetItems[i].wNameString = D2LangStrGetStringIndexByKey(ptSetItems[i].name, &pString);
-		ptSetItems[i].wPrefixString = D2LangStrGetStringIndexByKey(ptSetItems[i].prefix, &pString);
-		ptSetItems[i].wItem1SuffixString = D2LangStrGetStringIndexByKey(ptSetItems[i].item1suffix, &pString);
-		ptSetItems[i].wItem2SuffixString = D2LangStrGetStringIndexByKey(ptSetItems[i].item2suffix, &pString);
-		ptSetItems[i].wItem3SuffixString = D2LangStrGetStringIndexByKey(ptSetItems[i].item3suffix, &pString);
-		ptSetItems[i].wItem4SuffixString = D2LangStrGetStringIndexByKey(ptSetItems[i].item4suffix, &pString);
-		ptSetItems[i].wItem5SuffixString = D2LangStrGetStringIndexByKey(ptSetItems[i].item5suffix, &pString);
-		ptSetItems[i].wItem6SuffixString = D2LangStrGetStringIndexByKey(ptSetItems[i].item6suffix, &pString);
+		ptSetItems[i].wNameString = StrGetStringIdByKey(ptSetItems[i].name, &pString);
+		ptSetItems[i].wPrefixString = StrGetStringIdByKey(ptSetItems[i].prefix, &pString);
+		ptSetItems[i].wItem1SuffixString = StrGetStringIdByKey(ptSetItems[i].item1suffix, &pString);
+		ptSetItems[i].wItem2SuffixString = StrGetStringIdByKey(ptSetItems[i].item2suffix, &pString);
+		ptSetItems[i].wItem3SuffixString = StrGetStringIdByKey(ptSetItems[i].item3suffix, &pString);
+		ptSetItems[i].wItem4SuffixString = StrGetStringIdByKey(ptSetItems[i].item4suffix, &pString);
+		ptSetItems[i].wItem5SuffixString = StrGetStringIdByKey(ptSetItems[i].item5suffix, &pString);
+		ptSetItems[i].wItem6SuffixString = StrGetStringIdByKey(ptSetItems[i].item6suffix, &pString);
 		ptMods = &ptSetItems[i];
 #line 1369
 		D2ASSERT(ptMods);
@@ -1176,10 +1176,10 @@ void __fastcall ItemTblsLoadQualityItems(void *pBuffer, int nBufferSize)
 		ptMods = &ptQualityItems[i];
 		pszEffect = ptMods->effect1;
 		if (pszEffect)
-			ptMods->wEffect1String = D2LangStrGetStringIndexByKey(pszEffect, &pString);
+			ptMods->wEffect1String = StrGetStringIdByKey(pszEffect, &pString);
 		pszEffect = ptMods->effect2;
 		if (pszEffect)
-			ptMods->wEffect2String = D2LangStrGetStringIndexByKey(pszEffect, &pString);
+			ptMods->wEffect2String = StrGetStringIdByKey(pszEffect, &pString);
 	}
 	sgtHiqualityItemModsDataTblDesc.ptItemMods = ptQualityItems;
 	sgtHiqualityItemModsDataTblDesc.nSize = nRows;
@@ -1280,7 +1280,7 @@ int __fastcall ItemTblsLoadGems(void *pBuffer, int nBufferSize)
 		szCode[0] = ((char *)&ptGems[i].code)[0] == ' ' ? 0 : ((char *)&ptGems[i].code)[0];
 		szCode[1] = ((char *)&ptGems[i].code)[1] == ' ' ? 0 : ((char *)&ptGems[i].code)[1];
 		szCode[2] = ((char *)&ptGems[i].code)[2] == ' ' ? 0 : ((char *)&ptGems[i].code)[2];
-		ptGems[i].wCodeString = D2LangStrGetStringIndexByKey(szCode, &pString);
+		ptGems[i].wCodeString = StrGetStringIdByKey(szCode, &pString);
 		ptMods = &ptGems[i];
 		ptModLists[0] = ptMods->weaponmod;
 		ptModLists[1] = ptMods->helmmod;
@@ -1369,7 +1369,7 @@ int __fastcall ItemTblsLoadBooks(void *pBuffer, int nBufferSize)
 	pString = NULL;
 	for (i = 0; i < (DWORD)nRows; i++)
 	{
-		ptBooks[i].wNameString = D2LangStrGetStringIndexByKey(ptBooks[i].name, &pString);
+		ptBooks[i].wNameString = StrGetStringIdByKey(ptBooks[i].name, &pString);
 		ptStats = &ptBooks[i];
 #line 1831
 		D2ASSERT(ptStats);
@@ -1430,7 +1430,7 @@ void __fastcall ItemTblsLoadLowQualityItems(void *pBuffer, int nBufferSize)
 	ptLowQualityItems = (PTLOWQUALITYITEMSTXT)DataTblsAllocAndTokenize(tDesc, (char *)pBuffer, nBufferSize, &nRows, sizeof(LOWQUALITYITEMSTXT));
 	pString = NULL;
 	for (i = 0; i < (DWORD)nRows; i++)
-		ptLowQualityItems[i].wNameString = D2LangStrGetStringIndexByKey(ptLowQualityItems[i].Name, &pString);
+		ptLowQualityItems[i].wNameString = StrGetStringIdByKey(ptLowQualityItems[i].Name, &pString);
 	sgtLowQualityItemModsDataTblDesc.nSize = nRows;
 	sgtLowQualityItemModsDataTblDesc.ptItemMods = ptLowQualityItems;
 }
@@ -1506,7 +1506,6 @@ PTITEMRATIOTXT __stdcall ItemTblsGetItemRatio(DWORD dwItemClassIndex, DWORD dwUn
 	nRatioIndex = 0;
 	if (ITEMSTestUbercodeUnsetNoCheck(dwItemClassIndex))
 		nRatioIndex = 1;
-	D2_OPAQUE(nRatioIndex);
 	if (nRatioIndex < sgtItemRatioDataTblDesc.nSize && nRatioIndex >= 0)
 	{
 #line 2059

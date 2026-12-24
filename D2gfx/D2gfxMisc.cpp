@@ -2,7 +2,7 @@
 #include <stdarg.h>
 #include <stddef.h>
 #include "D2gfxMisc.h"
-#include "StormImports.h"
+#include "Storm.h"
 #include "HellFault.h"
 
 static CRITICAL_SECTION sgtMessageSourceLock;

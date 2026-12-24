@@ -8,12 +8,12 @@ BOOL __stdcall CreateDlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam)
 
 DWORD __fastcall CreateInit(void)
 {
-	return StormSMsgPushRegisterState(D2gfxWindowGetHandle());
+	return SMsgPushRegisterState(D2GfxWindowGetHandle());
 }
 
 DWORD __fastcall CreateFree(void)
 {
-	return StormSMsgPopRegisterState(D2gfxWindowGetHandle());
+	return SMsgPopRegisterState(D2GfxWindowGetHandle());
 }
 
 BOOL __stdcall CreateDlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam)
@@ -40,7 +40,7 @@ BOOL __stdcall CreateDlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lParam)
 		return TRUE;
 	case WM_INITDIALOG:
 		sghCreateList = GetDlgItem(hDlg, 1006);
-		D2CommonDataTblsGetCharStats(0);
+		DataTblsGetCharStats_2e(0);
 #line 99
 		D2ASSERT(0);
 		return TRUE;

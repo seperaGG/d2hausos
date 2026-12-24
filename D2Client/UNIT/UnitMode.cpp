@@ -27,26 +27,26 @@ void __fastcall UnitModeRemoveStaleTarget(UNIT *hUnit)
 	hPath = hUnit->ptPath;
 #line 41
 	D2ASSERT(hPath);
-	if (D2CommonPathGetTarget(hPath))
+	if (PathGetTarget_kx6(hPath))
 	{
-		D2CommonPathGetTargetSnapshot(hPath, &eTOU, &dwId);
+		PathGetTargetSnapshot_87(hPath, &eTOU, &dwId);
 		ptTarget = UnitGetFromId(dwId, eTOU);
-		if ((DWORD)ptTarget != D2CommonPathGetTarget(hPath))
-			D2CommonPathSetTarget(hPath, 0);
+		if ((DWORD)ptTarget != PathGetTarget_kx6(hPath))
+			PathSetTarget_ec(hPath, 0);
 	}
 }
 
 void __fastcall UnitModeSnapToSquare(UNIT *ptUnit)
 {
-	D2CommonStepSnapToSquare(ptUnit->ptPath);
+	StepSnapToSquare_hkk(ptUnit->ptPath);
 }
 
 DWORD __fastcall UnitModeFindPathToPoint(UNIT *ptUnit, DWORD dwX, DWORD dwY)
 {
 	PATH *hPath = ptUnit->ptPath;
 
-	D2CommonPathSetTargetCoord(hPath, dwX, dwY);
-	return D2CommonPathCompute(hPath, ptUnit);
+	PathSetTargetCoord_gx(hPath, dwX, dwY);
+	return PathCompute_34d(hPath, ptUnit);
 }
 
 void __fastcall UnitModeApplyServerPosition(UNIT *ptUnit, DWORD dwServerX, DWORD dwServerY, DWORD dwToleranceKind, DWORD dwTargetX, DWORD dwTargetY)
@@ -70,10 +70,10 @@ void __fastcall UnitModeApplyServerPosition(UNIT *ptUnit, DWORD dwServerX, DWORD
 		return;
 	ptUnit->dwServerX = nX;
 	ptUnit->dwServerY = nY;
-	hRoom = D2CommonUnitGetPathRoom(ptUnit);
+	hRoom = UnitGetPathRoom_018(ptUnit);
 	fFar = FALSE;
-	nUnitX = D2CommonUnitGetX(ptUnit);
-	nUnitY = D2CommonUnitGetY(ptUnit);
+	nUnitX = UnitGetX_ypi(ptUnit);
+	nUnitY = UnitGetY_a1(ptUnit);
 	switch (dwToleranceKind)
 	{
 	case 1:
@@ -137,18 +137,18 @@ void __fastcall UnitModeApplyServerPosition(UNIT *ptUnit, DWORD dwServerX, DWORD
 	{
 		if (!dwToleranceKind && (int)dwTargetX > 0)
 		{
-			nDist = D2CommonPathDistanceSquared(nUnitX, nUnitY, nX, nY);
-			if (nDist < 100 && D2CommonPathDistanceSquared(nUnitX, nUnitY, dwTargetX, dwTargetY) < nDist)
+			nDist = PathDistanceSquared_bh7(nUnitX, nUnitY, nX, nY);
+			if (nDist < 100 && PathDistanceSquared_bh7(nUnitX, nUnitY, dwTargetX, dwTargetY) < nDist)
 				fFar = FALSE;
 		}
 	}
 	if (!fFar)
 	{ int nConvX; int nConvY;
-		dwUnitA = D2CommonUnitGetScreenX(ptUnit);
-		dwUnitB = D2CommonUnitGetScreenY(ptUnit);
+		dwUnitA = UnitGetScreenX_yb5(ptUnit);
+		dwUnitB = UnitGetScreenY_lew(ptUnit);
 		nConvX = nX;
 		nConvY = nY;
-		D2CommonDungeonCalcSubtileToScreen(&nConvX, &nConvY);
+		DungeonCalcSubtileToScreen_fs(&nConvX, &nConvY);
 		if (nX == nUnitX)
 			return;
 		if (nY == nUnitY)
@@ -158,23 +158,23 @@ void __fastcall UnitModeApplyServerPosition(UNIT *ptUnit, DWORD dwServerX, DWORD
 		if (GFXUTILUnitTestCelOnScreen(ptUnit, nConvX, nConvY))
 			return;
 	}
-	hNewRoom = (DWORD)D2CommonDungeonFindRoomGame(hRoom, nX, nY);
+	hNewRoom = (DWORD)DungeonFindRoomGame_pr(hRoom, nX, nY);
 	if (!hNewRoom)
 	{
-		hNewRoom = (DWORD)D2CommonDungeonActFindRoomByPoint(ghAct, nX, nY);
+		hNewRoom = (DWORD)DungeonActFindRoomByPoint_1a(ghAct, nX, nY);
 		if (!hNewRoom)
 			return;
 	}
 	if (ptUnit == UnitGetPlayer())
 	{
-		nUnitY = D2CommonUnitGetY(ptUnit);
-		MsgSendCommandTwoWords(95, D2CommonUnitGetX(ptUnit), nUnitY);
+		nUnitY = UnitGetY_a1(ptUnit);
+		MsgSendCommandTwoWords(95, UnitGetX_ypi(ptUnit), nUnitY);
 		return;
 	}
 	if (ptUnit->eType == UNIT_PLAYER)
 		PlayerTeleportToPoint(ptUnit, hNewRoom, nX, nY);
 	else
-		D2CommonStepTeleportUnitForceRecalc(ptUnit->ptPath, ptUnit, hNewRoom, nX, nY);
+		StepTeleportUnitForceRecalc_tw(ptUnit->ptPath, ptUnit, hNewRoom, nX, nY);
 }
 
 void __fastcall UnitModeWalkToPoint(UNIT *hUnit, int nX, int nY)
@@ -185,12 +185,12 @@ void __fastcall UnitModeWalkToPoint(UNIT *hUnit, int nX, int nY)
 	int nDelta;
 	DWORD dwMode;
 
-	nDelta = nX - (int)D2CommonUnitGetX(hUnit);
+	nDelta = nX - (int)UnitGetX_ypi(hUnit);
 	if (nDelta < 0)
 		nDelta = -nDelta;
 	if (nDelta > 1)
 		fFar = TRUE;
-	nDelta = nY - (int)D2CommonUnitGetY(hUnit);
+	nDelta = nY - (int)UnitGetY_a1(hUnit);
 	if (nDelta < 0)
 		nDelta = -nDelta;
 	fMove = nDelta > 1 || fFar;
@@ -230,7 +230,7 @@ void __fastcall UnitModeWalkToPoint(UNIT *hUnit, int nX, int nY)
 	}
 #line 335
 	D2ASSERT(hUnit);
-	D2CommonPathSetMoving(hUnit->ptPath, 0);
+	PathSetMoving_cdc(hUnit->ptPath, 0);
 }
 
 DWORD __fastcall UnitModeFindPathToUnit(UNIT *ptUnit, DWORD eTOU, DWORD dwId)
@@ -239,20 +239,20 @@ DWORD __fastcall UnitModeFindPathToUnit(UNIT *ptUnit, DWORD eTOU, DWORD dwId)
 	UNIT *ptTarget;
 
 	ptTarget = UnitGetFromId(dwId, eTOU);
-	D2CommonPathSetTarget(hPath, ptTarget);
+	PathSetTarget_ec(hPath, ptTarget);
 	if (!ptTarget)
 		return 0;
-	return D2CommonPathCompute(hPath, ptUnit);
+	return PathCompute_34d(hPath, ptUnit);
 }
 
 BOOL __fastcall UnitModeUpdateWalkStep(UNIT *hUnit)
 {
 	UnitModeRemoveStaleTarget(hUnit);
-	if (D2CommonStatsGetState(hUnit, 13))
+	if (StatsGetState_yq(hUnit, 13))
 		SkillsSorUpdateBlaze(hUnit);
-	if (D2CommonStatsGetState(hUnit, 22))
+	if (StatsGetState_yq(hUnit, 22))
 		SkillsMonUpdateSpiderLay(hUnit);
-	return !D2CommonStepUnitWalk(hUnit, GameGetWalkStepArg());
+	return !StepUnitWalk_4qf(hUnit, GameGetWalkStepArg());
 }
 
 void __fastcall UnitModeUpdate(UNIT *ptUnit)
@@ -270,7 +270,7 @@ void __fastcall UnitModeUpdate(UNIT *ptUnit)
 			UnitDestroyClientById(ptUnit->dwId, ptUnit->eType);
 		return;
 	}
-	D2CommonStatsUnitExpireLists(ptUnit, 0);
+	StatsUnitExpireLists_47z(ptUnit, 0);
 	ParticleUpdate(ptUnit);
 	fClientId = (ptUnit->dwFlags0 >> 21) & 1;
 	dwId = ptUnit->dwId;
@@ -318,24 +318,24 @@ void __fastcall UnitModeSendActionOnUnit(WORD wTOU, DWORD dwId)
 	switch (wTOU)
 	{
 	case UNIT_OBJECT:
-		D2CommonPathSetTarget(hControlUnit->ptPath, 0);
+		PathSetTarget_ec(hControlUnit->ptPath, 0);
 		if (!(ptUnit->dwFlags0 & CUNITFLAG_04))
 			break;
-		nY = D2CommonUnitGetY(ptUnit);
-		D2CommonUnitPathSetExtra(hControlUnit, D2CommonUnitGetX(ptUnit), nY);
+		nY = UnitGetY_a1(ptUnit);
+		UnitPathSetExtra_0ak(hControlUnit, UnitGetX_ypi(ptUnit), nY);
 		memset(&tArgs, 0, sizeof(tArgs));
-		tArgs.field_00 = D2CommonSkillsGetNodeType(D2CommonSkillsFindByKey(hControlUnit, 1));
+		tArgs.field_00 = SkillsGetNodeType_6k(SkillsFindByKey_ij(hControlUnit, 1));
 		if (ptUnit->dwClassId == 404)
 		{
 			if (ptUnit->dwMode == 0)
 			{
-				hItem = D2CommonINVENTORYFindEquippedMatch(hControlUnit->ptInventory);
-				if (!hItem || D2CommonITEMSGetTypeCode(hItem) != 540173937)
+				hItem = INVENTORYFindEquippedMatch_6q(hControlUnit->ptInventory);
+				if (!hItem || ITEMSGetTypeCode_w3(hItem) != 540173937)
 				{
 					UnitSndPlayPlayerEvent(hControlUnit, 18);
 					return;
 				}
-				tArgs.field_00 = D2CommonSkillsGetNodeType(D2CommonSkillsFindByKey(hControlUnit, 0));
+				tArgs.field_00 = SkillsGetNodeType_6k(SkillsFindByKey_ij(hControlUnit, 0));
 			}
 		}
 		else if (ptUnit->dwClassId == 376)
@@ -347,13 +347,13 @@ void __fastcall UnitModeSendActionOnUnit(WORD wTOU, DWORD dwId)
 			}
 			if (ptUnit->dwMode == 2)
 			{
-				hItem = D2CommonINVENTORYFindEquippedMatch(hControlUnit->ptInventory);
-				if (!hItem || D2CommonITEMSGetTypeCode(hItem) != 543712872)
+				hItem = INVENTORYFindEquippedMatch_6q(hControlUnit->ptInventory);
+				if (!hItem || ITEMSGetTypeCode_w3(hItem) != 543712872)
 				{
 					UnitSndPlayPlayerEvent(hControlUnit, 18);
 					return;
 				}
-				tArgs.field_00 = D2CommonSkillsGetNodeType(D2CommonSkillsFindByKey(hControlUnit, 0));
+				tArgs.field_00 = SkillsGetNodeType_6k(SkillsFindByKey_ij(hControlUnit, 0));
 			}
 		}
 		tArgs.field_0c = dwId;
@@ -370,8 +370,8 @@ void __fastcall UnitModeSendActionOnUnit(WORD wTOU, DWORD dwId)
 		ptUnit->field_f4 = dwTick;
 		break;
 	case UNIT_PLAYER:
-		nY = D2CommonUnitGetY(ptUnit);
-		D2CommonUnitPathSetExtra(hControlUnit, D2CommonUnitGetX(ptUnit), nY);
+		nY = UnitGetY_a1(ptUnit);
+		UnitPathSetExtra_0ak(hControlUnit, UnitGetX_ypi(ptUnit), nY);
 		break;
 	case UNIT_ITEM:
 		MsgSendCommandThreeDwords(22, 4, dwId, UIGetState(1) & 255);
@@ -415,8 +415,8 @@ void __fastcall UnitModeApplyCommand(DWORD dwCmd, UNIT *ptUnit, DWORD dwArg3, DW
 	DWORD dwMode;
 	UNIT *ptItem;
 
-	hSkill = D2CommonUnitGetSkillThirdCached(ptUnit);
-	if (hSkill && !((SKILLSTXT *)D2CommonDataTblsGetSkill(D2CommonSkillsGetNodeType(hSkill)))->Interrupt)
+	hSkill = UnitGetSkillThirdCached_ej(ptUnit);
+	if (hSkill && !((SKILLSTXT *)DataTblsGetSkill_1br(SkillsGetNodeType_6k(hSkill)))->Interrupt)
 		return;
 	memset(&tArgs, 0, sizeof(tArgs));
 	tArgs.field_00 = dwArg3;
@@ -446,8 +446,8 @@ void __fastcall UnitModeApplyCommand(DWORD dwCmd, UNIT *ptUnit, DWORD dwArg3, DW
 		break;
 	case 5:
 	case 8:
-		hSkill = D2CommonUnitGetLeftSkill(ptUnit);
-		hSkill = D2CommonSkillsGetNodeType(hSkill);
+		hSkill = UnitGetLeftSkill_y5(ptUnit);
+		hSkill = SkillsGetNodeType_6k(hSkill);
 		tArgs.field_04 = 0;
 		tArgs.field_08 = dwArg3;
 		tArgs.field_00 = hSkill;
@@ -458,8 +458,8 @@ void __fastcall UnitModeApplyCommand(DWORD dwCmd, UNIT *ptUnit, DWORD dwArg3, DW
 	case 7:
 	case 9:
 	case 10:
-		hSkill = D2CommonUnitGetLeftSkill(ptUnit);
-		hSkill = D2CommonSkillsGetNodeType(hSkill);
+		hSkill = UnitGetLeftSkill_y5(ptUnit);
+		hSkill = SkillsGetNodeType_6k(hSkill);
 		tArgs.field_04 = 0;
 		tArgs.field_08 = dwArg3;
 		tArgs.field_00 = hSkill;
@@ -468,8 +468,8 @@ void __fastcall UnitModeApplyCommand(DWORD dwCmd, UNIT *ptUnit, DWORD dwArg3, DW
 		break;
 	case 12:
 	case 15:
-		hSkill = D2CommonUnitGetRightSkill(ptUnit);
-		hSkill = D2CommonSkillsGetNodeType(hSkill);
+		hSkill = UnitGetRightSkill_djr(ptUnit);
+		hSkill = SkillsGetNodeType_6k(hSkill);
 		tArgs.field_04 = 0;
 		tArgs.field_08 = dwArg3;
 		tArgs.field_00 = hSkill;
@@ -480,8 +480,8 @@ void __fastcall UnitModeApplyCommand(DWORD dwCmd, UNIT *ptUnit, DWORD dwArg3, DW
 	case 14:
 	case 16:
 	case 17:
-		hSkill = D2CommonUnitGetRightSkill(ptUnit);
-		hSkill = D2CommonSkillsGetNodeType(hSkill);
+		hSkill = UnitGetRightSkill_djr(ptUnit);
+		hSkill = SkillsGetNodeType_6k(hSkill);
 		tArgs.field_04 = 0;
 		tArgs.field_08 = dwArg3;
 		tArgs.field_00 = hSkill;
@@ -564,13 +564,13 @@ void __fastcall UnitModeRunKeptCommand(UNIT *ptUnit)
 				switch (dwCmd)
 				{
 				case 5: case 6: case 7: case 8: case 9: case 10: case 11:
-					hSkill = D2CommonUnitGetLeftSkill(ptUnit);
+					hSkill = UnitGetLeftSkill_y5(ptUnit);
 					break;
 				case 12: case 13: case 14: case 15: case 16: case 17: case 18:
-					hSkill = D2CommonUnitGetRightSkill(ptUnit);
+					hSkill = UnitGetRightSkill_djr(ptUnit);
 					break;
 				}
-				if (hSkill && ((SKILLSTXT *)D2CommonDataTblsGetSkill(D2CommonSkillsGetNodeType(hSkill)))->SelectDead)
+				if (hSkill && ((SKILLSTXT *)DataTblsGetSkill_1br(SkillsGetNodeType_6k(hSkill)))->SelectDead)
 					break;
 				SelectSetUnitHeld(0);
 				return;
@@ -584,17 +584,17 @@ void __fastcall UnitModeRunKeptCommand(UNIT *ptUnit)
 			if (dwCmd != 6)
 			{
 				if (dwCmd == 13)
-					hSkill = D2CommonUnitGetRightSkill(ptUnit);
+					hSkill = UnitGetRightSkill_djr(ptUnit);
 			}
 			else
-				hSkill = D2CommonUnitGetLeftSkill(ptUnit);
+				hSkill = UnitGetLeftSkill_y5(ptUnit);
 			fBreak = FALSE;
-			if (hSkill && D2CommonSkillsGetNodeType(hSkill) == 41)
+			if (hSkill && SkillsGetNodeType_6k(hSkill) == 41)
 			{
 				if (!PlayerTestSkillInReach(hSkill, ptTarget, &dwOut1, &dwOut2))
 					fBreak = TRUE;
 			}
-			else if (D2CommonUnitTestPositionClear(ptUnit, ptTarget, D2CommonUnitGetThreeIfInModeGroup(ptTarget)))
+			else if (UnitTestPositionClear_la(ptUnit, ptTarget, UnitGetThreeIfInModeGroup_h7(ptTarget)))
 				break;
 			if (fBreak)
 				break;
@@ -624,17 +624,17 @@ void __fastcall UnitModeRunKeptCommand(UNIT *ptUnit)
 			if (dwCmd != 6)
 			{
 				if (dwCmd == 13)
-					hSkill = D2CommonUnitGetRightSkill(ptUnit);
+					hSkill = UnitGetRightSkill_djr(ptUnit);
 			}
 			else
-				hSkill = D2CommonUnitGetLeftSkill(ptUnit);
+				hSkill = UnitGetLeftSkill_y5(ptUnit);
 			fBreak = FALSE;
-			if (hSkill && D2CommonSkillsGetNodeType(hSkill) == 41)
+			if (hSkill && SkillsGetNodeType_6k(hSkill) == 41)
 			{
 				if (!PlayerTestSkillInReach(hSkill, ptTarget, &dwOut1, &dwOut2))
 					fBreak = TRUE;
 			}
-			else if (D2CommonUnitTestPositionClear(ptUnit, ptTarget, D2CommonUnitGetThreeIfInModeGroup(ptTarget)))
+			else if (UnitTestPositionClear_la(ptUnit, ptTarget, UnitGetThreeIfInModeGroup_h7(ptTarget)))
 				fBreak = TRUE;
 			if (!fBreak)
 			{

@@ -17,7 +17,6 @@ void __fastcall SUnitProxyPlayerLeft(GAME *ptGame, UNIT *hUnit);
 void __fastcall SUnitProxyLevelUp(GAME *ptGame, UNIT *hUnit, int nLevel);
 BYTE __fastcall SUnitProxyGetItemKind(UNIT *hItem);
 void __fastcall SUnitProxySellItem(GAME *ptGame, UNIT *hNpc, UNIT *hItem, DWORD dwArg);
-void __fastcall SUnitProxyCountStock(NPCPROXY *pInv, UNIT *hNpc, UNIT *hItem, GAME *ptGame, int nDelta);
 void __fastcall SUnitProxyBuyItem(GAME *ptGame, UNIT *hNpc, UNIT *hItem);
 void *__fastcall SUnitProxyGetInventory(GAME *ptGame, DWORD dwClassId);
 D2SEED *__fastcall SUnitProxyGetSeed(GAME *ptGame);

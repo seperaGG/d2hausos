@@ -1,7 +1,7 @@
 #define D2_THIS_FILE "C:\\D2\\Source\\D2DDraw\\Src\\ddSprite.cpp"
 #include "ddCore.h"
 #include "D2DDrawImports.h"
-#include "D2Macros.h"
+#include "Macros.h"
 #include "ddCel.h"
 
 struct DDBLENDPAIR
@@ -16,7 +16,7 @@ void __fastcall DdSpriteDrawRows(D2CELCONTEXT *ptCelContext, int nX, int nY, int
 {
 	BYTE *pbBlend;
 
-	if (!SpriteCacheGetContextCel(ptCelContext, 0, 1))
+	if (!D2CMPSpriteCacheGetContextCel(ptCelContext, 0, 1))
 		return;
 	if (!DdCelIsVisible(ptCelContext->hCel, nX, nY, FALSE))
 		return;
@@ -30,21 +30,21 @@ void __fastcall DdSpriteDrawRows(D2CELCONTEXT *ptCelContext, int nX, int nY, int
 	case 6: pbBlend = gptEnvInfo->pbBlendMode6; break;
 	default: pbBlend = NULL; break;
 	}
-	CelContextDrawRows(ptCelContext, nX, nY, gnDdClipLeft, gnDdClipRight, gpbSurface, gnBufferHeight, gnBufferWidth, NULL, pbBlend, nFromBottom, nRows, NULL);
+	D2CMPCelContextDrawRows(ptCelContext, nX, nY, gnDdClipLeft, gnDdClipRight, gpbSurface, gnBufferHeight, gnBufferWidth, NULL, pbBlend, nFromBottom, nRows, NULL);
 }
 
 void __fastcall DdSpriteDrawShadow(D2CELCONTEXT *ptCelContext, int nX, int nY)
 {
 	BYTE *pbTable;
 
-	if (!SpriteCacheGetContextCel(ptCelContext, 0, 1))
+	if (!D2CMPSpriteCacheGetContextCel(ptCelContext, 0, 1))
 		return;
 	if (!DdCelIsVisible(ptCelContext->hCel, nX, nY, TRUE))
 		return;
 	pbTable = NULL;
 	if (DdGetDrawCtxFlag())
 		pbTable = gptEnvInfo->pbBlendMode2;
-	CelContextDrawShadow(ptCelContext, nX, nY, gnDdClipLeft, gnDdClipRight, gpbSurface, gnBufferHeight, gnBufferWidth, pbTable, 0);
+	D2CMPCelContextDrawShadow(ptCelContext, nX, nY, gnDdClipLeft, gnDdClipRight, gpbSurface, gnBufferHeight, gnBufferWidth, pbTable, 0);
 }
 
 void __stdcall DdSpriteStub(DWORD dwY, DWORD dwColor)
@@ -57,7 +57,7 @@ void __fastcall DdSpriteWarp(int nX, int nY)
 	D2ASSERT(nX > 0 && nX < gnBufferWidth - 80);
 #line 313
 	D2ASSERT(nY > 0 && nY < gnBufferHeight - 80);
-	FastCmpWarp(gpbSurface + nY * gnBufferWidth + nX, gnBufferWidth);
+	D2CMPFastCmpWarp(gpbSurface + nY * gnBufferWidth + nX, gnBufferWidth);
 }
 
 BOOL __fastcall DdSpriteDrawUnitBlocks(D2TILE *ptTile, int nX, int nY, DWORD dwUnused, int nBoundaryMode)
@@ -70,7 +70,7 @@ BOOL __fastcall DdSpriteDrawUnitBlocks(D2TILE *ptTile, int nX, int nY, DWORD dwU
 	int nPartY;
 	BOOL fFound = FALSE;
 
-	if (TileCacheLoadTile(ptTile, 1))
+	if (D2CMPTileCacheLoadTile(ptTile, 1))
 	{
 		nRightBound = gnBufferWidth;
 		nLeftBound = -32;
@@ -109,7 +109,7 @@ BOOL __fastcall DdSpriteDrawWallShaded(D2TILE *ptTile, int nX, int nY, const BYT
 	DDBLENDPAIR tBlend;
 
 	fFound = FALSE;
-	if (TileCacheLoadTile(ptTile, 1))
+	if (D2CMPTileCacheLoadTile(ptTile, 1))
 	{
 		nRightBound = gnBufferWidth;
 		nLeftBound = -32;
@@ -157,7 +157,7 @@ BOOL __fastcall DdSpriteDrawWallLow(D2TILE *ptTile, int nX, int nY, const BYTE *
 	DDBLENDPAIR tBlend;
 
 	fFound = FALSE;
-	if (TileCacheLoadTile(ptTile, 1))
+	if (D2CMPTileCacheLoadTile(ptTile, 1))
 	{
 		nRightBound = gnBufferWidth;
 		nLeftBound = -32;

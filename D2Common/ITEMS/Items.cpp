@@ -851,7 +851,7 @@ void __stdcall ITEMSGetTypeInvWidthHeight(HUNIT hItem, BYTE *pbInvWidth, BYTE *p
 
 	if (!hItem || UnitGetType(hItem) != UNIT_ITEM)
 	{
-		FogErrorManagerLog(" ----- RJS NOTE: Would have crashed, see code at ITEMSGetItemDimensions. From FILE: %s  LINE: %d", pszFile, nLine);
+		ErrorManagerLog(" ----- RJS NOTE: Would have crashed, see code at ITEMSGetItemDimensions. From FILE: %s  LINE: %d", pszFile, nLine);
 #line 1009
 		D2ASSERT(hItem);
 #line 1010
@@ -2485,7 +2485,6 @@ BOOL __stdcall ITEMSTestSetComplete(HUNIT hUnit, HUNIT hItem)
 #line 3005
 	D2ASSERT(ptSetMods);
 	ptSetItemInfo = (PTSETITEMINFO)&ptSetMods->item1;
-	D2_OPAQUE(ptSetItemInfo);
 #line 3007
 	D2ASSERT(ptSetItemInfo);
 	if (hUnit->ptInventory != 0)

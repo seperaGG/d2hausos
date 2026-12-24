@@ -48,12 +48,12 @@ DWORD __fastcall SkillsCalcAheadPosition(UNIT *ptUnit, int *pnX, int *pnY)
 	int nDir;
 	int nY;
 
-	nDir = D2CommonUnitGetPathFlagByte(ptUnit) >> 3;
+	nDir = UnitGetPathFlagByte_l1(ptUnit) >> 3;
 	{
 		int anAround[16] = SKILLITEM_AROUND;
 
-		*pnX = (int)D2CommonUnitGetX(ptUnit) + anAround[nDir];
-		nY = (int)D2CommonUnitGetY(ptUnit) + anAround[8 + nDir];
+		*pnX = (int)UnitGetX_ypi(ptUnit) + anAround[nDir];
+		nY = (int)UnitGetY_a1(ptUnit) + anAround[8 + nDir];
 		*pnY = nY;
 		return (DWORD)nY;
 	}
@@ -68,23 +68,23 @@ BOOL __fastcall SkillsGetAimPosition(UNIT *ptUnit, DWORD *pdwArg2, DWORD *pdwArg
 	ptTarget = UnitFindPathTarget(ptUnit);
 	if (ptTarget)
 	{
-		*pdwArg2 = D2CommonUnitGetX(ptTarget);
-		*pdwArg3 = D2CommonUnitGetY(ptTarget);
+		*pdwArg2 = UnitGetX_ypi(ptTarget);
+		*pdwArg3 = UnitGetY_a1(ptTarget);
 	}
 	else
 	{
 		hPath = (DWORD)ptUnit->ptPath;
-		*pdwArg2 = D2CommonPathGetTargetXRaw(hPath);
-		*pdwArg3 = D2CommonPathGetTargetYRaw(hPath);
+		*pdwArg2 = PathGetTargetX_lcRaw(hPath);
+		*pdwArg3 = PathGetTargetY_ojRaw(hPath);
 	}
 	if (!*pdwArg2 || !*pdwArg3)
 	{
-		nDir = D2CommonUnitGetPathFlagByte(ptUnit) >> 3;
+		nDir = UnitGetPathFlagByte_l1(ptUnit) >> 3;
 		{
 			int anAround[16] = SKILLITEM_AROUND;
 
-			*pdwArg2 = D2CommonUnitGetX(ptUnit) + (DWORD)anAround[nDir];
-			*pdwArg3 = D2CommonUnitGetY(ptUnit) + (DWORD)anAround[8 + nDir];
+			*pdwArg2 = UnitGetX_ypi(ptUnit) + (DWORD)anAround[nDir];
+			*pdwArg3 = UnitGetY_a1(ptUnit) + (DWORD)anAround[8 + nDir];
 		}
 	}
 	return TRUE;

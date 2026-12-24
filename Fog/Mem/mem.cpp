@@ -214,7 +214,7 @@ void __fastcall MemLargeFree(D2POOLSYSTEM *ptPoolSystem, void *pMemory, const ch
 		pPrev = pHdr;
 	}
 	LeaveCriticalSection(&ptPoolSystem->tLock);
-	StormSStrPrintf(szMessage, sizeof(szMessage), "Unable to find pointer in free allocation hash -- file:%s  line:%d\n", pszFile, nLine);
+	SStrPrintf(szMessage, sizeof(szMessage), "Unable to find pointer in free allocation hash -- file:%s  line:%d\n", pszFile, nLine);
 #line 837
 	D2WARNMSG(szMessage);
 	free(pMemory);
@@ -272,7 +272,7 @@ void * __fastcall MemLargeRealloc(D2POOLSYSTEM *ptPoolSystem, void *pMemory, int
 		pPrev = pHdr;
 	}
 	LeaveCriticalSection(&ptPoolSystem->tLock);
-	StormSStrPrintf(szMessage, sizeof(szMessage), "Realloc attempt: Unable to find pointer in free allocation hash.  Called from file:%s  line:%d\n", pszFile, nLine);
+	SStrPrintf(szMessage, sizeof(szMessage), "Realloc attempt: Unable to find pointer in free allocation hash.  Called from file:%s  line:%d\n", pszFile, nLine);
 #line 926
 	D2WARNMSG(szMessage);
 	return NULL;
@@ -720,7 +720,7 @@ void __fastcall MemPoolFree(D2POOLSYSTEM *ptPoolSystem, void **ppMemory, const c
 			if (pDebugHdr->dwHdrBottom != D2POOL_DEBUG_MAGIC) D2WARNMSG("pool free detected out-of-bounds memory write");
 			if (pDebugHdr->nActualSize < pPool->nElementSize - (int)(sizeof(TD2PoolDebugHeader) + sizeof(int)) && *(int *)((BYTE *)*ppMemory + pDebugHdr->nActualSize) != D2POOL_DEBUG_MAGIC)
 			{
-				StormSStrPrintf(szMessage, sizeof(szMessage), "pool free detected out-of-bounds memory write in block owned by file:%s  line:%d", pDebugHdr->pszFile, pDebugHdr->nLine);
+				SStrPrintf(szMessage, sizeof(szMessage), "pool free detected out-of-bounds memory write in block owned by file:%s  line:%d", pDebugHdr->pszFile, pDebugHdr->nLine);
 #line 1394
 				if (*(int *)((BYTE *)*ppMemory + pDebugHdr->nActualSize) != D2POOL_DEBUG_MAGIC) D2WARNMSG(szMessage);
 			}
@@ -734,7 +734,7 @@ void __fastcall MemPoolFree(D2POOLSYSTEM *ptPoolSystem, void **ppMemory, const c
 		{
 			LeaveCriticalSection(&pPool->tLock);
 			pDebugHdr = (TD2PoolDebugHeader *)*ppMemory - 1;
-			StormSStrPrintf(szMessage, 512, "Tried to free block twice allocated from file:%s  line:%d, freed from file:%s  line:%d", pDebugHdr->pszFile, pDebugHdr->nLine, pszFile, nLine);
+			SStrPrintf(szMessage, 512, "Tried to free block twice allocated from file:%s  line:%d, freed from file:%s  line:%d", pDebugHdr->pszFile, pDebugHdr->nLine, pszFile, nLine);
 #line 1436
 			D2WARNMSG(szMessage);
 		}
@@ -1186,7 +1186,7 @@ DWORD __cdecl MemPoolSystemInit(D2POOLSYSTEM **pptPoolSystem, const char *pszNam
 	EnterCriticalSection(&ptPoolSystem->tLock);
 	if (pszName)
 	{
-		StormSStrCopy(ptPoolSystem->szName, pszName, sizeof(ptPoolSystem->szName));
+		SStrCopy(ptPoolSystem->szName, pszName, sizeof(ptPoolSystem->szName));
 		ptPoolSystem->szName[sizeof(ptPoolSystem->szName) - 1] = '\0';
 	}
 	nPools = MemGetPoolClass(nLargestSize);

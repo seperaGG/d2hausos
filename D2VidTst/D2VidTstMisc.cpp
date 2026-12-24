@@ -167,15 +167,15 @@ BOOL __fastcall VidTstOsDetect(HINSTANCE hInstance)
 	int nRevision;
 	BOOL fResult;
 
-	ptInfo = (VIDTSTSYSINFO *)FogErrorManagerGetSysInfo();
+	ptInfo = (VIDTSTSYSINFO *)ErrorManagerGetSysInfo();
 	hKey = NULL;
 	fResult = FALSE;
-	FogErrorManagerLog("Detecting Operating System and DirectX...");
+	ErrorManagerLog("Detecting Operating System and DirectX...");
 	sgnDirectXState = DXSTATE_UNKNOWN;
-	FogErrorManagerLog("\tosDetect()");
+	ErrorManagerLog("\tosDetect()");
 	if (ptInfo->dwOsType == 3 && ptInfo->fVersion >= 4.0f && !(ptInfo->fVersion >= 5.0f))
 	{
-		FogErrorManagerLog("\tAutomatically passed NT 4 version %f.", (double)ptInfo->fVersion);
+		ErrorManagerLog("\tAutomatically passed NT 4 version %f.", (double)ptInfo->fVersion);
 		fResult = TRUE;
 		sgnDirectXState = DXSTATE_OK;
 	}
@@ -193,13 +193,13 @@ BOOL __fastcall VidTstOsDetect(HINSTANCE hInstance)
 				sscanf(szVersion, "%d.%d.%d.%d", &nMajor, &nMinor, &nBuild, &nRevision);
 				if (nMajor > 4 || (nMajor == 4 && nMinor > 6) || (nMajor == 4 && nMinor == 6 && nBuild >= 2))
 				{
-					FogErrorManagerLog("\tValid version of DirectX found. (%d.%d.%d.%d)", nMajor, nMinor, nBuild, nRevision);
+					ErrorManagerLog("\tValid version of DirectX found. (%d.%d.%d.%d)", nMajor, nMinor, nBuild, nRevision);
 					fResult = TRUE;
 					sgnDirectXState = DXSTATE_OK;
 				}
 				else
 				{
-					FogErrorManagerLog("\tWrong version of DirectX found! (%d.%d.%d.%d)", nMajor, nMinor, nBuild, nRevision);
+					ErrorManagerLog("\tWrong version of DirectX found! (%d.%d.%d.%d)", nMajor, nMinor, nBuild, nRevision);
 					LoadStringA(hInstance, IDS_DXWRONG, szText, sizeof szText);
 					LoadStringA(hInstance, IDS_DXWRONGCAPTION, szCaption, sizeof szCaption);
 					sprintf(szMsg, szText, sgszWin9xHelp, sgszRebootHelp);
@@ -209,20 +209,20 @@ BOOL __fastcall VidTstOsDetect(HINSTANCE hInstance)
 				}
 			}
 			else
-				FogErrorManagerLog("*** DirectX registry version not found!");
+				ErrorManagerLog("*** DirectX registry version not found!");
 			VidTstRegKeyClose(&hKey);
 		}
 		else
-			FogErrorManagerLog("*** DirectX registry key not found!");
+			ErrorManagerLog("*** DirectX registry key not found!");
 	}
 	else
 	{
-		FogErrorManagerLog("*** Unknown or unhandled OS type! (type= %d, version= %f)", ptInfo->dwOsType, (double)ptInfo->fVersion);
+		ErrorManagerLog("*** Unknown or unhandled OS type! (type= %d, version= %f)", ptInfo->dwOsType, (double)ptInfo->fVersion);
 	}
 	if (fResult)
-		FogErrorManagerLog("...Done Detecting Operating System and DirectX: Success");
+		ErrorManagerLog("...Done Detecting Operating System and DirectX: Success");
 	else
-		FogErrorManagerLog("...Done Detecting Operating System and DirectX: Failed");
+		ErrorManagerLog("...Done Detecting Operating System and DirectX: Failed");
 	VidTstRegKeyClose(&hKey);
 	return fResult;
 }
@@ -404,7 +404,7 @@ void __fastcall VidTstAppendRunningText(UINT uId)
 
 	if (!ghRunningDlg)
 	{
-		FogErrorManagerLog("No running dialog, can't display updatetext.");
+		ErrorManagerLog("No running dialog, can't display updatetext.");
 		return;
 	}
 	hText = GetDlgItem(ghRunningDlg, IDC_RUNNINGTEXT);
@@ -481,7 +481,7 @@ BOOL CALLBACK VidTstResultDlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lP
 		{
 			sprintf(tFrame.szSuccess, tFrame.szFormat, tFrame.szText);
 			PostMessageA(hItem, BM_CLICK, BST_CHECKED, 0);
-			FogErrorManagerLog("Recommending ddraw0 in final dialog.");
+			ErrorManagerLog("Recommending ddraw0 in final dialog.");
 			VidTstWriteRender(RENDER_DDRAW, 0);
 		}
 		sprintf(tFrame.szSuccess, tFrame.szFormat, tFrame.szText);
@@ -495,7 +495,7 @@ BOOL CALLBACK VidTstResultDlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lP
 		{
 			sprintf(tFrame.szSuccess, tFrame.szFormat, tFrame.szText);
 			PostMessageA(hItem, BM_CLICK, BST_CHECKED, 0);
-			FogErrorManagerLog("Recommending ddraw1 in final dialog.");
+			ErrorManagerLog("Recommending ddraw1 in final dialog.");
 			VidTstWriteRender(RENDER_DDRAW, 1);
 		}
 
@@ -508,7 +508,7 @@ BOOL CALLBACK VidTstResultDlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lP
 		{
 			sprintf(tFrame.szSuccess, tFrame.szFormat, tFrame.szText);
 			PostMessageA(hItem, BM_CLICK, BST_CHECKED, 0);
-			FogErrorManagerLog("Recommending d3d0 in final dialog.");
+			ErrorManagerLog("Recommending d3d0 in final dialog.");
 			VidTstWriteRender(RENDER_D3D, 2);
 		}
 
@@ -521,7 +521,7 @@ BOOL CALLBACK VidTstResultDlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lP
 		{
 			sprintf(tFrame.szSuccess, tFrame.szFormat, tFrame.szText);
 			PostMessageA(hItem, BM_CLICK, BST_CHECKED, 0);
-			FogErrorManagerLog("Recommending d3d1 in final dialog.");
+			ErrorManagerLog("Recommending d3d1 in final dialog.");
 			VidTstWriteRender(RENDER_D3D, 3);
 		}
 
@@ -534,7 +534,7 @@ BOOL CALLBACK VidTstResultDlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lP
 		{
 			sprintf(tFrame.szSuccess, tFrame.szFormat, tFrame.szText);
 			PostMessageA(hItem, BM_CLICK, BST_CHECKED, 0);
-			FogErrorManagerLog("Recommending glide in final dialog.");
+			ErrorManagerLog("Recommending glide in final dialog.");
 			VidTstWriteRender(RENDER_GLIDE, 4);
 		}
 
@@ -542,7 +542,7 @@ BOOL CALLBACK VidTstResultDlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lP
 		SetWindowTextA(hItem, tFrame.szSuccess);
 		if (!gatVideoSlots[0].dwRecommend && !gatVideoSlots[1].dwRecommend && !gatVideoSlots[2].dwRecommend && !gatVideoSlots[3].dwRecommend && !gatVideoSlots[4].dwRecommend)
 		{
-			FogErrorManagerLog("Displaying complete failure message in final dialog.");
+			ErrorManagerLog("Displaying complete failure message in final dialog.");
 			hItem = GetDlgItem(hDlg, IDC_SUCCESS);
 			LoadStringA(ghInstance, IDS_CANNOTRUN, tFrame.szText, sizeof tFrame.szText);
 			if (sgnDirectXState == DXSTATE_OLD)
@@ -563,7 +563,7 @@ BOOL CALLBACK VidTstResultDlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lP
 			SetWindowTextA(hItem, tFrame.szMsg);
 			hItem = GetDlgItem(hDlg, IDC_INFO);
 			LoadStringA(ghInstance, IDS_TWOLINES, tFrame.szText, sizeof tFrame.szText);
-			ptInfo = (VIDTSTSYSINFO *)FogErrorManagerGetSysInfo();
+			ptInfo = (VIDTSTSYSINFO *)ErrorManagerGetSysInfo();
 			if (!VidTstIsWin9xHelp(ptInfo))
 				sprintf(tFrame.szMsg, tFrame.szText, sgszNt4Help, sgszRebootHelp);
 			else
@@ -574,17 +574,17 @@ BOOL CALLBACK VidTstResultDlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lP
 		}
 		else
 		{
-			FogErrorManagerLog("Displaying info message in final dialog.");
+			ErrorManagerLog("Displaying info message in final dialog.");
 			hItem = GetDlgItem(hDlg, IDC_INFO);
 			LoadStringA(ghInstance, IDS_SELECTMODE, tFrame.szText, sizeof tFrame.szText);
-			ptInfo = (VIDTSTSYSINFO *)FogErrorManagerGetSysInfo();
+			ptInfo = (VIDTSTSYSINFO *)ErrorManagerGetSysInfo();
 			if (!VidTstIsWin9xHelp(ptInfo))
 				sprintf(tFrame.szMsg, tFrame.szText, sgszNt4Help, sgszRebootHelp);
 			else
 				sprintf(tFrame.szMsg, tFrame.szText, sgszWin9xHelp, sgszRebootHelp);
 			SetWindowTextA(hItem, tFrame.szMsg);
 		}
-		FogErrorManagerLog("Show window in final dialog.");
+		ErrorManagerLog("Show window in final dialog.");
 		ShowWindow(hDlg, SW_SHOWNORMAL);
 		ShowWindow(hDlg, SW_SHOW);
 		SetForegroundWindow(hDlg);
@@ -632,7 +632,7 @@ BOOL CALLBACK VidTstResultDlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lP
 		if (SendMessageA(hItem, BM_GETSTATE, 0, 0) == BST_CHECKED)
 			VidTstWriteRender(RENDER_GLIDE, 4);
 		bRet = TRUE;
-		FogErrorManagerLog("Ending final dialog for IDOK.");
+		ErrorManagerLog("Ending final dialog for IDOK.");
 		EndDialog(hDlg, IDOK);
 		break;
 	}
@@ -655,26 +655,26 @@ BOOL CALLBACK VidTstCrashDlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lPa
 		if (sgdwTestDDraw != TEST_RUNNING)
 			ShowWindow(hItem, SW_HIDE);
 		else
-			FogErrorManagerLog("Showing ddr as an optional test.");
+			ErrorManagerLog("Showing ddr as an optional test.");
 		hItem = GetDlgItem(hDlg, IDC_RETRYD3D);
 		if (sgdwTestD3D != TEST_RUNNING)
 			ShowWindow(hItem, SW_HIDE);
 		else
-			FogErrorManagerLog("Showing d3d as an optional test.");
+			ErrorManagerLog("Showing d3d as an optional test.");
 		hItem = GetDlgItem(hDlg, IDC_RETRYGLIDE);
 		if (sgdwTestGlide != TEST_RUNNING)
 			ShowWindow(hItem, SW_HIDE);
 		else
-			FogErrorManagerLog("Showing gld as an optional test.");
-		FogErrorManagerLog("Displaying info message in crash dialog.");
+			ErrorManagerLog("Showing gld as an optional test.");
+		ErrorManagerLog("Displaying info message in crash dialog.");
 		hItem = GetDlgItem(hDlg, IDC_CRASHTEXT);
 		LoadStringA(ghInstance, IDS_CRASH, tFrame.szText, sizeof tFrame.szText);
-		if (!VidTstIsWin9xHelp((VIDTSTSYSINFO *)FogErrorManagerGetSysInfo()))
+		if (!VidTstIsWin9xHelp((VIDTSTSYSINFO *)ErrorManagerGetSysInfo()))
 			sprintf(tFrame.szMsg, tFrame.szText, sgszNt4Help, sgszRebootHelp);
 		else
 			sprintf(tFrame.szMsg, tFrame.szText, sgszWin9xHelp, sgszRebootHelp);
 		SetWindowTextA(hItem, tFrame.szMsg);
-		FogErrorManagerLog("Show window in crash dialog.");
+		ErrorManagerLog("Show window in crash dialog.");
 		ShowWindow(hDlg, SW_SHOWNORMAL);
 		ShowWindow(hDlg, SW_SHOW);
 		SetForegroundWindow(hDlg);
@@ -707,7 +707,7 @@ BOOL CALLBACK VidTstCrashDlgProc(HWND hDlg, UINT uMsg, WPARAM wParam, LPARAM lPa
 			VidTstRegKeyClose(&hKey);
 		}
 		bRet = TRUE;
-		FogErrorManagerLog("Ending final dialog for IDOK.");
+		ErrorManagerLog("Ending final dialog for IDOK.");
 		EndDialog(hDlg, IDOK);
 		VidTstRegKeyClose(&hKey);
 		break;
@@ -729,12 +729,12 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 
 	if (!CreateEventA(NULL, TRUE, TRUE, "D2VideoTest") || GetLastError() == ERROR_ALREADY_EXISTS)
 	{
-		FogErrorManagerLog("Already running Video Test");
+		ErrorManagerLog("Already running Video Test");
 		LoadStringA(hInstance, IDS_ALREADYRUNNING, szText, sizeof szText);
 		LoadStringA(hInstance, IDS_ALREADYCAPTION, szCaption, sizeof szCaption);
 		return MessageBoxA(NULL, szText, szCaption, MB_SYSTEMMODAL);
 	}
-	FogErrorManagerInit("D2VideoTest", 0);
+	ErrorManagerInit("D2VideoTest", 0);
 	sgb4161a4 = 0;
 	sgb415180 = 0;
 	sgb415194 = 0;
@@ -758,12 +758,12 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	hKey = NULL;
 	if (VidTstRegKeyCreate(&hKey, HKEY_CURRENT_USER, gpszVideoConfig, KEY_ALL_ACCESS) == ERROR_SUCCESS)
 	{
-		FogErrorManagerLog("Able to access user registry to delete flag");
+		ErrorManagerLog("Able to access user registry to delete flag");
 		if (RegDeleteValueA(hKey, "VidTestRequired") == ERROR_SUCCESS)
-			FogErrorManagerLog("Deleted vidtestrequiredflag");
+			ErrorManagerLog("Deleted vidtestrequiredflag");
 		VidTstRegKeyClose(&hKey);
 	}
-	FogErrorManagerLog("... continuing Video Test");
+	ErrorManagerLog("... continuing Video Test");
 	nResult = DialogBoxParamA(hInstance, MAKEINTRESOURCEA(IDD_WARNING), NULL, VidTstWarningDlgProc, 0);
 	if (nResult == IDCANCEL)
 	{
@@ -772,14 +772,14 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	}
 	if (nResult == IDSKIP)
 	{
-		FogErrorManagerLog("User selected configuration only.");
+		ErrorManagerLog("User selected configuration only.");
 		VidTstReadConfig();
 		nResult = DialogBoxParamA(hInstance, MAKEINTRESOURCEA(IDD_RESULT), NULL, VidTstResultDlgProc, 0);
 		if (VidTstRegKeyCreate(&hKey, HKEY_CURRENT_USER, gpszVideoConfig, KEY_ALL_ACCESS) == ERROR_SUCCESS)
 		{
-			FogErrorManagerLog("Able to access user registry to delete flag");
+			ErrorManagerLog("Able to access user registry to delete flag");
 			if (RegDeleteValueA(hKey, "VidTestRequired") == ERROR_SUCCESS)
-				FogErrorManagerLog("Deleted vidtestrequiredflag");
+				ErrorManagerLog("Deleted vidtestrequiredflag");
 			VidTstRegKeyClose(&hKey);
 		}
 		VidTstRegKeyClose(&hKey);
@@ -800,7 +800,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 			DialogBoxParamA(hInstance, MAKEINTRESOURCEA(IDD_CRASH), NULL, VidTstCrashDlgProc, 0);
 		VidTstRegKeyClose(&hKey);
 	}
-	FogErrorManagerLog("Enumerating display device");
+	ErrorManagerLog("Enumerating display device");
 	if (!EnumDisplaySettingsA(NULL, ENUM_CURRENT_SETTINGS, &tMode) || tMode.dmBitsPerPel < 8)
 	{
 		LoadStringA(hInstance, IDS_LOWCOLOR, szText, sizeof szText);
@@ -811,26 +811,26 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 			return -1;
 		}
 	}
-	FogErrorManagerLog("Creating running dialog");
+	ErrorManagerLog("Creating running dialog");
 	CreateThread(NULL, 0, VidTstRunningThread, NULL, 0, &dwThreadId);
 	for (nWait = 0; !ghRunningDlg; )
 	{
 		if (++nWait > 10)
 		{
-			FogErrorManagerLog("Failed to display running dialog, trying to continue anyway.");
+			ErrorManagerLog("Failed to display running dialog, trying to continue anyway.");
 			break;
 		}
 		SleepEx(1000, TRUE);
 	}
 	if (ghRunningDlg)
-		FogErrorManagerLog("Running dialog displayed, continuing ...");
+		ErrorManagerLog("Running dialog displayed, continuing ...");
 	hCursor = SetCursor(LoadCursorA(NULL, IDC_WAIT));
 	VidTstAppendRunningText(IDS_EXAMINING);
 	SleepEx(1000, TRUE);
-	FogErrorManagerLog("Ready to detect operating system");
+	ErrorManagerLog("Ready to detect operating system");
 	if (VidTstOsDetect(hInstance))
 	{
-		FogErrorManagerLog("OSDetect passed: Registering window class...");
+		ErrorManagerLog("OSDetect passed: Registering window class...");
 		tClass.style = 0;
 		tClass.lpfnWndProc = DefWindowProcA;
 		tClass.cbClsExtra = 0;
@@ -852,9 +852,9 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 			VidTstRegKeyClose(&hKey);
 			return -1;
 		}
-		FogErrorManagerLog("... Done Registering window class");
+		ErrorManagerLog("... Done Registering window class");
 
-		FogErrorManagerLog("DDrawDetect...");
+		ErrorManagerLog("DDrawDetect...");
 		if (VidTstRegKeyCreate(&hKey, HKEY_CURRENT_USER, gpszVideoConfig, KEY_ALL_ACCESS) == ERROR_SUCCESS)
 		{
 			if (VidTstRegKeyQueryDword(hKey, &sgdwTestDDraw, "TestDDraw") != ERROR_SUCCESS)
@@ -875,7 +875,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 		if (gfDDraw1Found)
 			VidTstWriteSlot(1);
 
-		FogErrorManagerLog("Direct3DDetect...");
+		ErrorManagerLog("Direct3DDetect...");
 		if (VidTstRegKeyCreate(&hKey, HKEY_CURRENT_USER, gpszVideoConfig, KEY_ALL_ACCESS) == ERROR_SUCCESS)
 		{
 			if (VidTstRegKeyQueryDword(hKey, &sgdwTestD3D, "TestD3D") != ERROR_SUCCESS)
@@ -896,7 +896,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 		if (gfD3D1Found)
 			VidTstWriteSlot(3);
 
-		FogErrorManagerLog("GlideDetect...");
+		ErrorManagerLog("GlideDetect...");
 		if (VidTstRegKeyCreate(&hKey, HKEY_CURRENT_USER, gpszVideoConfig, KEY_ALL_ACCESS) == ERROR_SUCCESS)
 		{
 			if (VidTstRegKeyQueryDword(hKey, &sgdwTestGlide, "TestGLIDE") != ERROR_SUCCESS)
@@ -917,32 +917,32 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 	}
 	VidTstAppendRunningText(IDS_COMPLETED);
 	SleepEx(1000, TRUE);
-	FogErrorManagerLog("Done with Detection phase...");
+	ErrorManagerLog("Done with Detection phase...");
 	if (ghRunningDlg)
 	{
 		PostMessageA(ghRunningDlg, WM_ENDRUNNING, 0, 0);
 		DestroyWindow(ghRunningDlg);
 	}
 	SetCursor(hCursor);
-	FogErrorManagerLog("Creating final dialog ...");
+	ErrorManagerLog("Creating final dialog ...");
 	DialogBoxParamA(hInstance, MAKEINTRESOURCEA(IDD_RESULT), NULL, VidTstResultDlgProc, 0);
-	FogErrorManagerLog("Done with Interactive phase...");
+	ErrorManagerLog("Done with Interactive phase...");
 	UnregisterClassA(gszEnumClass, hInstance);
 	if (VidTstRegKeyCreate(&hKey, HKEY_CURRENT_USER, gpszVideoConfig, KEY_ALL_ACCESS) == ERROR_SUCCESS)
 	{
-		FogErrorManagerLog("Able to access user registry to delete flag");
+		ErrorManagerLog("Able to access user registry to delete flag");
 		if (RegDeleteValueA(hKey, "VidTestRequired") == ERROR_SUCCESS)
-			FogErrorManagerLog("Deleted vidtestrequiredflag");
+			ErrorManagerLog("Deleted vidtestrequiredflag");
 		VidTstRegKeyClose(&hKey);
 	}
-	FogErrorManagerLog("Video Test application completed without error.");
+	ErrorManagerLog("Video Test application completed without error.");
 	VidTstRegKeyClose(&hKey);
 	return 0;
 }
 
-#include "StormImports.h"
+#include "Storm.h"
 void VidTstDeadStormMemory(void)
 {
-	void *pMemory = StormSMemAlloc(16, "D2VidTst", 0, 0);
-	StormSMemFree(pMemory, "D2VidTst", 0, 0);
+	void *pMemory = SMemAlloc(16, "D2VidTst", 0, 0);
+	SMemFree(pMemory, "D2VidTst", 0, 0);
 }

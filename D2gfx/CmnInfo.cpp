@@ -1,6 +1,6 @@
 #include <string.h>
 #include "D2gfx.h"
-#include "StormImports.h"
+#include "Storm.h"
 #include "CmnSubtile.h"
 
 D2GFXENVINFO *gptCmnEnvInfo = 0;
@@ -49,16 +49,16 @@ void __fastcall CmnSubtileSetEnv(D2GFXENVINFO *ptEnvInfo)
 
 void __fastcall CmnSubtileResetEnv(void)
 {
-	ScaleSetEnvInfo(&sgtEnvInfo);
+	D2GfxScaleSetEnvInfo(&sgtEnvInfo);
 }
 
 void __cdecl operator delete(void *pMemory)
 {
 	if (pMemory)
-		StormSMemFree(pMemory, "delete", -1, 0);
+		SMemFree(pMemory, "delete", -1, 0);
 }
 
 void *__cdecl operator new(unsigned int nSize)
 {
-	return StormSMemAlloc(nSize, "new", -1, 0);
+	return SMemAlloc(nSize, "new", -1, 0);
 }

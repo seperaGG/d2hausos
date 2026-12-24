@@ -21,7 +21,7 @@
 #include "../UNIT/sunitproxy.h"
 #include "../UNIT/SUNITNPC.h"
 #include "../GUILDS/Guilds.h"
-#include "FogImports.h"
+#include "Fog.imports.h"
 
 static CLIENTBUCKETS sgptGlobalClient = { 0 };
 static SAVEHEADER sgtSummaryHeaderGfx = { 0 };
@@ -131,14 +131,14 @@ void __fastcall ClientPlacePlayer(CLIENT *ptClient, UNIT *hUnit, GAME *ptGame, G
 	{
 		pArenaStart = GuildsGetData(ptGame);
 		if (pArenaStart)
-			dwLevelId = D2CommonGuildsGetRankLevelId(pArenaStart);
+			dwLevelId = GuildsGetRankLevelId(pArenaStart);
 		else
-			dwLevelId = D2CommonDungeonActGetInitialLevelId(ptGame->ptAct[bAct]);
-		hRoom = (GAMEROOM *)D2CommonDungeonGetActStartRoom(ptGame->ptAct[bAct], dwLevelId, 0, &nRoomX, &nRoomY, D2CommonUnitGetSizeX(hUnit));
+			dwLevelId = DungeonActGetInitialLevelId(ptGame->ptAct[bAct]);
+		hRoom = (GAMEROOM *)DungeonGetActStartRoom(ptGame->ptAct[bAct], dwLevelId, 0, &nRoomX, &nRoomY, UnitGetSizeX(hUnit));
 #line 166
 		D2ASSERT(hRoom);
-		D2CommonDungeonRoomCopyRects(hRoom, atRect);
-		SCmdSendRoom(ptClient, D2CommonDungeonRoomGetLevelId(hRoom), atRect[1].nX, atRect[1].nY);
+		DungeonRoomCopyRects(hRoom, atRect);
+		SCmdSendRoom(ptClient, DungeonRoomGetLevelId(hRoom), atRect[1].nX, atRect[1].nY);
 	}
 	else
 	{
@@ -152,14 +152,14 @@ void __fastcall ClientPlacePlayer(CLIENT *ptClient, UNIT *hUnit, GAME *ptGame, G
 	ptClient->dwFlags &= ~1;
 	SCmdSendUnit(ptClient, S2C_UNIT_WARP, (BYTE)hUnit->eType, hUnit->dwId, nRoomX, nRoomY, 1);
 	SCmdSendMonRegionSeed(ptClient, ptGame->dwMonRegionSeed);
-	for (pNode = D2CommonINVENTORYGetTrackedListHead(hUnit->ptInventory); pNode; )
+	for (pNode = INVENTORYGetTrackedListHead(hUnit->ptInventory); pNode; )
 	{
-		dwKey = D2CommonINVENTORYNodeGetTrackedKey(pNode);
-		if (!D2CommonINVENTORYNodeGetTrackedFlag(pNode))
+		dwKey = (DWORD)(UNIT *)INVENTORYNodeGetTrackedKey(pNode);
+		if (!INVENTORYNodeGetTrackedFlag(pNode))
 		{
-			dwField = D2CommonINVENTORYNodeGetTrackedData(pNode);
-			pNode = (void *)D2CommonINVENTORYNodeGetTrackedNext(pNode);
-			D2CommonINVENTORYRemoveTrackedNode(hUnit->ptInventory, dwKey, 0);
+			dwField = INVENTORYNodeGetTrackedData(pNode);
+			pNode = (void *)INVENTORYNodeGetTrackedNext(pNode);
+			INVENTORYRemoveTrackedNode(hUnit->ptInventory, dwKey, 0);
 			if (dwKey && (WORD)dwField)
 				SUnitNpcRestoreHire(ptGame, hUnit, dwField, dwKey);
 		}
@@ -168,15 +168,15 @@ void __fastcall ClientPlacePlayer(CLIENT *ptClient, UNIT *hUnit, GAME *ptGame, G
 			hOther = SUnitFind(ptGame, UNIT_PLAYER, dwKey);
 			if (hOther)
 			{
-				dwLevelId = D2CommonDungeonActGetTownLevelId(bAct);
+				dwLevelId = DungeonActGetTownLevelId(bAct);
 				nTownX = 0;
 				nTownY = 0;
-				hRoom = (GAMEROOM *)D2CommonDungeonGetActStartRoom(ptGame->ptAct[bAct], dwLevelId, 10, &nTownX, &nTownY, D2CommonUnitGetSizeX(hOther));
+				hRoom = (GAMEROOM *)DungeonGetActStartRoom(ptGame->ptAct[bAct], dwLevelId, 10, &nTownX, &nTownY, UnitGetSizeX(hOther));
 				tCoord.nX = nTownX;
 				tCoord.nY = nTownY;
 				PlayerPlaceDeadBody(ptGame, hRoom, dwKey, (COLPOINT *)&tCoord);
 			}
-			pNode = (void *)D2CommonINVENTORYNodeGetTrackedNext(pNode);
+			pNode = (void *)INVENTORYNodeGetTrackedNext(pNode);
 		}
 	}
 }
@@ -197,32 +197,32 @@ int __fastcall ClientLoadCharacter(CLIENT *ptClient, GAME *ptGame, DWORD dwArg)
 	nError = PlrSaveLoadCharacter(ptGame, ptClient, ptClient->szName, dwArg, &hUnit);
 	if (nError)
 	{
-		FogErrorManagerLog("[PLAYER LOAD]  Error Loading:%s  Error:%d\n", ptClient->szName, nError);
+		ErrorManagerLog("[PLAYER LOAD]  Error Loading:%s  Error:%d\n", ptClient->szName, nError);
 		return nError;
 	}
 	if (ptClient->wFlags & 4)
 	{
 		if (ptClient->wFlags & 8)
 		{
-			FogErrorManagerLog("[PLAYER LOAD]  Error Loading:%s  Error:SYSERROR_DEADHARDCORE\n", ptClient->szName);
+			ErrorManagerLog("[PLAYER LOAD]  Error Loading:%s  Error:SYSERROR_DEADHARDCORE\n", ptClient->szName);
 			return 21;
 		}
 		if (!(ArenaGetFlags(ptGame) & 2048))
 		{
-			FogErrorManagerLog("[PLAYER LOAD]  Error Loading:%s  Error:SYSERROR_HARDCOREJOINSOFTCORE\n", ptClient->szName);
+			ErrorManagerLog("[PLAYER LOAD]  Error Loading:%s  Error:SYSERROR_HARDCOREJOINSOFTCORE\n", ptClient->szName);
 			return 20;
 		}
 	}
 	else if (ArenaGetFlags(ptGame) & 2048)
 	{
-		FogErrorManagerLog("[PLAYER LOAD]  Error Loading:%s  Error:SYSERROR_SOFTCOREJOINHARDCORE\n", ptClient->szName);
+		ErrorManagerLog("[PLAYER LOAD]  Error Loading:%s  Error:SYSERROR_SOFTCOREJOINHARDCORE\n", ptClient->szName);
 		return 19;
 	}
 	SCmdSendUnitTypeId(ptClient, S2C_SET_CONTROL_UNIT, ClientsUnitType(hUnit), hUnit->dwId);
 	for (i = 0; i < 8; i++)
 		if ((int)ptClient->abHotkeys[i][0] != -1)
 			SCmdSendPair(ptClient, i, ptClient->abHotkeys[i][0], ptClient->abHotkeys[i][1]);
-	SCmdSendDword(ptClient, S2C_CMD_H58, D2CommonUnitGetPlayerLevelBits(hUnit));
+	SCmdSendDword(ptClient, S2C_CMD_H58, UnitGetPlayerLevelBits(hUnit));
 	if (hUnit->dwFlags & 1)
 	{
 		INVENTORYModeSendItems(ptGame, hUnit, ptClient, NULL);
@@ -253,12 +253,12 @@ CLIENT * __fastcall ClientsNew(GAME *ptGame, DWORD dwClientId, BYTE bClass, cons
 		if (ArenaTestCharTemplate(ptGame))
 		{
 			ptClient->bCharTemplate = bClass;
-			ptClient->bClass = (BYTE)D2CommonArenaGetCharTemplateClass(bClass, ArenaGetType(ptGame));
+			ptClient->bClass = (BYTE)ArenaGetCharTemplateClass(bClass, ArenaGetType(ptGame));
 		}
 		else
 			ptClient->bClass = bClass;
-		StormSStrCopy(ptClient->szName, szName, 2147483647);
-		StormSStrCopy(ptClient->szAccount, szAccount, 2147483647);
+		SStrCopy(ptClient->szName, szName, 2147483647);
+		SStrCopy(ptClient->szAccount, szAccount, 2147483647);
 		ptClient->dwTokenResult = dwTokenResult;
 		ClientSetState(ptClient, 0);
 		ptClient->dwQueueHead = 0;
@@ -276,7 +276,7 @@ CLIENT * __fastcall ClientsNew(GAME *ptGame, DWORD dwClientId, BYTE bClass, cons
 		ptClient->ptSrvNext = sgptGlobalClient[nKey];
 		sgptGlobalClient[nKey] = ptClient;
 		LeaveCriticalSection(&sgtGlobalClientLock);
-		nKey = (BYTE)FogStringPackHash(szName);
+		nKey = (BYTE)StringPackHash(szName);
 		EnterCriticalSection(&sgtGlobalClientByNameLock);
 		ptClient->ptSrvByNameNext = sgptGlobalClientByName[nKey];
 		sgptGlobalClientByName[nKey] = ptClient;
@@ -296,7 +296,7 @@ void __fastcall ClientsInitGame(GAME *ptGame)
 extern void __fastcall ClientWriteLook(UNIT *hUnit, SAVEHEADER *ptHeader);
 __inline void __fastcall ClientWriteLook(UNIT *hUnit, SAVEHEADER *ptHeader)
 {
-	D2CommonINVENTORYWriteSaveHeaderItems(hUnit, ptHeader);
+	INVENTORYWriteSaveHeaderItems(hUnit, ptHeader);
 }
 
 void __fastcall ClientUpdateSummary(CLIENT *ptClient, CLIENTSUMMARY *ptSummary)
@@ -311,7 +311,7 @@ void __fastcall ClientUpdateSummary(CLIENT *ptClient, CLIENTSUMMARY *ptSummary)
 	int i;
 
 	pbOut = ptSummary->abField00;
-	FogD2QSSocketWriteSevenBitPair(pbOut, 2);
+	D2QSSocketWriteSevenBitPair(pbOut, 2);
 	pbOut += 2;
 	hUnit = ClientGetPlayerUnit(ptClient, FALSE);
 	if (!hUnit)
@@ -322,7 +322,7 @@ void __fastcall ClientUpdateSummary(CLIENT *ptClient, CLIENTSUMMARY *ptSummary)
 	pbSrc = sgtSummaryHeaderGfx.abComponentGfx;
 	if (pbSrc)
 	{
-		StormSMemCopy(pbOut, pbSrc, 16);
+		SMemCopy(pbOut, pbSrc, 16);
 		pbOut[16] = (BYTE)hUnit->dwClassId + 1;
 	}
 	for (i = 0; i < 4; i++)
@@ -330,15 +330,15 @@ void __fastcall ClientUpdateSummary(CLIENT *ptClient, CLIENTSUMMARY *ptSummary)
 	ClientWriteLook(hUnit, &sgtSummaryHeaderColors);
 	pbSrc = sgtSummaryHeaderColors.abComponentColors;
 	if (pbSrc)
-		StormSMemCopy((pbOut + 17), pbSrc, 16);
-	pbOut[33] = (BYTE)D2CommonStatsUnitGetValue(hUnit, 12);
+		SMemCopy((pbOut + 17), pbSrc, 16);
+	pbOut[33] = (BYTE)StatsUnitGetValue(hUnit, 12);
 	wFlags = ptClient->wFlags;
 	if ((hUnit->dwMode == 17 || hUnit->dwMode == 0) && (wFlags & 4))
 		wFlags |= 8;
 	else
 		wFlags &= ~8;
-	((void (__stdcall *)(BYTE *, WORD))FogOrdinal10064)(pbOut + 34, wFlags);
-	((void (__stdcall *)(BYTE *, WORD))FogOrdinal10064)(pbOut + 36, ptClient->wGuildFlags);
+	D2QSSocketWriteSevenBitPair(pbOut + 34, wFlags);
+	D2QSSocketWriteSevenBitPair(pbOut + 36, ptClient->wGuildFlags);
 	bEmblemIcon = ptClient->abGuildEmblem[0];
 	bEmblemColor1 = ptClient->abGuildEmblem[1];
 	bEmblemColor2 = ptClient->abGuildEmblem[2];
@@ -409,7 +409,7 @@ void __fastcall ClientsRemove(GAME *ptGame, DWORD dwClientId)
 			ptPrev->ptNextInGame = ptClient->ptNextInGame;
 		}
 	}
-	nKey = (BYTE)FogStringPackHash(szName);
+	nKey = (BYTE)StringPackHash(szName);
 	EnterCriticalSection(&sgtGlobalClientByNameLock);
 	ptSrvClient = sgptGlobalClientByName[nKey];
 #line 521
@@ -435,24 +435,24 @@ void __fastcall ClientsRemove(GAME *ptGame, DWORD dwClientId)
 	hUnit = ClientGetPlayerUnit(ptClient, FALSE);
 	if (hUnit)
 	{
-		nExperience = D2CommonStatsUnitGetBaseValue(hUnit, 13);
+		nExperience = StatsUnitGetBaseValue(hUnit, 13);
 		wClass = (WORD)hUnit->dwClassId;
-		dwLevel = D2CommonStatsUnitGetBaseValue(hUnit, 12);
+		dwLevel = StatsUnitGetBaseValue(hUnit, 12);
 		PartyRemovePlayer(ptGame, hUnit);
 		PlayerPetsFree(ptGame, hUnit);
 		ClientUpdateSummary(ptClient, &ptClient->uSummary.tSummary);
 		SUnitProxyPlayerLeft(ptGame, hUnit);
 		QuestsPlayerDropped(ptGame, hUnit);
 		PlrTradeLeave(ptGame, hUnit);
-		hRoom = (GAMEROOM *)D2CommonUnitGetPathRoom(hUnit);
+		hRoom = (GAMEROOM *)UnitGetPathRoom(hUnit);
 		if (hRoom)
 		{
 			LevelUnitNotifyNear(ptGame, hRoom, hUnit);
-			D2CommonDungeonRoomAddNode(hRoom, hUnit->eType, hUnit->dwId);
+			DungeonRoomAddNode(hRoom, hUnit->eType, hUnit->dwId);
 		}
 		SUnitFree(ptClient->ptGame, hUnit);
-		D2CommonDungeonRoomSwitch(hRoom, NULL);
-		D2CommonDungeonRoomChangeLevel(hRoom, NULL);
+		DungeonRoomSwitch(hRoom, NULL);
+		DungeonRoomChangeLevel(hRoom, NULL);
 		if (ptEventCallbackTable)
 		{
 #line 591
@@ -532,12 +532,12 @@ void __fastcall ClientChangeRoom(CLIENT *ptClient, GAMEROOM *hRoomNew)
 	dwOldNear = 0;
 #line 685
 	D2ASSERT(hRoomOld != hRoomNew);
-	D2CommonDungeonRoomSwitch(hRoomOld, hRoomNew);
-	D2CommonDungeonRoomChangeLevel(hRoomOld, hRoomNew);
+	DungeonRoomSwitch(hRoomOld, hRoomNew);
+	DungeonRoomChangeLevel(hRoomOld, hRoomNew);
 	if (hRoomNew)
-		D2CommonDungeonRoomGetNear(hRoomNew, &phNewNear, &dwNewNear);
+		DungeonRoomGetNear(hRoomNew, &phNewNear, &dwNewNear);
 	if (hRoomOld)
-		D2CommonDungeonRoomGetNear(hRoomOld, &phOldNear, &dwOldNear);
+		DungeonRoomGetNear(hRoomOld, &phOldNear, &dwOldNear);
 	for (i = 0; i < dwNewNear; i++)
 	{
 		for (j = 0; j < dwOldNear; j++)
@@ -561,10 +561,10 @@ void __fastcall ClientChangeRoom(CLIENT *ptClient, GAMEROOM *hRoomNew)
 	ptClient->hRoom = hRoomNew;
 	if (hRoomNew && ptClient->hPlayerUnit)
 	{
-		dwLevelId = D2CommonDungeonRoomGetLevelId(hRoomNew);
-		dwBits = D2CommonUnitGetPlayerLevelBits(ptClient->hPlayerUnit);
-		dwBits |= D2CommonDungeonGetPortalLevelBit(dwLevelId);
-		D2CommonUnitSetPlayerLevelBits(ptClient->hPlayerUnit, dwBits);
+		dwLevelId = DungeonRoomGetLevelId(hRoomNew);
+		dwBits = UnitGetPlayerLevelBits(ptClient->hPlayerUnit);
+		dwBits |= DungeonGetPortalLevelBit(dwLevelId);
+		UnitSetPlayerLevelBits(ptClient->hPlayerUnit, dwBits);
 	}
 }
 
@@ -601,14 +601,14 @@ void __fastcall ClientUpdateNearPlayers(CLIENT *ptClient, DWORD dwMaxNear)
 	DWORD i;
 	CLIENTNEARENTRY atEntry[55];
 
-	D2CommonDungeonRoomGetNear(ptClient->hRoom, &phRoom, &dwNumRooms);
+	DungeonRoomGetNear(ptClient->hRoom, &phRoom, &dwNumRooms);
 #line 854
 	D2ASSERT(phRoom);
 	hUnit = ClientGetPlayerUnit(ptClient, FALSE);
 	if (!hUnit)
 		return;
-	nX = D2CommonUnitGetX(hUnit);
-	nY = D2CommonUnitGetY(hUnit);
+	nX = UnitGetX(hUnit);
+	nY = UnitGetY(hUnit);
 	dwMaxDistance = 0;
 	ptClient->nNear = 0;
 	atEntry[0].nNext = 0;
@@ -619,8 +619,8 @@ void __fastcall ClientUpdateNearPlayers(CLIENT *ptClient, DWORD dwMaxNear)
 		{
 			if (hNear->eType != UNIT_PLAYER)
 				continue;
-			dwDistance = ClientsAbs(nX - (int)D2CommonUnitGetX(hNear))
-				+ ClientsAbs(nY - (int)D2CommonUnitGetY(hNear));
+			dwDistance = ClientsAbs(nX - (int)UnitGetX(hNear))
+				+ ClientsAbs(nY - (int)UnitGetY(hNear));
 			dwCount = ptClient->nNear;
 			if (dwCount >= dwMaxNear && dwDistance >= dwMaxDistance)
 				continue;
@@ -679,8 +679,8 @@ void __fastcall ClientUpdateNearPlayers(CLIENT *ptClient, DWORD dwMaxNear)
 		hNear = atEntry[nIndex].hUnit;
 		ptClient->atNear[ptClient->nNear].bType = (BYTE)hNear->eType;
 		ptClient->atNear[ptClient->nNear].dwUnitId = hNear->dwId;
-		ptClient->atNear[ptClient->nNear].wX = (WORD)D2CommonUnitGetX(hNear);
-		ptClient->atNear[ptClient->nNear].wY = (WORD)D2CommonUnitGetY(hNear);
+		ptClient->atNear[ptClient->nNear].wX = (WORD)UnitGetX(hNear);
+		ptClient->atNear[ptClient->nNear].wY = (WORD)UnitGetY(hNear);
 		ptClient->nNear++;
 		nIndex = atEntry[nIndex].nNext;
 	}
@@ -703,17 +703,17 @@ void __fastcall ClientUpdateRoom(GAME *ptGame, CLIENT *ptClient)
 	hUnit = ClientGetPlayerUnit(ptClient, FALSE);
 	if (!hUnit)
 		return;
-	hPathRoom = (GAMEROOM *)D2CommonUnitGetPathRoom(hUnit);
+	hPathRoom = (GAMEROOM *)UnitGetPathRoom(hUnit);
 	LevelSendNearRemovals(hRoom, ptClient);
 	LevelSendNearUnits(ptGame, hRoom, ptClient);
-	D2CommonStatsUnitCallChangedAll(hUnit, hUnit, PlrMsgStatChanged);
+	StatsUnitCallChangedAll(hUnit, hUnit, (void (__fastcall *)(UNIT *,int,int,unsigned long))PlrMsgStatChanged);
 	if (hUnit->dwFlags & 2097152)
 		ITEMSModeCheckEquipment(ptGame, hUnit, TRUE);
 	ptClient->dwUpdateFrames++;
 	if (hRoom != hPathRoom)
 	{
-		dwLevelOld = D2CommonDungeonRoomGetLevelId(hRoom);
-		dwLevelNew = D2CommonDungeonRoomGetLevelId(hPathRoom);
+		dwLevelOld = DungeonRoomGetLevelId(hRoom);
+		dwLevelNew = DungeonRoomGetLevelId(hPathRoom);
 		if (dwLevelOld != dwLevelNew)
 		{
 			QuestsLevelChange(ptGame, dwLevelOld, dwLevelNew, hUnit);
@@ -803,7 +803,7 @@ __inline BOOL __fastcall ClientIsNearRoom(CLIENT *ptClient, GAMEROOM *hRoom)
 	DWORD nRooms;
 	DWORD i;
 
-	D2CommonDungeonRoomGetNear(ptClient->hRoom, &phClientRooms, &nRooms);
+	DungeonRoomGetNear(ptClient->hRoom, &phClientRooms, &nRooms);
 	for (i = 0; i < nRooms; i++)
 	{
 		D2ASSERT(phClientRooms[i]);
@@ -867,7 +867,7 @@ void __fastcall ClientsRecordStep(int nHigh, int nLow)
 
 	bStep = 1;
 	nOctet4 = 34;
-	if (StormSRegLoadString("Diablo II", "Aux Battle.net", 0, szAddress, sizeof(szAddress)))
+	if (SRegLoadString("Diablo II", "Aux Battle.net", 0, szAddress, sizeof(szAddress)))
 	{
 		sscanf(szAddress, "%d.%d.%d.%d", &nOctet1, &nOctet2, &nOctet3, &nOctet4);
 		if (nOctet4 & 16)
@@ -922,7 +922,7 @@ void __fastcall ClientsRecordStep(int nHigh, int nLow)
 		break;
 	}
 	sprintf(szAddress, "%d.%d.%d.%d", 216, 148, 246, nOctet4);
-	StormSRegSaveString("Diablo II", "Aux Battle.net", 0, szAddress);
+	SRegSaveString("Diablo II", "Aux Battle.net", 0, szAddress);
 }
 
 void __fastcall ClientSetStep(CLIENT *ptClient, int nLow, int nHigh)
@@ -964,8 +964,8 @@ void __fastcall ClientSendLifeMana(UNIT *hUnit, CLIENT *ptClient)
 	CLIENT *ptReceiver = ptClient;
 	DWORD dwStat6, dwStat7;
 
-	dwStat6 = D2CommonStatsUnitGetValue(hUnit, 6);
-	dwStat7 = D2CommonStatsUnitCalcMaxHp(hUnit);
+	dwStat6 = StatsUnitGetValue(hUnit, 6);
+	dwStat7 = StatsUnitCalcMaxHp(hUnit);
 	if (ClientsStatChanged(ptReceiver->dwSentMaxLife, dwStat7))
 		SCmdSendStat(ptReceiver, S2C_SET_STAT, (BYTE)hUnit->eType, hUnit->dwId, 0, 7, dwStat7);
 	if (ClientsStatChanged(ptReceiver->dwSentLife, dwStat6))
@@ -979,7 +979,7 @@ BOOL __fastcall ClientSeesUnit(UNIT *hUnit, CLIENT *ptClient)
 	GAMEROOM *hRoom;
 	DWORD i;
 
-	hRoom = (GAMEROOM *)D2CommonUnitGetPathRoom(hUnit);
+	hRoom = (GAMEROOM *)UnitGetPathRoom(hUnit);
 	if (!hRoom)
 		return FALSE;
 	{
@@ -1108,7 +1108,7 @@ BOOL __fastcall ClientsNameIsFree(const char *szName)
 	int nKey;
 
 	bFree = TRUE;
-	nKey = (BYTE)FogStringPackHash(szName);
+	nKey = (BYTE)StringPackHash(szName);
 	EnterCriticalSection(&sgtGlobalClientByNameLock);
 	for (ptClient = sgptGlobalClientByName[nKey]; ptClient; ptClient = ptClient->ptSrvByNameNext)
 		if (!strcmp(ptClient->szName, szName))

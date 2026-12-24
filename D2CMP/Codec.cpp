@@ -353,7 +353,7 @@ BOOL __fastcall CodecEncodeCel(D2DCCCELL *curcell, D2CEL *pCel, BYTE *pbData)
 	if (dest != &pCel->abData[pCel->dwDataSize])
 	{
 #line 1232
-		FogErrorManagerLog(CODEC_DESTERROR, dest, &pCel->abData[pCel->dwDataSize], D2_THIS_FILE, __LINE__);
+		ErrorManagerLog(CODEC_DESTERROR, dest, &pCel->abData[pCel->dwDataSize], D2_THIS_FILE, __LINE__);
 		return FALSE;
 	}
 	return TRUE;
@@ -367,10 +367,10 @@ BOOL __fastcall CodecReadHeader(const char *pszFileName, D2CELDATA *ptCelData)
 	DWORD dwSize;
 	BOOL fRead;
 
-	FogSafesockOpenStormFile(pszFileName, &hFile);
+	SafesockOpenStormFile(pszFileName, &hFile);
 	if (!hFile)
 		return FALSE;
-	fRead = FogSafesockReadStormFile(hFile, &header, sizeof(header), &dwRead, 0, 0)
+	fRead = SafesockReadStormFile(hFile, &header, sizeof(header), &dwRead, 0, 0)
 		&& dwRead == sizeof(header) && header.bSignature == CODEC_SIGNATURE;
 	if (fRead)
 	{
@@ -382,15 +382,15 @@ BOOL __fastcall CodecReadHeader(const char *pszFileName, D2CELDATA *ptCelData)
 #line 1271
 		D2ASSERT(header.spriteDirections <= 32);
 		dwSize = header.spriteDirections * sizeof(DWORD);
-		fRead = FogSafesockReadStormFile(hFile, ptCelData->adwDirOffsets, dwSize, &dwRead, 0, 0) && dwRead == dwSize;
+		fRead = SafesockReadStormFile(hFile, ptCelData->adwDirOffsets, dwSize, &dwRead, 0, 0) && dwRead == dwSize;
 	}
 	if (!fRead)
 	{
-		FogSafesockCloseStormFile(hFile);
+		SafesockCloseStormFile(hFile);
 		return FALSE;
 	}
-	ptCelData->adwDirOffsets[header.spriteDirections] = FogSafesockGetStormFileSize(hFile, 0);
-	FogSafesockCloseStormFile(hFile);
+	ptCelData->adwDirOffsets[header.spriteDirections] = SafesockGetStormFileSize(hFile, 0);
+	SafesockCloseStormFile(hFile);
 	ptCelData->bFlags |= CELDATAFLAG_DCC;
 	return TRUE;
 }
@@ -597,13 +597,13 @@ BYTE * __fastcall CodecDecodeSprite(DWORD *pdwData, void *pPool, int nSize, D2CE
 					D2ASSERT(curcell->image);
 					if (!CodecEncodeCel(curcell, pCel, pCel->abData))
 					{
-						FogErrorManagerLog("Sprite Decompression Error -- File:%s", pszFileName);
-						FogErrorManagerLog("Dir:%d  Cell#:%d  Wid:%d  Ht:%d  OffX:%d  OffY:%d", dir, tWalk.nCell, pCel->dwWidth, pCel->dwHeight, pCel->nOffsetX, pCel->nOffsetY);
-						FogErrorManagerLog("ControlSize:%d", pCel->dwDataSize);
+						ErrorManagerLog("Sprite Decompression Error -- File:%s", pszFileName);
+						ErrorManagerLog("Dir:%d  Cell#:%d  Wid:%d  Ht:%d  OffX:%d  OffY:%d", dir, tWalk.nCell, pCel->dwWidth, pCel->dwHeight, pCel->nOffsetX, pCel->nOffsetY);
+						ErrorManagerLog("ControlSize:%d", pCel->dwDataSize);
 						nSum = 0;
 						for (i = 0; i < nSize; i++)
 							nSum += ((BYTE *)pdwData)[i];
-						FogErrorManagerLog("Buffer -- Len:%d  Checksum:%d", nSize, nSum);
+						ErrorManagerLog("Buffer -- Len:%d  Checksum:%d", nSize, nSum);
 #line 1621
 						D2FATAL("Error decompressing sprite");
 					}

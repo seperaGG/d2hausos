@@ -55,8 +55,7 @@ void __fastcall PartyScreenOnCancel(GAME *ptGame, UNIT *hUnit, UNIT *hTarget, DW
 		PlayerListSetState(hTarget, hUnit, 1);
 	dwUnitId = hUnit->dwId;
 	ptClient = SUnitGetClient(hTarget);
-	for (i = 0; i < (int)(sizeof(tMsg) / sizeof(DWORD)); i++)
-		((DWORD *)&tMsg)[i] = 0;
+	memset(&tMsg, 0, sizeof(tMsg));
 	tMsg.bCmd = PARTY_MSG_CMD;
 	tMsg.bEvent = PARTY_MSG_EVENT;
 	tMsg.dwArg = dwUnitId;
@@ -86,8 +85,7 @@ void __fastcall PartyScreenOnInvite(GAME *ptGame, UNIT *hUnit, UNIT *hTarget, DW
 	PlayerListSetState(hTarget, hUnit, 2);
 	dwUnitId = hUnit->dwId;
 	ptClient = SUnitGetClient(hTarget);
-	for (i = 0; i < (int)(sizeof(tMsg) / sizeof(DWORD)); i++)
-		((DWORD *)&tMsg)[i] = 0;
+	memset(&tMsg, 0, sizeof(tMsg));
 	tMsg.bCmd = PARTY_MSG_CMD;
 	tMsg.bEvent = PARTY_MSG_EVENT;
 	tMsg.dwArg = dwUnitId;
@@ -119,8 +117,7 @@ void __fastcall PartyScreenTellLeft(GAME *ptGame, UNIT *hPlayer, void *pArg)
 		return;
 	dwUnitId = hLeaver->dwId;
 	ptClient = SUnitGetClient(hPlayer);
-	for (i = 0; i < (int)(sizeof(tMsg) / sizeof(DWORD)); i++)
-		((DWORD *)&tMsg)[i] = 0;
+	memset(&tMsg, 0, sizeof(tMsg));
 	tMsg.bCmd = PARTY_MSG_CMD;
 	tMsg.bEvent = PARTY_MSG_EVENT;
 	tMsg.dwArg = dwUnitId;
@@ -146,7 +143,7 @@ void __fastcall PartyScreenOnHostile(GAME *ptGame, UNIT *hUnit, UNIT *hTarget, D
 		PlayerListSendFlags(ptGame, hTarget, hUnit);
 		return;
 	}
-	if (!PlayerListTestFlag(hUnit, hTarget, 8) && D2CommonStatsUnitGetValue(hTarget, STAT_LEVEL) < PARTY_MIN_LEVEL)
+	if (!PlayerListTestFlag(hUnit, hTarget, 8) && StatsUnitGetValue(hTarget, STAT_LEVEL) < PARTY_MIN_LEVEL)
 		return;
 	fDeclared = FALSE;
 	if (dwArg)
@@ -158,8 +155,7 @@ void __fastcall PartyScreenOnHostile(GAME *ptGame, UNIT *hUnit, UNIT *hTarget, D
 			FriendlySetHostile(ptGame, hTarget, hUnit);
 			dwUnitId = hUnit->dwId;
 			ptClient = SUnitGetClient(hTarget);
-			for (i = 0; i < (int)(sizeof(tMsg) / sizeof(DWORD)); i++)
-				((DWORD *)&tMsg)[i] = 0;
+			memset(&tMsg, 0, sizeof(tMsg));
 			tMsg.dwArg = dwUnitId;
 			tMsg.bCmd = PARTY_MSG_CMD;
 			tMsg.bEvent = PARTY_MSG_EVENT;
@@ -167,7 +163,7 @@ void __fastcall PartyScreenOnHostile(GAME *ptGame, UNIT *hUnit, UNIT *hTarget, D
 			tMsg.bColor = 8;
 			SCmdSendSystemMsg(ptClient, (SCMDSYSTEMMSG *)&tMsg);
 		}
-		else if (D2CommonStatsUnitGetBaseValue(hUnit, STAT_LEVEL) >= PARTY_MIN_LEVEL)
+		else if (StatsUnitGetBaseValue(hUnit, STAT_LEVEL) >= PARTY_MIN_LEVEL)
 		{
 			PartyForEach(ptGame, wParty, PartyScreenInviteEach, hUnit);
 		}
@@ -179,8 +175,7 @@ void __fastcall PartyScreenOnHostile(GAME *ptGame, UNIT *hUnit, UNIT *hTarget, D
 		FriendlyClearHostile(ptGame, hUnit, hTarget);
 		dwUnitId = hUnit->dwId;
 		ptClient = SUnitGetClient(hTarget);
-		for (i = 0; i < (int)(sizeof(tMsg) / sizeof(DWORD)); i++)
-			((DWORD *)&tMsg)[i] = 0;
+		memset(&tMsg, 0, sizeof(tMsg));
 		tMsg.bCmd = PARTY_MSG_CMD;
 		tMsg.bEvent = PARTY_MSG_EVENT;
 		tMsg.dwArg = dwUnitId;
@@ -211,14 +206,13 @@ void __fastcall PartyScreenInviteEach(GAME *ptGame, UNIT *hPlayer, void *pArg)
 	hUnit = (UNIT *)pArg;
 	if (hUnit == hPlayer)
 		return;
-	if (D2CommonStatsUnitGetBaseValue(hPlayer, STAT_LEVEL) < PARTY_MIN_LEVEL)
+	if (StatsUnitGetBaseValue(hPlayer, STAT_LEVEL) < PARTY_MIN_LEVEL)
 		return;
 	FriendlySetHostile(ptGame, hUnit, hPlayer);
 	FriendlySetHostile(ptGame, hPlayer, hUnit);
 	dwUnitId = hUnit->dwId;
 	ptClient = SUnitGetClient(hPlayer);
-	for (i = 0; i < (int)(sizeof(tMsg) / sizeof(DWORD)); i++)
-		((DWORD *)&tMsg)[i] = 0;
+	memset(&tMsg, 0, sizeof(tMsg));
 	tMsg.bCmd = PARTY_MSG_CMD;
 	tMsg.bEvent = PARTY_MSG_EVENT;
 	tMsg.dwArg = dwUnitId;

@@ -3,7 +3,6 @@
 
 #include "../D2game.h"
 
-void __fastcall A4Q3ReleaseMonsters(GAME *ptGame, A4Q2RECORD *pQuestRecord);
 void __fastcall A4Q3InitObject(OBJINIT *ptInit);
 int __fastcall A4Q3OperateSealFirst(OBJOPERATE *pObjectParam);
 int __fastcall A4Q3OperateSealSecond(OBJOPERATE *pObjectParam);
@@ -15,4 +14,5 @@ void __fastcall A4Q3InitObjectMode(OBJINIT *ptInit);
 int __fastcall A4Q3OperateHellforge(OBJOPERATE *pObjectParam);
 void __fastcall A4Q3Init(QUEST *pQuest);
 
+void __fastcall A4Q3ReleaseMonsters(GAME *ptGame, A4Q2RECORD *pQuestRecord);
 #endif

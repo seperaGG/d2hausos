@@ -87,8 +87,8 @@
 		(DWORD)(dwColor))
 #endif
 
-#ifndef D2WinD2CompGetTitleOf
-#define D2WinD2CompGetTitleOf(eClass, nNumber, fHigher) \
+#ifndef D2CompGetTitleOf
+#define D2CompGetTitleOf(eClass, nNumber, fHigher) \
 	((const char *)D2WinOrdinal10154((DWORD)(eClass), (DWORD)(nNumber), (DWORD)(fHigher)))
 #endif
 
@@ -180,8 +180,8 @@
 #ifndef D2WinFontDrawCelFileRaw
 #define D2WinFontDrawCelFileRaw D2WinOrdinal10127
 #endif
-#ifndef D2WinD2CompGetTitleOfRaw
-#define D2WinD2CompGetTitleOfRaw D2WinOrdinal10154
+#ifndef D2CompGetTitleOfRaw
+#define D2CompGetTitleOfRaw D2WinOrdinal10154
 #endif
 #ifndef D2WinArchiveOpenPlayDiscRaw
 #define D2WinArchiveOpenPlayDiscRaw D2WinOrdinal10164

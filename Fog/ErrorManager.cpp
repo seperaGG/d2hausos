@@ -96,7 +96,7 @@ static __inline void sDumpStack(void)
 	DWORD dwNoStackDump;
 
 	dwNoStackDump = 0;
-	StormSRegLoadValue("Diablo II", "NoStackDump", 0, &dwNoStackDump);
+	SRegLoadValue("Diablo II", "NoStackDump", 0, &dwNoStackDump);
 	if (dwNoStackDump)
 	{
 		FogErrorManagerLog("sDumpStack: Stack dump turned off in registry");
@@ -139,7 +139,7 @@ char * __fastcall ErrorManagerEscapeString(char *destbuf, const char *src, int d
 	D2ASSERT(destbuf != NULL);
 	if (!src)
 	{
-		StormSStrPrintf(destbuf, destsize, "<NULL>");
+		SStrPrintf(destbuf, destsize, "<NULL>");
 		return destbuf;
 	}
 	bytesleft = destsize - 1;
@@ -268,7 +268,7 @@ static __inline void ErrorManagerCreateLogDir(char *pszDir)
 	pszDir[0] = 0;
 	if (ErrorManagerGetModuleDir(pszDir, MAX_PATH))
 	{
-		StormSStrAppend(pszDir, "\\", MAX_PATH);
+		SStrAppend(pszDir, "\\", MAX_PATH);
 		SafesockCreateDirectories(pszDir);
 	}
 }
@@ -404,7 +404,7 @@ extern __inline void __fastcall ErrorManagerSetLogName(const char *pszName)
 
 	GetLocalTime(&tTime);
 	ErrorManagerCreateLogDir(szDir);
-	StormSStrPrintf(sgszLogFile, MAX_PATH, "%s\\%s", szDir, pszName);
+	SStrPrintf(sgszLogFile, MAX_PATH, "%s\\%s", szDir, pszName);
 	ErrorManagerDeleteOldLogs(pszName);
 	ErrorManagerLogHeader();
 }
@@ -461,7 +461,7 @@ void __fastcall ErrorManagerInit(const char *pszAppName, void (__cdecl *pfnCallb
 	InitializeCriticalSection(&sgtLogLock);
 	sgfErrorManagerInit = TRUE;
 	AsyncDataTimeInit();
-	StormSRegLoadValue("Diablo II", "TraceUnfreedMemory", 0, &dwTrace);
+	SRegLoadValue("Diablo II", "TraceUnfreedMemory", 0, &dwTrace);
 	gdwTraceUnfreedMemory = dwTrace;
 	MemPoolSystemInit(NULL, "Global Pool System", 262144, 32768);
 	SetUnhandledExceptionFilter(ErrorManagerExceptionFilter);
@@ -768,7 +768,7 @@ static void __fastcall ErrorManagerHexDump(const BYTE *pbData, int nBytes)
 		for (i = 0; i < nLine; i++)
 		{
 			c = (char)pbData[i];
-			if (!isprint(c) || StormSStrChr(sgszHexDumpDots, (BYTE)c))
+			if (!isprint(c) || SStrChr(sgszHexDumpDots, (BYTE)c))
 				c = '.';
 			fprintf(pFile, "%c", c);
 		}

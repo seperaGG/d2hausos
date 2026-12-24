@@ -60,7 +60,7 @@ GAMEROOM *__stdcall DebugFindRoom(BYTE bAct  , int nX, int nY )
 	ptGame = GameLockFirst();
 #line 137
 	D2ASSERT(bAct < NUM_ACTS);
-	hRoom = (GAMEROOM *)D2CommonDungeonActFindRoomByPoint(ptGame->ptAct[bAct], nX, nY);
+	hRoom = (GAMEROOM *)DungeonActFindRoomByPoint(ptGame->ptAct[bAct], nX, nY);
 	GameUnlockFirst();
 	return hRoom;
 }

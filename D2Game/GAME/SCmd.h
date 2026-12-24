@@ -107,7 +107,7 @@ void __fastcall SCmdSendItemCmd(CLIENT *ptClient, UNIT *hOwner, UNIT *hItem, BYT
 
 void __fastcall SCmdSendUnitMode(CLIENT *ptClient, BYTE bCmd, BYTE bType, DWORD dwUnitId, BYTE bMode, BYTE bHitClass, BYTE bLife);
 void __fastcall SCmdSendUnitMessage(CLIENT *ptClient, const SCMDSYSTEMMSG *pSystemMsg);
-int __fastcall SCmdSendQuests(CLIENT *ptClient, BYTE bCmd, BYTE bType, DWORD dwUnitId, void *ptQuestRecord, BYTE bField06);
+int __fastcall SCmdSendQuests(CLIENT *ptClient, BYTE bCmd, BYTE bType, DWORD dwUnitId, QUESTBITARRAY *ptQuestRecord, BYTE bField06);
 int __fastcall SCmdSendInteractionStop(CLIENT *ptClient, BYTE bCmd, BYTE bType, DWORD dwUnitId, DWORD dwUnused);
 int __fastcall SCmdSendMonsterMods(CLIENT *ptClient, DWORD dwUnitId, BYTE bType, WORD wNameNumber, WORD wUniqueMods01, WORD wUniqueMods2, WORD wChampion);
 struct SCMDCOPY7;

@@ -356,7 +356,7 @@ int WINAPI CelGetDirectionConversion(int nFrom, int nTo)
 void __cdecl operator delete(void *pMemory)
 {
 	if (pMemory)
-		StormSMemFree(pMemory, "delete", -1, 0);
+		SMemFree(pMemory, "delete", -1, 0);
 }
 
 DWORD WINAPI CelGetRoundedGameDirection(DWORD nGameDirection, DWORD nLevelOfRotation)
@@ -372,7 +372,7 @@ DWORD WINAPI CelGetRoundedGameDirection(DWORD nGameDirection, DWORD nLevelOfRota
 
 void * __cdecl operator new(unsigned int nSize)
 {
-	return StormSMemAlloc(nSize, "new", -1, 0);
+	return SMemAlloc(nSize, "new", -1, 0);
 }
 
 DWORD WINAPI CelGetDirectionIndex(DWORD nGameDirection, DWORD nLevelOfRotation)
@@ -431,9 +431,7 @@ void WINAPI CelListAddImage(DWORD dwHandle, const BYTE *pbImage, DWORD dwImageBy
 #line 535
 	D2ASSERT(dwImageByteStride >= dwPixelWidth);
 	ptList = sgtCelLists.Lock(dwHandle, &nLocked, FALSE);
-	D2_OPAQUE(ptList);
 	ptEntry = ptList->tEntries.NewNode(LINK_BEFORE, 0, 0);
-	D2_OPAQUE(ptEntry);
 	ptList->nCels++;
 	ptEntry->field_10 = dwPixelHeight;
 	ptEntry->field_14 = dwPixelHeight * dwPixelWidth;
@@ -456,7 +454,6 @@ void WINAPI CelListFree(DWORD dwHandle)
 	int nLocked;
 
 	ptList = sgtCelLists.Lock(dwHandle, &nLocked, FALSE);
-	D2_OPAQUE(ptList);
 	for (TCELENTRY *ptEntry = ptList->tEntries.Head(), *ptDelete = NULL; (INT_PTR)ptEntry > 0; ptDelete ? (ptEntry = ptList->tEntries.FreeElement(ptEntry), ptEntry = (INT_PTR)ptDelete > 0 ? ptEntry : NULL, ptDelete = NULL, ptEntry) : ptEntry = ptList->tEntries.LinkNext(ptEntry))
 	{
 #line 569
@@ -473,7 +470,6 @@ DWORD WINAPI CelListBuild(DWORD dwHandle, D2CELFILE **ppFile)
 	int nLocked;
 
 	ptList = sgtCelLists.Lock(dwHandle, &nLocked, FALSE);
-	D2_OPAQUE(ptList);
 	*ppFile = NULL;
 	if (!ptList->nCels)
 		return CELLIST_ERR_EMPTY;

@@ -149,12 +149,12 @@ int __cdecl D2NetClientClose(void)
 void __cdecl operator delete(void *pMemory)
 {
 	if (pMemory)
-		StormSMemFree(pMemory, "delete", -1, 0);
+		SMemFree(pMemory, "delete", -1, 0);
 }
 
 void *__cdecl operator new(unsigned int nSize)
 {
-	return StormSMemAlloc(nSize, "new", -1, 0);
+	return SMemAlloc(nSize, "new", -1, 0);
 }
 
 int WINAPI ClientReceiveGameMessage(BYTE *pbBuffer, DWORD dwSize)
@@ -409,5 +409,5 @@ void WINAPI ClientGetLocalAddress(char *pszAddress)
 	nLength = sizeof(tAddr);
 	getsockname(sghSocket, (SOCKADDR *)&tAddr, &nLength);
 	pszText = inet_ntoa(tAddr.sin_addr);
-	StormSStrCopy(pszAddress, pszText, 2147483647);
+	SStrCopy(pszAddress, pszText, 2147483647);
 }

@@ -23,20 +23,20 @@ void __fastcall MonRegionRegenerate(DWORD dwSeed)
 	UNIT *hCtrlUnit;
 	DWORD hRoom;
 
-	D2CommonSeedInit(&tSeed);
-	D2CommonSeedSet(&tSeed, dwSeed);
+	SeedInit_99f(&tSeed);
+	SeedSet_zey(&tSeed, dwSeed);
 	fMade = sgfMonRegion;
 	sgdwMonRegionSeed = dwSeed;
 	if (fMade)
-		D2CommonMonsterRegionFreeLevelPopulation(0, sgadwMonRegion);
-	D2CommonMonsterRegionCreatePopulation(0, sgadwMonRegion, &tSeed, dwSeed);
+		MonsterRegionFreeLevelPopulation_qhf(0, sgadwMonRegion);
+	MonsterRegionCreatePopulation_6r0(0, sgadwMonRegion, &tSeed, dwSeed);
 	hCtrlUnit = UnitGetPlayer();
 #line 42
 	D2ASSERT(hCtrlUnit);
-	hRoom = D2CommonUnitGetPathRoom(hCtrlUnit);
+	hRoom = UnitGetPathRoom_018(hCtrlUnit);
 #line 44
 	D2ASSERT(hRoom);
-	GfxLoadActCofTable(D2CommonDrlgGetActNum(0, D2CommonDungeonRoomGetLevelId(hRoom)));
+	GfxLoadActCofTable(DrlgGetActNum_8(0, DungeonRoomGetLevelId_r3(hRoom)));
 	sgfMonRegion = 1;
 }
 

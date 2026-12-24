@@ -1,7 +1,7 @@
 #define D2_THIS_FILE "C:\\D2\\Source\\D2DDraw\\Src\\ddSmack.cpp"
 #include "ddCore.h"
 #include "D2DDrawImports.h"
-#include "D2Macros.h"
+#include "Macros.h"
 
 struct SMACK
 {
@@ -32,7 +32,7 @@ DWORD __fastcall DdDrawTile(D2TILE *ptTile, DWORD dwVertices, int nX, DWORD dwY,
 {
 	DWORD dwResult;
 
-	dwResult = TileCacheLoadTile(ptTile, 1);
+	dwResult = D2CMPTileCacheLoadTile(ptTile, 1);
 	if (dwResult)
 	{
 		nX -= 80;
@@ -96,7 +96,7 @@ void __fastcall DdSmackUpdate(DDSMACKVIDEO *ptVideo)
 		if (ptSmack->dwNewPalette)
 		{
 			for (i = 0; i < 256; i++)
-				sgabSmackColorMap[i] = PaletteFindNearest((const BYTE *)gatPaletteEntries, 256, ptSmack->abPalette[i * 3], ptSmack->abPalette[i * 3 + 1], ptSmack->abPalette[i * 3 + 2]);
+				sgabSmackColorMap[i] = D2CMPPaletteFindNearest((const BYTE *)gatPaletteEntries, 256, ptSmack->abPalette[i * 3], ptSmack->abPalette[i * 3 + 1], ptSmack->abPalette[i * 3 + 2]);
 			sgfSmackColorMap = TRUE;
 		}
 		SmackDoFrame((DWORD)ptSmack);

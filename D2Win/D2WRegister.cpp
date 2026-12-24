@@ -13,16 +13,16 @@ void __fastcall D2WinRegisterMessage(HWND hWnd, DWORD eType, DWORD id, void *pfn
 		D2ASSERT(id != WM_COMMAND);
 		D2ASSERT(id != WM_KEYUP);
 		D2ASSERT(id != WM_KEYDOWN);
-		StormSMsgRegisterMessage(hWnd, id, pfnCallback);
+		SMsgRegisterMessage(hWnd, id, pfnCallback);
 		break;
 	case D2WINMSG_COMMAND:
-		StormSMsgRegisterCommand(hWnd, id, pfnCallback);
+		SMsgRegisterCommand(hWnd, id, pfnCallback);
 		break;
 	case D2WINMSG_KEYUP:
-		StormSMsgRegisterKeyUp(hWnd, id, pfnCallback);
+		SMsgRegisterKeyUp(hWnd, id, pfnCallback);
 		break;
 	case D2WINMSG_KEYDOWN:
-		StormSMsgRegisterKeyDown(hWnd, id, pfnCallback);
+		SMsgRegisterKeyDown(hWnd, id, pfnCallback);
 		break;
 	}
 }
@@ -38,16 +38,16 @@ void __fastcall D2WinUnregisterMessage(HWND hWnd, DWORD eType, DWORD id, void *p
 		D2ASSERT(id != WM_COMMAND);
 		D2ASSERT(id != WM_KEYUP);
 		D2ASSERT(id != WM_KEYDOWN);
-		StormSMsgUnregisterMessage(hWnd, id, pfnCallback);
+		SMsgUnregisterMessage(hWnd, id, pfnCallback);
 		break;
 	case D2WINMSG_COMMAND:
-		StormSMsgUnregisterCommand(hWnd, id, pfnCallback);
+		SMsgUnregisterCommand(hWnd, id, pfnCallback);
 		break;
 	case D2WINMSG_KEYUP:
-		StormSMsgUnregisterKeyUp(hWnd, id, pfnCallback);
+		SMsgUnregisterKeyUp(hWnd, id, pfnCallback);
 		break;
 	case D2WINMSG_KEYDOWN:
-		StormSMsgUnregisterKeyDown(hWnd, id, pfnCallback);
+		SMsgUnregisterKeyDown(hWnd, id, pfnCallback);
 		break;
 	}
 }

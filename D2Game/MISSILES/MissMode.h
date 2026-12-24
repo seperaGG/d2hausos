@@ -52,7 +52,6 @@ int __fastcall MissModeHitFrozenOrb(GAME *ptGame, UNIT *hMissile, UNIT *hTarget)
 int __fastcall MissModeHitGrimWardStart(GAME *ptGame, UNIT *hMissile, UNIT *hTarget);
 int __fastcall MissModeModeBatLightning(GAME *ptGame, UNIT *hMissile);
 int __fastcall MissModeModeMonBlizCenter(GAME *ptGame, UNIT *hMissile);
-UNIT *__fastcall MissModeCreateNearby(GAME *ptGame, UNIT *hMissile, int nRange, int nDelay, int eMissile, DWORD dwPattern);
 int __fastcall MissModeModeBlizzardCenter(GAME *ptGame, UNIT *hMissile);
 int __fastcall MissModeHitGuided(GAME *ptGame, UNIT *hMissile, UNIT *hTarget);
 int __fastcall MissModeHitLightningFury(GAME *ptGame, UNIT *hMissile, UNIT *hTarget);
@@ -81,4 +80,5 @@ int __fastcall MissModeModeDefault(GAME *ptGame, UNIT *hMissile);
 int __fastcall MissModeCollide(GAME *ptGame, UNIT *hMissile, UNIT *hTarget, BOOL fExplode);
 void __fastcall MissModeRun(GAME *ptGame, UNIT *hMissile, int eEventType);
 
+UNIT *__fastcall MissModeCreateNearby(GAME *ptGame, UNIT *hMissile, int nRange, int nDelay, int eMissile, DWORD dwPattern);
 #endif

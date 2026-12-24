@@ -114,7 +114,7 @@ void __stdcall ChatOnHistoryKey(_PARAMS *ptMsg)
 {
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 	if (ptMsg->dwLParam & 1073741824)
 		return;
 	switch (ptMsg->dwWParam)
@@ -134,7 +134,7 @@ static __inline void ChatMsgDone(_PARAMS *ptMsg)
 {
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 void __stdcall ChatOnChar(_PARAMS *ptMsg)
@@ -218,13 +218,13 @@ void __stdcall ChatOnChar(_PARAMS *ptMsg)
 		}
 		if (stricmp(pszText, "dumpui") == 0)
 		{
-			FogErrorManagerLog("%d is ScrollGetWindow()\n", ScrollGetSplit());
+			ErrorManagerLog("%d is ScrollGetWindow()\n", ScrollGetSplit());
 			for (i = 0; i < 35; i++)
 			{
 				if (UIGetState((DWORD)i))
-					FogErrorManagerLog("%d is active\n", i);
+					ErrorManagerLog("%d is active\n", i);
 				else
-					FogErrorManagerLog("%d is not active\n", i);
+					ErrorManagerLog("%d is not active\n", i);
 			}
 			UIChangeState(5, 1, 0);
 			break;
@@ -331,29 +331,29 @@ static BOOL __fastcall ChatFindPrefix(char **ppszText, BYTE *pbType, char *pszNa
 	pszCur = szCopy;
 	*pszName = 0;
 	strncpy(szCopy, *ppszText, 256);
-	nLength = (int)StormSStrLen(pszCur);
+	nLength = (int)SStrLen(pszCur);
 	for (i = 0; i < sgnChatCommands; i++)
 	{
-		nPrefix = (int)StormSStrLen(sgatChatCommands[i].pszName);
+		nPrefix = (int)SStrLen(sgatChatCommands[i].pszName);
 		if (sgatChatCommands[i].wKind == 3)
 		{
-			if (nLength >= nPrefix && !StormSStrCmpI(pszCur, sgatChatCommands[i].pszName, nPrefix))
+			if (nLength >= nPrefix && !SStrCmpI(pszCur, sgatChatCommands[i].pszName, nPrefix))
 			{
 				*pbType = (BYTE)sgatChatCommands[i].wKind;
 				return TRUE;
 			}
 		}
-		else if (nLength > nPrefix && !StormSStrCmpI(pszCur, sgatChatCommands[i].pszName, nPrefix) && pszCur[nPrefix])
+		else if (nLength > nPrefix && !SStrCmpI(pszCur, sgatChatCommands[i].pszName, nPrefix) && pszCur[nPrefix])
 		{
 			pszCur += nPrefix;
 			if (sgatChatCommands[i].dwNameFollows)
 			{
-				StormSStrTokenize(&pszCur, szWord, 256, " ", 0);
+				SStrTokenize(&pszCur, szWord, 256, " ", 0);
 				if (strlen(pszCur) == 0)
 					return FALSE;
 				if (strlen(szWord) >= 16)
 					return FALSE;
-				StormSStrCopy(pszName, szWord, 2147483647);
+				SStrCopy(pszName, szWord, 2147483647);
 				*ppszText += strlen(szWord) + nPrefix + 1;
 			}
 			else

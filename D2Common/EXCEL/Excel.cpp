@@ -70,7 +70,7 @@ PTEXCELFILE __stdcall ExcelOpen(char *pBuffer, int nSize)
 				break;
 			}
 		}
-		if (!StormSStrCmp(pRow, "Expansion", 10))
+		if (!SStrCmp(pRow, "Expansion", 10))
 		{
 			file->dwRowCount--;
 			return file;
@@ -132,14 +132,14 @@ static inline DWORD ExcelMapColumns(PTEXCELFILE file, PTEXCELCOLDESC ptDataTable
 			}
 		}
 	}
-	StormSMemZero(aptBuckets, 256 * sizeof(struct EXCELNAMENODE *));
+	SMemZero(aptBuckets, 256 * sizeof(struct EXCELNAMENODE *));
 	for (ptData = ptDataTable; ptData->nType; ptData++)
 	{
 #line 190
 		D2ASSERT(nameCount < EXCELMAXCELLS);
 		ptName = &atNames[nameCount++];
 		pszName = ptData->pszName;
-		dwHash = StormSStrHash(pszName, 0, 0);
+		dwHash = SStrHash(pszName, 0, 0);
 		ptName->field_04 = dwHash;
 		ptName->field_08 = ptData;
 		dwBucket = ExcelHashBucket(dwHash);
@@ -149,10 +149,10 @@ static inline DWORD ExcelMapColumns(PTEXCELFILE file, PTEXCELCOLDESC ptDataTable
 	pszCell = file->pHeaderCells;
 	for (i = 0; i < file->nCellCount; i++)
 	{
-		dwHash = StormSStrHash(pszCell, 0, 0);
+		dwHash = SStrHash(pszCell, 0, 0);
 		for (ptName = aptBuckets[ExcelHashBucket(dwHash)]; ptName; ptName = ptName->field_00)
 		{
-			if (ptName->field_04 == dwHash && !StormSStrCmpI(pszCell, ptName->field_08->pszName, 2147483647))
+			if (ptName->field_04 == dwHash && !SStrCmpI(pszCell, ptName->field_08->pszName, 2147483647))
 				break;
 		}
 		if (ptName)

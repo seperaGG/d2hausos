@@ -192,7 +192,7 @@ DWORD __fastcall SoundSongRollBelow(DWORD nRange)
 
 	ptSeed = &UnitGetPlayer()->tSeed;
 	if (nRange) {
-		return D2CommonSeedRand(ptSeed, nRange); }
+		return SeedRand_0fv(ptSeed, nRange); }
 	return 0;
 }
 

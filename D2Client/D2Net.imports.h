@@ -6,10 +6,10 @@
 DWORD WINAPI D2NetClientInit(int, const char *);
 int __cdecl D2NetClientClose(void);
 DWORD WINAPI ServerWait(DWORD);
-BYTE *WINAPI ServerInit(int, BOOL);
-DWORD __cdecl ServerShutdown(void);
+BYTE *WINAPI D2NetServerInit(int, BOOL);
+DWORD __cdecl D2NetServerShutdown(void);
 DWORD WINAPI ServerSend(BYTE, SOCKET, const BYTE *, int);
-int WINAPI ClientReceiveGameMessage(BYTE *, DWORD);
+int WINAPI D2NetClientReceiveGameMessage(BYTE *, DWORD);
 int WINAPI D2NetGetCltSysMsg(BYTE *, DWORD);
 int WINAPI ClientReceiveOtherQueue(BYTE *, DWORD);
 int WINAPI ServerReceiveClientCommand(BYTE *, DWORD);
@@ -25,10 +25,10 @@ DWORD WINAPI ServerSetUnusedHook(DWORD);
 void WINAPI ServerSetValue(SOCKET, DWORD);
 DWORD WINAPI ServerGetValue(SOCKET);
 DWORD WINAPI ServerService(DWORD);
-DWORD WINAPI ServerSetBlocking(DWORD);
+DWORD WINAPI D2NetServerSetBlocking(DWORD);
 int WINAPI D2NetGetLastError(void);
-int WINAPI ClientPollConnect(void);
-void WINAPI ServerSetMaxConnections(DWORD);
+int WINAPI D2NetClientPollConnect(void);
+void WINAPI D2NetServerSetMaxConnections(DWORD);
 
 extern "C"
 {

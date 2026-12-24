@@ -2,6 +2,10 @@
 #define MATCH_D2DDRAW_IMPORTS_H
 
 #include <windows.h>
+#include "D2CMP.h"
+#include "D2sound.h"
+#include "Fog.h"
+#include "Storm.h"
 
 struct D2TILE;
 
@@ -10,17 +14,17 @@ BOOL __stdcall SRegLoadData(const char *pszKey, const char *pszValue, DWORD dwFl
 BOOL __stdcall SRegLoadString(const char *pszKey, const char *pszValue, DWORD dwFlags, char *pszBuffer, DWORD dwBufferChars);
 DWORD __fastcall SafesockGetFileOption(void);
 void __fastcall D2SoundSmpSetMasterVolume(int nVolume);
-BYTE WINAPI PaletteFindNearest(const BYTE *pbPalette, DWORD dwEntries, int nColor0, int nColor1, int nColor2);
-void WINAPI CelContextDraw(D2CELCONTEXT *pCelContext, int nX, int nY, int nClipLeft, int nClipRight, BYTE *pDestSurface, int nSurfaceHeight, DWORD dwStride, const BYTE *pbColorMap, const BYTE *pbBlend, const BYTE *pbPreMap);
-void WINAPI CelContextDrawRows(D2CELCONTEXT *pCelContext, int nX, int nY, int nClipLeft, int nClipRight, BYTE *pDestSurface, int nSurfaceHeight, DWORD dwStride, const BYTE *pbColorMap, const BYTE *pbBlend, int nFromBottom, int nRows, const BYTE *pbPreMap);
-void WINAPI CelContextDrawShadow(D2CELCONTEXT *pCelContext, int nX, int nY, int nClipLeft, int nClipRight, BYTE *pDestSurface, int nSurfaceHeight, DWORD dwStride, const BYTE *pbTable, DWORD dwColor);
-DWORD WINAPI CelGetWidth(D2CEL *pCel);
-DWORD WINAPI CelGetHeight(D2CEL *pCel);
-int WINAPI CelGetOffsetX(D2CEL *pCel);
-int WINAPI CelGetOffsetY(D2CEL *pCel);
-void WINAPI FastCmpWarp(BYTE *pbSurface, int nPitch);
-BOOL WINAPI SpriteCacheGetContextCel(D2CELCONTEXT *ptCelContext, BOOL fPoll, BOOL fAsyncAhead);
-BOOL WINAPI TileCacheLoadTile(D2TILE *ptTile, DWORD dwUnused);
+BYTE WINAPI D2CMPPaletteFindNearest(const BYTE *pbPalette, DWORD dwEntries, int nColor0, int nColor1, int nColor2);
+void WINAPI D2CMPCelContextDraw(D2CELCONTEXT *pCelContext, int nX, int nY, int nClipLeft, int nClipRight, BYTE *pDestSurface, int nSurfaceHeight, DWORD dwStride, const BYTE *pbColorMap, const BYTE *pbBlend, const BYTE *pbPreMap);
+void WINAPI D2CMPCelContextDrawRows(D2CELCONTEXT *pCelContext, int nX, int nY, int nClipLeft, int nClipRight, BYTE *pDestSurface, int nSurfaceHeight, DWORD dwStride, const BYTE *pbColorMap, const BYTE *pbBlend, int nFromBottom, int nRows, const BYTE *pbPreMap);
+void WINAPI D2CMPCelContextDrawShadow(D2CELCONTEXT *pCelContext, int nX, int nY, int nClipLeft, int nClipRight, BYTE *pDestSurface, int nSurfaceHeight, DWORD dwStride, const BYTE *pbTable, DWORD dwColor);
+DWORD WINAPI D2CMPCelGetWidth(D2CEL *pCel);
+DWORD WINAPI D2CMPCelGetHeight(D2CEL *pCel);
+int WINAPI D2CMPCelGetOffsetX(D2CEL *pCel);
+int WINAPI D2CMPCelGetOffsetY(D2CEL *pCel);
+void WINAPI D2CMPFastCmpWarp(BYTE *pbSurface, int nPitch);
+BOOL WINAPI D2CMPSpriteCacheGetContextCel(D2CELCONTEXT *ptCelContext, BOOL fPoll, BOOL fAsyncAhead);
+BOOL WINAPI D2CMPTileCacheLoadTile(D2TILE *ptTile, DWORD dwUnused);
 
 extern "C"
 {

@@ -141,11 +141,11 @@ static BOOL __fastcall D2WinAccountListDraw(D2WINACCOUNTLIST *ptListData)
 			continue;
 		nX = nLeft + i % 6 * 120;
 		nY = nTop + i / 6 * 20;
-		D2gfxScaleFillSpan(nX, nY - 14, nX + 28, nY, 85, 5);
+		D2GfxScaleFillSpan(nX, nY - 14, nX + 28, nY, 85, 5);
 		(void)D2LangUnicodewin2Unicode((WORD *)awszName, ptAccount->szName, 256);
 		D2WinFontDrawText((const WORD *)awszName, nX + 32, nY, 0, 0);
 		if (ptAccount == ptListData->ptSelected)
-			D2gfxScaleFillSpan(nX - 1, nY - 16, nX + 118, nY + 1, 255, 1);
+			D2GfxScaleFillSpan(nX - 1, nY - 16, nX + 118, nY + 1, 255, 1);
 	}
 	return TRUE;
 }

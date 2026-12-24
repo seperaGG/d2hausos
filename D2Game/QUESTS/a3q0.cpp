@@ -152,7 +152,7 @@ void __fastcall A3Q0Init(QUEST *pQuest  )
 	pQuest->bCallbacksEnabled = 1;
 #line 145
 	pRecord = (A3Q0RECORD *)D2ALLOCPOOL(pQuest->ptGame->pMemPool, sizeof(A3Q0RECORD));
-	pQuest->pQuestRecord = pRecord;
+	pQuest->pQuestRecord = (QUESTBITARRAY *)pRecord;
 	for (i = 0; i < (int)(sizeof(A3Q0RECORD) / sizeof(DWORD)); i++)
 		((DWORD *)pRecord)[i] = 0;
 	pQuest->eFilter = 16;
@@ -163,7 +163,7 @@ void __fastcall A3Q0Init(QUEST *pQuest  )
 void __fastcall A3Q0NpcMessage(QUEST *pQuest  , QUESTPARAM *pqParam )
 {
 	WORD wMessage;
-	void *pRecord;
+	QUESTBITARRAY *pRecord;
 	UNIT *hPlayer;
 	GAME *ptGame;
 	wMessage = (WORD)pqParam->field_18;
@@ -171,11 +171,11 @@ void __fastcall A3Q0NpcMessage(QUEST *pQuest  , QUESTPARAM *pqParam )
 		return;
 	hPlayer = pqParam->hPlayer;
 	ptGame = pQuest->ptGame;
-	pRecord = ((PLRINFO *)D2CommonUnitGetPlrInfo(hPlayer))
+	pRecord = ((PLRINFO *)UnitGetPlrInfo(hPlayer))
 		->apQuestRecords[ptGame->bDifficultyLevel];
 	if (wMessage != 465 && wMessage != 466)
 		return;
-	D2CommonQuestRecordSetBit(pRecord, 16, 0);
+	QuestRecordSetBit(pRecord, 16, 0);
 	QuestsSetRecordBit(pQuest->ptGame, 16, 13);
 }
 
@@ -183,13 +183,13 @@ void __fastcall A3Q0Talk(QUEST *pQuest  , QUESTPARAM *pqParam )
 {
 	GAME *ptGame;
 	UNIT *hPlayer;
-	void *pRecord;
+	QUESTBITARRAY *pRecord;
 	if (pqParam->hEventUnit->dwClassId != 253)
 		return;
 	ptGame = pqParam->ptGame;
 	hPlayer = pqParam->hPlayer;
-	pRecord = ((PLRINFO *)D2CommonUnitGetPlrInfo(hPlayer))->apQuestRecords[ptGame->bDifficultyLevel];
-	if (D2CommonStepTestGridBit(pRecord, 16, 0))
+	pRecord = ((PLRINFO *)UnitGetPlrInfo(hPlayer))->apQuestRecords[ptGame->bDifficultyLevel];
+	if (StepTestGridBit(pRecord, 16, 0))
 		return;
 	if (pqParam->hPlayer->dwClassId == 1)
 		QuestsNpcTable(pQuest, (void *)pqParam->field_14, 253, 1);
@@ -199,7 +199,7 @@ void __fastcall A3Q0Talk(QUEST *pQuest  , QUESTPARAM *pqParam )
 
 BYTE __fastcall A3Q0Active(QUEST *pQuest  , int nNpcClass, UNIT *hPlayer, void *pPlayerRecord)
 {
-	if (nNpcClass == 253 && !D2CommonStepTestGridBit(pPlayerRecord, 16, 0))
+	if (nNpcClass == 253 && !StepTestGridBit((QUESTBITARRAY *)pPlayerRecord, 16, 0))
 		return TRUE;
 	return FALSE;
 }
@@ -207,9 +207,9 @@ BYTE __fastcall A3Q0Active(QUEST *pQuest  , int nNpcClass, UNIT *hPlayer, void *
 void __fastcall A3Q0PlayerStarted(QUEST *pQuest  , QUESTPARAM *pqParam )
 {
 	GAME *ptGame = pqParam->ptGame;
-	void *pRecord;
-	pRecord = ((PLRINFO *)D2CommonUnitGetPlrInfo(pqParam->hPlayer))->apQuestRecords[ptGame->bDifficultyLevel];
-	if (D2CommonStepTestGridBit(pRecord, 16, 0) == 1)
+	QUESTBITARRAY *pRecord;
+	pRecord = ((PLRINFO *)UnitGetPlrInfo(pqParam->hPlayer))->apQuestRecords[ptGame->bDifficultyLevel];
+	if (StepTestGridBit(pRecord, 16, 0) == 1)
 		QuestsSetRecordBit(pQuest->ptGame, 16, 13);
 }
 
