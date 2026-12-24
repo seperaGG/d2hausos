@@ -63,8 +63,8 @@ BOOL __fastcall GlideCloseWindow(void);
 BOOL __cdecl GlideDetectBoards(void)
 {
 	grGet(15, 4, &sgnBoards);
-	FogErrorManagerLog("Detecting boards which support Glide...");
-	FogErrorManagerLog("\t%d boards found", sgnBoards);
+	ErrorManagerLog("Detecting boards which support Glide...");
+	ErrorManagerLog("\t%d boards found", sgnBoards);
 	return sgnBoards > 0;
 }
 
@@ -74,24 +74,24 @@ BOOL __fastcall GlideSetup(GLDRAWCTX *ptDrawCtx, GLBLITTABLE *ptBlitTable)
 	D2ASSERT(!sgfInitialized);
 	gptDrawCtx = ptDrawCtx;
 	sgptBlitTable = ptBlitTable;
-	FogErrorManagerLog("Initializing for Glide...");
+	ErrorManagerLog("Initializing for Glide...");
 	GlideBlocksOpen();
 	GlidePerspectiveOpen();
 	GlideVertexOpen();
 	grGlideInit();
 	sgfInitialized = TRUE;
 	grSstSelect(0);
-	FogErrorManagerLog("\tHardware: %s", grGetString(161));
-	FogErrorManagerLog("\tVendor: %s", grGetString(163));
-	FogErrorManagerLog("\tRenderer: %s", grGetString(162));
-	FogErrorManagerLog("\tVersion: %s", grGetString(164));
+	ErrorManagerLog("\tHardware: %s", grGetString(161));
+	ErrorManagerLog("\tVendor: %s", grGetString(163));
+	ErrorManagerLog("\tRenderer: %s", grGetString(162));
+	ErrorManagerLog("\tVersion: %s", grGetString(164));
 	atexit(GlideShutdownAtExit);
 	GlideBuildLightTable();
 	GlidePerspectiveInit();
 	GlideWallStartup();
 	GlideFloorGridInit();
 	GlideSmackStartup();
-	FogErrorManagerLog("\n----------------------------------------------\n");
+	ErrorManagerLog("\n----------------------------------------------\n");
 #line 456
 	pcsPause = (CRITICAL_SECTION *)D2ALLOC2(sizeof(CRITICAL_SECTION));
 	InitializeCriticalSection(pcsPause);
@@ -104,9 +104,9 @@ static void __cdecl GlideShutdownAtExit(void)
 	{
 		GlideSmackShutdown();
 		GlideCloseWindow();
-		FogErrorManagerLog("Shutting down Glide...");
+		ErrorManagerLog("Shutting down Glide...");
 		grGlideShutdown();
-		FogErrorManagerLog("...Glide shut down.");
+		ErrorManagerLog("...Glide shut down.");
 		GlideBlocksClose();
 		GlidePerspectiveClose();
 		GlideVertexClose();
@@ -153,33 +153,33 @@ static void __fastcall GlideReadBoardInfo(void)
 	nSli = 0;
 	sgfFirstOpen = FALSE;
 	grGet(10, 4, &nMaxTexSize);
-	FogErrorManagerLog("\tMax Texture Size: %d", nMaxTexSize);
+	ErrorManagerLog("\tMax Texture Size: %d", nMaxTexSize);
 	grGet(11, 4, &nMaxAspect);
-	FogErrorManagerLog("\tMax Aspect Ratio: %d", nMaxAspect);
+	ErrorManagerLog("\tMax Aspect Ratio: %d", nMaxAspect);
 	grGet(17, 4, &nSli);
 	if (nSli > 1)
 	{
 		sgfSli = TRUE;
-		FogErrorManagerLog("\tSLI configured: Yes");
+		ErrorManagerLog("\tSLI configured: Yes");
 	}
 	else
 	{
 		sgfSli = FALSE;
-		FogErrorManagerLog("\tSLI configured: No");
+		ErrorManagerLog("\tSLI configured: No");
 	}
 	grGet(19, 4, &gnTmuCount);
-	FogErrorManagerLog("\tTMU Count: %d", gnTmuCount);
+	ErrorManagerLog("\tTMU Count: %d", gnTmuCount);
 	grGet(36, 4, &sgdwTexAlign);
-	FogErrorManagerLog("\tTexture Alignment: %d bytes", sgdwTexAlign);
+	ErrorManagerLog("\tTexture Alignment: %d bytes", sgdwTexAlign);
 	grGet(14, 4, &nUnified);
 	if (nUnified)
 	{
-		FogErrorManagerLog("\tUnified Memory Architecture: Yes");
+		ErrorManagerLog("\tUnified Memory Architecture: Yes");
 		gfUnifiedMemory = TRUE;
 	}
 	else
 	{
-		FogErrorManagerLog("\tUnified Memory Architecture: No");
+		ErrorManagerLog("\tUnified Memory Architecture: No");
 		gfUnifiedMemory = FALSE;
 	}
 }
@@ -204,7 +204,7 @@ static BOOL __fastcall GlideOpenWindow(HWND hWnd, int nResolution)
 		nMode = 8;
 		gnScreenHeight = 600;
 	}
-	FogErrorManagerLog("Opening Glide window at %dx%d...", gnScreenWidth, gnScreenHeight);
+	ErrorManagerLog("Opening Glide window at %dx%d...", gnScreenWidth, gnScreenHeight);
 	ghWnd = hWnd;
 	sgdwGlideContext = grSstWinOpen((DWORD)hWnd, nMode, 0, 2, 0, 2, 0);
 	if (sgdwGlideContext)
@@ -240,11 +240,11 @@ static BOOL __fastcall GlideOpenWindow(HWND hWnd, int nResolution)
 		if (GlidePartitionTexMem())
 		{
 			fResult = TRUE;
-			FogErrorManagerLog("Opening Glide window succeeded, context= %d", sgdwGlideContext);
+			ErrorManagerLog("Opening Glide window succeeded, context= %d", sgdwGlideContext);
 		}
 	}
 	else
-		FogErrorManagerLog("Opening Glide window failed!");
+		ErrorManagerLog("Opening Glide window failed!");
 	return fResult;
 }
 
@@ -287,11 +287,11 @@ static BOOL __fastcall GlidePartitionTexMem(void)
 		dwSize = dwAddress - gadwTexMinAddress[i];
 		sgadwTexMaxAddress[i] = dwAddress;
 		dwTotal += dwSize;
-		FogErrorManagerLog("\tTMU(%d) MinAddress= %d, MaxAddress= %d, Size= %3.2f MB", i, gadwTexMinAddress[i], dwAddress, dwSize * GL_BYTES_TO_MEGS);
+		ErrorManagerLog("\tTMU(%d) MinAddress= %d, MaxAddress= %d, Size= %3.2f MB", i, gadwTexMinAddress[i], dwAddress, dwSize * GL_BYTES_TO_MEGS);
 	}
 	if (dwTotal < GL_MIN_TEX_MEMORY)
 	{
-		FogErrorManagerLog("\t\tDoesn't have enough video memory (3.5 MB) to adequately run Diablo II!\n");
+		ErrorManagerLog("\t\tDoesn't have enough video memory (3.5 MB) to adequately run Diablo II!\n");
 		return FALSE;
 	}
 	nTmu = 0;
@@ -367,7 +367,7 @@ static BOOL __fastcall GlidePartitionTexMem(void)
 		}
 	}
 	GlideSpriteOpen();
-	TileLibrarySetHardwareFree(GlideTileFreed);
+	D2CMPTileLibrarySetHardwareFree(GlideTileFreed);
 	return TRUE;
 }
 
@@ -378,7 +378,7 @@ BOOL __fastcall GlideCloseWindow(void)
 	if (sgfWindowOpen)
 	{
 		sgfWindowOpen = FALSE;
-		FogErrorManagerLog("Closing Glide window....");
+		ErrorManagerLog("Closing Glide window....");
 		grFinish();
 		if (gnScreenWidth == 640)
 		{
@@ -404,10 +404,10 @@ BOOL __fastcall GlideCloseWindow(void)
 			i++;
 		}
 		if (i >= 100)
-			FogErrorManagerLog("grSstWinClose failed 100 times, context= %d", sgdwGlideContext);
+			ErrorManagerLog("grSstWinClose failed 100 times, context= %d", sgdwGlideContext);
 		GlideFreeDebugFont();
 		ghWnd = NULL;
-		FogErrorManagerLog("... Glide window closed.");
+		ErrorManagerLog("... Glide window closed.");
 		return TRUE; }
 	return TRUE;
 }

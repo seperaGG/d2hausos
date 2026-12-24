@@ -90,7 +90,7 @@ static void __stdcall UIDialogOnMouseMove(_PARAMS *ptMsg)
 		{
 			ptMsg->dwHandled = 1;
 			ptMsg->dwResult = 0;
-			StormSMsgBreakHandlerChain(ptMsg);
+			SMsgBreakHandlerChain(ptMsg);
 			return;
 		}
 	}
@@ -145,7 +145,7 @@ static void __stdcall UIDialogOnButtonUp(_PARAMS *ptMsg)
 	}
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 #line 289
 	D2ASSERT(pDialog != NULL);
 	if (pDialog->dwButtonDown != 1)
@@ -185,7 +185,7 @@ static void __stdcall UIDialogOnButtonDown(_PARAMS *ptMsg)
 	{
 		ptMsg->dwHandled = 1;
 		ptMsg->dwResult = 0;
-		StormSMsgBreakHandlerChain(ptMsg);
+		SMsgBreakHandlerChain(ptMsg);
 		return;
 	}
 	for (ptNode = pDialog->ptWidgets; ptNode; ptNode = ptNode->pNext)
@@ -194,7 +194,7 @@ static void __stdcall UIDialogOnButtonDown(_PARAMS *ptMsg)
 		{
 			ptMsg->dwHandled = 1;
 			ptMsg->dwResult = 0;
-			StormSMsgBreakHandlerChain(ptMsg);
+			SMsgBreakHandlerChain(ptMsg);
 			return;
 		}
 	}
@@ -221,13 +221,13 @@ static void __stdcall UIDialogOnButtonDown(_PARAMS *ptMsg)
 				{
 					ptMsg->dwHandled = 1;
 					ptMsg->dwResult = 0;
-					StormSMsgBreakHandlerChain(ptMsg);
+					SMsgBreakHandlerChain(ptMsg);
 				}
 				if (UIGetState(7) && LevelUpTestSkillsButton(ScrollGetSplit(), nX, nY))
 				{
 					ptMsg->dwHandled = 1;
 					ptMsg->dwResult = 0;
-					StormSMsgBreakHandlerChain(ptMsg);
+					SMsgBreakHandlerChain(ptMsg);
 				}
 				return;
 			}
@@ -236,7 +236,7 @@ static void __stdcall UIDialogOnButtonDown(_PARAMS *ptMsg)
 				pDialog->pfnCancel();
 				ptMsg->dwHandled = 1;
 				ptMsg->dwResult = 0;
-				StormSMsgBreakHandlerChain(ptMsg);
+				SMsgBreakHandlerChain(ptMsg);
 				return;
 			}
 #line 424
@@ -245,7 +245,7 @@ static void __stdcall UIDialogOnButtonDown(_PARAMS *ptMsg)
 	}
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 static inline void UIDialogCancel(void)
@@ -273,7 +273,7 @@ static void __stdcall UIDialogOnSpaceKey(_PARAMS *ptMsg)
 	fCancel = pDialog->dwNoCancelKey == 0;
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 	if (fCancel)
 		UIDialogCancel();
 }
@@ -320,7 +320,7 @@ static void __stdcall UIDialogOnMouseWheel(_PARAMS *ptMsg)
 	}
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 static void __stdcall UIDialogOnEscapeKey(_PARAMS *ptMsg)
@@ -332,12 +332,12 @@ static void __stdcall UIDialogOnEscapeKey(_PARAMS *ptMsg)
 	{
 		ptMsg->dwHandled = 1;
 		ptMsg->dwResult = 0;
-		StormSMsgBreakHandlerChain(ptMsg);
+		SMsgBreakHandlerChain(ptMsg);
 		return;
 	}
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 	UIDialogCancel();
 }
 
@@ -349,7 +349,7 @@ static void __stdcall UIDialogOnRightKey(_PARAMS *ptMsg)
 
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 	pDialog = sgptDialogs;
 #line 563
 	D2ASSERT(pDialog != NULL);
@@ -374,7 +374,7 @@ static void __stdcall UIDialogOnLeftKey(_PARAMS *ptMsg)
 
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 	pDialog = sgptDialogs;
 #line 595
 	D2ASSERT(pDialog != NULL);
@@ -399,7 +399,7 @@ static void __stdcall UIDialogOnUpKey(_PARAMS *ptMsg)
 
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 	pDialog = sgptDialogs;
 #line 624
 	D2ASSERT(pDialog != NULL);
@@ -424,7 +424,7 @@ static void __stdcall UIDialogOnDownKey(_PARAMS *ptMsg)
 
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 	pDialog = sgptDialogs;
 #line 654
 	D2ASSERT(pDialog != NULL);
@@ -449,7 +449,7 @@ static void __stdcall UIDialogOnEnterKey(_PARAMS *ptMsg)
 
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 	pDialog = sgptDialogs;
 #line 710
 	D2ASSERT(pDialog != NULL);
@@ -515,7 +515,7 @@ static void __stdcall UIDialogOnChar(_PARAMS *ptMsg)
 	{
 		ptMsg->dwHandled = 1;
 		ptMsg->dwResult = 0;
-		StormSMsgBreakHandlerChain(ptMsg);
+		SMsgBreakHandlerChain(ptMsg);
 	}
 }
 
@@ -530,9 +530,9 @@ void __fastcall UIDialogShutdown(void)
 
 	if (sgfDialog1013cf24)
 	{
-		WndProcUnregister(D2gfxWindowGetHandle(), sgatDialogHandlers, 14);
+		WndProcUnregister(D2GfxWindowGetHandle(), sgatDialogHandlers, 14);
 		if (GameHasWheel())
-			WndProcUnregister(D2gfxWindowGetHandle(), sgatDialogWheel, 1);
+			WndProcUnregister(D2GfxWindowGetHandle(), sgatDialogWheel, 1);
 		sgnDialog1013cf18--;
 	}
 	for (pDialog = sgptDialogs; pDialog; pDialog = pNext)
@@ -626,9 +626,9 @@ DIALOG *__fastcall UIDialogCreateWithBackground(int nX, int nY, PFNUIWIDGET pfnA
 		if (wKey != 65535 && wKey <= 223)
 			sgatDialogHandlers[1].dwId = wKey;
 	}
-	WndProcRegister(D2gfxWindowGetHandle(), sgatDialogHandlers, 14);
+	WndProcRegister(D2GfxWindowGetHandle(), sgatDialogHandlers, 14);
 	if (GameHasWheel())
-		WndProcRegister(D2gfxWindowGetHandle(), sgatDialogWheel, 1);
+		WndProcRegister(D2GfxWindowGetHandle(), sgatDialogWheel, 1);
 	sgnDialog1013cf18++;
 	if (sgnDialogs != 1)
 	{
@@ -692,9 +692,9 @@ DIALOG *__fastcall UIDialogCreateWithFrame(int nX, int nY, PFNUIWIDGET pfnAnswer
 		if (wKey != 65535 && wKey <= 223)
 			sgatDialogHandlers[1].dwId = wKey;
 	}
-	WndProcRegister(D2gfxWindowGetHandle(), sgatDialogHandlers, 14);
+	WndProcRegister(D2GfxWindowGetHandle(), sgatDialogHandlers, 14);
 	if (GameHasWheel())
-		WndProcRegister(D2gfxWindowGetHandle(), sgatDialogWheel, 1);
+		WndProcRegister(D2GfxWindowGetHandle(), sgatDialogWheel, 1);
 	sgnDialog1013cf18++;
 	if (sgnDialogs != 1)
 	{
@@ -713,9 +713,9 @@ void __fastcall UIDialogDestroy(DIALOG *hDialog)
 	if (sgnDialogs == 0)
 	{
 		UIRegisterAutoMapHandlers(TRUE);
-		WndProcUnregister(D2gfxWindowGetHandle(), sgatDialogHandlers, 14);
+		WndProcUnregister(D2GfxWindowGetHandle(), sgatDialogHandlers, 14);
 		if (GameHasWheel())
-			WndProcUnregister(D2gfxWindowGetHandle(), sgatDialogWheel, 1);
+			WndProcUnregister(D2GfxWindowGetHandle(), sgatDialogWheel, 1);
 		UIInvSetMouseMoveActive(1);
 		SelectSetNoSelectRect(NULL);
 		pDialog = sgptDialogs;
@@ -765,7 +765,7 @@ DWORD __fastcall UIDialogDraw(DIALOG *pDialog)
 		{
 			tCelContext.hCelFile = ptDialog->hBackground;
 			tCelContext.dwFrame = 0;
-			D2gfxScaleDrawCel(&tCelContext, ptDialog->nLeft, ptDialog->nHeight + ptDialog->nTop, -1, 5, 0);
+			D2GfxScaleDrawCel(&tCelContext, ptDialog->nLeft, ptDialog->nHeight + ptDialog->nTop, -1, 5, 0);
 		}
 	}
 	else
@@ -795,8 +795,8 @@ DWORD __fastcall UIDialogDraw(DIALOG *pDialog)
 			{
 				tCelContext.hCelFile = UIGetFocusFile();
 				tCelContext.dwFrame = (DWORD)(sgnDialog1013cf1c % 7);
-				D2gfxScaleDrawCel(&tCelContext, nX - 24, nY + 4, -1, 5, 0);
-				D2gfxScaleDrawCel(&tCelContext, pLine->nWidth + nX + 2, nY + 4, -1, 5, 0);
+				D2GfxScaleDrawCel(&tCelContext, nX - 24, nY + 4, -1, 5, 0);
+				D2GfxScaleDrawCel(&tCelContext, pLine->nWidth + nX + 2, nY + 4, -1, 5, 0);
 				sgnDialog1013cf1c++;
 			}
 		}

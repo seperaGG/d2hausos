@@ -71,7 +71,7 @@ BOOL __fastcall D3DBindTile(D2TILE *pTile)
 	BOOL fResult;
 
 	fResult = FALSE;
-	if (!(!TileCacheLoadTile(pTile, 1)))
+	if (!(!D2CMPTileCacheLoadTile(pTile, 1)))
 	{
 #line 397
 		D2ASSERT(pTile->sCacheIndex >= INVALID_HARDWARE_ADDRESS);

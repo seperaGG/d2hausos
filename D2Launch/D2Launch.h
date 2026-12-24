@@ -140,11 +140,11 @@ struct SAVEHEADER;
 typedef SAVEHEADER TPLAYERtSaveHeader;
 
 #define D2CompTitleOf(eClass, nNumber, fHigher)                                                      \
-	(((const char *(__stdcall *)(DWORD, DWORD, DWORD))D2WinD2CompGetTitleOfRaw)((eClass), (nNumber), \
+	(((const char *(__stdcall *)(DWORD, DWORD, DWORD))D2CompGetTitleOfRaw)((eClass), (nNumber), \
 		(fHigher)))
 
 #define D2LangStrNewTableArchive(hArchive) \
-	(((DWORD(__fastcall *)(DWORD))D2LangStrNewTableRaw)((DWORD)(hArchive)))
+	(((DWORD(__fastcall *)(DWORD))StrNewTableRaw)((DWORD)(hArchive)))
 
 typedef void(__fastcall *PFNLAUNCHPENDING)(void);
 

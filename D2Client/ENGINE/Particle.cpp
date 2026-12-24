@@ -267,7 +267,7 @@ void __stdcall ParticleUpdate(UNIT *ptUnit)
 		ptParticle->nScreenHeight += ptOther ? ptOther->nScreenHeight : 0;
 		ptParticle->nX = ptParticle->nScreenX;
 		ptParticle->nY = ptParticle->nScreenY;
-		D2CommonEnvScreenToTilePair(&ptParticle->nX, &ptParticle->nY);
+		EnvScreenToTilePair_4dg(&ptParticle->nX, &ptParticle->nY);
 		ptParticle->nZ = -(ptParticle->nScreenHeight << 11);
 	}
 	else if (!(dwFlags & 32) && ptParticle->nX >> 11 <= ptParticle->nEndX && ptParticle->nY >> 11 <= ptParticle->nEndY && ptParticle->nZ >> 11 <= ptParticle->nEndZ)
@@ -288,7 +288,7 @@ void __stdcall ParticleUpdate(UNIT *ptUnit)
 		return;
 	ptParticle->nScreenX = ptParticle->nX >> 11;
 	ptParticle->nScreenY = ptParticle->nY >> 11;
-	D2CommonDungeonCalcScaledSubtileToScreen(&ptParticle->nScreenX, &ptParticle->nScreenY);
+	DungeonCalcScaledSubtileToScreen_py(&ptParticle->nScreenX, &ptParticle->nScreenY);
 	ptParticle->nScreenHeight = -(ptParticle->nZ >> 11);
 }
 

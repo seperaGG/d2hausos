@@ -114,20 +114,20 @@ BOOL __fastcall D2WinScrollbarDraw(D2WINSCROLLBAR *ptScrollbarData)
 	tCelContext.dwDirection = 0;
 	tCelContext.hCelFile = hCelFile;
 	tCelContext.dwFrame = (ptScrollbarData->fDownHeld ? 2 : 0) + 1;
-	D2gfxScaleDrawCel(&tCelContext, nX, nY, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, nX, nY, -1, 5, 0);
 	tCelContext.dwFrame = 5;
 	if (10 < ptScrollbarData->nHeight - 10)
 	{
 		for (n = 10; n < ptScrollbarData->nHeight - 10;)
 		{
 			nY -= 10; n += 10;
-			D2gfxScaleDrawCel(&tCelContext, nX, nY, -1, 5, 0);
+			D2GfxScaleDrawCel(&tCelContext, nX, nY, -1, 5, 0);
 		}
 	}
 	tCelContext.dwFrame = ptScrollbarData->fUpHeld ? 2 : 0;
-	D2gfxScaleDrawCel(&tCelContext, nX, ptScrollbarData->nY - ptScrollbarData->nHeight + 9, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, nX, ptScrollbarData->nY - ptScrollbarData->nHeight + 9, -1, 5, 0);
 	tCelContext.dwFrame = 4;
-	D2gfxScaleDrawCel(&tCelContext, nX, (ptScrollbarData->nHeight - 30) * ptScrollbarData->nValue / ptScrollbarData->nMaxValue - ptScrollbarData->nHeight + ptScrollbarData->nY + 19, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, nX, (ptScrollbarData->nHeight - 30) * ptScrollbarData->nValue / ptScrollbarData->nMaxValue - ptScrollbarData->nHeight + ptScrollbarData->nY + 19, -1, 5, 0);
 	return TRUE;
 }
 

@@ -7,7 +7,6 @@
 HD2ARCHIVE __fastcall D2WinArchiveGetArchive(void);
 void __fastcall D2CompSetEmblemColors(void);
 
-#pragma pack(push, 1)
 struct D2WINPL2FILE
 {
 	PALETTEENTRY atPalette[256];
@@ -21,7 +20,6 @@ struct D2WINPL2FILE
 	BYTE field_6b600[39];
 	BYTE aabPreMaps[13][256];
 };
-#pragma pack(pop)
 
 struct D2WINPALETTETABLES
 {
@@ -76,7 +74,7 @@ BOOL __fastcall D2WinPaletteSetAct(BYTE bAct)
 	sprintf(szDat, sgpszActFormat, "DATA\\GLOBAL", nAct, sgpszDatName);
 	sprintf(szPl2, sgpszActFormat, "DATA\\GLOBAL", nAct, sgpszPl2Name);
 	fResult = sPaletteLoad(szDat, szPl2);
-	D2gfxScaleSetPalette(sgatPalette);
+	D2GfxScaleSetPalette(sgatPalette);
 	return fResult;
 }
 
@@ -146,8 +144,8 @@ static BOOL __fastcall sPaletteLoad(const char *pszDat, const char *pszPl2)
 	tTables.field_114 = sgabTable6b600;
 	tTables.pbBrightColorMap = sgabBrightIndex;
 	tTables.pbRedColorMap = sgabRedIndex;
-	D2gfxScaleSetEnvInfo(&tTables);
-	D2gfxScaleSetPalette(sgatPalette);
+	D2GfxScaleSetEnvInfo(&tTables);
+	D2GfxScaleSetPalette(sgatPalette);
 #line 150
 	D2FREE2(pbDat);
 #line 153
@@ -178,7 +176,7 @@ void __fastcall D2WinPaletteUpdate(void)
 	}
 	else
 		sgfRefresh = FALSE;
-	D2gfxScaleSetPalette(sgatPalette);
+	D2GfxScaleSetPalette(sgatPalette);
 }
 
 DWORD __fastcall D2WinPaletteRefresh(BOOL fTimed)
@@ -189,11 +187,11 @@ DWORD __fastcall D2WinPaletteRefresh(BOOL fTimed)
 		sgdwRefreshTick = GetTickCount();
 		sgnRefreshCount = 2;
 		sgfRefresh = TRUE;
-		return D2gfxScaleSetPalette(sgatPalette);
+		return D2GfxScaleSetPalette(sgatPalette);
 	}
 	sgfRefreshTimed = FALSE;
 	sgfRefresh = FALSE;
-	return D2gfxScaleSetPalette(sgatPalette);
+	return D2GfxScaleSetPalette(sgatPalette);
 }
 
 BOOL __stdcall D2WinPaletteLoad(const char *pszDat, const char *pszPl2)
@@ -220,7 +218,7 @@ DWORD __stdcall D2WinPaletteGetColor(BYTE dwRed, BYTE dwGreen, BYTE dwBlue)
 
 DWORD __fastcall D2WinPaletteApply(void)
 {
-	return D2gfxScaleSetPalette(sgatPalette);
+	return D2GfxScaleSetPalette(sgatPalette);
 }
 
 void __fastcall D2WinPaletteCopyPL2Tables(BYTE *pbBuffer)

@@ -108,7 +108,7 @@ cd D2Launch
 O=../out/D2Launch
 C="$T cl /nologo /c /Gr /Oy /Gy /Gf /MT /W3 /FI D2LaunchLinkNames.h /I. /I../include /Fo$O/"
 $C /O2 /Ob1 BNet.cpp
-$C /O2 /Ob2 BNetBox.cpp CharSel.cpp DllMain.cpp MainMenus.cpp D2LaunchEmpty.cpp SaveLoad.cpp
+$C /O2 /Ob2 BNetBox.cpp CharSel.cpp DllMain.cpp MainMenus.cpp SaveLoad.cpp Title.cpp
 for m in Storm D2Sound D2gfx D2Lang Fog D2MCPClient D2Net; do
 	$T lib /nologo /def:lib/$m.def /machine:ix86 /out:$O/$m.lib >/dev/null
 done
@@ -117,8 +117,8 @@ $T lib /nologo /def:lib/D2Win.def /machine:ix86 /out:$O/D2Win.lib $O/D2WinSyms.o
 rm -f $O/D2Launch.ilk ../out/D2Launch.dll
 LINK_TIME="2000-06-26 22:16:38" $T link /nologo /DLL /INCREMENTAL:YES /BASE:0x10000000 /MACHINE:IX86 \
 	/DEF:D2Launch.def /OUT:$O/D2Launch.dll $O/BNet.obj $O/BNetBox.obj $O/CharSel.obj $O/DllMain.obj \
-	$O/MainMenus.obj $O/D2LaunchEmpty.obj $O/SaveLoad.obj $O/Storm.lib $O/D2Sound.lib $O/D2gfx.lib $O/D2Win.lib \
-	$O/D2Lang.lib $O/Fog.lib $O/D2MCPClient.lib kernel32.lib user32.lib $O/D2Net.lib
+	$O/MainMenus.obj $O/SaveLoad.obj $O/Title.obj $O/Storm.lib $O/D2Sound.lib $O/D2gfx.lib \
+	$O/D2Win.lib $O/D2Lang.lib $O/Fog.lib $O/D2MCPClient.lib kernel32.lib user32.lib $O/D2Net.lib
 cp $O/D2Launch.dll ../out/D2Launch.dll
 cd ..
 
@@ -238,13 +238,13 @@ $T cl /nologo /c /O2 /Ob2 /Gr /Oy /Gy /Gf /MT /W3 /I. /I../include /Fo$O/ \
 	DRLG/OutEntry.cpp DRLG/OutPlace.cpp DRLG/OutRoom.cpp DRLG/OutWild.cpp DRLG/Preset.cpp DRLG/RoomTile.cpp \
 	DRLG/TileSub.cpp DUNGEON/Dungeon.cpp DUNGEON/Coords.cpp ENVIRONMENT/Env.cpp EXCEL/Excel.cpp INVENTORY/Inventory.cpp \
 	INVENTORY/InvList.cpp ITEMS/ItemMods.cpp ITEMS/Items.cpp LOGGING/Logging.cpp LOGGING/ProfCore.cpp \
-	MONSTERS/MonsterKillsLog.cpp MONSTERS/MonsterRand.cpp MONSTERS/MonsterRegion.cpp MONSTERS/MONSTERS.cpp \
+	MONSTERS/Hireling.cpp MONSTERS/MonsterKillsLog.cpp MONSTERS/MonsterRand.cpp MONSTERS/MonsterRegion.cpp MONSTERS/MONSTERS.cpp \
 	PATH/AStar.cpp PATH/IDAstar.cpp PATH/Path.cpp PATH/PathMisc.cpp PATH/PathUtil.cpp PATH/PathWF.cpp \
 	PATH/Step.cpp QUESTRECORD/QuestRecord.cpp RANDOM/Random.cpp SKILLS/Skills.cpp STATS/States.cpp \
 	STATS/Stats.cpp UNITS/Missile.cpp UNITS/UnitFinds.cpp UNITS/UnitRoom.cpp UNITS/Units.cpp UNITS/UnitUtil.cpp \
 	TEXT/Text.cpp CHAT/Chat.cpp WAYPOINT/Waypoint.cpp GUILDS/Guilds.cpp SAVELOAD/saveload.cpp STANDIN/Empty01.cpp \
 	STANDIN/Empty02.cpp STANDIN/Empty03.cpp STANDIN/Empty04.cpp STANDIN/Empty05.cpp STANDIN/Empty06.cpp \
-	STANDIN/Empty07.cpp
+	
 $T cl /nologo /c /O2 /Ob2 /Gr /Oy /Gy /Gf /MT /W3 /I. /I../include /Fo$O/ /Ob1 DRLG/DrlgLogic.cpp
 OBJ="$O/Collisn.obj $O/Composit.obj $O/AnimTbls.obj $O/Arena.obj $O/BeltTbls.obj $O/DataTbls.obj
 	$O/FieldTbls.obj $O/InvTbls.obj $O/ItemTbls.obj $O/LvlTbls.obj $O/MissileTbls.obj $O/MonsterTbls.obj
@@ -253,12 +253,12 @@ OBJ="$O/Collisn.obj $O/Composit.obj $O/AnimTbls.obj $O/Arena.obj $O/BeltTbls.obj
 	$O/DrlgWarp.obj $O/Maze.obj $O/OutDesr.obj $O/Outdoors.obj $O/OutRoads.obj $O/OutMesa.obj
 	$O/OutJung.obj $O/OutEntry.obj $O/OutPlace.obj $O/OutRoom.obj $O/OutWild.obj $O/Preset.obj
 	$O/RoomTile.obj $O/TileSub.obj $O/Dungeon.obj $O/Coords.obj $O/Env.obj $O/Excel.obj $O/Inventory.obj $O/InvList.obj
-	$O/ItemMods.obj $O/Items.obj $O/Logging.obj $O/ProfCore.obj $O/MonsterKillsLog.obj $O/MonsterRand.obj
+	$O/ItemMods.obj $O/Items.obj $O/Logging.obj $O/ProfCore.obj $O/Hireling.obj $O/MonsterKillsLog.obj $O/MonsterRand.obj
 	$O/MonsterRegion.obj $O/MONSTERS.obj $O/AStar.obj $O/IDAstar.obj $O/Path.obj $O/PathMisc.obj
 	$O/PathUtil.obj $O/PathWF.obj $O/Step.obj $O/QuestRecord.obj $O/Random.obj $O/Skills.obj $O/States.obj
 	$O/Stats.obj $O/Missile.obj $O/UnitFinds.obj $O/UnitRoom.obj $O/Units.obj $O/UnitUtil.obj $O/Text.obj
 	$O/Chat.obj $O/Waypoint.obj $O/Guilds.obj $O/saveload.obj $O/Empty01.obj $O/Empty02.obj $O/Empty03.obj
-	$O/Empty04.obj $O/Empty05.obj $O/Empty06.obj $O/Empty07.obj"
+	$O/Empty04.obj $O/Empty05.obj $O/Empty06.obj"
 $T cl /nologo /c /O1 /Ob2 /Gr /Oy /Gy /Gf /MT /W3 /Ihell /I. /I../include /Fo$O/ hell/Archive.cpp \
 	hell/HellString.cpp
 rm -f $O/D2Hell.lib

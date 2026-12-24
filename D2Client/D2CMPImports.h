@@ -279,8 +279,8 @@
 	((const char *)D2CMPOrdinal10051((DWORD)(fDcc)))
 #endif
 
-#ifndef D2CMPSpriteCacheInitAll
-#define D2CMPSpriteCacheInitAll(pPool, dwGfxMax, dwCelDataMax, dwMemory) \
+#ifndef D2CMPSpriteCacheInit
+#define D2CMPSpriteCacheInit(pPool, dwGfxMax, dwCelDataMax, dwMemory) \
 	D2CMPOrdinal10052((DWORD)(pPool), (DWORD)(dwGfxMax), (DWORD)(dwCelDataMax), (DWORD)(dwMemory))
 #endif
 
@@ -671,8 +671,8 @@
 #ifndef D2CMPSpriteCacheGetExtensionRaw
 #define D2CMPSpriteCacheGetExtensionRaw D2CMPOrdinal10051
 #endif
-#ifndef D2CMPSpriteCacheInitAllRaw
-#define D2CMPSpriteCacheInitAllRaw D2CMPOrdinal10052
+#ifndef D2CMPSpriteCacheInitRaw
+#define D2CMPSpriteCacheInitRaw D2CMPOrdinal10052
 #endif
 #ifndef D2CMPSpriteCacheShutdownRaw
 #define D2CMPSpriteCacheShutdownRaw D2CMPOrdinal10053

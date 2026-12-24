@@ -30,7 +30,7 @@ static DWORD __fastcall GfxHashKey(D2CELCONTEXT *ptCelContext, D2CELDATA *ptCelD
 	{
 #line 44
 		D2ASSERT(ptCelContext->tUnitInfo.pszFileName);
-		dwHash = StormSStrHash(ptCelContext->tUnitInfo.pszFileName, 1, 0) + *pdwDirBlock;
+		dwHash = SStrHash(ptCelContext->tUnitInfo.pszFileName, 1, 0) + *pdwDirBlock;
 	}
 	return ((((dwHash & 536805376) ^ (dwHash >> 8)) >> 8 ^ (dwHash & 2096896)) >> 8) ^ (dwHash & 8191);
 }
@@ -115,7 +115,7 @@ static __inline void GfxHashFreeElement(void *pPool, D2GFXHASH *ptHashTable, D2G
 		if (ptGfxNode->tGfxBlock.fHardwareCelData)
 		{
 			pfnFreeHardware = (void (__fastcall *)(D2CELSLOT *))(INT_PTR)CelGetHardwareFree();
-			lpbData = FogAsyncDataGetBuffer(hAsyncData);
+			lpbData = AsyncDataGetBuffer(hAsyncData);
 #line 95
 			D2ASSERT(lpbData);
 			dwOffset = 0;
@@ -137,7 +137,7 @@ static __inline void GfxHashFreeElement(void *pPool, D2GFXHASH *ptHashTable, D2G
 				D2FREEPOOL(pPool, lpParent);
 			}
 		}
-		FogAsyncDataFree(hAsyncData);
+		AsyncDataFree(hAsyncData);
 	}
 #line 147
 	D2FREEPOOL(pPool, ptElement);
@@ -170,13 +170,13 @@ DWORD __fastcall GfxHashDirBlock(D2CELCONTEXT *ptCelContext, DWORD *pdwBlockSize
 		if (!ptCelContext->dwMode || ptCelContext->dwMode == 17 || (ptCelContext->dwFlags & 2))
 			*pdwBlockSize = 1;
 		if (!(ptCelData->bFlags & CELDATAFLAG_NOFILE))
-			dwDirection = CelGetGameDirection(ptCelContext->dwDirection, ptCelData->tHeader[CELHDR_DIRS]);
+			dwDirection = CelGetGameDirection(ptCelContext->dwDirection, ptCelData->tHeader.dwNumDirections);
 		break;
 	case UNITGFX_MONSTER:
 		if (!(ptCelData->bFlags & CELDATAFLAG_NOFILE))
 		{
-			*pdwBlockSize = ptCelData->tHeader[CELHDR_DIRS] == 8 ? 4 : 1;
-			dwDirection = CelGetGameDirection(ptCelContext->dwDirection, ptCelData->tHeader[CELHDR_DIRS]);
+			*pdwBlockSize = ptCelData->tHeader.dwNumDirections == 8 ? 4 : 1;
+			dwDirection = CelGetGameDirection(ptCelContext->dwDirection, ptCelData->tHeader.dwNumDirections);
 		}
 		break;
 	default:
@@ -188,7 +188,7 @@ DWORD __fastcall GfxHashDirBlock(D2CELCONTEXT *ptCelContext, DWORD *pdwBlockSize
 		if (ptCelContext->dwUnitType == UNITGFX_ITEM)
 			dwDirection = ptCelContext->dwDirection;
 		else if (!(ptCelData->bFlags & CELDATAFLAG_NOFILE))
-			dwDirection = CelGetGameDirection(ptCelContext->dwDirection, ptCelData->tHeader[CELHDR_DIRS]);
+			dwDirection = CelGetGameDirection(ptCelContext->dwDirection, ptCelData->tHeader.dwNumDirections);
 		break;
 	}
 	if (!*pdwBlockSize)

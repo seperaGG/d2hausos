@@ -102,9 +102,9 @@ void SpinnerImplementation::Draw(void)
 	tCelContext.hCelFile = hSpinner;
 	tCelContext.dwFrame = dwUpHeld * 2;
 	tCelContext.dwDirection = 0;
-	D2gfxScaleDrawCel(&tCelContext, nUpX, nUpY, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, nUpX, nUpY, -1, 5, 0);
 	tCelContext.dwFrame = dwDownHeld * 2 + 1;
-	D2gfxScaleDrawCel(&tCelContext, nDownX, nDownY, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, nDownX, nDownY, -1, 5, 0);
 }
 
 BOOL SpinnerImplementation::IsOnUp(_PARAMS *ptMsg)
@@ -192,7 +192,7 @@ DWORD SpinnerImplementation::OnMouseWheel(_PARAMS *ptMsg)
 	}
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 	return 1;
 }
 

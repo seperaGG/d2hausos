@@ -96,7 +96,7 @@ static __inline void sDumpStack(void)
 	DWORD dwNoStackDump;
 
 	dwNoStackDump = 0;
-	StormSRegLoadValue("Diablo II", "NoStackDump", 0, &dwNoStackDump);
+	SRegLoadValue("Diablo II", "NoStackDump", 0, &dwNoStackDump);
 	if (dwNoStackDump)
 	{
 		FogErrorManagerLog("sDumpStack: Stack dump turned off in registry");
@@ -139,7 +139,7 @@ char * __fastcall ErrorManagerEscapeString(char *destbuf, const char *src, int d
 	D2ASSERT(destbuf != NULL);
 	if (!src)
 	{
-		StormSStrPrintf(destbuf, destsize, "<NULL>");
+		SStrPrintf(destbuf, destsize, "<NULL>");
 		return destbuf;
 	}
 	bytesleft = destsize - 1;
@@ -436,7 +436,7 @@ void __fastcall ErrorManagerInit(const char *pszAppName, void (__cdecl *pfnCallb
 	InitializeCriticalSection(&sgtLogLock);
 	sgfErrorManagerInit = TRUE;
 	AsyncDataTimeInit();
-	StormSRegLoadValue("Diablo II", "TraceUnfreedMemory", 0, &dwTrace);
+	SRegLoadValue("Diablo II", "TraceUnfreedMemory", 0, &dwTrace);
 	gdwTraceUnfreedMemory = dwTrace;
 	MemPoolSystemInit(NULL, 262144, 32768);
 	SetUnhandledExceptionFilter(ErrorManagerExceptionFilter);
@@ -774,7 +774,7 @@ static void __fastcall ErrorManagerHexDump(const BYTE *pbData, int nBytes)
 		for (i = 0; i < nLine; i++)
 		{
 			c = (char)pbData[i];
-			if (!isprint(c) || StormSStrChr(sgszHexDumpDots, (BYTE)c))
+			if (!isprint(c) || SStrChr(sgszHexDumpDots, (BYTE)c))
 				c = '.';
 			fprintf(pFile, "%c", c);
 		}

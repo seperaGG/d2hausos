@@ -105,7 +105,7 @@ static void __fastcall sAnimateTiles(ROOM *ptRoom, int nStep, PTDRLGTILE ptTiles
 			if (i >= dwFound)
 			{
 #line 179
-				D2WARNMSG((const char *)FogDataArraysSprintf(szMessage, "Animating tiles missing Rarity 0 Tile - Style %d Seq %d", bCode, bSub));
+				D2WARNMSG((const char *)DataArraysSprintf(szMessage, "Animating tiles missing Rarity 0 Tile - Style %d Seq %d", bCode, bSub));
 				i = 0;
 			}
 			ptTile->pTile = ahTiles[i];
@@ -122,7 +122,7 @@ static void __fastcall sAnimateTiles(ROOM *ptRoom, int nStep, PTDRLGTILE ptTiles
 				if (i >= dwFound)
 				{
 #line 200
-					D2WARNMSG((const char *)FogDataArraysSprintf(szMessage, "Animating tiles missing Rarity %d Tile - Style %d Seq %d", dwFrame, bCode, bSub));
+					D2WARNMSG((const char *)DataArraysSprintf(szMessage, "Animating tiles missing Rarity %d Tile - Style %d Seq %d", dwFrame, bCode, bSub));
 				}
 				if (i >= dwFound)
 					i = 0;

@@ -127,11 +127,11 @@ BOOL __stdcall D2WinInitGraphics(DWORD dwWindowed, int nResolution)
 	HWND hWnd;
 
 	sgtWindowData.field_38 = TRUE;
-	if (!D2gfxWindowCreate(dwWindowed, nResolution))
+	if (!D2GfxWindowCreate(dwWindowed, nResolution))
 		return FALSE;
 	if (nResolution == 1)
-		D2CMPSpriteCacheInitAll(0, 8388608, 512000, 0);
-	hWnd = D2gfxWindowGetHandle();
+		D2CMPSpriteCacheInit(0, 8388608, 512000, 0);
+	hWnd = D2GfxWindowGetHandle();
 	sgtWindowData.field_0c = NULL;
 	sgtWindowData.field_18 = NULL;
 	sgtWindowData.field_1c = NULL;
@@ -162,7 +162,7 @@ BOOL __cdecl D2WinCreateParent(void)
 	D2WinListLoadPentagram();
 	D2CompLoadPalettes();
 	sgtWindowData.field_34 = NULL;
-	D2WinRegisterMessages(D2gfxWindowGetHandle(), sgatMessages, NUM_WINDOW_MESSAGES);
+	D2WinRegisterMessages(D2GfxWindowGetHandle(), sgatMessages, NUM_WINDOW_MESSAGES);
 	D2WinPaletteSetAct(0);
 	sgtWindowData.field_44 = NULL;
 	return TRUE;
@@ -173,7 +173,7 @@ BOOL __fastcall D2WinCloseGraphics(void)
 	sgtWindowData.field_38 = FALSE;
 	sgtWindowData.field_08 = NULL;
 	D2CMPSpriteCacheShutdown(1);
-	D2gfxWindowDestroy();
+	D2GfxWindowDestroy();
 	return TRUE;
 }
 
@@ -190,7 +190,7 @@ extern "C" void __stdcall D2WinCutsceneCloseWindow(int nResolution)
 		D2CMPSpriteCacheShutdown(nResolution);
 	D2GfxCutsceneCloseWindow(nResolution);
 	if (nResolution == 1)
-		D2CMPSpriteCacheInitAll(0, 8388608, 512000, 0);
+		D2CMPSpriteCacheInit(0, 8388608, 512000, 0);
 }
 
 BOOL __fastcall D2WinCloseParent(void)
@@ -199,7 +199,7 @@ BOOL __fastcall D2WinCloseParent(void)
 	D2WinMainFreeDeadChildren();
 	D2WinListFreePentagram();
 	D2WinFontDestroy();
-	D2WinUnregisterMessages(D2gfxWindowGetHandle(), sgatMessages, NUM_WINDOW_MESSAGES);
+	D2WinUnregisterMessages(D2GfxWindowGetHandle(), sgatMessages, NUM_WINDOW_MESSAGES);
 	return TRUE;
 }
 
@@ -207,14 +207,14 @@ BOOL __stdcall D2WinResizeWindow(int nResolution)
 {
 	sgtWindowData.field_14 = nResolution;
 	D2CMPSpriteCacheShutdown(1);
-	if (!D2gfxWindowSetResolution(nResolution, 0))
+	if (!D2GfxWindowSetResolution(nResolution, 0))
 	{
-		FogErrorManagerLog("Failed to resize window... this is fatal!");
+		ErrorManagerLog("Failed to resize window... this is fatal!");
 		exit(-1);
 	}
 	D2WinPaletteRefresh(FALSE);
 	if (nResolution == 1)
-		D2CMPSpriteCacheInitAll(0, 8388608, 512000, 0);
+		D2CMPSpriteCacheInit(0, 8388608, 512000, 0);
 	return TRUE;
 }
 
@@ -542,7 +542,7 @@ static inline void D2WinMainReadMouse(_PARAMS *ptMsg, int *pnX, int *pnY)
 
 	nX = (WORD)ptMsg->dwLParam;
 	nY = ptMsg->dwLParam >> 16;
-	D2gfxWindowGetScreenSize(&nWidth, &nHeight);
+	D2GfxWindowGetScreenSize(&nWidth, &nHeight);
 	nWidth--;
 	nHeight--;
 	if (D2GfxTestDisplayTypeGlideOrUp())
@@ -593,7 +593,7 @@ void __fastcall D2WinMainDrawCursor(void)
 		tCelContext.dwDirection = 0;
 		tCelContext.hCelFile = sghCursor;
 		tCelContext.dwFrame = sgdwCursorCel;
-		D2gfxScaleDrawCel(&tCelContext, nX, nY - 1, -1, 5, 0);
+		D2GfxScaleDrawCel(&tCelContext, nX, nY - 1, -1, 5, 0);
 	}
 }
 
@@ -618,7 +618,7 @@ void __fastcall D2WinMainDraw(void)
 	int nBottom;
 	int nX, nY;
 
-	if (D2gfxWindowUpdateMinimized())
+	if (D2GfxWindowUpdateMinimized())
 		return;
 	for (ptChild = sgtWindowData.field_18; ptChild; ptChild = ptChild->ptNextChild)
 	{
@@ -638,7 +638,7 @@ void __fastcall D2WinMainDraw(void)
 	}
 	if (D2GfxBeginFrame())
 	{
-		D2gfxScaleClearBackBuffer(0);
+		D2GfxScaleClearBackBuffer(0);
 		if (sgtWindowData.field_0c)
 		{
 			D2CELCONTEXT tCelContext;
@@ -651,14 +651,14 @@ void __fastcall D2WinMainDraw(void)
 			{
 				for (nX = 0; nX < 1024; nX += 256)
 				{
-					D2gfxScaleDrawCel(&tCelContext, nX, nY, -1, 5, 0);
+					D2GfxScaleDrawCel(&tCelContext, nX, nY, -1, 5, 0);
 					tCelContext.dwFrame++;
 				}
 			}
 			nY = nBottom - 1;
 			for (nX = 0; nX < 1024; nX += 256)
 			{
-				D2gfxScaleDrawCel(&tCelContext, nX, nY, -1, 5, 0);
+				D2GfxScaleDrawCel(&tCelContext, nX, nY, -1, 5, 0);
 				tCelContext.dwFrame++;
 			}
 		}
@@ -696,7 +696,7 @@ LRESULT __stdcall D2WinMainWindowProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARA
 		PostQuitMessage(0);
 		return 0;
 	}
-	if (StormSMsgDispatchMessage(hWnd, uMsg, wParam, lParam, &fUseResult, &lResult) && fUseResult)
+	if (SMsgDispatchMessage(hWnd, uMsg, wParam, lParam, &fUseResult, &lResult) && fUseResult)
 		return lResult;
 	return DefWindowProcA(hWnd, uMsg, wParam, lParam);
 }
@@ -724,7 +724,7 @@ static void __stdcall D2WinMainOnChar(_PARAMS *ptMsg)
 	dwKey = ptMsg->dwWParam;
 	if (sgtWindowData.field_28 && D2WinMainTakesInput(sgtWindowData.field_28) && D2WinEditBoxOnChar((D2WINEDITBOX *)sgtWindowData.field_28, dwKey))
 	{
-		StormSMsgBreakHandlerChain(ptMsg);
+		SMsgBreakHandlerChain(ptMsg);
 		return;
 	}
 	ptChild = sgtWindowData.field_30;
@@ -742,7 +742,7 @@ static void __stdcall D2WinMainOnChar(_PARAMS *ptMsg)
 				break;
 		}
 	}
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 static void __stdcall D2WinMainOnKeyDown(_PARAMS *ptMsg);
@@ -753,7 +753,7 @@ static void __stdcall D2WinMainOnEscape(_PARAMS *ptMsg)
 	{
 		ptMsg->window = sgtWindowData.field_2c;
 		D2WinButtonClick(ptMsg);
-		StormSMsgBreakHandlerChain(ptMsg);
+		SMsgBreakHandlerChain(ptMsg);
 		return;
 	}
 	D2WinMainOnKeyDown(ptMsg);
@@ -768,7 +768,7 @@ static void __stdcall D2WinMainOnKeyDown(_PARAMS *ptMsg)
 	dwKey = ptMsg->dwWParam;
 	if (sgtWindowData.field_28 && D2WinMainTakesInput(sgtWindowData.field_28) && D2WinEditBoxOnKeyDown((D2WINEDITBOX *)sgtWindowData.field_28, dwKey))
 	{
-		StormSMsgBreakHandlerChain(ptMsg);
+		SMsgBreakHandlerChain(ptMsg);
 		return;
 	}
 	ptChild = sgtWindowData.field_30;
@@ -786,19 +786,19 @@ static void __stdcall D2WinMainOnKeyDown(_PARAMS *ptMsg)
 				break;
 		}
 	}
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 static void __stdcall D2WinMainOnControlDown(_PARAMS *ptMsg)
 {
 	sgtWindowData.field_40 = TRUE;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 static void __stdcall D2WinMainOnControlUp(_PARAMS *ptMsg)
 {
 	sgtWindowData.field_40 = FALSE;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 static void __stdcall D2WinMainOnSysCommand(_PARAMS *ptMsg)
@@ -806,7 +806,7 @@ static void __stdcall D2WinMainOnSysCommand(_PARAMS *ptMsg)
 	WORD wCommand;
 
 	wCommand = (WORD)ptMsg->dwWParam & 65520;
-	if (wCommand == SC_TASKLIST || wCommand == SC_KEYMENU || (wCommand == SC_MOVE && D2gfxWindowTestFullScreen()))
+	if (wCommand == SC_TASKLIST || wCommand == SC_KEYMENU || (wCommand == SC_MOVE && D2GfxWindowTestFullScreen()))
 	{
 		ptMsg->dwHandled = 1;
 		ptMsg->dwResult = 0;
@@ -817,16 +817,16 @@ static void __stdcall D2WinMainOnActivateApp(_PARAMS *ptMsg)
 {
 	if (ptMsg->dwWParam)
 	{
-		if (!FogErrorManagerIsInError())
+		if (!ErrorManagerIsInError())
 		{
-			D2gfxWindowRequestMinimize(0);
+			D2GfxWindowRequestMinimize(0);
 			D2WinPaletteRefresh(TRUE);
 		}
 	}
 	else
-		D2gfxWindowRequestMinimize(1);
-	if (D2gfxWindowIsCutscenePlaying())
-		D2gfxWindowUpdateMinimized();
+		D2GfxWindowRequestMinimize(1);
+	if (D2GfxWindowIsCutscenePlaying())
+		D2GfxWindowUpdateMinimized();
 	ptMsg->dwHandled = 0;
 }
 
@@ -840,10 +840,10 @@ static __inline void sScreenshotWrite(BYTE *pbPixels, int nWidth, int nHeight)
 	{
 		sprintf(szName, "Screenshot%d.jpg", sgnScreenshot);
 		sgnScreenshot++;
-		hFile = FogSafesockCreateFile(szName, GENERIC_READ, 0, 0, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, 0);
+		hFile = SafesockCreateFile(szName, GENERIC_READ, 0, 0, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, 0);
 		if (hFile == INVALID_HANDLE_VALUE)
 			break;
-		FogSafesockCloseHandle(hFile);
+		SafesockCloseHandle(hFile);
 	}
 	memset(&tJpeg, 0, sizeof(tJpeg));
 	ijlInit((DWORD)&tJpeg);
@@ -871,7 +871,7 @@ void __fastcall D2WinScreenshot(void)
 		return;
 	nWidth = 0;
 	nHeight = 0;
-	D2gfxWindowGetScreenSize(&nWidth, &nHeight);
+	D2GfxWindowGetScreenSize(&nWidth, &nHeight);
 #line 1545
 	pbPixels = (BYTE *)D2ALLOC2(nHeight * nWidth * 3);
 	if (D2GfxReadScreenRgb(pbPixels))
@@ -974,7 +974,7 @@ static void __stdcall D2WinMainOnMouseButton(_PARAMS *ptMsg)
 	default:
 		break;
 	}
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 void __stdcall D2WinShowCursor(BOOL fShow)

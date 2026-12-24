@@ -33,11 +33,11 @@ int __fastcall GlideDetect(HINSTANCE hInstance)
 
 	try
 	{
-		FogErrorManagerLog("Detecting boards which support Glide...");
+		ErrorManagerLog("Detecting boards which support Glide...");
 		hGlide = LoadLibraryA("glide3x.dll");
 		if (!hGlide)
 		{
-			FogErrorManagerLog("Missing glide3x.dll.  Assuming no 3dfx boards present!");
+			ErrorManagerLog("Missing glide3x.dll.  Assuming no 3dfx boards present!");
 			return 0;
 		}
 		sgpfnGrGlideInit = (void(__stdcall *)(void))GetProcAddress(hGlide, "_grGlideInit@0");
@@ -61,7 +61,7 @@ int __fastcall GlideDetect(HINSTANCE hInstance)
 		fFound = fFound && sgpfnGrSstSelect;
 		if (!fFound)
 		{
-			FogErrorManagerLog("Missing or incomplete glide3x.dll.  Assuming no 3dfx boards present!");
+			ErrorManagerLog("Missing or incomplete glide3x.dll.  Assuming no 3dfx boards present!");
 			return 0;
 		}
 		sgpfnGrGet(15, 4, &sgnGlideBoards);
@@ -73,10 +73,10 @@ int __fastcall GlideDetect(HINSTANCE hInstance)
 		sgpfnGrGlideInit();
 		sgfGlideInit = TRUE;
 		sgpfnGrSstSelect(0);
-		FogErrorManagerLog("\tHardware: %s", sgpfnGrGetString(161));
-		FogErrorManagerLog("\tVendor: %s", sgpfnGrGetString(163));
-		FogErrorManagerLog("\tRenderer: %s", sgpfnGrGetString(162));
-		FogErrorManagerLog("\tVersion: %s", sgpfnGrGetString(164));
+		ErrorManagerLog("\tHardware: %s", sgpfnGrGetString(161));
+		ErrorManagerLog("\tVendor: %s", sgpfnGrGetString(163));
+		ErrorManagerLog("\tRenderer: %s", sgpfnGrGetString(162));
+		ErrorManagerLog("\tVersion: %s", sgpfnGrGetString(164));
 		SetLastError(0);
 		for (;;)
 		{
@@ -88,7 +88,7 @@ int __fastcall GlideDetect(HINSTANCE hInstance)
 			{
 				sgfGlideWindowOpen = TRUE;
 				sgpfnGrGet(19, 4, &nTmus);
-				FogErrorManagerLog("\tTMU Count= %d", nTmus);
+				ErrorManagerLog("\tTMU Count= %d", nTmus);
 				if (nTmus < 1)
 					break;
 				for (i = 0; i < nTmus; i++)
@@ -97,23 +97,23 @@ int __fastcall GlideDetect(HINSTANCE hInstance)
 					dwTotal += sgpfnGrTexMaxAddress(i) - dwMin;
 				}
 				fTotal = (float)dwTotal;
-				FogErrorManagerLog("\tTotal Texture Memory= %3.2f", fTotal / VIDTST_MB);
+				ErrorManagerLog("\tTotal Texture Memory= %3.2f", fTotal / VIDTST_MB);
 				if (fTotal < 3670016.0f)
 				{
-					FogErrorManagerLog("\t\tDoesn't have enough video memory (3.5 MB) to adequately run " "Diablo II!\n");
+					ErrorManagerLog("\t\tDoesn't have enough video memory (3.5 MB) to adequately run " "Diablo II!\n");
 					break;
 				}
 				if (sgpfnGrSstWinClose(sgdwGlideContext) != TRUE)
-					FogErrorManagerLog("grSstWinClose failed, context= %d", sgdwGlideContext);
+					ErrorManagerLog("grSstWinClose failed, context= %d", sgdwGlideContext);
 				sgfGlideWindowOpen = FALSE;
 			}
 			sgpfnGrGlideShutdown();
 			sgfGlideInit = FALSE;
-			FogErrorManagerLog("\tPassed requirements for Diablo II.");
+			ErrorManagerLog("\tPassed requirements for Diablo II.");
 			if (sghGlideWindow)
 			{
 				DestroyWindow(sghGlideWindow);
-				FogErrorManagerLog("Destroyed Glide window.");
+				ErrorManagerLog("Destroyed Glide window.");
 			}
 			strcpy(gatVideoSlots[4].szName, "3dfx Glide");
 			nRecommend = (float)dwTotal > 5242880.0f ? 2 : 1;
@@ -124,7 +124,7 @@ int __fastcall GlideDetect(HINSTANCE hInstance)
 	}
 	catch (...)
 	{
-		FogErrorManagerLog(" ** Caught a failure in GlideDetect ** ");
+		ErrorManagerLog(" ** Caught a failure in GlideDetect ** ");
 		gatVideoSlots[4].dwRecommend = 0;
 	}
 
@@ -133,7 +133,7 @@ int __fastcall GlideDetect(HINSTANCE hInstance)
 		if (sgfGlideWindowOpen)
 		{
 			if (sgpfnGrSstWinClose(sgdwGlideContext) != TRUE)
-				FogErrorManagerLog("grSstWinClose failed, context= %d", sgdwGlideContext);
+				ErrorManagerLog("grSstWinClose failed, context= %d", sgdwGlideContext);
 			sgfGlideWindowOpen = FALSE;
 		}
 		if (sgfGlideInit)
@@ -144,12 +144,12 @@ int __fastcall GlideDetect(HINSTANCE hInstance)
 		if (sghGlideWindow)
 		{
 			DestroyWindow(sghGlideWindow);
-			FogErrorManagerLog("Destroyed bad Glide window.");
+			ErrorManagerLog("Destroyed bad Glide window.");
 		}
 	}
 	catch (...)
 	{
-		FogErrorManagerLog(" ** Couldn't clean up GlideDetect ** ");
+		ErrorManagerLog(" ** Couldn't clean up GlideDetect ** ");
 	}
 	return 0;
 }

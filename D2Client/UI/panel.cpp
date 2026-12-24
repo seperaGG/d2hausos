@@ -10,8 +10,8 @@
 typedef long double PANELX87;
 
 typedef float (__stdcall *PFNPANELANGLE)(int nAngle);
-#define PanelFogCosine	((PFNPANELANGLE)FogD2QSSocketCosineRaw)
-#define PanelFogSine	((PFNPANELANGLE)FogD2QSSocketSineRaw)
+#define PanelFogCosine	((PFNPANELANGLE)D2QSSocketCosineRaw)
+#define PanelFogSine	((PFNPANELANGLE)D2QSSocketSineRaw)
 
 struct PANELGLOBES
 {
@@ -46,47 +46,20 @@ static int sgnPanelBeltBox = -1;
 static int sgnPanelBeltTextX = -1;
 static int sgnPanelBeltTextY = -1;
 static WORD sgawPanel100fe4e4[5] = { 3925, 3924, 3930, 3934, 3928 };
-static struct
+static DWORD sgadwPanelBeltKeys[4] = { 23, 24, 25, 26 };
+static int sgaanPanelBeltRows[3][2] = { { 341, 439 }, { 341, 407 }, { 341, 375 } };
+static DWORD sgadwPanelHandLocs[2] = { 4, 5 };
+static DWORD sgdwPanelHandLocs = 2;
+static PANELSTACKWARN sgatPanelStackWarns[5] =
 {
-	DWORD adwPanelBeltKeys[4];
-	int aanPanelBeltRows[3][2];
-	DWORD adwPanelHandLocs[2];
-	DWORD dwPanelHandLocs;
-	BYTE field_34[4];
-	PANELSTACKWARN atPanelStackWarns[5];
-	DWORD dwPanelStackWarns;
-	DWORD adwPanelDuraLocs[7];
-} sgtPanelDataBlock =
-{
-	{ 23, 24, 25, 26 },
-	{ { 341, 439 }, { 341, 407 }, { 341, 375 } },
-	{ 4, 5 },
-	2,
-	{ 0 },
-	{
-		{ 1, 0, 50, 25, 10 },
-		{ 2, 3, 15, 10, 5 },
-		{ 3, 6, 5, 4, 2 },
-		{ 4, 9, 15, 10, 5 },
-		{ 5, 12, 5, 4, 2 },
-	},
-	5,
-	{ 1, 3, 8, 9, 10, 4, 5 },
+	{ 1, 0, 50, 25, 10 },
+	{ 2, 3, 15, 10, 5 },
+	{ 3, 6, 5, 4, 2 },
+	{ 4, 9, 15, 10, 5 },
+	{ 5, 12, 5, 4, 2 },
 };
-typedef DWORD T_sgadwPanelBeltKeys[4];
-#define sgadwPanelBeltKeys (*(T_sgadwPanelBeltKeys *)((BYTE *)&sgtPanelDataBlock + 0))
-typedef int T_sgaanPanelBeltRows[3][2];
-#define sgaanPanelBeltRows (*(T_sgaanPanelBeltRows *)((BYTE *)&sgtPanelDataBlock + 16))
-typedef DWORD T_sgadwPanelHandLocs[2];
-#define sgadwPanelHandLocs (*(T_sgadwPanelHandLocs *)((BYTE *)&sgtPanelDataBlock + 40))
-typedef DWORD T_sgdwPanelHandLocs;
-#define sgdwPanelHandLocs (*(T_sgdwPanelHandLocs *)((BYTE *)&sgtPanelDataBlock + 48))
-typedef PANELSTACKWARN T_sgatPanelStackWarns[5];
-#define sgatPanelStackWarns (*(T_sgatPanelStackWarns *)((BYTE *)&sgtPanelDataBlock + 56))
-typedef DWORD T_sgdwPanelStackWarns;
-#define sgdwPanelStackWarns (*(T_sgdwPanelStackWarns *)((BYTE *)&sgtPanelDataBlock + 156))
-typedef DWORD T_sgadwPanelDuraLocs[7];
-#define sgadwPanelDuraLocs (*(T_sgadwPanelDuraLocs *)((BYTE *)&sgtPanelDataBlock + 160))
+static DWORD sgdwPanelStackWarns = 5;
+static DWORD sgadwPanelDuraLocs[7] = { 1, 3, 8, 9, 10, 4, 5 };
 static HCELFILE sghPanelMenuButton = { 0 };
 static HCELFILE sghPanelPopBelt = { 0 };
 static HCELFILE sghPanelArrow = { 0 };
@@ -102,76 +75,30 @@ static HCELFILE sghPanelRunButton = { 0 };
 static HCELFILE sghPanelMenuPanel = { 0 };
 HCELFILE sghPanelSkillPoints = { 0 };
 static HCELFILE sghPanelInvWarn = { 0 };
-static struct
-{
-	PANELGLOBES tPanelGlobes;
-	HCELFILE hPanelOverlap;
-	BOOL fPanel1013eae4;
-	BOOL fPanel1013eae8;
-	BYTE field_a0c[8];
-	BOOL fPanelBeltHover;
-	BOOL fPanelBeltOpen;
-	BOOL fPanel1013eafc;
-	BOOL fPanel1013eb00;
-	BOOL fPanelPressed;
-	UNIT *ptPanelBeltItem;
-	UNIT *ptPanel1013eb0c;
-	BYTE abPanel1013eb10[4];
-	BYTE abPanelWarnSlots[6];
-	BYTE field_a3a[22];
-	BOOL fPanelMenuPressed;
-	BOOL fPanel1013eb34;
-	BOOL fPanelRunPressed;
-	BYTE bPanelColorRed;
-	BYTE bPanelColorGold;
-	BYTE bPanelColorBlue;
-	BYTE field_a5f[5];
-	DWORD dwPanelLevel;
-	int nPanel1013eb48;
-} sgtPanelBlock = { 0 };
-typedef PANELGLOBES T_sgtPanelGlobes;
-#define sgtPanelGlobes (*(T_sgtPanelGlobes *)((BYTE *)&sgtPanelBlock + 0))
-typedef HCELFILE T_sghPanelOverlap;
-#define sghPanelOverlap (*(T_sghPanelOverlap *)((BYTE *)&sgtPanelBlock + 2560))
-typedef BOOL T_sgfPanel1013eae4;
-#define sgfPanel1013eae4 (*(T_sgfPanel1013eae4 *)((BYTE *)&sgtPanelBlock + 2564))
-typedef BOOL T_sgfPanel1013eae8;
-#define sgfPanel1013eae8 (*(T_sgfPanel1013eae8 *)((BYTE *)&sgtPanelBlock + 2568))
-typedef BOOL T_sgfPanelBeltHover;
-#define sgfPanelBeltHover (*(T_sgfPanelBeltHover *)((BYTE *)&sgtPanelBlock + 2580))
-typedef BOOL T_sgfPanelBeltOpen;
-#define sgfPanelBeltOpen (*(T_sgfPanelBeltOpen *)((BYTE *)&sgtPanelBlock + 2584))
-typedef BOOL T_sgfPanel1013eafc;
-#define sgfPanel1013eafc (*(T_sgfPanel1013eafc *)((BYTE *)&sgtPanelBlock + 2588))
-typedef BOOL T_sgfPanel1013eb00;
-#define sgfPanel1013eb00 (*(T_sgfPanel1013eb00 *)((BYTE *)&sgtPanelBlock + 2592))
-typedef BOOL T_sgfPanelPressed;
-#define sgfPanelPressed (*(T_sgfPanelPressed *)((BYTE *)&sgtPanelBlock + 2596))
-typedef UNIT *T_sgptPanelBeltItem;
-#define sgptPanelBeltItem (*(T_sgptPanelBeltItem *)((BYTE *)&sgtPanelBlock + 2600))
-typedef UNIT *T_sgptPanel1013eb0c;
-#define sgptPanel1013eb0c (*(T_sgptPanel1013eb0c *)((BYTE *)&sgtPanelBlock + 2604))
-typedef BYTE T_sgabPanel1013eb10[4];
-#define sgabPanel1013eb10 (*(T_sgabPanel1013eb10 *)((BYTE *)&sgtPanelBlock + 2608))
-typedef BYTE T_sgabPanelWarnSlots[6];
-#define sgabPanelWarnSlots (*(T_sgabPanelWarnSlots *)((BYTE *)&sgtPanelBlock + 2612))
-typedef BOOL T_sgfPanelMenuPressed;
-#define sgfPanelMenuPressed (*(T_sgfPanelMenuPressed *)((BYTE *)&sgtPanelBlock + 2640))
-typedef BOOL T_sgfPanel1013eb34;
-#define sgfPanel1013eb34 (*(T_sgfPanel1013eb34 *)((BYTE *)&sgtPanelBlock + 2644))
-typedef BOOL T_sgfPanelRunPressed;
-#define sgfPanelRunPressed (*(T_sgfPanelRunPressed *)((BYTE *)&sgtPanelBlock + 2648))
-typedef BYTE T_sgbPanelColorRed;
-#define sgbPanelColorRed (*(T_sgbPanelColorRed *)((BYTE *)&sgtPanelBlock + 2652))
-typedef BYTE T_sgbPanelColorGold;
-#define sgbPanelColorGold (*(T_sgbPanelColorGold *)((BYTE *)&sgtPanelBlock + 2653))
-typedef BYTE T_sgbPanelColorBlue;
-#define sgbPanelColorBlue (*(T_sgbPanelColorBlue *)((BYTE *)&sgtPanelBlock + 2654))
-typedef DWORD T_sgdwPanelLevel;
-#define sgdwPanelLevel (*(T_sgdwPanelLevel *)((BYTE *)&sgtPanelBlock + 2660))
-typedef int T_sgnPanel1013eb48;
-#define sgnPanel1013eb48 (*(T_sgnPanel1013eb48 *)((BYTE *)&sgtPanelBlock + 2664))
-
+static PANELGLOBES sgtPanelGlobes = { 0 };
+static HCELFILE sghPanelOverlap = NULL;
+static BOOL sgfPanel1013eae4 = 0;
+static BOOL sgfPanel1013eae8 = 0;
+static DWORD sgadwPanelUnused2572[2] = { 0 };
+static BOOL sgfPanelBeltHover = 0;
+static BOOL sgfPanelBeltOpen = 0;
+static BOOL sgfPanel1013eafc = 0;
+static BOOL sgfPanel1013eb00 = 0;
+static BOOL sgfPanelPressed = 0;
+static UNIT *sgptPanelBeltItem = NULL;
+static UNIT *sgptPanel1013eb0c = NULL;
+static BYTE sgabPanel1013eb10[4] = { 0 };
+static BYTE sgabPanelWarnSlots[6] = { 0 };
+static DWORD sgadwPanelUnused2620[5] = { 0 };
+static BOOL sgfPanelMenuPressed = 0;
+static BOOL sgfPanel1013eb34 = 0;
+static BOOL sgfPanelRunPressed = 0;
+static BYTE sgbPanelColorRed = 0;
+static BYTE sgbPanelColorGold = 0;
+static BYTE sgbPanelColorBlue = 0;
+static DWORD sgdwPanelUnused2656 = 0;
+static DWORD sgdwPanelLevel = 0;
+static int sgnPanel1013eb48 = 0;
 void __fastcall UIPanelInitGlobeShapes(void);
 void __fastcall UIPanelFreeGlobeShapes(void);
 void __fastcall UIPanelDrawSkillButtons(void);
@@ -210,9 +137,9 @@ void __fastcall UIPanelInitGlobeShapes(void)
 	for (i = 0; i < 640; i++)
 		((DWORD *)&sgtPanelGlobes)[i] = 0;
 	for (i = 0; i < 5; i++)
-		StormSStrPrintf(szName, 260, "Panel\\HealthBubble%02d", i + 1);
-	D2CommonSeedInit(&sgtPanelGlobes.tSeed);
-	D2CommonSeedSet(&sgtPanelGlobes.tSeed, D2CommonSeedInvent(0));
+		SStrPrintf(szName, 260, "Panel\\HealthBubble%02d", i + 1);
+	SeedInit_99f(&sgtPanelGlobes.tSeed);
+	SeedSet_zey(&sgtPanelGlobes.tSeed, SeedInvent_reufe(0));
 	sgtPanelGlobes.field_38c = 53;
 	sgtPanelGlobes.field_390 = 427;
 	sgtPanelGlobes.field_71c = 553;
@@ -262,7 +189,7 @@ void __fastcall UIPanelInit(void)
 	int nLanguage;
 
 	sghPanelBtn = UILoadCel("Panel\\btn");
-	nLanguage = D2LangStrGetUseLanguage();
+	nLanguage = StrGetUseLanguage();
 	if (nLanguage >= 6 && nLanguage <= 9)
 	{
 		sprintf(szPath, "%s\\UI\\InvChar", "DATA\\LOCAL");
@@ -352,7 +279,7 @@ void __fastcall UIPanelDrawHostilePic(void)
 	tCelContext.dwFrame = 0;
 	if (UIGetState(10))
 		nY = 70;
-	D2gfxScaleDrawCel(&tCelContext, 582, nY + 45, -1, 1, 0);
+	D2GfxScaleDrawCel(&tCelContext, 582, nY + 45, -1, 1, 0);
 }
 
 void __fastcall UIPanelDrawSkillButtons(void)
@@ -366,40 +293,40 @@ void __fastcall UIPanelDrawSkillButtons(void)
 	DWORD dwValue;
 
 	ptPlayer = UnitGetPlayer();
-	dwSkill = D2CommonUnitGetLeftSkill(ptPlayer);
-	ptSkillTxt = (SKILLSTXT *)D2CommonSkillsGetNodeTypeRecord(dwSkill);
+	dwSkill = UnitGetLeftSkill_y5(ptPlayer);
+	ptSkillTxt = (SKILLSTXT *)SkillsGetNodeTypeRecord_xx3(dwSkill);
 	dwFlag = 0;
 	hClassIcons = UISpellselGetClassIconCel();
-	dwRoom = D2CommonUnitGetPathRoom(UnitGetPlayer());
+	dwRoom = UnitGetPathRoom_018(UnitGetPlayer());
 	if (dwSkill)
 		dwFlag = UISpellselCalcIconMode(ptPlayer, dwSkill);
 	if ((int)ptSkillTxt->dwSkillId < 6)
 	{
-		if (!ptSkillTxt->InTown && D2CommonDungeonRoomIsTown(dwRoom))
+		if (!ptSkillTxt->InTown && DungeonRoomIsTown_5b(dwRoom))
 			dwFlag = 1;
 		UISpellselDrawSkillIcon(sghSpellSelIcons, ptSkillTxt, dwFlag, 117, 480, 1);
 		UISpellselDrawSkillHint(ptSkillTxt, dwFlag, 0, 117, 480);
 	}
 	else
 	{
-		if (D2CommonDungeonRoomIsTown(dwRoom) && !ptSkillTxt->InTown)
+		if (DungeonRoomIsTown_5b(dwRoom) && !ptSkillTxt->InTown)
 			dwFlag = 1;
 		UISpellselDrawSkillIcon(hClassIcons, ptSkillTxt, dwFlag, 117, 480, 1);
-		UISpellselDrawSkillHint(ptSkillTxt, dwFlag, D2CommonSkillsCalcNodeLevel(ptPlayer, dwSkill, 1), 117, 480);
+		UISpellselDrawSkillHint(ptSkillTxt, dwFlag, SkillsCalcNodeLevel_yz8(ptPlayer, dwSkill, 1), 117, 480);
 	}
-	dwSkill = D2CommonUnitGetRightSkill(ptPlayer);
-	ptSkillTxt = (SKILLSTXT *)D2CommonSkillsGetNodeTypeRecord(dwSkill);
+	dwSkill = UnitGetRightSkill_djr(ptPlayer);
+	ptSkillTxt = (SKILLSTXT *)SkillsGetNodeTypeRecord_xx3(dwSkill);
 	if (dwSkill)
 		dwFlag = UISpellselCalcIconMode(ptPlayer, dwSkill);
 	if ((int)ptSkillTxt->dwSkillId >= 6 && ((int)ptSkillTxt->dwSkillId < 217 || (int)ptSkillTxt->dwSkillId > 220))
 	{
-		if (D2CommonDungeonRoomIsTown(dwRoom) && !ptSkillTxt->InTown)
+		if (DungeonRoomIsTown_5b(dwRoom) && !ptSkillTxt->InTown)
 			dwFlag = 1;
 		UISpellselDrawSkillIcon(hClassIcons, ptSkillTxt, dwFlag, 475, 480, 0);
-		UISpellselDrawSkillHint(ptSkillTxt, dwFlag, D2CommonSkillsCalcNodeLevel(ptPlayer, dwSkill, 1), 475, 480);
+		UISpellselDrawSkillHint(ptSkillTxt, dwFlag, SkillsCalcNodeLevel_yz8(ptPlayer, dwSkill, 1), 475, 480);
 		return;
 	}
-	if (!ptSkillTxt->InTown && D2CommonDungeonRoomIsTown(dwRoom))
+	if (!ptSkillTxt->InTown && DungeonRoomIsTown_5b(dwRoom))
 		dwFlag = 1;
 	UISpellselDrawSkillIcon(sghSpellSelIcons, ptSkillTxt, dwFlag, 475, 480, 0);
 	UISpellselDrawSkillHint(ptSkillTxt, dwFlag, 0, 475, 480);
@@ -478,7 +405,7 @@ static inline void UIPanelDrawWarnPicture(DWORD dwFrame)
 			nY = 198;
 		nY += 30;
 	}
-	D2gfxScaleDrawCel(&tCelContext, nX, nY, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, nX, nY, -1, 5, 0);
 }
 
 void __fastcall UIPanelDrawHandWarnings(void)
@@ -510,10 +437,10 @@ void __fastcall UIPanelDrawHandWarnings(void)
 	fType6 = FALSE;
 	for (i = 0; i < sgdwPanelHandLocs; i++)
 	{
-		ptItem = (UNIT *)D2CommonINVENTORYGetLocSlot(dwInventory, sgadwPanelHandLocs[i]);
+		ptItem = (UNIT *)INVENTORYGetLocSlot_gb(dwInventory, sgadwPanelHandLocs[i]);
 		if (!ptItem)
 			continue;
-		switch (D2CommonITEMSGetType(ptItem))
+		switch (ITEMSGetType_4qv(ptItem))
 		{
 		case 27:
 			fType1b = TRUE;
@@ -535,27 +462,27 @@ void __fastcall UIPanelDrawHandWarnings(void)
 	}
 	for (i = 0; i < sgdwPanelHandLocs; i++)
 	{
-		ptItem = (UNIT *)D2CommonINVENTORYGetLocSlot(dwInventory, sgadwPanelHandLocs[i]);
+		ptItem = (UNIT *)INVENTORYGetLocSlot_gb(dwInventory, sgadwPanelHandLocs[i]);
 		if (!ptItem)
 			continue;
-		bKind = D2CommonITEMSGetTypeQntWarning(ptItem);
+		bKind = ITEMSGetTypeQntWarning_yb(ptItem);
 		if (!bKind)
 			continue;
 		for (k = 0; k < sgdwPanelStackWarns; k++)
 		{
 			if (bKind != sgatPanelStackWarns[k].dwKind)
 				continue;
-			ptItemTxt = (ITEMSTXT *)D2CommonItemTblsGetItemStats(ptItem->dwClassId);
-			dwCount = D2CommonStatsUnitGetValue(ptItem, 70);
-			for (dwNode = (DWORD)D2CommonINVENTORYGetCategoryListHead(dwInventory); dwNode; dwNode = D2CommonINVENTORYNodeGetNext(dwNode))
+			ptItemTxt = (ITEMSTXT *)ItemTblsGetItemStats_wb2(ptItem->dwClassId);
+			dwCount = StatsUnitGetValue_8t(ptItem, 70);
+			for (dwNode = (DWORD)INVENTORYGetCategoryListHead_3rh(dwInventory); dwNode; dwNode = INVENTORYNodeGetNext_0t(dwNode))
 			{
-				ptOther = (UNIT *)D2CommonINVENTORYNodeGetKeyA(dwNode);
-				if (ptOther == ptItem || D2CommonITEMSDataGetPage(ptOther))
+				ptOther = (UNIT *)INVENTORYNodeGetKeyA_omb(dwNode);
+				if (ptOther == ptItem || ITEMSDataGetPage_7vn(ptOther))
 					continue;
-				ptOtherTxt = (ITEMSTXT *)D2CommonItemTblsGetItemStats(ptOther->dwClassId);
+				ptOtherTxt = (ITEMSTXT *)ItemTblsGetItemStats_wb2(ptOther->dwClassId);
 				if (ptOtherTxt->code != ptItemTxt->code)
 					continue;
-				dwCount += (DWORD)D2CommonStatsUnitGetValue(ptOther, 70);
+				dwCount += (DWORD)StatsUnitGetValue_8t(ptOther, 70);
 			}
 			if (dwCount <= sgatPanelStackWarns[k].dwLow1)
 			{
@@ -583,13 +510,13 @@ static inline BOOL UIPanelTestLowDurability(DWORD dwInventory)
 	for (i = 0; i < 7; i++)
 	{
 		dwLoc = sgadwPanelDuraLocs[i];
-		ptItem = (UNIT *)D2CommonINVENTORYGetLocSlot(dwInventory, dwLoc);
+		ptItem = (UNIT *)INVENTORYGetLocSlot_gb(dwInventory, dwLoc);
 		if (!ptItem)
 			continue;
-		nMax = D2CommonStatsUnitCalcMaxDurability(ptItem);
+		nMax = StatsUnitCalcMaxDurability_0a(ptItem);
 		if (!nMax)
 			continue;
-		if (D2CommonStatsUnitGetValue(ptItem, 72) * 100 / nMax <= 20)
+		if (StatsUnitGetValue_8t(ptItem, 72) * 100 / nMax <= 20)
 			return TRUE;
 	}
 	return FALSE;
@@ -645,10 +572,10 @@ static inline void UIPanelDrawDurabilityIcon(int nState, BOOL fType2, BOOL fType
 	{
 		if (RosterTestAnyHostileToOwn())
 			nY = 43;
-		D2gfxScaleDrawCel(&tCelContext, 580, nY + 140, -1, 1, 0);
+		D2GfxScaleDrawCel(&tCelContext, 580, nY + 140, -1, 1, 0);
 	}
 	else
-		D2gfxScaleDrawCel(&tCelContext, 580, 110, -1, 1, 0);
+		D2GfxScaleDrawCel(&tCelContext, 580, 110, -1, 1, 0);
 }
 
 void __fastcall UIPanelDrawDurability(void)
@@ -670,14 +597,14 @@ void __fastcall UIPanelDrawDurability(void)
 	for (nLoc = 0; nLoc < 7; nLoc++)
 	{
 		dwLoc = sgadwPanelDuraLocs[nLoc];
-		ptItem = (UNIT *)D2CommonINVENTORYGetLocSlot(dwInventory, dwLoc);
+		ptItem = (UNIT *)INVENTORYGetLocSlot_gb(dwInventory, dwLoc);
 		nState = 0;
 		fType2 = FALSE;
 		fType56 = FALSE;
 		if (ptItem)
 		{
-			nMax = D2CommonStatsUnitCalcMaxDurability(ptItem);
-			nType = (int)D2CommonITEMSGetType(ptItem);
+			nMax = StatsUnitCalcMaxDurability_0a(ptItem);
+			nType = (int)ITEMSGetType_4qv(ptItem);
 			fType2 = nType == 2;
 			if (nType == 5 || nType == 6)
 				fType56 = TRUE;
@@ -685,7 +612,7 @@ void __fastcall UIPanelDrawDurability(void)
 				fType56 = FALSE;
 			if (nMax)
 			{
-				nPercent = D2CommonStatsUnitGetValue(ptItem, 72) * 100 / nMax;
+				nPercent = StatsUnitGetValue_8t(ptItem, 72) * 100 / nMax;
 				if (nPercent <= 0)
 					nState = 2;
 				else if (nPercent <= 20)
@@ -716,8 +643,8 @@ void __fastcall UIPanelDrawGlobeText(void)
 	Unicode wszUnused[100];
 	if (nX >= 30 && nX <= 110 && nY >= 405 && nY <= 465)
 	{
-		nValue = D2CommonStatsUnitGetValue(ptPlayer, 6) >> 8;
-		nMax = D2CommonStatsUnitCalcMaxHp(ptPlayer) >> 8;
+		nValue = StatsUnitGetValue_8t(ptPlayer, 6) >> 8;
+		nMax = StatsUnitCalcMaxHp_kb(ptPlayer) >> 8;
 		ptUnit = UnitGetPlayer();
 		if (ptUnit->eType == 0 && ptUnit->dwMode != 17 && nValue >= 0 && nValue <= 1)
 			nValue = 1;
@@ -729,8 +656,8 @@ void __fastcall UIPanelDrawGlobeText(void)
 	}
 	else if (nX >= 529 && nX <= 609 && nY >= 405 && nY <= 465)
 	{
-		nValue = D2CommonStatsUnitGetValue(ptPlayer, 8) >> 8;
-		nMax = D2CommonStatsUnitCalcMaxMana(ptPlayer) >> 8;
+		nValue = StatsUnitGetValue_8t(ptPlayer, 8) >> 8;
+		nMax = StatsUnitCalcMaxMana_if8(ptPlayer) >> 8;
 		Unicode wszLine[100];
 		D2LangUnicodesprintf(100, wszLine, (DWORD)D2LangStrGetStringByIndex(4166), nValue, nMax);
 		D2LangUnicodestrcat(wszText, wszLine);
@@ -749,8 +676,8 @@ static void UIPanelDrawLifeGlobe(void)
 	int nPart;
 
 	ptPlayer = UnitGetPlayer();
-	nValue = D2CommonStatsUnitGetValue(ptPlayer, 6);
-	nMax = D2CommonStatsUnitCalcMaxHp(ptPlayer);
+	nValue = StatsUnitGetValue_8t(ptPlayer, 6);
+	nMax = StatsUnitCalcMaxHp_kb(ptPlayer);
 	if (nMax)
 	{
 		if (nValue > nMax)
@@ -766,35 +693,35 @@ static void UIPanelDrawLifeGlobe(void)
 		tCelContext.dwDirection = 0;
 		tCelContext.hCelFile = sghPanelHlthMana;
 		tCelContext.dwFrame = 0;
-		if (D2CommonStatsGetState(UnitGetPlayer(), 100))
+		if (StatsGetState_yq(UnitGetPlayer(), 100))
 		{
-			nPart = D2CommonStatsUnitGetValue(UnitGetPlayer(), 74) * 80 / 100;
+			nPart = StatsUnitGetValue_8t(UnitGetPlayer(), 74) * 80 / 100;
 			if (nPart > 80)
 				nPart = 80;
 			if (nPart > nRows)
 			{
 				if (D2GfxGetDisplayType() == 6)
-					D2gfxScaleDrawSpriteRows(&tCelContext, 28, 467, nRows, nPart - nRows, 0);
+					D2GfxScaleDrawSpriteRows(&tCelContext, 28, 467, nRows, nPart - nRows, 0);
 				else
-					D2gfxScaleDrawSpriteRows(&tCelContext, 29, 467, nRows, nPart - nRows, 0);
+					D2GfxScaleDrawSpriteRows(&tCelContext, 29, 467, nRows, nPart - nRows, 0);
 			}
 		}
-		tCelContext.dwFrame = D2CommonStatsGetState(UnitGetPlayer(), 2) ? 2 : 0;
+		tCelContext.dwFrame = StatsGetState_yq(UnitGetPlayer(), 2) ? 2 : 0;
 		if (nRows)
 		{
 			switch (D2GfxGetDisplayType())
 			{
 			case 1:
 			case 3:
-				D2gfxScaleDrawSpriteRows(&tCelContext, 29, 467, 0, nRows, 5);
+				D2GfxScaleDrawSpriteRows(&tCelContext, 29, 467, 0, nRows, 5);
 				break;
 			default:
-				D2gfxScaleDrawSpriteRows(&tCelContext, 29, 467, 0, nRows, 5);
+				D2GfxScaleDrawSpriteRows(&tCelContext, 29, 467, 0, nRows, 5);
 			}
 		}
 		tCelContext.hCelFile = sghPanelOverlap;
 		tCelContext.dwFrame = 0;
-		D2gfxScaleDrawCel(&tCelContext, 28, 475, -1, 5, 0);
+		D2GfxScaleDrawCel(&tCelContext, 28, 475, -1, 5, 0);
 	}
 }
 
@@ -808,8 +735,8 @@ static void UIPanelDrawManaGlobe(void)
 	int nPart;
 
 	ptPlayer = UnitGetPlayer();
-	nValue = D2CommonStatsUnitGetValue(ptPlayer, 8);
-	nMax = D2CommonStatsUnitCalcMaxMana(ptPlayer);
+	nValue = StatsUnitGetValue_8t(ptPlayer, 8);
+	nMax = StatsUnitCalcMaxMana_if8(ptPlayer);
 	if (nMax)
 	{
 		if (nValue > nMax)
@@ -819,31 +746,31 @@ static void UIPanelDrawManaGlobe(void)
 		tCelContext.dwDirection = 0;
 		tCelContext.hCelFile = sghPanelHlthMana;
 		tCelContext.dwFrame = 1;
-		if (D2CommonStatsGetState(UnitGetPlayer(), 106))
+		if (StatsGetState_yq(UnitGetPlayer(), 106))
 		{
-			nPart = D2CommonStatsUnitGetValue(UnitGetPlayer(), 26) * 80 / 100;
+			nPart = StatsUnitGetValue_8t(UnitGetPlayer(), 26) * 80 / 100;
 			if (nPart > 80)
 				nPart = 80;
 			if (nPart > nRows)
 			{
 				if (D2GfxGetDisplayType() == 6)
-					D2gfxScaleDrawSpriteRows(&tCelContext, 528, 467, nRows, nPart - nRows, 0);
+					D2GfxScaleDrawSpriteRows(&tCelContext, 528, 467, nRows, nPart - nRows, 0);
 				else
-					D2gfxScaleDrawSpriteRows(&tCelContext, 529, 467, nRows, nPart - nRows, 0);
+					D2GfxScaleDrawSpriteRows(&tCelContext, 529, 467, nRows, nPart - nRows, 0);
 			}
 		}
 		switch (D2GfxGetDisplayType())
 		{
 		case 1:
 		case 3:
-			D2gfxScaleDrawSpriteRows(&tCelContext, 529, 467, 0, nRows, 5);
+			D2GfxScaleDrawSpriteRows(&tCelContext, 529, 467, 0, nRows, 5);
 			break;
 		default:
-			D2gfxScaleDrawSpriteRows(&tCelContext, 529, 467, 0, nRows, 5);
+			D2GfxScaleDrawSpriteRows(&tCelContext, 529, 467, 0, nRows, 5);
 		}
 		tCelContext.hCelFile = sghPanelOverlap;
 		tCelContext.dwFrame = 1;
-		D2gfxScaleDrawCel(&tCelContext, 530, 471, -1, 5, 0);
+		D2GfxScaleDrawCel(&tCelContext, 530, 471, -1, 5, 0);
 	}
 }
 
@@ -870,7 +797,7 @@ static void UIPanelDrawRunButton(int nX, int nY)
 		else
 			tCelContext.dwFrame = 0;
 	}
-	D2gfxScaleDrawCel(&tCelContext, 175, 470, -1, 5, 0);}
+	D2GfxScaleDrawCel(&tCelContext, 175, 470, -1, 5, 0);}
 
 void __fastcall UIPanelDraw(void)
 {
@@ -890,15 +817,15 @@ void __fastcall UIPanelDraw(void)
 	tPanelContext.hCelFile = sghPanelCtrlPnl;
 	tPanelContext.dwDirection = 0;
 	tPanelContext.dwFrame = 0;
-	D2gfxScaleDrawCel(&tPanelContext, 0, nY, -1, 5, 0);
+	D2GfxScaleDrawCel(&tPanelContext, 0, nY, -1, 5, 0);
 	tPanelContext.dwFrame = 1;
-	D2gfxScaleDrawCel(&tPanelContext, 165, 480, -1, 5, 0);
+	D2GfxScaleDrawCel(&tPanelContext, 165, 480, -1, 5, 0);
 	tPanelContext.dwFrame = 2;
-	D2gfxScaleDrawCel(&tPanelContext, 293, 480, -1, 5, 0);
+	D2GfxScaleDrawCel(&tPanelContext, 293, 480, -1, 5, 0);
 	tPanelContext.dwFrame = 3;
-	D2gfxScaleDrawCel(&tPanelContext, 421, 480, -1, 5, 0);
+	D2GfxScaleDrawCel(&tPanelContext, 421, 480, -1, 5, 0);
 	tPanelContext.dwFrame = 4;
-	D2gfxScaleDrawCel(&tPanelContext, 523, nY, -1, 5, 0);
+	D2GfxScaleDrawCel(&tPanelContext, 523, nY, -1, 5, 0);
 
 	UIPanelDrawLifeGlobe();
 	UIPanelDrawManaGlobe();
@@ -916,7 +843,7 @@ void __fastcall UIPanelDraw(void)
 	dwRoom = UnitGetControlRoom();
 	if (dwRoom)
 	{
-		dwLevel = D2CommonDungeonRoomGetLevelId(dwRoom);
+		dwLevel = DungeonRoomGetLevelId_r3(dwRoom);
 		if (sgdwPanelLevel != dwLevel)
 		{
 			sgdwPanelLevel = dwLevel;
@@ -944,10 +871,10 @@ static void __fastcall UIPanelDrawExperience(void)
 
 	ptPlayer = UnitGetPlayer();
 	dwClass = ptPlayer->dwClassId;
-	dwLevel = D2CommonStatsUnitGetValue(ptPlayer, 12);
-	dwExperience = D2CommonStatsUnitGetValue(ptPlayer, 13);
-	dwNext = D2CommonDataTblsGetExperience(dwClass, D2CommonStatsUnitGetBaseValue(ptPlayer, 12));
-	dwLast = D2CommonDataTblsGetExperience(dwClass, dwLevel - 1);
+	dwLevel = StatsUnitGetValue_8t(ptPlayer, 12);
+	dwExperience = StatsUnitGetValue_8t(ptPlayer, 13);
+	dwNext = DataTblsGetExperience_b8e(dwClass, StatsUnitGetBaseValue_ebl(ptPlayer, 12));
+	dwLast = DataTblsGetExperience_b8e(dwClass, dwLevel - 1);
 	dwRange = dwNext - dwLast;
 	dwProgress = dwExperience - dwLast;
 	nX = (int)CursorGetX();
@@ -961,11 +888,11 @@ static void __fastcall UIPanelDrawExperience(void)
 	if (dwRange)
 	{
 		dwWidth = dwProgress * 119 / dwRange;
-		dwMaxLevel = D2CommonDataTblsGetMaxLevel(dwClass);
+		dwMaxLevel = DataTblsGetMaxLevel_nxgd(dwClass);
 		if (dwLevel < dwMaxLevel && dwWidth > 0)
 		{
-			D2gfxScaleDrawLine(176, 442, dwWidth + 176, 442, 255, 255);
-			D2gfxScaleDrawLine(176, 443, dwWidth + 176, 443, 255, 255);
+			D2GfxScaleDrawLine(176, 442, dwWidth + 176, 442, 255, 255);
+			D2GfxScaleDrawLine(176, 443, dwWidth + 176, 443, 255, 255);
 		}
 	}
 }
@@ -1011,8 +938,8 @@ static void __fastcall UIPanelDrawStamina(void)
 	int nY;
 
 	ptPlayer = UnitGetPlayer();
-	nStamina = D2CommonStatsUnitGetValue(ptPlayer, 10);
-	nMax = D2CommonStatsUnitCalcMaxStamina(ptPlayer);
+	nStamina = StatsUnitGetValue_8t(ptPlayer, 10);
+	nMax = StatsUnitCalcMaxStamina_61y(ptPlayer);
 	if (!sgbPanelColorRed)
 	{
 		UIPanelInitColorRed();
@@ -1020,7 +947,7 @@ static void __fastcall UIPanelDrawStamina(void)
 		UIPanelInitColorBlue();
 	}
 	dwColor = sgbPanelColorGold;
-	if (nMax + 5 < nStamina || D2CommonStatsGetState(ptPlayer, 136))
+	if (nMax + 5 < nStamina || StatsGetState_yq(ptPlayer, 136))
 	{
 		nMax = nStamina;
 		dwColor = sgbPanelColorBlue;
@@ -1039,10 +966,10 @@ static void __fastcall UIPanelDrawStamina(void)
 	GfxDrawRect(193, 452, nWidth, 18, dwColor, 2);
 	nX = (int)CursorGetX();
 	nY = (int)CursorGetY();
-	nStamina = D2CommonStatsUnitGetValue(ptPlayer, 10) / 256;
-	nMax = D2CommonStatsUnitCalcMaxStamina(ptPlayer) / 256;
+	nStamina = StatsUnitGetValue_8t(ptPlayer, 10) / 256;
+	nMax = StatsUnitCalcMaxStamina_61y(ptPlayer) / 256;
 	dwTextColor = 0;
-	if (nStamina > nMax || D2CommonStatsGetState(ptPlayer, 136))
+	if (nStamina > nMax || StatsGetState_yq(ptPlayer, 136))
 	{
 		nStamina = nMax;
 		dwTextColor = 3;
@@ -1092,7 +1019,7 @@ static void __fastcall UIPanelDrawMiniPanelButton(void)
 		else
 			tCelContext.dwFrame = 0;
 	}
-	D2gfxScaleDrawCel(&tCelContext, 312, 464, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 312, 464, -1, 5, 0);
 }
 
 static inline void UIPanelDrawBeltBoxSquare(int nBox, int nColor)
@@ -1102,7 +1029,7 @@ static inline void UIPanelDrawBeltBoxSquare(int nBox, int nColor)
 	UIPanelInitBeltBoxColors();
 	if (nColor == 2)
 		return;
-	D2CommonBeltTblsGetBox(sgnPanelBelt, &tBox, nBox);
+	BeltTblsGetBox_6t(sgnPanelBelt, &tBox, nBox);
 	GfxDrawRect(tBox.left, tBox.top, 29, 29, sgabPanelColors[nColor], 0);
 }
 
@@ -1111,15 +1038,15 @@ static inline void UIPanelDrawCursorBeltBox(DWORD dwInventory)
 	UNIT *ptCursor;
 	DWORD dwItemAtBox;
 
-	ptCursor = (UNIT *)D2CommonINVENTORYGetCursorItem(dwInventory);
+	ptCursor = (UNIT *)INVENTORYGetCursorItem_nkc(dwInventory);
 	if (!ptCursor || !sgfPanelBeltHover || sgnPanelBeltBox < 0)
 		return;
-	if (!D2CommonINVENTORYGetBeltSlot(dwInventory, sgnPanelBeltBox) && D2CommonITEMSGetTypeBelt(ptCursor))
+	if (!INVENTORYGetBeltSlot_yq(dwInventory, sgnPanelBeltBox) && ITEMSGetTypeBelt_1r(ptCursor))
 	{
 		UIPanelDrawBeltBoxSquare(sgnPanelBeltBox, 1);
 		return;
 	}
-	if (D2CommonINVENTORYGetBeltSlotFor(dwInventory, ptCursor, sgnPanelBeltBox, &dwItemAtBox))
+	if (INVENTORYGetBeltSlotFor_zlp(dwInventory, ptCursor, sgnPanelBeltBox, &dwItemAtBox))
 	{
 		UIPanelDrawBeltBoxSquare(sgnPanelBeltBox, 3);
 		return;
@@ -1148,11 +1075,11 @@ static void __fastcall UIPanelDrawBelt(void)
 
 	D2WinFontSet(1);
 	dwInventory = UnitGetPlayer()->ptInventory;
-	ptItem = (UNIT *)D2CommonINVENTORYGetLocSlot(dwInventory, 8);
+	ptItem = (UNIT *)INVENTORYGetLocSlot_gb(dwInventory, 8);
 	if (ptItem)
 	{
-		if (D2CommonITEMSGetType(ptItem) == 19)
-			UIPanelSetBeltRow((int)D2CommonUnitGetItemCodeValue(ptItem));
+		if (ITEMSGetType_4qv(ptItem) == 19)
+			UIPanelSetBeltRow((int)UnitGetItemCodeValue_tc(ptItem));
 	}
 	else
 		sgnPanelBelt = 2;
@@ -1196,32 +1123,32 @@ static void __fastcall UIPanelDrawBelt(void)
 		for (pnRow = sgaanPanelBeltRows[0], pbRow = abRows, i = 3; i; pbRow++, pnRow += 2, i--)
 		{
 			if (*pbRow)
-				D2gfxScaleDrawCel(&tCelContext, pnRow[0], pnRow[1], -1, 5, 0);
+				D2GfxScaleDrawCel(&tCelContext, pnRow[0], pnRow[1], -1, 5, 0);
 		}
 	}
-	D2CommonBeltTblsGetBelt(sgnPanelBelt, &tBelt);
+	BeltTblsGetBelt_r85(sgnPanelBelt, &tBelt);
 	nBox = 0;
 	while (nBox < tBelt.numboxes)
 	{
 		if (nBox > 3 && !sgfPanel1013eb00)
 			break;
-		ptItem = (UNIT *)D2CommonINVENTORYGetBeltSlot(dwInventory, nBox);
+		ptItem = (UNIT *)INVENTORYGetBeltSlot_yq(dwInventory, nBox);
 		if (!ptItem)
 		{
 			nBox++;
 			continue;
 		}
-		dwPlace = D2CommonUnitGetX(ptItem);
-		fFlag = D2CommonITEMSDataTestFlags(ptItem, 4);
-		if (fFlag || !D2CommonITEMSGetTypeUseable(ptItem) || ItemTestStatListOrPlayerState(ptItem))
+		dwPlace = UnitGetX_ypi(ptItem);
+		fFlag = ITEMSDataTestFlags_z4(ptItem, 4);
+		if (fFlag || !ITEMSGetTypeUseable_cu(ptItem) || ItemTestStatListOrPlayerState(ptItem))
 			UIPanelDrawBeltBoxSquare(dwPlace, 0);
 		else if (ptItem == sgptPanelBeltItem && sgfPanelBeltHover)
 			UIPanelDrawBeltBoxSquare(dwPlace, 1);
 		else
 			UIPanelDrawBeltBoxSquare(dwPlace, 2);
-		D2CommonBeltTblsGetBox(sgnPanelBelt, &tPlace, dwPlace);
+		BeltTblsGetBox_6t(sgnPanelBelt, &tPlace, dwPlace);
 		GfxItemDrawInPanel(ptItem, tPlace.left, tPlace.top);
-		if (nBox >= arrsize(sgadwPanelBeltKeys) || !D2CommonITEMSGetTypeUseable(ptItem))
+		if (nBox >= arrsize(sgadwPanelBeltKeys) || !ITEMSGetTypeUseable_cu(ptItem))
 		{
 			nBox++;
 			continue;
@@ -1264,15 +1191,15 @@ static void __fastcall UIPanelDrawBeltItemText(void)
 	ptPlayer = UnitGetPlayer();
 	if (!sgfPanelBeltHover || !sgptPanelBeltItem)
 		return;
-	if (D2CommonINVENTORYGetCursorItem(ptPlayer->ptInventory))
+	if (INVENTORYGetCursorItem_nkc(ptPlayer->ptInventory))
 		return;
 	if (sgnPanelBeltBox > 3 && !sgfPanelBeltOpen && !sgfPanel1013eafc)
 		return;
-	ptItemStats = (ITEMSTXT *)D2CommonItemTblsGetItemStats(sgptPanelBeltItem->dwClassId);
+	ptItemStats = (ITEMSTXT *)ItemTblsGetItemStats_wb2(sgptPanelBeltItem->dwClassId);
 #line 1251
 	D2ASSERT(ptItemStats);
 	UIInvWriteItemName(sgptPanelBeltItem, (WORD *)wszName, 256);
-	if (D2CommonITEMSDataGetModType(sgptPanelBeltItem) != 3)
+	if (ITEMSDataGetModType_wcb(sgptPanelBeltItem) != 3)
 		UIModsWriteItemStatLines(sgptPanelBeltItem, (WORD *)wszProps, 512);
 	D2LangUnicodestrcpy(wszText, UIPrependColorCode((WORD *)wszProps, 3));
 	D2LangUnicodestrcat(wszText, UIPrependColorCode((WORD *)wszName, 0));
@@ -1320,7 +1247,7 @@ void __stdcall UIPanelOnLButtonDown(_PARAMS *ptMsg)
 	}
 	nY = PanelMsgY(ptMsg);
 	nX = PanelMsgX(ptMsg);
-	D2CommonBeltTblsGetBelt(sgnPanelBelt, &tBelt);
+	BeltTblsGetBelt_r85(sgnPanelBelt, &tBelt);
 	if (UIPanelTestPointOnBelt(ptMsg))
 		sgfPanelPressed = TRUE;
 	else if (nY > 432)
@@ -1356,7 +1283,7 @@ void __stdcall UIPanelOnLButtonDown(_PARAMS *ptMsg)
 	}
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 void __stdcall UIPanelOnLButtonUp(_PARAMS *ptMsg)
@@ -1376,7 +1303,7 @@ void __stdcall UIPanelOnLButtonUp(_PARAMS *ptMsg)
 	nY = PanelMsgY(ptMsg);
 	sgfPanel1013eae8 = FALSE;
 	sgfPanel1013eae4 = FALSE;
-	D2CommonBeltTblsGetBelt(sgnPanelBelt, &tBelt);
+	BeltTblsGetBelt_r85(sgnPanelBelt, &tBelt);
 	if (sgfPanelPressed)
 	{
 		if (sgfPanelBeltOpen)
@@ -1390,7 +1317,7 @@ void __stdcall UIPanelOnLButtonUp(_PARAMS *ptMsg)
 				UIPanelPlaceOrTakeBeltItem(ptPlayer, ptPlayer->ptInventory, nX, nY);
 				ptMsg->dwHandled = 1;
 				ptMsg->dwResult = 0;
-				StormSMsgBreakHandlerChain(ptMsg);
+				SMsgBreakHandlerChain(ptMsg);
 			}
 			else if (nX >= 312 && nX <= 325 && nY >= 441 && nY <= 467)
 			{
@@ -1459,7 +1386,7 @@ void __stdcall UIPanelOnLButtonUp(_PARAMS *ptMsg)
 			sgfPanel100fe4d4 = FALSE;
 			ptMsg->dwHandled = 1;
 			ptMsg->dwResult = 0;
-			StormSMsgBreakHandlerChain(ptMsg);
+			SMsgBreakHandlerChain(ptMsg);
 		}
 		else
 			ptMsg->dwHandled = 0;
@@ -1491,11 +1418,11 @@ static void __fastcall UIPanelPlaceOrTakeBeltItem(UNIT *ptPlayer, DWORD dwInvent
 	UNIT *ptItem;
 	int nBox;
 
-	D2CommonBeltTblsGetBelt(sgnPanelBelt, &tBelt);
+	BeltTblsGetBelt_r85(sgnPanelBelt, &tBelt);
 	int nFound = -1;
 	for (nBox = 0; nBox < tBelt.numboxes; nBox++)
 	{
-		D2CommonBeltTblsGetBox(sgnPanelBelt, &tBox, nBox);
+		BeltTblsGetBox_6t(sgnPanelBelt, &tBox, nBox);
 		if (nX >= tBox.left && nX <= tBox.right && nY >= tBox.top && nY <= tBox.bottom)
 		{
 			nFound = nBox;
@@ -1505,11 +1432,11 @@ static void __fastcall UIPanelPlaceOrTakeBeltItem(UNIT *ptPlayer, DWORD dwInvent
 	nBox = nFound;
 	if (nBox == -1)
 		return;
-	ptCursor = (UNIT *)D2CommonINVENTORYGetCursorItem(dwInventory);
-	ptItem = (UNIT *)D2CommonINVENTORYGetBeltSlot(dwInventory, nBox);
+	ptCursor = (UNIT *)INVENTORYGetCursorItem_nkc(dwInventory);
+	ptItem = (UNIT *)INVENTORYGetBeltSlot_yq(dwInventory, nBox);
 	if (CursorGetState() == 6)
 		return;
-	if (ptCursor && D2CommonITEMSGetTypeBelt(ptCursor))
+	if (ptCursor && ITEMSGetTypeBelt_1r(ptCursor))
 	{
 		if (ptItem)
 		{
@@ -1551,7 +1478,7 @@ void __stdcall UIPanelOnMouseMove(_PARAMS *ptMsg)
 	}
 	nX = PanelMsgX(ptMsg);
 	nY = PanelMsgY(ptMsg);
-	D2CommonBeltTblsGetBelt(sgnPanelBelt, &tBelt);
+	BeltTblsGetBelt_r85(sgnPanelBelt, &tBelt);
 	ptPlayer = UnitGetPlayer();
 	if (GameTestLeftButtonRepeat())
 		return;
@@ -1604,11 +1531,11 @@ static void __fastcall UIPanelSetBeltHoverAt(UNIT *ptPlayer, DWORD dwInventory, 
 	DWORD dwPlace;
 	int nBox;
 
-	D2CommonBeltTblsGetBelt(sgnPanelBelt, &tBelt);
+	BeltTblsGetBelt_r85(sgnPanelBelt, &tBelt);
 	int nFound = -1;
 	for (nBox = 0; nBox < tBelt.numboxes; nBox++)
 	{
-		D2CommonBeltTblsGetBox(sgnPanelBelt, &tBox, nBox);
+		BeltTblsGetBox_6t(sgnPanelBelt, &tBox, nBox);
 		if (nX >= tBox.left && nX <= tBox.right && nY >= tBox.top && nY <= tBox.bottom)
 		{
 			nFound = nBox;
@@ -1618,7 +1545,7 @@ static void __fastcall UIPanelSetBeltHoverAt(UNIT *ptPlayer, DWORD dwInventory, 
 	nBox = nFound;
 	if (nBox == -1)
 		return;
-	ptItem = (UNIT *)D2CommonINVENTORYGetCursorItem(dwInventory);
+	ptItem = (UNIT *)INVENTORYGetCursorItem_nkc(dwInventory);
 	if (CursorGetState() == 6)
 		return;
 	if (CursorGetState() == 8)
@@ -1630,15 +1557,15 @@ static void __fastcall UIPanelSetBeltHoverAt(UNIT *ptPlayer, DWORD dwInventory, 
 	}
 	else
 	{
-		ptItem = (UNIT *)D2CommonINVENTORYGetBeltSlot(dwInventory, nBox);
+		ptItem = (UNIT *)INVENTORYGetBeltSlot_yq(dwInventory, nBox);
 		sgnPanelBeltBox = nBox;
 		if (ptItem)
 		{
 			sgfPanelBeltHover = TRUE;
 			if (ptItem == sgptPanel1013eb0c)
 				return;
-			dwPlace = D2CommonUnitGetX(ptItem);
-			D2CommonBeltTblsGetBox(sgnPanelBelt, &tBox, dwPlace);
+			dwPlace = UnitGetX_ypi(ptItem);
+			BeltTblsGetBox_6t(sgnPanelBelt, &tBox, dwPlace);
 			sgptPanelBeltItem = ptItem;
 			sgptPanel1013eb0c = ptItem;
 			sgnPanelBeltTextX = tBox.left + 14;
@@ -1678,10 +1605,10 @@ void __stdcall UIPanelOnRButtonDown(_PARAMS *ptMsg)
 		else if (CursorGetState() == 8)
 			MsgSendCommandDword(76, (DWORD)-1);
 		nBox = -1;
-		D2CommonBeltTblsGetBelt(sgnPanelBelt, &tBelt);
+		BeltTblsGetBelt_r85(sgnPanelBelt, &tBelt);
 		for (i = 0; i < tBelt.numboxes; i++)
 		{
-			D2CommonBeltTblsGetBox(sgnPanelBelt, &tBox, i);
+			BeltTblsGetBox_6t(sgnPanelBelt, &tBox, i);
 			if (nX >= tBox.left && nX <= tBox.right && nY >= tBox.top && nY <= tBox.bottom)
 			{
 				nBox = i;
@@ -1689,7 +1616,7 @@ void __stdcall UIPanelOnRButtonDown(_PARAMS *ptMsg)
 			}
 		}
 		UIPanelUseBeltBox(ptPlayer, ptPlayer->ptInventory, nBox);
-		StormSMsgBreakHandlerChain(ptMsg);
+		SMsgBreakHandlerChain(ptMsg);
 		return;
 	}
 	ptMsg->dwHandled = 0;
@@ -1706,14 +1633,14 @@ static void __fastcall UIPanelUseBeltBox(UNIT *ptPlayer, DWORD dwInventory, int 
 	DWORD dwY;
 	BOOL fScroll;
 
-	if (D2CommonINVENTORYGetCursorItem(dwInventory))
+	if (INVENTORYGetCursorItem_nkc(dwInventory))
 		return;
-	dwRecord = D2CommonUnitGetInvRecordIndex(ptPlayer, 0);
-	D2CommonInvTblsGetGrid(dwRecord, &tGrid);
-	ptItem = (UNIT *)D2CommonINVENTORYGetBeltSlot(dwInventory, nBox);
+	dwRecord = UnitGetInvRecordIndex_ki(ptPlayer, 0);
+	InvTblsGetGrid_wc(dwRecord, &tGrid);
+	ptItem = (UNIT *)INVENTORYGetBeltSlot_yq(dwInventory, nBox);
 	if (!ptItem)
 		return;
-	ptItemStats = (ITEMSTXT *)D2CommonItemTblsGetItemStats(ptItem->dwClassId);
+	ptItemStats = (ITEMSTXT *)ItemTblsGetItemStats_wb2(ptItem->dwClassId);
 #line 2235
 	D2ASSERT(ptItemStats);
 	fScroll = ptItemStats->unique == 1 || ptItemStats->quest == 1;
@@ -1729,9 +1656,9 @@ static void __fastcall UIPanelUseBeltBox(UNIT *ptPlayer, DWORD dwInventory, int 
 	}
 	if (ItemTestStatListOrPlayerState(ptItem))
 		return;
-	dwY = D2CommonUnitGetY(ptPlayer);
+	dwY = UnitGetY_a1(ptPlayer);
 
-	MsgSendCommandThreeDwords(38, ptItem->dwId, D2CommonUnitGetX(ptPlayer), dwY);
+	MsgSendCommandThreeDwords(38, ptItem->dwId, UnitGetX_ypi(ptPlayer), dwY);
 	ItemCreateStatList(ptItem);
 	SoundInstCreateOrReuse(ItemGetSoundRemapped(ptItem), NULL, 0, 0, 0);
 	sgfPanelBeltHover = FALSE;
@@ -1823,7 +1750,7 @@ BOOL __fastcall UIPanelTestPointOnBelt(_PARAMS *ptMsg)
 
 	nX = PanelMsgX(ptMsg);
 	nY = PanelMsgY(ptMsg);
-	D2CommonBeltTblsGetBelt(sgnPanelBelt, &tBelt);
+	BeltTblsGetBelt_r85(sgnPanelBelt, &tBelt);
 	if (sgfPanelBeltOpen)
 	{
 		ptTop = &tBelt.box[tBelt.numboxes - 4];

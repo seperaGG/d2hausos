@@ -18,10 +18,10 @@ void __fastcall SafesockSetFileOptions(DWORD dwOption, DWORD dwOption2)
 	DWORD dwValue2;
 	DWORD dwValue;
 
-	StormSFileSetBasePath(".\\");
-	StormSFileEnableDirectAccess(dwOption);
-	StormSFileSetIoErrorMode(0, 0);
-	StormSFileEnableSeekOptimization(dwOption2);
+	SFileSetBasePath(".\\");
+	SFileEnableDirectAccess(dwOption);
+	SFileSetIoErrorMode(0, 0);
+	SFileEnableSeekOptimization(dwOption2);
 	sgdwFileOption = dwOption;
 	dwValue2 = 32768;
 	StormSetOption(2, &dwValue2, sizeof(dwValue2));
@@ -32,7 +32,7 @@ void __fastcall SafesockSetFileOptions(DWORD dwOption, DWORD dwOption2)
 
 DWORD __fastcall SafesockOpenStormFile(DWORD dwFileName, DWORD dwFileHandleOut)
 {
-	return StormSFileOpenFile(dwFileName, dwFileHandleOut);
+	return SFileOpenFile(dwFileName, dwFileHandleOut);
 }
 
 DWORD __fastcall SafesockCloseStormFile(DWORD dwArg)
@@ -42,16 +42,16 @@ DWORD __fastcall SafesockCloseStormFile(DWORD dwArg)
 
 DWORD __fastcall SafesockReadStormFile(DWORD dwFile, DWORD dwBuffer, DWORD dwBytes, DWORD dwBytesReadOut, DWORD dwOverlapped, DWORD dwCallback)
 {
-	return StormSFileReadFileEx(dwFile, dwBuffer, dwBytes, dwBytesReadOut, dwOverlapped, dwCallback);
+	return SFileReadFileEx(dwFile, dwBuffer, dwBytes, dwBytesReadOut, dwOverlapped, dwCallback);
 }
 DWORD __fastcall SafesockGetStormFileSize(DWORD dwFile, DWORD dwFileSizeHighOut)
 {
-	return StormSFileGetFileSize(dwFile, dwFileSizeHighOut);
+	return SFileGetFileSize(dwFile, dwFileSizeHighOut);
 }
 
 DWORD __fastcall SafesockSetStormFilePointer(DWORD dwFile, DWORD dwDistance, DWORD dwDistanceHighOut, DWORD dwMethod)
 {
-	return StormSFileSetFilePointer(dwFile, dwDistance, dwDistanceHighOut, dwMethod);
+	return SFileSetFilePointer(dwFile, dwDistance, dwDistanceHighOut, dwMethod);
 }
 HANDLE __fastcall SafesockCreateFile(LPCSTR pszFileName, DWORD dwDesiredAccess, DWORD dwShareMode, LPSECURITY_ATTRIBUTES lpSecurityAttributes, DWORD dwCreationDisposition, DWORD dwFlagsAndAttributes, HANDLE hTemplateFile)
 {
@@ -94,7 +94,7 @@ BOOL __fastcall SafesockCreateDirectories(const char *pszPath)
 	fResult = TRUE;
 	if (!pszPath || !*pszPath)
 		return FALSE;
-	pszSlash = StormSStrChr(pszPath + 1, '\\');
+	pszSlash = SStrChr(pszPath + 1, '\\');
 	while (pszSlash)
 	{
 		dwLength = pszSlash - pszPath;
@@ -114,7 +114,7 @@ BOOL __fastcall SafesockCreateDirectories(const char *pszPath)
 				break;
 			}
 		}
-		pszSlash = StormSStrChr(pszSlash + 1, '\\');
+		pszSlash = SStrChr(pszSlash + 1, '\\');
 	}
 	return fResult;
 }
@@ -125,7 +125,7 @@ void __fastcall SafesockAddBackslash(char *pszPath, DWORD dwSize)
 
 	if (!pszPath || !dwSize)
 		return;
-	dwLength = StormSStrLen(pszPath);
+	dwLength = SStrLen(pszPath);
 	if (dwLength > 0 && pszPath[dwLength - 1] == '\\')
 		return;
 	if (dwLength + 1 < dwSize)
@@ -141,36 +141,36 @@ void __fastcall SafesockGetModuleDirectory(char *pszPath, DWORD dwSize)
 
 	GetModuleFileNameA(NULL, pszPath, dwSize);
 	pszPath[dwSize - 1] = 0;
-	pszSlash = StormSStrChrR(pszPath, '\\');
+	pszSlash = SStrChrR(pszPath, '\\');
 	if (pszSlash)
 		pszSlash[1] = 0;
 }
 
 void __fastcall SafesockGetInstallPath(char *pszPath, DWORD dwSize)
 {
-	if (!StormSRegLoadString("Diablo II", "InstallPath", 0, pszPath, dwSize))
+	if (!SRegLoadString("Diablo II", "InstallPath", 0, pszPath, dwSize))
 		*pszPath = 0;
 	if (GetFileAttributesA(pszPath) == (DWORD)-1)
 		*pszPath = 0;
 	if (!*pszPath)
 	{
 		SafesockGetModuleDirectory(pszPath, dwSize);
-		StormSRegSaveString("Diablo II", "InstallPath", 0, pszPath);
+		SRegSaveString("Diablo II", "InstallPath", 0, pszPath);
 	}
 	SafesockAddBackslash(pszPath, dwSize);
 }
 
 BOOL __fastcall SafesockGetSavePath(char *pszPath, DWORD dwSize)
 {
-	if (!StormSRegLoadString("Diablo II", "Save Path", 0, pszPath, dwSize))
+	if (!SRegLoadString("Diablo II", "Save Path", 0, pszPath, dwSize))
 		*pszPath = 0;
 	if (GetFileAttributesA(pszPath) == (DWORD)-1)
 		*pszPath = 0;
 	if (!*pszPath)
 	{
 		SafesockGetInstallPath(pszPath, dwSize);
-		StormSStrAppend(pszPath, "Save\\", dwSize);
-		StormSRegSaveString("Diablo II", "Save Path", 0, pszPath);
+		SStrAppend(pszPath, "Save\\", dwSize);
+		SRegSaveString("Diablo II", "Save Path", 0, pszPath);
 	}
 	SafesockAddBackslash(pszPath, dwSize);
 	return SafesockCreateDirectories(pszPath);
@@ -223,9 +223,9 @@ SAFESOCK *__fastcall SafesockConnectWithFlags(const char *pszHost, u_short nPort
 	for (i = 0; i < (int)(sizeof(SAFESOCK) / sizeof(DWORD)); i++)
 		((DWORD *)ptSock)[i] = 0;
 	if (pszName)
-		StormSStrCopy(ptSock->szName, pszName, sizeof(ptSock->szName));
+		SStrCopy(ptSock->szName, pszName, sizeof(ptSock->szName));
 	else
-		StormSStrCopy(ptSock->szName, "UNKNOWN", sizeof(ptSock->szName));
+		SStrCopy(ptSock->szName, "UNKNOWN", sizeof(ptSock->szName));
 	InitializeCriticalSection(&ptSock->tLock);
 	dwError = WSAStartup(257, &tWsaData);
 	if (dwError)

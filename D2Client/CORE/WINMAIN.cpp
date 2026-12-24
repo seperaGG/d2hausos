@@ -74,19 +74,8 @@ static const char *sgapszAppModeNames[11] =
 	"Test",
 	"Composite",
 };
-static struct
-{
-	const char *pszDefaultGameDescription;
-	BOOL fExitOnReturn;
-} sgtAppNameBlock =
-{
-	"",
-	1,
-};
-typedef const char *T_sgpszDefaultGameDescription;
-#define sgpszDefaultGameDescription (*(T_sgpszDefaultGameDescription *)((BYTE *)&sgtAppNameBlock + 0))
-typedef BOOL T_sgfExitOnReturn;
-#define sgfExitOnReturn (*(T_sgfExitOnReturn *)((BYTE *)&sgtAppNameBlock + 4))
+static const char *sgpszDefaultGameDescription = "";
+static BOOL sgfExitOnReturn = 1;
 #define sgszModuleFile sgszModuleFile_k1y
 #define sganAppModeStack sganAppModeStack_yz2
 #define sgnResult sgnResult_q8
@@ -108,7 +97,7 @@ void __fastcall ClientSetLeaveAfterVideo(void)
 void __fastcall ClientResetVideoState(void)
 {
 	sgbLeaveAfterVideo = 0;
-	sgbFastCpu = FogCpuIsSlow() == 0;
+	sgbFastCpu = CpuIsSlow() == 0;
 }
 
 void __fastcall ClientAppModePush(int nMode)
@@ -143,7 +132,7 @@ static void ClientUsage(void)
 		sgfUsageShown = TRUE;
 		dwSize = 15;
 		GetUserNameA(szUser, &dwSize);
-		if (StormSStrCmp(szUser, "rseis", 2147483647))
+		if (SStrCmp(szUser, "rseis", 2147483647))
 			MessageBoxA(NULL, sgapszUsage[0], sgpszTitle, 0);
 	}
 }
@@ -182,7 +171,7 @@ static BOOL __stdcall ClientCmdPlay(CLIENTCMDARG *ptArg, DWORD dwArg)
 
 static BOOL __stdcall ClientCmdSet(CLIENTCMDARG *ptArg, DWORD dwArg)
 {
-	return StormSRegSaveString("Diablo II", "Default Command Line", 0, ptArg->pszValue);
+	return SRegSaveString("Diablo II", "Default Command Line", 0, ptArg->pszValue);
 }
 
 static BOOL __stdcall ClientCmdMode(CLIENTCMDARG *ptArg, DWORD dwArg)
@@ -205,10 +194,10 @@ void __cdecl ClientDeactivate(void)
 {
 	HWND hWnd;
 
-	hWnd = D2gfxWindowGetHandle();
+	hWnd = D2GfxWindowGetHandle();
 	if (hWnd)
 		SendMessageA(hWnd, WM_ACTIVATEAPP, 0, 0);
-	D2gfxWindowShowAppBars();
+	D2GfxWindowShowAppBars();
 }
 
 INIT_PARAMS * __fastcall ClientGetParams(void)
@@ -295,7 +284,7 @@ static __inline BOOL ClientReadCmdLine(INIT_PARAMS *ptParams)
 	char szCmdLine[260];
 	int i;
 
-	StormSCmdRegisterArgList(sgatCmdOptions, 8);
+	SCmdRegisterArgList(sgatCmdOptions, 8);
 	for (i = 0; i < 1; i++)
 	{
 		if (!sgapfnStart[i]())
@@ -303,8 +292,8 @@ static __inline BOOL ClientReadCmdLine(INIT_PARAMS *ptParams)
 	}
 	if (!GameOptionsCopy(ptParams))
 		return FALSE;
-	if (StormSRegLoadString("Diablo II", "Default Command Line", 0, szCmdLine, 260))
-		StormSCmdProcess(szCmdLine, 0, ClientCmdLineError, ClientCmdLineUnknown);
+	if (SRegLoadString("Diablo II", "Default Command Line", 0, szCmdLine, 260))
+		SCmdProcess(szCmdLine, 0, ClientCmdLineError, ClientCmdLineUnknown);
 	{
 		DWORD dwSize;
 
@@ -323,8 +312,8 @@ int __stdcall ClientMain(HINSTANCE hInstance, INIT_PARAMS *ptParams)
 	int nResult;
 
 	sgptParams = ptParams;
-	FogMemPoolSystemCompact(0);
-	FogMemPoolSystemDisable(0, 1);
+	MemPoolSystemCompact(0);
+	MemPoolSystemDisable(0, 1);
 	sghInst = hInstance;
 	GetModuleFileNameA(hInstance, sgszModuleFile, 260);
 	if (!ClientReadCmdLine(ptParams))
@@ -340,10 +329,10 @@ int __stdcall ClientMain(HINSTANCE hInstance, INIT_PARAMS *ptParams)
 	{
 		char szLocale[4];
 
-		D2LangStrGetLanguageName(szLocale, 0);
-		FogErrorManagerLog("%s is locale\n", szLocale);
+		StrGetLanguageName(szLocale, 0);
+		ErrorManagerLog("%s is locale\n", szLocale);
 	}
-	D2CommonDataTblsLoadAll(D2WinArchiveGetArchive(), 0, ptParams->dwGameType == 6);
+	DataTblsLoadAll_a27(D2WinArchiveGetArchive(), 0, ptParams->dwGameType == 6);
 	sgfExitOnReturn = TRUE;
 	gnAppMode = APPMODE_START;
 	while (gnAppMode != APPMODE_EXIT)
@@ -354,10 +343,10 @@ int __stdcall ClientMain(HINSTANCE hInstance, INIT_PARAMS *ptParams)
 		D2ASSERT(gnAppMode > APPMODE_CONTINUE);
 	}
 	D2WinCloseParent();
-	D2CommonDataTblsFreeAll();
-	D2LangStrDeleteTable();
+	DataTblsFreeAll_wq35();
+	StrDeleteTable();
 	LngFree();
-	D2CommonProfDump();
+	ProfDump_czme();
 	MsgShutdownLocalServer();
 	if (sgfExitOnReturn)
 		nResult = 0;

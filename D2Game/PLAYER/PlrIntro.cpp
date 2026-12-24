@@ -1,7 +1,7 @@
 #define D2_THIS_FILE "C:\\D2\\Source\\D2Game\\Player\\PlrIntro.cpp"
 #include "../D2game.h"
 #include "D2Macros.h"
-#include "FogImports.h"
+#include "Fog.imports.h"
 
 struct PLRINTRONPC
 {
@@ -32,32 +32,32 @@ __inline int PlrIntroGetBit(int nClass)
 void __fastcall PlrIntroSetMet(UNIT *hUnit, GAME *ptGame, int nClass)
 {
 	PLRINTRO *ptIntro;
-	ptIntro = ((PLRINFO *)D2CommonUnitGetPlrInfo(hUnit))->ptIntro[ptGame->bDifficultyLevel];
-	FogBitManipSetBit(ptIntro->ptBits0->pbData, PlrIntroGetBit(nClass));
+	ptIntro = ((PLRINFO *)UnitGetPlrInfo(hUnit))->ptIntro[ptGame->bDifficultyLevel];
+	BitManipSetBit(ptIntro->ptBits0->pbData, PlrIntroGetBit(nClass));
 }
 
 DWORD __fastcall PlrIntroTestMet(UNIT *hUnit, GAME *ptGame, int nClass)
 {
 	PLRINTRO *ptIntro;
-	ptIntro = ((PLRINFO *)D2CommonUnitGetPlrInfo(hUnit))->ptIntro[ptGame->bDifficultyLevel];
-	return FogBitManipTestBit(ptIntro->ptBits0->pbData, PlrIntroGetBit(nClass));
+	ptIntro = ((PLRINFO *)UnitGetPlrInfo(hUnit))->ptIntro[ptGame->bDifficultyLevel];
+	return BitManipTestBit(ptIntro->ptBits0->pbData, PlrIntroGetBit(nClass));
 }
 
 void __fastcall PlrIntroSetIntroduced(PLRINTRO *ptIntro, int nClass)
 {
-	FogBitManipSetBit(ptIntro->ptBits1->pbData, PlrIntroGetBit(nClass));
+	BitManipSetBit(ptIntro->ptBits1->pbData, PlrIntroGetBit(nClass));
 }
 
 DWORD __fastcall PlrIntroTestIntroduced(PLRINTRO *ptIntro, int nClass)
 {
-	return FogBitManipTestBit(ptIntro->ptBits1->pbData, PlrIntroGetBit(nClass));
+	return BitManipTestBit(ptIntro->ptBits1->pbData, PlrIntroGetBit(nClass));
 }
 
 void __fastcall PlrIntroClearIntroduced(GAME *ptGame, UNIT *hUnit, int nClass)
 {
 	PLRINTRO *ptIntro;
-	ptIntro = ((PLRINFO *)D2CommonUnitGetPlrInfo(hUnit))->ptIntro[ptGame->bDifficultyLevel];
-	FogBitManipClearBit(ptIntro->ptBits1->pbData, PlrIntroGetBit(nClass));
+	ptIntro = ((PLRINFO *)UnitGetPlrInfo(hUnit))->ptIntro[ptGame->bDifficultyLevel];
+	BitManipClearBit(ptIntro->ptBits1->pbData, PlrIntroGetBit(nClass));
 }
 
 void __fastcall PlrIntroGetMetBits(PLRINTRO *ptIntro, DWORD *pdwBits)
@@ -93,14 +93,14 @@ PLRINTRO * __fastcall PlrIntroNew(GAME *ptGame)
 #line 188
 	pdwData = (DWORD *)D2ALLOCPOOL(ptGame->pMemPool, 8);
 	memset(pdwData, 0, 8);
-	FogBitManipInitBuffer(ptBits, pdwData, 8);
+	BitManipInitBuffer(ptBits, (BYTE *)pdwData, 8);
 	ptIntro->ptBits0 = ptBits;
 #line 193
 	ptBits = (BITBUFFER *)D2ALLOCPOOL(ptGame->pMemPool, sizeof(BITBUFFER));
 #line 194
 	pdwData = (DWORD *)D2ALLOCPOOL(ptGame->pMemPool, 8);
 	memset(pdwData, 0, 8);
-	FogBitManipInitBuffer(ptBits, pdwData, 8);
+	BitManipInitBuffer(ptBits, (BYTE *)pdwData, 8);
 	ptIntro->ptBits1 = ptBits;
 	return ptIntro;
 }
@@ -133,7 +133,7 @@ BOOL __fastcall PlrCanBeInterrupted(UNIT *hUnit, BOOL bCheckSkill, BOOL bCheckCh
 	SKILLSTXT *ptSkillsTxt;
 	int nChance;
 
-	if (D2CommonStatsGetState(hUnit, 54))
+	if (StatsGetState(hUnit, 54))
 		return FALSE;
 	if (!hUnit->dwMode || hUnit->dwMode == 17)
 		return FALSE;
@@ -141,17 +141,17 @@ BOOL __fastcall PlrCanBeInterrupted(UNIT *hUnit, BOOL bCheckSkill, BOOL bCheckCh
 		return TRUE;
 	if (bCheckChance)
 	{
-		hSkill = (void *)D2CommonUnitGetSkillThirdCached(hUnit);
+		hSkill = (void *)UnitGetSkillThirdCached(hUnit);
 		if (!hSkill)
 			return TRUE;
-		ptSkillsTxt = (SKILLSTXT *)D2CommonDataTblsGetSkill(D2CommonSkillsGetNodeType(hSkill));
+		ptSkillsTxt = (SKILLSTXT *)DataTblsGetSkill(SkillsGetNodeType(hSkill));
 		if (!ptSkillsTxt->Interrupt)
 			return FALSE;
-		if (D2CommonStatsGetState(hUnit, 42))
+		if (StatsGetState(hUnit, 42))
 		{
-			DWORD hStateList = D2CommonStatsFindListByState(hUnit, 42);
-			nChance = D2CommonStatsListGetValueA(hStateList, 164);
-			if ((int)D2CommonSeedRand(&hUnit->tSeed, 100) < nChance)
+			STATLIST *hStateList = (STATLIST *)StatsFindListByState(hUnit, 42);
+			nChance = StatsListGetValueA(hStateList, 164);
+			if ((int)SeedRand(&hUnit->tSeed, 100) < nChance)
 				return FALSE;
 		}
 	}

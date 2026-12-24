@@ -84,19 +84,19 @@ BOOL WINAPI D3DDetectBoards(void)
 	ERRORMANAGERSYSINFO *tSystemInfo;
 	DWORD dwSize;
 
-	tSystemInfo = (ERRORMANAGERSYSINFO *)FogErrorManagerGetSysInfo();
+	tSystemInfo = (ERRORMANAGERSYSINFO *)ErrorManagerGetSysInfo();
 #line 158
 	D2ASSERT(tSystemInfo);
 	if (tSystemInfo->dwOsType == 3 && !(tSystemInfo->flVersion >= 5.0f))
 	{
-		FogErrorManagerLog("***** Windows NT versions less than 5.0 don't support Direct3D acceleration!");
+		ErrorManagerLog("***** Windows NT versions less than 5.0 don't support Direct3D acceleration!");
 		return FALSE;
 	}
-	FogErrorManagerLog("Detecting boards which support Direct3D...");
+	ErrorManagerLog("Detecting boards which support Direct3D...");
 	{ char szKey[] = "Diablo II\\VideoConfig";
 	if (!SRegLoadString(szKey, "DeviceName", 0, gtVideoConfig.szDeviceName, sizeof(gtVideoConfig.szDeviceName)))
 		return FALSE;
-	if (!StormSRegLoadValue(szKey, "dwFlags", 0, &gtVideoConfig.dwFlags))
+	if (!SRegLoadValue(szKey, "dwFlags", 0, &gtVideoConfig.dwFlags))
 		return FALSE;
 	if (!(gdwBitMasks[0] & gtVideoConfig.dwFlags)) {
 		dwSize = sizeof(gtVideoConfig.abGuid);
@@ -121,7 +121,7 @@ BOOL __fastcall D3DSetup(D3DDRAWCTX *ptDrawCtx, D3DBLITTABLE *ptBlitTable)
 	D2ASSERT(!sgfInitialized);
 	gptDrawCtx = ptDrawCtx;
 	gptBlitTable = ptBlitTable;
-	FogErrorManagerLog("Initializing for Direct3D on %s", gtVideoConfig.szDeviceName);
+	ErrorManagerLog("Initializing for Direct3D on %s", gtVideoConfig.szDeviceName);
 	if (gdwBitMasks[0] & gtVideoConfig.dwFlags)
 		hResult = DirectDrawCreate(NULL, &lpDD, NULL);
 	else
@@ -154,40 +154,40 @@ BOOL __fastcall D3DSetup(D3DDRAWCTX *ptDrawCtx, D3DBLITTABLE *ptBlitTable)
 		wVersion = LOWORD(*(DWORD *)&abIdentifier[1028]);
 		wSubVersion = HIWORD(*(DWORD *)&abIdentifier[1024]);
 		wBuild = LOWORD(*(DWORD *)&abIdentifier[1024]);
-		FogErrorManagerLog("\tDriver: %s", abIdentifier);
-		FogErrorManagerLog("\tVersion: %d.%d.%d.%d", wProduct, wVersion, wSubVersion, wBuild);
+		ErrorManagerLog("\tDriver: %s", abIdentifier);
+		ErrorManagerLog("\tVersion: %d.%d.%d.%d", wProduct, wVersion, wSubVersion, wBuild);
 	}
 	if (gdwBitMasks[1] & gtVideoConfig.dwFlags)
-		FogErrorManagerLog("\t%s: Yes", "Supports AGP texturing");
+		ErrorManagerLog("\t%s: Yes", "Supports AGP texturing");
 	else
-		FogErrorManagerLog("\t%s: No", "Supports AGP texturing");
+		ErrorManagerLog("\t%s: No", "Supports AGP texturing");
 	if (gdwBitMasks[3] & gtVideoConfig.dwFlags)
-		FogErrorManagerLog("\t%s: Yes", "Supports mipmaps");
+		ErrorManagerLog("\t%s: Yes", "Supports mipmaps");
 	else
-		FogErrorManagerLog("\t%s: No", "Supports mipmaps");
+		ErrorManagerLog("\t%s: No", "Supports mipmaps");
 	if (gdwBitMasks[4] & gtVideoConfig.dwFlags)
-		FogErrorManagerLog("\t%s: Yes", "Supports gamma control");
+		ErrorManagerLog("\t%s: Yes", "Supports gamma control");
 	else
-		FogErrorManagerLog("\t%s: No", "Supports gamma control");
+		ErrorManagerLog("\t%s: No", "Supports gamma control");
 	if (gdwBitMasks[5] & gtVideoConfig.dwFlags)
-		FogErrorManagerLog("\t%s: Yes", "Supports gamma calibration");
+		ErrorManagerLog("\t%s: Yes", "Supports gamma calibration");
 	else
-		FogErrorManagerLog("\t%s: No", "Supports gamma calibration");
+		ErrorManagerLog("\t%s: No", "Supports gamma calibration");
 	if (gdwBitMasks[7] & gtVideoConfig.dwFlags)
-		FogErrorManagerLog("\t%s: Yes", "Supports 32 Bit Cutscenes");
+		ErrorManagerLog("\t%s: Yes", "Supports 32 Bit Cutscenes");
 	else
-		FogErrorManagerLog("\t%s: No", "Supports 32 Bit Cutscenes");
+		ErrorManagerLog("\t%s: No", "Supports 32 Bit Cutscenes");
 	if (gdwBitMasks[8] & gtVideoConfig.dwFlags)
-		FogErrorManagerLog("\t%s: Yes", "Supports 24 Bit Cutscenes");
+		ErrorManagerLog("\t%s: Yes", "Supports 24 Bit Cutscenes");
 	else
-		FogErrorManagerLog("\t%s: No", "Supports 24 Bit Cutscenes");
+		ErrorManagerLog("\t%s: No", "Supports 24 Bit Cutscenes");
 	atexit(D3DShutdown);
 	sgfInitialized = TRUE;
 	D3DBuildLightTable();
 	D3DPerspectiveInit();
 	D3DWallStartup();
 	D3DSmackStartup();
-	FogErrorManagerLog("\n----------------------------------------------\n");
+	ErrorManagerLog("\n----------------------------------------------\n");
 #line 797
 	pcsPause = (CRITICAL_SECTION *)D2ALLOC2(sizeof(CRITICAL_SECTION));
 	InitializeCriticalSection(pcsPause);
@@ -201,7 +201,7 @@ static void __cdecl D3DShutdown(void)
 	D3DSmackShutdown();
 	D3DCloseWindow();
 	ghWnd = NULL;
-	FogErrorManagerLog("Shutting down Direct3D...");
+	ErrorManagerLog("Shutting down Direct3D...");
 	if (glpD3D)
 	{
 		glpD3D->lpVtbl->field_08(glpD3D);
@@ -212,7 +212,7 @@ static void __cdecl D3DShutdown(void)
 		glpDD->lpVtbl->field_08(glpDD);
 		glpDD = NULL;
 	}
-	FogErrorManagerLog("...Direct3D shut down.");
+	ErrorManagerLog("...Direct3D shut down.");
 	if (pcsPause)
 	{
 		DeleteCriticalSection(pcsPause);
@@ -269,13 +269,13 @@ static BOOL __fastcall D3DOpenWindow(HWND hWnd, int nResolution)
 	{
 		gnScreenWidth = 640;
 		gnScreenHeight = 480;
-		FogErrorManagerLog("Opening Direct3D window at 640x480...");
+		ErrorManagerLog("Opening Direct3D window at 640x480...");
 	}
 	else
 	{
 		gnScreenWidth = 800;
 		gnScreenHeight = 600;
-		FogErrorManagerLog("Opening Direct3D window at 800x600...");
+		ErrorManagerLog("Opening Direct3D window at 800x600...");
 	}
 	hResult = glpDD->lpVtbl->pfnSetCooperativeLevel(glpDD, ghWnd, 1041);
 	if (hResult)
@@ -396,7 +396,7 @@ static BOOL __fastcall D3DOpenWindow(HWND hWnd, int nResolution)
 	if (hResult)
 		D3DLogDDError("Failed to get available texture memory", hResult);
 	else
-		FogErrorManagerLog("\t\tTexture Memory Total= %2.3f MB, Free= %2.3f MB", (double)(sgdwTextureTotal * 9.5367431640625e-07f), (double)(sgdwTextureFree * 9.5367431640625e-07f));
+		ErrorManagerLog("\t\tTexture Memory Total= %2.3f MB, Free= %2.3f MB", (double)(sgdwTextureTotal * 9.5367431640625e-07f), (double)(sgdwTextureFree * 9.5367431640625e-07f));
 	memset(&tCaps, 0, sizeof(tCaps));
 	tCaps.field_00 = 268455936;
 
@@ -404,7 +404,7 @@ static BOOL __fastcall D3DOpenWindow(HWND hWnd, int nResolution)
 	if (hResult)
 		D3DLogDDError("Failed to get available local texture memory", hResult);
 	else
-		FogErrorManagerLog("\t\t\tLocal Total= %2.3f MB, Free= %2.3f MB", (double)(sgdwLocalTotal * 9.5367431640625e-07f), (double)(sgdwLocalFree * 9.5367431640625e-07f));
+		ErrorManagerLog("\t\t\tLocal Total= %2.3f MB, Free= %2.3f MB", (double)(sgdwLocalTotal * 9.5367431640625e-07f), (double)(sgdwLocalFree * 9.5367431640625e-07f));
 	if (gdwBitMasks[1] & gtVideoConfig.dwFlags)
 	{
 		memset(&tCaps, 0, sizeof(tCaps));
@@ -414,10 +414,10 @@ static BOOL __fastcall D3DOpenWindow(HWND hWnd, int nResolution)
 		if (hResult)
 			D3DLogDDError("Failed to get available AGP texture memory", hResult);
 		else
-			FogErrorManagerLog("\t\t\tAGP Total= %2.3f MB, Free= %2.3f MB", (double)(sgdwAgpTotal * 9.5367431640625e-07f), (double)((DWORD)sgnAgpFree * 9.5367431640625e-07f));
+			ErrorManagerLog("\t\t\tAGP Total= %2.3f MB, Free= %2.3f MB", (double)(sgdwAgpTotal * 9.5367431640625e-07f), (double)((DWORD)sgnAgpFree * 9.5367431640625e-07f));
 	}
 	else
-		FogErrorManagerLog("\t\t\tDoes not support texturing from AGP memory.");
+		ErrorManagerLog("\t\t\tDoes not support texturing from AGP memory.");
 	glpDevice->lpVtbl->field_58(glpDevice, 29, 0);
 	glpDevice->lpVtbl->field_58(glpDevice, 22, 1);
 	glpDevice->lpVtbl->field_58(glpDevice, 4, 0);
@@ -438,11 +438,11 @@ static BOOL __fastcall D3DOpenWindow(HWND hWnd, int nResolution)
 	{
 		if (sgdwLocalFree < 13631488)
 		{
-			FogErrorManagerLog("Using AGP Memory");
+			ErrorManagerLog("Using AGP Memory");
 			gfUseAgp = TRUE;
 		}
 		else
-			FogErrorManagerLog("Ignoring AGP Memory");
+			ErrorManagerLog("Ignoring AGP Memory");
 	}
 
 	if (gfUseAgp)
@@ -505,10 +505,10 @@ static BOOL __fastcall D3DOpenWindow(HWND hWnd, int nResolution)
 		gtMemoryBudget.dwTexture32Bytes = (gatTextureCache[2].nMaxNumItems * gnTexelBytes) << 10;
 	}
 	D3DSpriteOpen();
-	TileLibrarySetHardwareFree(D3DTileFreed);
+	D2CMPTileLibrarySetHardwareFree(D3DTileFreed);
 	D3DBlocksOpen();
 	D3DEngineOpen();
-	FogErrorManagerLog("Opening Direct3D window succeeded.");
+	ErrorManagerLog("Opening Direct3D window succeeded.");
 	return TRUE;
 }
 
@@ -518,7 +518,7 @@ static void WINAPI D3DCloseWindow(void)
 
 	if (!sgfWindowOpen)
 		return;
-	FogErrorManagerLog("Closing Direct3D window....");
+	ErrorManagerLog("Closing Direct3D window....");
 	D3DEngineClose();
 	D3DBlocksClose();
 	if (gnScreenWidth == 640)
@@ -569,7 +569,7 @@ static void WINAPI D3DCloseWindow(void)
 		glpddsPrimary->lpVtbl->field_08(glpddsPrimary);
 		glpddsPrimary = NULL;
 	}
-	FogErrorManagerLog("... Direct3D window closed.");
+	ErrorManagerLog("... Direct3D window closed.");
 	sgfWindowOpen = FALSE;
 	sgfCutsceneWindow = FALSE;
 }
@@ -626,7 +626,7 @@ static BOOL D3DOpenCutsceneWindow(void)
 		nBits = 32;
 	else if (gdwBitMasks[8] & gtVideoConfig.dwFlags)
 		nBits = 24;
-	FogErrorManagerLog("Opening Direct3D window at %dx%d at %d bit for cutscenes...", 640, 480, nBits);
+	ErrorManagerLog("Opening Direct3D window at %dx%d at %d bit for cutscenes...", 640, 480, nBits);
 	hResult = glpDD->lpVtbl->pfnSetDisplayMode(glpDD, gnScreenWidth, gnScreenHeight, nBits, 0, 0);
 	if (hResult)
 		D3DLogDDError("SetDisplayMode failed!", hResult);
@@ -643,11 +643,11 @@ static BOOL D3DOpenCutsceneWindow(void)
 		{
 			sgfWindowOpen = TRUE;
 			sgfCutsceneWindow = TRUE;
-			FogErrorManagerLog("Opening Direct3D window for cutscenes succeeded.");
+			ErrorManagerLog("Opening Direct3D window for cutscenes succeeded.");
 			return TRUE;
 		}
 	}
-	FogErrorManagerLog("Opening Direct3D window for cutscenes failed!");
+	ErrorManagerLog("Opening Direct3D window for cutscenes failed!");
 	return FALSE;
 }
 
@@ -665,7 +665,7 @@ BOOL WINAPI D3DOpenCutscene(void)
 
 void __fastcall D3DPlayCutscene(const char *pszFileName, int nMode, void (__stdcall *pfnTick)(void))
 {
-	FogErrorManagerLog("In Direct3DPlayCutscene");
+	ErrorManagerLog("In Direct3DPlayCutscene");
 	if (gfSuspended)
 		return;
 	sgfInCutscene = TRUE;
@@ -1364,7 +1364,7 @@ void __fastcall D3DLogError(const char *pszMessage, HRESULT hResult)
 		D3DLogDDError(pszMessage, hResult);
 		return;
 	}
-	FogErrorManagerLog("***** Direct3D error: %s - %s (0x%x)", pszMessage, pszName, hResult);
+	ErrorManagerLog("***** Direct3D error: %s - %s (0x%x)", pszMessage, pszName, hResult);
 }
 
 void __fastcall D3DLogDDError(const char *pszMessage, HRESULT hResult)
@@ -1804,5 +1804,5 @@ void __fastcall D3DLogDDError(const char *pszMessage, HRESULT hResult)
 		pszName = "< unknown >";
 		break;
 	}
-	FogErrorManagerLog("***** DirectDraw error: %s - %s (0x%x)", pszMessage, pszName, hResult);
+	ErrorManagerLog("***** DirectDraw error: %s - %s (0x%x)", pszMessage, pszName, hResult);
 }

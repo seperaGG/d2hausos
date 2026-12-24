@@ -61,7 +61,7 @@ void __fastcall SUnitMsgSendUnit(GAME *ptGame  , UNIT *hUnit , CLIENT *ptClient 
 	void *pInventory;
 
 	wClassId = (WORD)hUnit->dwClassId;
-	D2CommonUnitGetPosition(hUnit, &tPos);
+	UnitGetPosition(hUnit, &tPos);
 	hClientPlayer = ClientGetPlayerUnit(ptClient, FALSE);
 	switch (hUnit->eType)
 	{
@@ -112,8 +112,8 @@ void __fastcall SUnitMsgSendUnit(GAME *ptGame  , UNIT *hUnit , CLIENT *ptClient 
 			int nMaxLife;
 			BYTE bLife;
 
-			nLife = D2CommonStatsUnitGetValue(hUnit, STAT_LIFE);
-			nMaxLife = D2CommonStatsUnitCalcMaxHp(hUnit);
+			nLife = StatsUnitGetValue(hUnit, STAT_LIFE);
+			nMaxLife = StatsUnitCalcMaxHp(hUnit);
 			if (nMaxLife)
 				bLife = (BYTE)((nLife << 7) / nMaxLife);
 			else
@@ -124,7 +124,7 @@ void __fastcall SUnitMsgSendUnit(GAME *ptGame  , UNIT *hUnit , CLIENT *ptClient 
 		break;
 	case UNIT_MISSILE:
 		ptPath = hUnit->ptPath;
-		MissilesSendToClient(ptClient, ptGame, hUnit, D2CommonPathGetVelocity(ptPath));
+		MissilesSendToClient(ptClient, ptGame, hUnit, PathGetVelocity(ptPath));
 		break;
 	default:
 		SCmdSendUnitClass(ptClient, 9, (BYTE)hUnit->eType, hUnit->dwId, (BYTE)hUnit->dwClassId, (WORD)tPos.dwX, (WORD)tPos.dwY);
@@ -133,10 +133,10 @@ void __fastcall SUnitMsgSendUnit(GAME *ptGame  , UNIT *hUnit , CLIENT *ptClient 
 	switch (hUnit->eType)
 	{
 	case UNIT_PLAYER:
-		if (SUnitIsDead(hUnit) && D2CommonStatsGetState(hUnit, UNITFLAG_7))
+		if (SUnitIsDead(hUnit) && StatsGetState(hUnit, UNITFLAG_7))
 		{
 			pInventory = hUnit->ptInventory;
-			hPlayer = SUnitFind(ptGame, UNIT_PLAYER, D2CommonINVENTORYGetOwnerId(pInventory));
+			hPlayer = SUnitFind(ptGame, UNIT_PLAYER, INVENTORYGetOwnerId(pInventory));
 #line 136
 			D2ASSERT(hPlayer);
 			SCmdSendCorpseOwner(ptClient, hPlayer, hUnit, (hUnit->dwFlags >> 12) & 1);
@@ -150,7 +150,7 @@ void __fastcall SUnitMsgSendUnit(GAME *ptGame  , UNIT *hUnit , CLIENT *ptClient 
 		break;
 	case UNIT_MONSTER:
 		MonsterSendMode(ptGame, hUnit, ptClient);
-		if (D2CommonStatsGetState(hUnit, STATE_5D) || hUnit->dwClassId == MONSTER_123)
+		if (StatsGetState(hUnit, STATE_5D) || hUnit->dwClassId == MONSTER_123)
 			PlayerSendItems(hUnit, ptClient);
 		break;
 	case UNIT_ITEM:
@@ -174,51 +174,51 @@ void __fastcall SUnitMsgSendStates(UNIT *hUnit  , CLIENT *ptClient , BOOL bAll)
 	dwValue2 = 0;
 	for (nState = 0; nState < NUM_STATES; nState++)
 	{
-		if (!D2CommonStatsUnitTestActiveStateBit(hUnit, nState) && !bAll)
+		if (!StatsUnitTestActiveStateBit(hUnit, nState) && !bAll)
 			continue;
-		if (!D2CommonStatsGetState(hUnit, nState))
+		if (!StatsGetState(hUnit, nState))
 			continue;
 		bList = TRUE;
-		hList = (void *)D2CommonStatsFindListByState(hUnit, nState);
+		hList = (void *)StatsFindListByState(hUnit, nState);
 		if (!hList)
 			bList = FALSE;
-		if (D2CommonStatsTestStateSendsValue(nState))
+		if (StatsTestStateSendsValue(nState))
 		{
 			switch (nState)
 			{
 			case STATE_13:
 				if (hUnit->eType == UNIT_MONSTER)
-					dwValue = D2CommonSkillsCalcNodeLevel(hUnit, D2CommonSkillsFindByKey(hUnit, SKILL_BB), 1);
+					dwValue = SkillsCalcNodeLevel(hUnit, (SKILL *)SkillsFindByKey(hUnit, SKILL_BB), 1);
 				else
-					dwValue = D2CommonSkillsCalcNodeLevel(hUnit, D2CommonSkillsFindByKey(hUnit, SKILL_2E), 1);
+					dwValue = SkillsCalcNodeLevel(hUnit, (SKILL *)SkillsFindByKey(hUnit, SKILL_2E), 1);
 				break;
 			case STATE_22:
-				dwValue = D2CommonSkillsCalcNodeLevel(hUnit, D2CommonSkillsFindByKey(hUnit, SKILL_AD), 1);
+				dwValue = SkillsCalcNodeLevel(hUnit, (SKILL *)SkillsFindByKey(hUnit, SKILL_AD), 1);
 				break;
 			case STATE_97:
-				dwValue = D2CommonStatsListGetValueA(hList, 71);
+				dwValue = StatsListGetValueA(hList, 71);
 				break;
 			case STATE_47:
-				dwValue = D2CommonSkillsCalcNodeLevel(hUnit, D2CommonSkillsFindByKey(hUnit, SKILL_77), 1);
+				dwValue = SkillsCalcNodeLevel(hUnit, (SKILL *)SkillsFindByKey(hUnit, SKILL_77), 1);
 				break;
 			default:
 				if (hList)
-					dwValue = D2CommonStatsContainerGetEntry(hList, 0);
+					dwValue = StatsContainerGetEntry(hList, 0);
 				if (!bList)
 					continue;
 				break;
 			}
 			SCmdSendUnitChangeStateVal(ptClient, (BYTE)hUnit->eType, hUnit->dwId, nState, dwValue);
 		}
-		else if (D2CommonStatsTestStateSendsTwoValues(nState))
+		else if (StatsTestStateSendsTwoValues(nState))
 		{
 			switch (nState)
 			{
 			default:
 				if (hList)
 				{
-					dwValue = D2CommonStatsContainerGetEntry(hList, 0);
-					dwValue2 = D2CommonStatsContainerGetEntry(hList, 1);
+					dwValue = StatsContainerGetEntry(hList, 0);
+					dwValue2 = StatsContainerGetEntry(hList, 1);
 				}
 				break;
 			case STATE_62:
@@ -235,8 +235,8 @@ void __fastcall SUnitMsgSendStates(UNIT *hUnit  , CLIENT *ptClient , BOOL bAll)
 				}
 				goto sendtwo;
 			case STATE_29:
-				dwValue = D2CommonStatsListGetValueA(hList, 28);
-				dwValue2 = D2CommonStatsListGetValueA(hList, 67);
+				dwValue = StatsListGetValueA(hList, 28);
+				dwValue2 = StatsListGetValueA(hList, 67);
 				break;
 			}
 			if (!bList)
@@ -245,21 +245,21 @@ sendtwo:
 			SCmdSendUnitChangeStateValVal(ptClient, (BYTE)hUnit->eType, hUnit->dwId, nState, dwValue, dwValue2);
 		}
 	}
-	if (D2CommonStatsUnitTestAnyActiveState(hUnit) || bAll)
-		SCmdSendUnitChangeState(ptClient, (BYTE)hUnit->eType, hUnit->dwId, (const BYTE *)D2CommonStatsUnitGetPendingFlags(hUnit));
+	if (StatsUnitTestAnyActiveState(hUnit) || bAll)
+		SCmdSendUnitChangeState(ptClient, (BYTE)hUnit->eType, hUnit->dwId, (const BYTE *)StatsUnitGetPendingFlags(hUnit));
 }
 
 void __fastcall SUnitMsgSendOverlay(UNIT *hUnit  , CLIENT *ptClient )
 {
-	void *hList;
+	STATLIST *hList;
 	DWORD dwValue;
 	int nOverlay;
 	int nFrames;
 
-	hList = (void *)D2CommonStatsFindListByMask(hUnit, 128);
+	hList = (STATLIST *)StatsFindListByMask(hUnit, 128);
 	if (!hList)
 		return;
-	dwValue = D2CommonStatsListGetValueB(hList, 178);
+	dwValue = StatsListGetValueB(hList, 178);
 	nOverlay = dwValue & 255;
 	nFrames = (int)dwValue >> 8;
 #line 323
@@ -300,7 +300,7 @@ void __fastcall SUnitMsgSendChat(UNIT *hUnit  , CLIENT *ptClient )
 	tChatData.bKind = 5;
 	for (i = 0; i < (int)(sizeof(tChatData.bCustomText) / sizeof(DWORD)); i++)
 		((DWORD *)tChatData.bCustomText)[i] = 0;
-	D2CommonChatNodeCopyString(hChatNode, tChatData.bCustomText);
+	ChatNodeCopyString(hChatNode, (char *)tChatData.bCustomText);
 	SCmdSendChat(ptClient, &tChatData);
 	return;
 	}

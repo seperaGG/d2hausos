@@ -128,12 +128,12 @@ void __fastcall ClientStatsUpdateAndDraw(void)
 	}
 
 	dwSecond = (DWORD)GameGetSkippedFps();
-	D2gfxScaleDrawText(10, 2, "%d FPS  %d Skip", sgdwFramesPerSecond, dwSecond);
-	D2gfxScaleDrawText(160, 2, "Ping: %d", GameGetPing());
+	D2GfxScaleDrawText(10, 2, "%d FPS  %d Skip", sgdwFramesPerSecond, dwSecond);
+	D2GfxScaleDrawText(160, 2, "Ping: %d", GameGetPing());
 	tMemory.dwLength = sizeof(MEMORYSTATUS);
 	GlobalMemoryStatus(&tMemory);
-	D2gfxScaleDrawText(10, 16, "Phys:%d/%dm", ((tMemory.dwTotalPhys - tMemory.dwAvailPhys) >> 20) + 1, (tMemory.dwTotalPhys >> 20) + 1);
-	D2gfxScaleDrawText(160, 16, "Page:%d/%dm", ((tMemory.dwTotalPageFile - tMemory.dwAvailPageFile) >> 20) + 1, (tMemory.dwTotalPageFile >> 20) + 1);
+	D2GfxScaleDrawText(10, 16, "Phys:%d/%dm", ((tMemory.dwTotalPhys - tMemory.dwAvailPhys) >> 20) + 1, (tMemory.dwTotalPhys >> 20) + 1);
+	D2GfxScaleDrawText(160, 16, "Page:%d/%dm", ((tMemory.dwTotalPageFile - tMemory.dwAvailPageFile) >> 20) + 1, (tMemory.dwTotalPageFile >> 20) + 1);
 	switch ((DWORD)D2GfxGetDisplayType())
 	{
 	case 1:
@@ -161,15 +161,15 @@ void __fastcall ClientStatsUpdateAndDraw(void)
 		sprintf(szVideo, "UNKNOWN");
 		break;
 	}
-	D2gfxScaleDrawText(500, 2, "Video: %s", szVideo);
+	D2GfxScaleDrawText(500, 2, "Video: %s", szVideo);
 	if (sgfStatsBrief)
 		return;
 
-	D2gfxScaleDrawText(10, 70, "GFX Memory->%i", GfxGetMemory());
-	D2gfxScaleDrawText(10, 80, "COF Memory->%i of %i", GfxGetCofMemory(), GfxGetCofMemoryMax());
-	D2gfxScaleDrawText(10, 90, "Sprite Cache Memory->%i of %i", D2CMPSpriteCacheGetAllocated(), D2CMPSpriteCacheGetMax());
-	D2gfxScaleDrawText(10, 130, "Async Files->%i", FogAsyncDataNothing());
-	D2gfxScaleDrawText(10, 150, "CelData Cache Memory->%i of %i", D2CMPSpriteCacheGetCelDataAllocated(), D2CMPSpriteCacheGetCelDataMax());
+	D2GfxScaleDrawText(10, 70, "GFX Memory->%i", GfxGetMemory());
+	D2GfxScaleDrawText(10, 80, "COF Memory->%i of %i", GfxGetCofMemory(), GfxGetCofMemoryMax());
+	D2GfxScaleDrawText(10, 90, "Sprite Cache Memory->%i of %i", D2CMPSpriteCacheGetAllocated(), D2CMPSpriteCacheGetMax());
+	D2GfxScaleDrawText(10, 130, "Async Files->%i", AsyncDataNothing());
+	D2GfxScaleDrawText(10, 150, "CelData Cache Memory->%i of %i", D2CMPSpriteCacheGetCelDataAllocated(), D2CMPSpriteCacheGetCelDataMax());
 	SoundHdrNothing();
 	ptCounters = (GFXCOUNTERS *)D2GfxGetMemoryBudget();
 	if (!ptCounters)
@@ -177,27 +177,27 @@ void __fastcall ClientStatsUpdateAndDraw(void)
 	if (ptCounters->dwFloorBytes)
 	{
 		sprintf(szText, "Floor Cache: (%.2fK) Misses: %d\n", (double)((DWORD)ptCounters->dwFloorBytes * 0.0009765625f), ptCounters->dwFloorMisses);
-		D2gfxScaleDrawText(10, 20, szText);
+		D2GfxScaleDrawText(10, 20, szText);
 	}
 	if (ptCounters->dwSubtileBytes)
 	{
 		sprintf(szText, "Subtile Cache: (%.2fK) Misses: %d\n", (double)((DWORD)ptCounters->dwSubtileBytes * 0.0009765625f), ptCounters->dwSubtileMisses);
-		D2gfxScaleDrawText(10, 30, szText);
+		D2GfxScaleDrawText(10, 30, szText);
 	}
 	if (ptCounters->adwSpriteBytes[0])
 	{
 		sprintf(szText, "Sprite Cache 1: (%.2fK) Misses: %d, Accesses Per Frame: %d\n", (double)((DWORD)ptCounters->adwSpriteBytes[0] * 0.0009765625f), ptCounters->adwSpriteMisses[0], ptCounters->adwSpriteAccesses[0]);
-		D2gfxScaleDrawText(10, 40, szText);
+		D2GfxScaleDrawText(10, 40, szText);
 	}
 	if (ptCounters->adwSpriteBytes[1])
 	{
 		sprintf(szText, "Sprite Cache 2: (%.2fK) Misses: %d, Accesses Per Frame: %d\n", (double)((DWORD)ptCounters->adwSpriteBytes[1] * 0.0009765625f), ptCounters->adwSpriteMisses[1], ptCounters->adwSpriteAccesses[1]);
-		D2gfxScaleDrawText(10, 50, szText);
+		D2GfxScaleDrawText(10, 50, szText);
 	}
 	if (ptCounters->adwSpriteBytes[2])
 	{
 		sprintf(szText, "Sprite Cache 3: (%.2fK) Misses: %d, Accesses Per Frame: %d\n", (double)((DWORD)ptCounters->adwSpriteBytes[2] * 0.0009765625f), ptCounters->adwSpriteMisses[2], ptCounters->adwSpriteAccesses[2]);
-		D2gfxScaleDrawText(10, 60, szText);
+		D2GfxScaleDrawText(10, 60, szText);
 	}
 }
 

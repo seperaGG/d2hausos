@@ -6,7 +6,6 @@
 #define SNETTRACELOG	0
 
 extern "C" int __cdecl memcmp(const void *, const void *, size_t); extern "C" int __cdecl strcmp(const char *, const char *);
-#pragma intrinsic(memcmp, strcmp)
 
 #define SMEM_ZERO			8
 #define SMEM_INPLACE		16

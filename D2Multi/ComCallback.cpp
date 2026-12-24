@@ -115,7 +115,7 @@ BOOL __fastcall ComCallbackPump(void)
 			pfnEvent(t.u.tEvent.dwFlags, t.u.tEvent.field_08, t.u.tEvent.szName, pszText);
 		break;
 	case 2:
-		StormSStrCopy(sgszMyName, t.u.abData, sizeof(sgszMyName));
+		SStrCopy(sgszMyName, t.u.abData, sizeof(sgszMyName));
 		break;
 	case 3:
 		pszExtension = strrchr(t.u.tAd.pszFile, '.') + 1;
@@ -138,11 +138,11 @@ BOOL __fastcall ComCallbackPump(void)
 			if (GetTempFileNameA(t.szTempPath, "bad", 0, t.szTempFile) > 0)
 			{
 				DeleteFileA(sgszTempFile);
-				hFile = FogSafesockCreateFile(t.szTempFile, GENERIC_WRITE, 0, 0, OPEN_ALWAYS, FILE_FLAG_SEQUENTIAL_SCAN, 0);
+				hFile = SafesockCreateFile(t.szTempFile, GENERIC_WRITE, 0, 0, OPEN_ALWAYS, FILE_FLAG_SEQUENTIAL_SCAN, 0);
 				if (hFile != INVALID_HANDLE_VALUE)
 				{
-					FogSafesockWriteFile(hFile, t.u.tAd.pbData, t.u.tAd.dwBytes, &t.dwWritten, 0);
-					FogSafesockCloseHandle(hFile);
+					SafesockWriteFile(hFile, t.u.tAd.pbData, t.u.tAd.dwBytes, &t.dwWritten, 0);
+					SafesockCloseHandle(hFile);
 				}
 				D2WinSmackOpen(gahLobby[16], t.szTempFile);
 				strcpy(sgszTempFile, t.szTempFile);
@@ -204,8 +204,8 @@ static inline void __fastcall ComCallbackDeselect(void)
 	{
 #line 1750
 		D2ASSERT(gptSelectedUnit->hUnit);
-		dwFlags = D2WinD2CompGetFlags(gptSelectedUnit->hUnit);
-		D2WinD2CompSetFlags(gptSelectedUnit->hUnit, gdwInvBitMasks[10] & dwFlags);
+		dwFlags = D2CompGetFlags(gptSelectedUnit->hUnit);
+		D2CompSetFlags(gptSelectedUnit->hUnit, gdwInvBitMasks[10] & dwFlags);
 		gptSelectedUnit = NULL;
 		sgnSelectedRow = -1;
 	}
@@ -265,8 +265,8 @@ BOOL __stdcall ComCallbackOnUserButton(_PARAMS *ptMsg)
 				continue;
 #line 259
 			D2ASSERT(ptCurr->hUnit);
-			dwFlags = D2WinD2CompGetFlags(ptCurr->hUnit);
-			D2WinD2CompSetFlags(ptCurr->hUnit, gdwBitMasks[10] | dwFlags);
+			dwFlags = D2CompGetFlags(ptCurr->hUnit);
+			D2CompSetFlags(ptCurr->hUnit, gdwBitMasks[10] | dwFlags);
 			gptSelectedUnit = ptCurr;
 			sgnSelectedRow = nRow;
 			sgdwSelectTick = dwTick;
@@ -322,7 +322,7 @@ BOOL __stdcall ComCallbackOnSquelch(_PARAMS *ptMsg)
 			ComCallbackUpdateButtons();
 			if (!gptComInt->pfnIsConnected())
 			{
-				ChatDlgMessageBox((const WORD *)D2LangStrGetStringByIndex(5351), ChatDlgOnLeave);
+				ChatDlgMessageBox((const WORD *)StrGetStringByIndex(5351), ChatDlgOnLeave);
 				return FALSE;
 			}
 			gptComInt->pfnSend0E(szLine);
@@ -357,7 +357,7 @@ BOOL __stdcall ComCallbackOnUnsquelch(_PARAMS *ptMsg)
 			ComCallbackUpdateButtons();
 			if (!gptComInt->pfnIsConnected())
 			{
-				ChatDlgMessageBox((const WORD *)D2LangStrGetStringByIndex(5351), ChatDlgOnLeave);
+				ChatDlgMessageBox((const WORD *)StrGetStringByIndex(5351), ChatDlgOnLeave);
 				return FALSE;
 			}
 			gptComInt->pfnSend0E(szLine);
@@ -390,7 +390,7 @@ BOOL __stdcall ComCallbackOnEmote(_PARAMS *ptMsg)
 				sprintf(t.szLine, "/me %s", t.szText);
 				if (!gptComInt->pfnIsConnected())
 				{
-					ChatDlgMessageBox((const WORD *)D2LangStrGetStringByIndex(5351), ChatDlgOnLeave);
+					ChatDlgMessageBox((const WORD *)StrGetStringByIndex(5351), ChatDlgOnLeave);
 					return FALSE;
 				}
 				gptComInt->pfnSend0E(t.szLine);
@@ -413,7 +413,7 @@ BOOL __stdcall ComCallbackOnAway(_PARAMS *ptMsg)
 		sprintf(szLine, "/away Away from the keyboard.");
 		if (!gptComInt->pfnIsConnected())
 		{
-			ChatDlgMessageBox((const WORD *)D2LangStrGetStringByIndex(5351), ChatDlgOnLeave);
+			ChatDlgMessageBox((const WORD *)StrGetStringByIndex(5351), ChatDlgOnLeave);
 			return FALSE;
 		}
 		gptComInt->pfnSend0E(szLine);
@@ -553,13 +553,13 @@ static void __fastcall ComCallbackLayoutUsers(void)
 	{
 		if (i >= sgnUserTop && i < sgnUserTop + USERS_SHOWN)
 		{
-			D2WinD2CompSetX(ptUser->hUnit, nY);
+			D2CompSetX(ptUser->hUnit, nY);
 			dwFlags = ComCallbackUserFlags(ptUser, TRUE, i);
 			nY += 60;
 		}
 		else
 			dwFlags = ComCallbackUserFlags(ptUser, FALSE, i);
-		D2WinD2CompSetFlags(ptUser->hUnit, dwFlags);
+		D2CompSetFlags(ptUser->hUnit, dwFlags);
 	}
 }
 
@@ -605,7 +605,7 @@ static D2CHATUSER * __fastcall ComCallbackAddUser(const char *pszName, const cha
 		ptNode->dwFlags = dwFlags;
 		bClass = ComCallbackParseUser(ptNode, pszName, (const BYTE *)pszText, dwFlags);
 		nMode = (ptNode->wCharFlags & 4) && !(ptNode->wCharFlags & 8) ? 1 : 5;
-		D2WinD2CompReset(ptNode->hUnit, bClass, nMode, ptNode->abCodes, ptNode->abColors);
+		D2CompReset(ptNode->hUnit, bClass, nMode, ptNode->abCodes, ptNode->abColors);
 		ComCallbackLayoutUsers();
 		return ptNode;
 	}
@@ -619,26 +619,26 @@ static D2CHATUSER * __fastcall ComCallbackAddUser(const char *pszName, const cha
 	nMode = 5;
 	if ((ptNode->wCharFlags & 4) && !(ptNode->wCharFlags & 8))
 		nMode = 1;
-	ptNode->hUnit = (D2COMPOSITEUNIT *)D2WinD2CompCreate(bClass, nMode, ptNode->abCodes, ptNode->abColors);
+	ptNode->hUnit = (D2COMPOSITEUNIT *)D2CompCreate(bClass, nMode, ptNode->abCodes, ptNode->abColors);
 	if (!ptNode->hUnit)
 	{
 		ptNode->bClass = 5;
 		ComCallbackClearLook(ptNode);
-		ptNode->hUnit = (D2COMPOSITEUNIT *)D2WinD2CompCreate(ptNode->bClass, 5, ptNode->abCodes, ptNode->abColors);
+		ptNode->hUnit = (D2COMPOSITEUNIT *)D2CompCreate(ptNode->bClass, 5, ptNode->abCodes, ptNode->abColors);
 	}
 #line 1436
 	D2ASSERT(ptNode->hUnit);
 	if (ptNode->abEmblem[0])
-		D2WinD2CompSetEmblem(ptNode->hUnit, ptNode->abEmblem[0], ptNode->abEmblem[1], ptNode->abEmblem[2]);
-	D2WinD2CompSetY(ptNode->hUnit, 571);
-	D2WinD2CompSetDirection(ptNode->hUnit, 0);
+		D2CompSetEmblem(ptNode->hUnit, ptNode->abEmblem[0], ptNode->abEmblem[1], ptNode->abEmblem[2]);
+	D2CompSetY(ptNode->hUnit, 571);
+	D2CompSetDirection(ptNode->hUnit, 0);
 	if (!sgfRandSeeded)
 	{
 		srand(GetTickCount());
 		sgfRandSeeded = TRUE;
 	}
-	nFrames = D2WinD2CompGetFrames(ptNode->hUnit) << 8;
-	D2WinD2CompSetFrame(ptNode->hUnit, rand() % nFrames);
+	nFrames = D2CompGetFrames(ptNode->hUnit) << 8;
+	D2CompSetFrame(ptNode->hUnit, rand() % nFrames);
 	Unicode awszName[17];
 	Unicode awszChar[16];
 	Unicode awszLast[16];
@@ -650,7 +650,7 @@ static D2CHATUSER * __fastcall ComCallbackAddUser(const char *pszName, const cha
 	wArg = 0;
 	if (ptNode->dwProduct == PRODUCT_D2DV || ptNode->dwProduct == PRODUCT_D2XP || ptNode->dwProduct == PRODUCT_D2ST)
 		wArg = ptNode->wLevel;
-	D2WinD2CompSetUserData(ptNode->hUnit, (const WORD *)awszName, (const WORD *)awszChar, (const WORD *)awszLast, (const WORD *)awszFirst, wArg, ptNode->dwProduct);
+	D2CompSetUserData(ptNode->hUnit, (const WORD *)awszName, (const WORD *)awszChar, (const WORD *)awszLast, (const WORD *)awszFirst, wArg, ptNode->dwProduct);
 	if (sgptUsers)
 	{
 		for (ptLast = sgptUsers; ptLast->ptNext; ptLast = ptLast->ptNext)
@@ -757,7 +757,7 @@ static BYTE __fastcall ComCallbackParseUser(D2CHATUSER *ptNode, const char *pszN
 				*pch++ = *pbText++;
 			pbText++;
 			*pch = 0;
-			FogD2QSSocketReadSevenBitPair(pbText);
+			D2QSSocketReadSevenBitPair(pbText);
 			pbText += 2;
 			for (i = 0; i < (int)sizeof(ptNode->abCodes); i++)
 				ptNode->abCodes[i] = *pbText++;
@@ -767,7 +767,7 @@ static BYTE __fastcall ComCallbackParseUser(D2CHATUSER *ptNode, const char *pszN
 				for (i = 0; i < (int)sizeof(ptNode->abColors); i++)
 					ptNode->abColors[i] = *pbText++;
 				ptNode->wLevel = *pbText++;
-				ptNode->wCharFlags = (WORD)FogD2QSSocketReadSevenBitPair(pbText);
+				ptNode->wCharFlags = (WORD)D2QSSocketReadSevenBitPair(pbText);
 				pbText += 2;
 				if (fStats)
 				{
@@ -779,7 +779,7 @@ static BYTE __fastcall ComCallbackParseUser(D2CHATUSER *ptNode, const char *pszN
 					else
 						bIcon = ptNode->bClass;
 				}
-				ptNode->field_6a = (WORD)FogD2QSSocketReadSevenBitPair(pbText);
+				ptNode->field_6a = (WORD)D2QSSocketReadSevenBitPair(pbText);
 				pbText += 2;
 				ptNode->abEmblem[0] = *pbText++;
 				ptNode->abEmblem[0] = ptNode->abEmblem[0] == 255 ? 0 : ptNode->abEmblem[0];
@@ -840,7 +840,7 @@ void __fastcall ComCallbackFreeUsers(void)
 	for (ptUser = sgptUsers; ptUser; ptUser = ptNext)
 	{
 		ptNext = ptUser->ptNext;
-		D2WinD2CompFree(ptUser->hUnit, TRUE);
+		D2CompFree(ptUser->hUnit, TRUE);
 		ptUser->hUnit = NULL;
 #line 1688
 		D2FREE2(ptUser);
@@ -902,7 +902,7 @@ BOOL __fastcall ComCallbackEventLeave(DWORD dwFlags, DWORD dwArg, const char *ps
 			pfnUpdate = ComCallbackUpdateButtons;
 			pfnUpdate();
 		}
-		D2WinD2CompFree(ptUser->hUnit, TRUE);
+		D2CompFree(ptUser->hUnit, TRUE);
 		ptUser->hUnit = NULL;
 #line 1652
 		D2FREE2(ptUser);
@@ -953,7 +953,7 @@ BOOL __fastcall ComCallbackEventFlags(DWORD dwFlags, DWORD dwArg, const char *ps
 		ptUser->dwFlags = dwFlags;
 		bClass = ComCallbackParseUser(ptUser, pszName, (const BYTE *)pszText, dwFlags);
 		nMode = (ptUser->wCharFlags & 4) && !(ptUser->wCharFlags & 8) ? 1 : 5;
-		D2WinD2CompReset(ptUser->hUnit, bClass, nMode, ptUser->abCodes, ptUser->abColors);
+		D2CompReset(ptUser->hUnit, bClass, nMode, ptUser->abCodes, ptUser->abColors);
 		ComCallbackLayoutUsers();
 		return TRUE;
 	}
@@ -1077,9 +1077,9 @@ void __fastcall ComCallbackGetNames(const char *pszAccount, const char **ppszTit
 			break;
 	if (ptUser)
 	{
-		dwFlags = D2WinD2CompGetFlags(ptUser->hUnit);
+		dwFlags = D2CompGetFlags(ptUser->hUnit);
 		if ((gdwBitMasks[6] & dwFlags) || (gdwBitMasks[7] & dwFlags))
-			*ppszTitle = D2WinD2CompGetTitle(ptUser->bClass, ((dwFlags >> 5) & 1) * 3 + ((dwFlags >> 7) & 1) * 2 + ((dwFlags >> 6) & 1));
+			*ppszTitle = D2CompGetTitle(ptUser->bClass, ((dwFlags >> 5) & 1) * 3 + ((dwFlags >> 7) & 1) * 2 + ((dwFlags >> 6) & 1));
 	}
 	*ppszChar = ptName->szChar;
 }
@@ -1292,7 +1292,7 @@ void __fastcall ComCallbackUpdateButtons(void)
 	dwSquelched = 0;
 	if (gptSelectedUnit && gptSelectedUnit->hUnit)
 	{
-		DWORD dwFlags = D2WinD2CompGetFlags(gptSelectedUnit->hUnit);
+		DWORD dwFlags = D2CompGetFlags(gptSelectedUnit->hUnit);
 		dwSquelched = gdwBitMasks[9] & dwFlags;
 	}
 	D2WinChildSetEnabled(gahLobby[3], gptSelectedUnit && !dwSquelched);
@@ -1305,7 +1305,7 @@ void __fastcall ComCallbackAppendColor(WORD *pszSrc, int nColor)
 	Unicode awszCode[512];
 	Unicode awszColor[3];
 
-	Unicode::strcpy(awszCode, (const WORD *)D2LangStrGetStringByIndex(3994));
+	Unicode::strcpy(awszCode, (const WORD *)StrGetStringByIndex(3994));
 	wsprintfA(szColor, "%d", nColor);
 	Unicode::toUnicode(awszColor, szColor, 2);
 	Unicode::strcat(awszCode, awszColor);
@@ -1325,7 +1325,7 @@ void __fastcall ComCallbackPrependColor(WORD *pszSrc, int nColor)
 	Unicode awszCode[512];
 	Unicode awszColor[3];
 
-	Unicode::strcpy(awszCode, (const WORD *)D2LangStrGetStringByIndex(3994));
+	Unicode::strcpy(awszCode, (const WORD *)StrGetStringByIndex(3994));
 	wsprintfA(szColor, "%d", nColor);
 	Unicode::toUnicode(awszColor, szColor, 2);
 	Unicode::strcat(awszCode, awszColor);

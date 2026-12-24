@@ -49,8 +49,8 @@ void __fastcall ArchiveFreeCel(HCELFILE hCelFile)
 	}
 }
 
-inline void __cdecl operator delete(void *pMemory) { if (pMemory) StormSMemFree(pMemory, "delete", -1, 0); }
-inline void * __cdecl operator new(unsigned int nSize) { return StormSMemAlloc(nSize, "new", -1, 0); }
+inline void __cdecl operator delete(void *pMemory) { if (pMemory) SMemFree(pMemory, "delete", -1, 0); }
+inline void * __cdecl operator new(unsigned int nSize) { return SMemAlloc(nSize, "new", -1, 0); }
 
 struct STORMHEAPINFO
 {
@@ -127,7 +127,7 @@ void __cdecl ArchiveDumpMemory(void)
 	TALLOCLIST tHeaps;
 	hHeap = 0;
 	tHeapInfo.dwSize = sizeof(tHeapInfo);
-	while (StormSMemFindNextHeap(hHeap, &hHeap, &tHeapInfo))
+	while (SMemFindNextHeap(hHeap, &hHeap, &tHeapInfo))
 	{
 		ptRec = tHeaps.NewNode(0, 0, 0);
 		ptRec->SetInfo(&tHeapInfo);
@@ -176,13 +176,13 @@ void __cdecl ArchiveDumpMemory(void)
 	ArchiveFilePrintf(hFile, "TOTAL MAX:       %10d\n", dwMax);
 	ArchiveFilePrintf(hFile, "TOTAL REGIONS:   %10d\n\n\n\n\n", dwRegions);
 	ArchiveFilePrintf(hFile, "================================================\n\n");
-	hHeap = StormSMemGetHeapByCaller("SOURCE\\D2HELL\\Src\\Archive.cpp", 245);
+	hHeap = SMemGetHeapByCaller("SOURCE\\D2HELL\\Src\\Archive.cpp", 245);
 	tBlock.dwSize = sizeof(tBlock);
 	pdwBlock = NULL;
 	nBlocks = 0;
 	dwBytes = 0;
 	dwAlloc = 0;
-	while (StormSMemFindNextBlock(hHeap, pdwBlock, &pdwBlock, &tBlock))
+	while (SMemFindNextBlock(hHeap, pdwBlock, &pdwBlock, &tBlock))
 	{
 		if (tBlock.dwBytes > 544 && tBlock.dwValid && tBlock.dwUsed)
 		{

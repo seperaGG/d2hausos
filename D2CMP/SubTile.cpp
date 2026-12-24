@@ -112,7 +112,6 @@ void __fastcall SubTileConvertComp(D2TILECOMP *ptComp8, const D2TILECOMP *ptComp
 	nSize = ptComp24->wCompLength / 3;
 #line 142
 	D2ASSERT(nSize);
-	D2_OPAQUE(nSize);
 #line 143
 	D2ASSERT(nSize < 0x00010000);
 #line 144

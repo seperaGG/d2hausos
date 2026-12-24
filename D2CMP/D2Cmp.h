@@ -120,6 +120,7 @@ struct D2CELCONTEXT
 typedef struct D2LRUBLOCK D2LRUBLOCK;
 typedef struct D2SPRITEBLOCK D2SPRITEBLOCK;
 typedef struct D2GFXELEMENT D2GFXELEMENT;
+typedef struct D2CELHEADER D2CELHEADER;
 typedef struct D2CELDATAELEMENT D2CELDATAELEMENT;
 
 #define MAX_DIROFFSETS		33
@@ -128,17 +129,25 @@ typedef struct D2CELDATAELEMENT D2CELDATAELEMENT;
 #define CELDATAFLAG_NOFILE	1
 #define CELDATAFLAG_DCC		2
 
+/* the head of a cel file; dwNumDirections is proven by an assert text, the others are ours */
+struct D2CELHEADER
+{
+ 	DWORD		dwVersion;
+ 	DWORD		field_04;
+ 	DWORD		field_08;
+ 	DWORD		field_0C;
+ 	DWORD		dwNumDirections;
+ 	DWORD		dwNumFrames;
+};
+
 struct D2CELDATA
 {
  	BYTE		bFlags;
  	BYTE		unobserved_01[3];
- 	DWORD		tHeader[6];
+ 	D2CELHEADER	tHeader;
  	DWORD		adwDirOffsets[MAX_DIROFFSETS];
  	char		szFileName[32];
 };
-
-#define CELHDR_DIRS			4
-#define CELHDR_FRAMES		5
 
 #define GFXBLOCK_NOFILE		1
 #define GFXBLOCK_BLOCKS		2

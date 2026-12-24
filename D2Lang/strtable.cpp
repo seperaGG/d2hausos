@@ -3,7 +3,7 @@
 #include "D2Lang.h"
 #include "strtable.h"
 #include "Archive.h"
-#include "D2Macros.h"
+#include "Macros.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -331,7 +331,7 @@ Unicode * __fastcall StrAddMissing(const char *pszKey)
 	return ptMissing->pszText;
 }
 
-WORD __stdcall StrGetStringIndexByKey(const char *pszKey, Unicode **ppString)
+WORD __stdcall StrGetStringIdByKey(const char *pszKey, Unicode **ppString)
 {
 	STRTABLENODE *pNodes;
 	DWORD iHash;
@@ -389,7 +389,7 @@ Unicode * __fastcall StrGetStringByKey(const char *pszKey)
 {
 	Unicode *pszString = NULL;
 
-	StrGetStringIndexByKey(pszKey, &pszString);
+	StrGetStringIdByKey(pszKey, &pszString);
 	return pszString;
 }
 void __fastcall StrDeleteTable(void)

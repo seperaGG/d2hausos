@@ -79,13 +79,9 @@ DWORD __fastcall UISkillstreeIsRequestPending(void)
 
 void __fastcall UISkillstreeLoadChart(void)
 {
-	const char *pszFileName;
-
-	pszFileName = sgptPlayerSkillTreeChart[gbPlayerType].pszFileName;
-	D2_OPAQUE(pszFileName);
 #line 115
-	D2ASSERTMSG(pszFileName, "sgptPlayerSkillTreeChart[gbPlayerType].pszFileName");
-	sgptPlayerSkillTreeChart[gbPlayerType].hCel = UILoadCel(pszFileName);
+	D2ASSERT(sgptPlayerSkillTreeChart[gbPlayerType].pszFileName);
+	sgptPlayerSkillTreeChart[gbPlayerType].hCel = UILoadCel(sgptPlayerSkillTreeChart[gbPlayerType].pszFileName);
 }
 
 void __fastcall UISkillstreeUnloadChart(void)
@@ -101,10 +97,10 @@ static __inline int UISkillstreeFindSkillLevel(UNIT *ptPlayer, const SKILLSTXT *
 {
 	DWORD dwSkill;
 
-	for (dwSkill = D2CommonUnitGetFirstSkill(ptPlayer); dwSkill; dwSkill = D2CommonSkillsNodeGetNext(dwSkill))
+	for (dwSkill = UnitGetFirstSkill_5c(ptPlayer); dwSkill; dwSkill = SkillsNodeGetNext_3gz(dwSkill))
 	{
-		if (D2CommonSkillsGetNodeTypeRecord(dwSkill) == (DWORD)ptSkillTxt)
-			nLevel = (int)D2CommonSkillsCalcNodeLevel(ptPlayer, dwSkill, 1);
+		if (SkillsGetNodeTypeRecord_xx3(dwSkill) == (DWORD)ptSkillTxt)
+			nLevel = (int)SkillsCalcNodeLevel_yz8(ptPlayer, dwSkill, 1);
 	}
 	return nLevel;
 }
@@ -121,20 +117,20 @@ void __fastcall UISkillstreeDrawWithPoints(void)
 	ptPlayer = UnitGetPlayer();
 	{
 		Unicode wszPoints[10];
-		wsprintfA(szPoints, "%i", D2CommonStatsUnitGetBaseValue(ptPlayer, 5));
+		wsprintfA(szPoints, "%i", StatsUnitGetBaseValue_ebl(ptPlayer, 5));
 		D2LangUnicodetoUnicode(wszPoints, szPoints, 9);
 		if (sgdwSkillstree10142e04) D2WinFontDrawText(wszPoints, 588, 80, 1, 0); else D2WinFontDrawText(wszPoints, 588, 80, 0, 0);
 	}
 	for (i = 0; i < SKILLSTREE_SKILLS; i++)
 	{
 		nLevel = 0;
-		ptSkillTxt = (const SKILLSTXT *)D2CommonDataTblsGetSkill(sgdwSkillstree10142dfc + i);
+		ptSkillTxt = (const SKILLSTXT *)DataTblsGetSkill_1br(sgdwSkillstree10142dfc + i);
 		if (sgdwSkillstreePage != ptSkillTxt->skillpage)
 			continue;
-		if (D2CommonSkillsTestPrerequisites(ptPlayer, ptSkillTxt, sgdwSkillstree10142dfc + i))
+		if (SkillsTestPrerequisites_do(ptPlayer, ptSkillTxt, sgdwSkillstree10142dfc + i))
 		{
-			dwSkill = D2CommonSkillsFindByKey(ptPlayer, sgdwSkillstree10142dfc + i);
-			if ((dwSkill == 0 || (int)D2CommonSkillsCalcNodeLevel(ptPlayer, dwSkill, 0) < 20) && D2CommonSkillsTestStatRequirements(ptPlayer, ptSkillTxt, sgdwSkillstree10142dfc + i))
+			dwSkill = SkillsFindByKey_ij(ptPlayer, sgdwSkillstree10142dfc + i);
+			if ((dwSkill == 0 || (int)SkillsCalcNodeLevel_yz8(ptPlayer, dwSkill, 0) < 20) && SkillsTestStatRequirements_vrw(ptPlayer, ptSkillTxt, sgdwSkillstree10142dfc + i))
 			{
 				if (sganSkillstree10142d80[i] != 1)
 				{
@@ -192,15 +188,15 @@ static void __fastcall UISkillstreeDrawSkill(int nSkill, const SKILLSTXT *ptSkil
 	if (!ptSkillTxt->InGame)
 		nMode = 1;
 	ptPlayer = UnitGetPlayer();
-	dwLevel = D2CommonSkillsCalcNodeLevel(ptPlayer, D2CommonSkillsFindByKey(ptPlayer, nSkill), 1);
-	dwOther = D2CommonSkillsGetBonusByKey(ptPlayer, nSkill);
+	dwLevel = SkillsCalcNodeLevel_yz8(ptPlayer, SkillsFindByKey_ij(ptPlayer, nSkill), 1);
+	dwOther = SkillsGetBonusByKey_y6q(ptPlayer, nSkill);
 	if (dwLevel && dwLevel == dwOther)
 		nMode = 3;
 	memset(&tCelContext, 0, sizeof(tCelContext));
 	tCelContext.hCelFile = hCel;
 	tCelContext.dwDirection = 0;
 	tCelContext.dwFrame = dwFrame;
-	D2gfxScaleDrawCelPalette(&tCelContext, nX, nY, -1, 5, nMode);
+	D2GfxScaleDrawCelPalette(&tCelContext, nX, nY, -1, 5, nMode);
 	if (nCursorX > nX && nCursorX < nX + 48 && nCursorY > nY - 48 && nCursorY < nY)
 	{
 		if (nState != -1)
@@ -221,7 +217,7 @@ static void __fastcall UISkillstreeDrawSkill(int nSkill, const SKILLSTXT *ptSkil
 		else
 			D2WinFontSet(1);
 		ptPlayer = UnitGetPlayer();
-		if (!D2CommonSkillsGetBonusByKey(ptPlayer, nSkill) && !D2CommonSkillsGetComboFlags(ptPlayer))
+		if (!SkillsGetBonusByKey_y6q(ptPlayer, nSkill) && !SkillsGetComboFlags_7bm(ptPlayer))
 		{ dwColor = 0; D2WinFontDrawText(wszLevel, nX + 48, nY + 12, dwColor, 0); }
 		else
 		{ dwColor = 3; D2WinFontDrawText(wszLevel, nX + 48, nY + 12, dwColor, 0); }
@@ -248,17 +244,17 @@ void __fastcall UISkillstreeDrawNoPoints(void)
 	}
 	for (i = 0; i < SKILLSTREE_SKILLS; i++)
 	{
-		ptSkillTxt = (const SKILLSTXT *)D2CommonDataTblsGetSkill(sgdwSkillstree10142dfc + i);
+		ptSkillTxt = (const SKILLSTXT *)DataTblsGetSkill_1br(sgdwSkillstree10142dfc + i);
 		if (sgdwSkillstreePage != ptSkillTxt->skillpage)
 			continue;
 		sganSkillstree10142d80[i] = -1;
 		sganSkillstree10142d08[i] = 5;
 		nLevel = 0;
-		for (dwSkill = D2CommonUnitGetFirstSkill(ptPlayer); dwSkill; dwSkill = D2CommonSkillsNodeGetNext(dwSkill))
+		for (dwSkill = UnitGetFirstSkill_5c(ptPlayer); dwSkill; dwSkill = SkillsNodeGetNext_3gz(dwSkill))
 		{
-			if (D2CommonSkillsGetNodeTypeRecord(dwSkill) == (DWORD)ptSkillTxt)
+			if (SkillsGetNodeTypeRecord_xx3(dwSkill) == (DWORD)ptSkillTxt)
 			{
-				nLevel = (int)D2CommonSkillsCalcNodeLevel(ptPlayer, dwSkill, 1);
+				nLevel = (int)SkillsCalcNodeLevel_yz8(ptPlayer, dwSkill, 1);
 				if (nLevel > 0)
 				{
 					sganSkillstree10142d80[i] = 0;
@@ -303,22 +299,22 @@ void __fastcall UISkillstreeDrawPanel(void)
 	tCelContext.dwDirection = 0;
 	tCelContext.dwFrame = 0;
 	tCelContext.hCelFile = sgptPlayerSkillTreeChart[gbPlayerType].hCel;
-	D2gfxScaleDrawCel(&tCelContext, 320, 256, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 320, 256, -1, 5, 0);
 	tCelContext.dwFrame = 1;
-	D2gfxScaleDrawCel(&tCelContext, 576, 256, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 576, 256, -1, 5, 0);
 	tCelContext.dwFrame = 2;
-	D2gfxScaleDrawCel(&tCelContext, 320, 431, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 320, 431, -1, 5, 0);
 	tCelContext.dwFrame = 3;
-	D2gfxScaleDrawCel(&tCelContext, 576, 431, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 576, 431, -1, 5, 0);
 	dwFrame <<= 2;
 	tCelContext.dwFrame = dwFrame;
-	D2gfxScaleDrawCel(&tCelContext, 320, 256, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 320, 256, -1, 5, 0);
 	tCelContext.dwFrame = dwFrame + 1;
-	D2gfxScaleDrawCel(&tCelContext, 576, 256, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 576, 256, -1, 5, 0);
 	tCelContext.dwFrame = dwFrame + 2;
-	D2gfxScaleDrawCel(&tCelContext, 320, 431, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 320, 431, -1, 5, 0);
 	tCelContext.dwFrame = dwFrame + 3;
-	D2gfxScaleDrawCel(&tCelContext, 576, 431, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 576, 431, -1, 5, 0);
 	sgdwSkillstree10142dfc = sgptPlayerSkillTreeChart[gbPlayerType].dwFirstSkill;
 	sgdwSkillstree10142e00 = sgptPlayerSkillTreeChart[gbPlayerType].dwSkills + sgdwSkillstree10142dfc;
 	pwszText = (const WORD *)D2LangStrGetStringByIndex(4227);
@@ -406,7 +402,7 @@ void __fastcall UISkillstreeDrawPanel(void)
 		pwszText = (const WORD *)D2LangStrGetStringByIndex(4231);
 		UICharDrawTextCentered(550, 382, 640, pwszText, 0);
 	}
-	if (D2CommonStatsUnitGetBaseValue(ptPlayer, 5))
+	if (StatsUnitGetBaseValue_ebl(ptPlayer, 5))
 	{
 		sgdwSkillstree10142e08 = 1;
 		sgdwSkillstree10142e0c = 1;
@@ -547,7 +543,7 @@ static void __fastcall UISkillstreeDrawCloseButton(void)
 	tCelContext.hCelFile = UILoadBuySellFile();
 	tCelContext.dwDirection = 0;
 	tCelContext.dwFrame = (sgdwSkillstree10142df8 != 0) + 10;
-	D2gfxScaleDrawCel(&tCelContext, nX, 415, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, nX, 415, -1, 5, 0);
 	if (nX == 491)
 		sgdwSkillstree1010a164 = 1;
 	else if (nX == 420)
@@ -589,14 +585,14 @@ void __stdcall UISkillstreeOnMouseDown(_PARAMS *ptMsg)
 		GameButtonsClear();
 		ptMsg->dwHandled = 1;
 		ptMsg->dwResult = 0;
-		StormSMsgBreakHandlerChain(ptMsg);
+		SMsgBreakHandlerChain(ptMsg);
 		return;
 	}
-	if (nX > 320 && nX < 552 && !D2CommonStatsUnitGetBaseValue(ptPlayer, 5))
+	if (nX > 320 && nX < 552 && !StatsUnitGetBaseValue_ebl(ptPlayer, 5))
 	{
 		for (i = 0; i < SKILLSTREE_SKILLS; i++)
 		{
-			ptSkillTxt = (const SKILLSTXT *)D2CommonDataTblsGetSkill(sgdwSkillstree10142dfc + i);
+			ptSkillTxt = (const SKILLSTXT *)DataTblsGetSkill_1br(sgdwSkillstree10142dfc + i);
 			if (sgdwSkillstreePage == ptSkillTxt->skillpage)
 			{
 				nRowY = SKILLSTREE_ROW_Y(ptSkillTxt->skillrow);
@@ -613,11 +609,11 @@ void __stdcall UISkillstreeOnMouseDown(_PARAMS *ptMsg)
 			}
 			ptMsg->dwHandled = 1;
 			ptMsg->dwResult = 0;
-			StormSMsgBreakHandlerChain(ptMsg);
+			SMsgBreakHandlerChain(ptMsg);
 		}
 		ptMsg->dwHandled = 1;
 		ptMsg->dwResult = 0;
-		StormSMsgBreakHandlerChain(ptMsg);
+		SMsgBreakHandlerChain(ptMsg);
 	}
 	if (nX >= 552)
 	{
@@ -632,7 +628,7 @@ void __stdcall UISkillstreeOnMouseDown(_PARAMS *ptMsg)
 			SoundInstCreateOrReuse(6, NULL, 0, 0, 0);
 		ptMsg->dwHandled = 1;
 		ptMsg->dwResult = 0;
-		StormSMsgBreakHandlerChain(ptMsg);
+		SMsgBreakHandlerChain(ptMsg);
 	}
 	if (sgdwSkillstree1010a164 == 1)
 	{
@@ -669,11 +665,11 @@ void __stdcall UISkillstreeOnMouseDown(_PARAMS *ptMsg)
 		ptMsg->dwHandled = 0;
 		return;
 	}
-	if (D2CommonStatsUnitGetBaseValue(ptPlayer, 5))
+	if (StatsUnitGetBaseValue_ebl(ptPlayer, 5))
 	{
 		for (i = 0; i < SKILLSTREE_SKILLS; i++)
 		{
-			ptSkillTxt = (const SKILLSTXT *)D2CommonDataTblsGetSkill(sgdwSkillstree10142dfc + i);
+			ptSkillTxt = (const SKILLSTXT *)DataTblsGetSkill_1br(sgdwSkillstree10142dfc + i);
 			if (sgdwSkillstreePage == ptSkillTxt->skillpage)
 			{
 				nRowY = SKILLSTREE_ROW_Y(ptSkillTxt->skillrow);
@@ -688,7 +684,7 @@ void __stdcall UISkillstreeOnMouseDown(_PARAMS *ptMsg)
 						ptMsg->dwHandled = 1;
 						ptMsg->dwResult = 0;
 						SoundInstCreateOrReuse(5, NULL, 0, 0, 0);
-						StormSMsgBreakHandlerChain(ptMsg);
+						SMsgBreakHandlerChain(ptMsg);
 						return;
 					}
 				}
@@ -696,12 +692,12 @@ void __stdcall UISkillstreeOnMouseDown(_PARAMS *ptMsg)
 		}
 		ptMsg->dwHandled = 1;
 		ptMsg->dwResult = 0;
-		StormSMsgBreakHandlerChain(ptMsg);
+		SMsgBreakHandlerChain(ptMsg);
 		return;
 	}
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 void __stdcall UISkillstreeOnMouseUp(_PARAMS *ptMsg)
@@ -726,7 +722,7 @@ void __stdcall UISkillstreeOnMouseUp(_PARAMS *ptMsg)
 		GameButtonsClear();
 		ptMsg->dwHandled = 1;
 		ptMsg->dwResult = 0;
-		StormSMsgBreakHandlerChain(ptMsg);
+		SMsgBreakHandlerChain(ptMsg);
 		return;
 	}
 	if (sgdwSkillstree10142df8)
@@ -756,16 +752,16 @@ void __stdcall UISkillstreeOnMouseUp(_PARAMS *ptMsg)
 		}
 		ptMsg->dwHandled = 1;
 		ptMsg->dwResult = 0;
-		StormSMsgBreakHandlerChain(ptMsg);
+		SMsgBreakHandlerChain(ptMsg);
 		return;
 	}
 	if (nX > 320)
 	{
-		if (D2CommonStatsUnitGetBaseValue(ptPlayer, 5))
+		if (StatsUnitGetBaseValue_ebl(ptPlayer, 5))
 		{
 			for (i = 0; i < SKILLSTREE_SKILLS; i++)
 			{
-				ptSkillTxt = (const SKILLSTXT *)D2CommonDataTblsGetSkill(sgdwSkillstree10142dfc + i);
+				ptSkillTxt = (const SKILLSTXT *)DataTblsGetSkill_1br(sgdwSkillstree10142dfc + i);
 				if (sgdwSkillstreePage == ptSkillTxt->skillpage)
 				{
 					nRowY = SKILLSTREE_ROW_Y(ptSkillTxt->skillrow);
@@ -776,19 +772,19 @@ void __stdcall UISkillstreeOnMouseUp(_PARAMS *ptMsg)
 						{
 							if (!sgdwSkillstree10142e04)
 							{
-								hSkill = D2CommonSkillsFindByKey(ptPlayer, sgdwSkillstree10142dfc + i);
-								if (!hSkill || (int)D2CommonSkillsCalcNodeLevel(ptPlayer, hSkill, 0) <= 20)
+								hSkill = SkillsFindByKey_ij(ptPlayer, sgdwSkillstree10142dfc + i);
+								if (!hSkill || (int)SkillsCalcNodeLevel_yz8(ptPlayer, hSkill, 0) <= 20)
 								{
 									MsgSendCommandWord(59, (WORD)(sgdwSkillstree10142dfc + i));
 									sgdwSkillstree10142e04 = 1;
-									D2CommonStatsUnitAddValue(ptPlayer, 5, -1);
+									StatsUnitAddValue_isb(ptPlayer, 5, -1);
 								}
 							}
 							sganSkillstree10142d80[i] = 0;
 							sganSkillstree10142d08[i] = 0;
 							ptMsg->dwHandled = 1;
 							ptMsg->dwResult = 0;
-							StormSMsgBreakHandlerChain(ptMsg);
+							SMsgBreakHandlerChain(ptMsg);
 							return;
 						}
 					}
@@ -803,7 +799,7 @@ void __stdcall UISkillstreeOnMouseUp(_PARAMS *ptMsg)
 		GameButtonsClear();
 		ptMsg->dwHandled = 1;
 		ptMsg->dwResult = 0;
-		StormSMsgBreakHandlerChain(ptMsg);
+		SMsgBreakHandlerChain(ptMsg);
 		return;
 	}
 	ptMsg->dwHandled = 0;

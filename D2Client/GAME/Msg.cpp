@@ -195,7 +195,7 @@ void __fastcall MsgSendCreateGame(const char *pszGameName, DWORD dwArg)
 	CMSG_00 tMsg;
 
 	tMsg.bCmd = 0;
-	StormSStrCopy(tMsg.szGameName, pszGameName, 2147483647);
+	SStrCopy(tMsg.szGameName, pszGameName, 2147483647);
 	switch (gnGameType)
 	{
 	case 0:
@@ -223,7 +223,7 @@ void __fastcall MsgSendCreateGame(const char *pszGameName, DWORD dwArg)
 	tMsg.field_2b = sgptParams->field_1ea[1];
 	tMsg.field_2c = sgptParams->field_1ea[2];
 	tMsg.bDifficulty = sgptParams->bDifficulty;
-	StormSStrCopy(tMsg.szPlrName, gszPlrName, 2147483647);
+	SStrCopy(tMsg.szPlrName, gszPlrName, 2147483647);
 	D2NetSendToServer(0, &tMsg, sizeof(CMSG_00));
 	sgdwMsgBytes += sizeof(CMSG_00);
 	sgdwMsgCount++;
@@ -292,7 +292,7 @@ void __fastcall MsgSendJoinGame(WORD wGameId, DWORD dwToken)
 		tMsg.bClass = (BYTE)EnvGetClass();
 	else
 		tMsg.bClass = gbPlayerType;
-	StormSStrCopy(tMsg.szPlrName, gszPlrName, 2147483647);
+	SStrCopy(tMsg.szPlrName, gszPlrName, 2147483647);
 	D2NetSendToServer(0, &tMsg, sizeof(CMSG_01));
 	sgdwMsgBytes += sizeof(CMSG_01);
 	sgdwMsgCount++;
@@ -354,7 +354,7 @@ void __fastcall MsgSendSavedCharacter(BOOL fShow)
 
 #line 372
 	D2ASSERT(gszPlrName[0] != '\0');
-	FogSafesockGetSavePath(szPath, 1024);
+	SafesockGetSavePath(szPath, 1024);
 	sprintf(szFile, "%s%s.d2s", szPath, gszPlrName);
 	pFile = fopen(szFile, "rb");
 	if (pFile)
@@ -564,7 +564,7 @@ void __fastcall MsgSendGuildText(const char *pszText)
 	CMSG_57 tMsg;
 
 	tMsg.bCmd = 87;
-	tMsg.bLanguage = (BYTE)D2LangStrGetUseLanguage();
+	tMsg.bLanguage = (BYTE)StrGetUseLanguage();
 	strncpy(tMsg.szText, pszText, 256);
 	tMsg.szText[255] = '\0';
 	MsgSend(&tMsg, strlen(tMsg.szText) + 3);
@@ -622,7 +622,7 @@ void __fastcall MsgSendChat(const CMSG_NAMED *ptRecord)
 BOOL __stdcall MsgUpdateJoinedGame(DWORD dwCount)
 {
 	BYTE abBuffer[512];
-	if (!D2gfxWindowUpdateMinimized())
+	if (!D2GfxWindowUpdateMinimized())
 	{
 		if (GetTickCount() - sgdwConnectTick > 10000)
 		{
@@ -661,7 +661,7 @@ BOOL __stdcall MsgUpdateConnect(DWORD dwCount)
 {
 	DWORD dwState;
 
-	if (!(D2gfxWindowUpdateMinimized()))
+	if (!(D2GfxWindowUpdateMinimized()))
 	{
 		dwState = D2NetClientPollConnect();
 		if (!dwState)
@@ -735,7 +735,7 @@ BOOL __stdcall MsgConnLeaveIdle(DWORD dwCount)
 {
 	BYTE abBuffer[512];
 
-	D2gfxWindowUpdateMinimized();
+	D2GfxWindowUpdateMinimized();
 	if (gnGameType == 0 || gnGameType == 1)
 		D2gameGameProcessMessages();
 	SCmdDispatchSysMsg(abBuffer, D2NetGetCltSysMsg(abBuffer, sizeof(abBuffer)));

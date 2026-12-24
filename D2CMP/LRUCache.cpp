@@ -87,7 +87,6 @@ static __inline D2LRUBLOCK *LRUCacheUseFree(D2LRUCACHE *ptCache, DWORD dwSize)
 		return NULL;
 	ptBlock = LRUCacheTakeFree(ptCache);
 	LRUCacheAppendUsed(ptCache, ptBlock);
-	D2_OPAQUE(ptBlock);
 #line 154
 	D2ASSERT(ptBlock);
 	ptCache->dwNumUsedBlocks++;

@@ -23,7 +23,7 @@ BOOL __stdcall ScreenDrawEmptyFrame(DWORD dwCount)
 {
 	if (D2GfxBeginFrame())
 	{
-		D2gfxScaleClearBackBuffer(0);
+		D2GfxScaleClearBackBuffer(0);
 		CursorDraw();
 		D2GfxEndFrameAndPresent();
 	}
@@ -33,10 +33,10 @@ BOOL __stdcall ScreenDrawEmptyFrame(DWORD dwCount)
 BOOL __cdecl ScreenRunBlank(void)
 {
 	CreateInit();
-	WndProcRegister(D2gfxWindowGetHandle(), sgatScreenHandlers, 1);
-	WndProcRegisterOne(D2gfxWindowGetHandle(), 0, WM_LBUTTONDOWN, ScreenOnClickIgnoredFirst);
-	WndProcRegisterOne(D2gfxWindowGetHandle(), 0, WM_LBUTTONDOWN, ScreenOnClickIgnoredSecond);
-	WndProcRegisterOne(D2gfxWindowGetHandle(), 0, WM_LBUTTONDOWN, ScreenOnClickIgnoredThird);
+	WndProcRegister(D2GfxWindowGetHandle(), sgatScreenHandlers, 1);
+	WndProcRegisterOne(D2GfxWindowGetHandle(), 0, WM_LBUTTONDOWN, ScreenOnClickIgnoredFirst);
+	WndProcRegisterOne(D2GfxWindowGetHandle(), 0, WM_LBUTTONDOWN, ScreenOnClickIgnoredSecond);
+	WndProcRegisterOne(D2GfxWindowGetHandle(), 0, WM_LBUTTONDOWN, ScreenOnClickIgnoredThird);
 	ClientPump(ScreenDrawEmptyFrame);
 	CreateFree();
 	return TRUE;

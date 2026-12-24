@@ -125,7 +125,6 @@ static inline void PartyRemove(GAME *ptGame, WORD wParty)
 
 	ptSystem = ptGame->hParty;
 	ptPrev = NULL;
-	D2_OPAQUE(ptSystem);
 #line 142
 	D2ASSERT(ptSystem);
 	for (ptParty = ptSystem->pFirst; ptParty; ptParty = ptParty->pNext)
@@ -259,7 +258,7 @@ int __fastcall PartyGetLevelSum(GAME *ptGame  , UNIT *hUnit )
 
 	nLevels = 0;
 	if (SUnitGetParty(hUnit) == PARTY_NONE)
-		return D2CommonStatsUnitGetValue(hUnit, STAT_LEVEL);
+		return StatsUnitGetValue(hUnit, STAT_LEVEL);
 	PartyForEachInLevel(ptGame, hUnit, PartyAddLevel, &nLevels);
 	return nLevels;
 }
@@ -268,7 +267,7 @@ void __fastcall PartyAddLevel(GAME *ptGame  , UNIT *hUnit , void *pArg)
 {
 	if (SUnitIsDead(hUnit))
 		return;
-	*(int *)pArg += D2CommonStatsUnitGetValue(hUnit, STAT_LEVEL);
+	*(int *)pArg += StatsUnitGetValue(hUnit, STAT_LEVEL);
 }
 
 void __fastcall PartyCountLiving(GAME *ptGame  , UNIT *hUnit , void *pArg)
@@ -301,17 +300,17 @@ void __fastcall PartyForEachInLevel(GAME *ptGame  , UNIT *hUnit , PFNPARTYCALLBA
 	PARTY *ptParty;
 	PARTYMEMBER *ptMember;
 	UNIT *hMember;
-	DWORD hRoom;
+	GAMEROOM *hRoom;
 	DWORD dwLevelId;
 	WORD wParty;
 
-	hRoom = D2CommonUnitGetPathRoom(hUnit);
+	hRoom = (GAMEROOM *)UnitGetPathRoom(hUnit);
 	if (!hRoom)
 	{
 		pfnCallback(ptGame, hUnit, pArg);
 		return;
 	}
-	dwLevelId = D2CommonDungeonRoomGetLevelId(hRoom);
+	dwLevelId = DungeonRoomGetLevelId(hRoom);
 	wParty = SUnitGetParty(hUnit);
 	if (wParty == PARTY_NONE)
 	{
@@ -324,8 +323,8 @@ void __fastcall PartyForEachInLevel(GAME *ptGame  , UNIT *hUnit , PFNPARTYCALLBA
 	for (ptMember = ptParty->pMembers; ptMember; ptMember = ptMember->pNext)
 	{
 		hMember = SUnitFind(ptGame, UNIT_PLAYER, ptMember->dwUnitId);
-		hRoom = D2CommonUnitGetPathRoom(hMember);
-		if (hRoom && D2CommonDungeonRoomGetLevelId(hRoom) == dwLevelId)
+		hRoom = (GAMEROOM *)UnitGetPathRoom(hMember);
+		if (hRoom && DungeonRoomGetLevelId(hRoom) == dwLevelId)
 			pfnCallback(ptGame, hMember, pArg);
 	}
 }
@@ -345,8 +344,8 @@ static __inline void PartyCalcGold(UNIT *hUnit, int *pnGive, int *pnLeft, int nG
 	int nMax;
 	int nHeld;
 
-	nMax = (int)D2CommonUnitCalcGoldLimit(hUnit);
-	nHeld = D2CommonStatsUnitGetValue(hUnit, STAT_GOLD);
+	nMax = (int)UnitCalcGoldLimit(hUnit);
+	nHeld = StatsUnitGetValue(hUnit, STAT_GOLD);
 	*pnLeft = 0;
 	*pnGive = nGold;
 	if (nHeld + nGold > nMax)
@@ -361,7 +360,7 @@ int __fastcall PartyShareGold(GAME *ptGame  , UNIT *hUnit , int nGold)
 	PARTY *ptParty;
 	PARTYMEMBER *ptMember;
 	UNIT *hMember;
-	DWORD hRoom;
+	GAMEROOM *hRoom;
 	DWORD dwLevelId;
 	int nLiving;
 	int nShare;
@@ -372,36 +371,36 @@ int __fastcall PartyShareGold(GAME *ptGame  , UNIT *hUnit , int nGold)
 	if (nLiving <= 1)
 	{
 		PartyCalcGold(hUnit, &nGive, &nLeft, nGold);
-		D2CommonStatsUnitAddValue(hUnit, STAT_GOLD, nGive);
+		StatsUnitAddValue(hUnit, STAT_GOLD, nGive);
 		return nLeft;
 	}
 	ptParty = PartyFind(ptGame, SUnitGetParty(hUnit));
 	if (!ptParty)
 	{
 		PartyCalcGold(hUnit, &nGive, &nLeft, nGold);
-		D2CommonStatsUnitAddValue(hUnit, STAT_GOLD, nGive);
+		StatsUnitAddValue(hUnit, STAT_GOLD, nGive);
 		return nLeft;
 	}
 	nShare = nGold / nLiving;
-	dwLevelId = D2CommonDungeonRoomGetLevelId(D2CommonUnitGetPathRoom(hUnit));
+	dwLevelId = DungeonRoomGetLevelId((GAMEROOM *)UnitGetPathRoom(hUnit));
 	for (ptMember = ptParty->pMembers; ptMember; ptMember = ptMember->pNext)
 	{
 		hMember = SUnitFind(ptGame, UNIT_PLAYER, ptMember->dwUnitId);
 		if (!hMember || hMember == hUnit)
 			continue;
-		hRoom = D2CommonUnitGetPathRoom(hMember);
+		hRoom = (GAMEROOM *)UnitGetPathRoom(hMember);
 		if (!hRoom)
 			continue;
-		if (D2CommonDungeonRoomGetLevelId(hRoom) != dwLevelId)
+		if (DungeonRoomGetLevelId(hRoom) != dwLevelId)
 			continue;
 		if (hUnit->dwMode == PLRMODE_DEATH || hUnit->dwMode == PLRMODE_DEAD)
 			continue;
 		PartyCalcGold(hMember, &nGive, &nLeft, nShare);
-		D2CommonStatsUnitAddValue(hMember, STAT_GOLD, nGive);
+		StatsUnitAddValue(hMember, STAT_GOLD, nGive);
 		nGold += nLeft - nShare;
 	}
 	PartyCalcGold(hUnit, &nGive, &nLeft, nGold);
-	D2CommonStatsUnitAddValue(hUnit, STAT_GOLD, nGive);
+	StatsUnitAddValue(hUnit, STAT_GOLD, nGive);
 	return nLeft;
 }
 
@@ -436,7 +435,7 @@ WORD __fastcall PartyGetId(GAME *ptGame  , UNIT *hPlayer )
 
 	dwUnitId = hPlayer->dwId;
 	if (hPlayer->ptInventory)
-		dwUnitId = D2CommonINVENTORYGetOwnerId(hPlayer->ptInventory);
+		dwUnitId = INVENTORYGetOwnerId(hPlayer->ptInventory);
 #line 589
 	D2ASSERT(UnitGetType (hPlayer) == UNIT_PLAYER);
 #line 590

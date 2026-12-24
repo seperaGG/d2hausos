@@ -63,4 +63,5 @@
 #define GdiLeavePause GdiLeavePause_8hvt3
 
 #define GdiSpriteDrawWallLow GdiSpriteDrawWallLow_hsy
+
 #endif

@@ -97,9 +97,9 @@ void __fastcall UIUseItemShutdown(void)
 	{
 		sgdwUseItem1014391c = 0;
 		dwInv = UnitGetPlayer()->ptInventory;
-		hItem = (UNIT *)D2CommonINVENTORYGetCursorItem(dwInv);
+		hItem = (UNIT *)INVENTORYGetCursorItem_nkc(dwInv);
 		UIUseItemToggleItem(hItem);
-		WndProcUnregister(D2gfxWindowGetHandle(), sgatUseItemHandlers, 8);
+		WndProcUnregister(D2GfxWindowGetHandle(), sgatUseItemHandlers, 8);
 		if (sghUseItemDialog)
 		{
 			UIDialogDestroy(sghUseItemDialog);
@@ -136,7 +136,7 @@ void __fastcall UIUseItemCancel(void)
 	if (sgdwUseItem1014391c == 2)
 	{
 		dwInv = UnitGetPlayer()->ptInventory;
-		CursorSetHeldItem((UNIT *)D2CommonINVENTORYGetCursorItemRaw(dwInv));
+		CursorSetHeldItem((UNIT *)INVENTORYGetCursorItem_nkcRaw(dwInv));
 	}
 	SoundInstCreateOrReuse(1, NULL, 0, 0, 0);
 	if (!sgdwUseItemMode)
@@ -145,8 +145,8 @@ void __fastcall UIUseItemCancel(void)
 		UINPCMenuEndInteractionCopy();
 	sgdwUseItem1014391c = 0;
 	dwInv = UnitGetPlayer()->ptInventory;
-	UIUseItemToggleItem((UNIT *)D2CommonINVENTORYGetCursorItemRaw(dwInv));
-	WndProcUnregister(D2gfxWindowGetHandle(), sgatUseItemHandlers, 8);
+	UIUseItemToggleItem((UNIT *)INVENTORYGetCursorItem_nkcRaw(dwInv));
+	WndProcUnregister(D2GfxWindowGetHandle(), sgatUseItemHandlers, 8);
 	if (sghUseItemDialog)
 	{
 		UIDialogDestroy(sghUseItemDialog);
@@ -162,7 +162,7 @@ void __stdcall UIUseItemOnMouseUp(_PARAMS *ptMsg)
 
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 	wX = (WORD)ptMsg->dwLParam;
 	nX = wX;
 	nY = (int)(ptMsg->dwLParam >> 16);
@@ -266,7 +266,7 @@ void __stdcall UIUseItemOnMouseDown(_PARAMS *ptMsg)
 	nX = wX;
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 	if (GetTickCount() - sgdwUseItem10143930 < 400)
 		return;
 	sgdwUseItem10143930 = GetTickCount();
@@ -283,11 +283,11 @@ void __stdcall UIUseItemOnMouseDown(_PARAMS *ptMsg)
 		UIUseItemPressButtons(nX, nY);
 	}
 	dwInv = UnitGetPlayer()->ptInventory;
-	hItem = (UNIT *)D2CommonINVENTORYGetCursorItem(dwInv);
+	hItem = (UNIT *)INVENTORYGetCursorItem_nkc(dwInv);
 	if (!hItem)
 		return;
-	ptItemTxt = (const ITEMSTXT *)D2CommonItemTblsGetItemStats(hItem->dwClassId);
-	if (!(sgdwUseItemMode == 1 && D2CommonITEMSTestModifiable(hItem) == 1))
+	ptItemTxt = (const ITEMSTXT *)ItemTblsGetItemStats_wb2(hItem->dwClassId);
+	if (!(sgdwUseItemMode == 1 && ITEMSTestModifiable_e(hItem) == 1))
 	{
 		if (sgdwUseItemMode != 0 || ptItemTxt->code != 544502632)
 		{
@@ -307,13 +307,13 @@ void __stdcall UIUseItemOnKeyClose(_PARAMS *ptMsg)
 
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 	if (sgdwUseItem1014391c != 1)
 	{
 		if (sgdwUseItem1014391c != 2)
 			return;
 		dwInv = UnitGetPlayer()->ptInventory;
-		CursorSetHeldItem((UNIT *)D2CommonINVENTORYGetCursorItem(dwInv));
+		CursorSetHeldItem((UNIT *)INVENTORYGetCursorItem_nkc(dwInv));
 	}
 	if (sgdwUseItemMode == 0)
 		MsgSendCommandFourDwords(68, UnitGetPlayer()->dwId, sgdwUseItem10143924, 0, 2);
@@ -321,9 +321,9 @@ void __stdcall UIUseItemOnKeyClose(_PARAMS *ptMsg)
 		UINPCMenuEndInteractionCopy();
 	sgdwUseItem1014391c = 0;
 	dwInv = UnitGetPlayer()->ptInventory;
-	hItem = (UNIT *)D2CommonINVENTORYGetCursorItem(dwInv);
+	hItem = (UNIT *)INVENTORYGetCursorItem_nkc(dwInv);
 	UIUseItemToggleItem(hItem);
-	WndProcUnregister(D2gfxWindowGetHandle(), sgatUseItemHandlers, 8);
+	WndProcUnregister(D2GfxWindowGetHandle(), sgatUseItemHandlers, 8);
 	if (sghUseItemDialog)
 	{
 		UIDialogDestroy(sghUseItemDialog);
@@ -336,7 +336,7 @@ void __stdcall UIUseItemOnChar(_PARAMS *ptMsg)
 {
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 void __fastcall UIUseItemDrawPanel(void)
@@ -361,9 +361,9 @@ void __fastcall UIUseItemDrawPanel(void)
 		{
 			sgdwUseItem1014391c = 0;
 			dwInv = UnitGetPlayer()->ptInventory;
-			hItem = (UNIT *)D2CommonINVENTORYGetCursorItem(dwInv);
+			hItem = (UNIT *)INVENTORYGetCursorItem_nkc(dwInv);
 			UIUseItemToggleItem(hItem);
-			WndProcUnregister(D2gfxWindowGetHandle(), sgatUseItemHandlers, 8);
+			WndProcUnregister(D2GfxWindowGetHandle(), sgatUseItemHandlers, 8);
 			if (sghUseItemDialog)
 			{
 				UIDialogDestroy(sghUseItemDialog);
@@ -382,13 +382,13 @@ void __fastcall UIUseItemDrawPanel(void)
 			else
 				tCelContext.hCelFile = sghUseItemUpgrade;
 			tCelContext.dwFrame = 0;
-			D2gfxScaleDrawCel(&tCelContext, 105, 270, -1, 5, 0);
+			D2GfxScaleDrawCel(&tCelContext, 105, 270, -1, 5, 0);
 			tCelContext.hCelFile = UILoadBuySellFile();
 			for (i = 0; i < sgnUseItemRecords; i++)
 			{
 				ptButton = &sgatUseItemButtons[i];
 				tCelContext.dwFrame = (ptButton->fPressed != 0) + ptButton->dwFrame;
-				D2gfxScaleDrawCel(&tCelContext, ptButton->nX, ptButton->nY, -1, 5, 0);
+				D2GfxScaleDrawCel(&tCelContext, ptButton->nX, ptButton->nY, -1, 5, 0);
 			}
 			nX = CursorGetX();
 			nY = CursorGetY();
@@ -450,12 +450,12 @@ void __fastcall UIUseItemDrawPanel(void)
 #line 721
 			D2ASSERT(tCelContext.hCel);
 			GFXUTILUnitGetCelSize(hItem, 0, 0, &dwWidth, &dwHeight);
-			D2CommonUnitSetMode(hItem, 0);
+			UnitSetMode_hny(hItem, 0);
 			nTop = 0;
 			if (dwHeight < 112)
 				nTop = (int)((114 - dwHeight) >> 1);
 			GfxItemDrawInPanel(hItem, (int)(167 - (dwWidth >> 1)), nTop + 106);
-			D2CommonUnitSetMode(hItem, 4);
+			UnitSetMode_hny(hItem, 4);
 			return;
 		}
 	}
@@ -479,9 +479,9 @@ static void UIUseItemClosePanel(void)
 
 	sgdwUseItem1014391c = 0;
 	dwInv = UnitGetPlayer()->ptInventory;
-	hItem = (UNIT *)D2CommonINVENTORYGetCursorItem(dwInv);
+	hItem = (UNIT *)INVENTORYGetCursorItem_nkc(dwInv);
 	UIUseItemToggleItem(hItem);
-	WndProcUnregister(D2gfxWindowGetHandle(), sgatUseItemHandlers, 8);
+	WndProcUnregister(D2GfxWindowGetHandle(), sgatUseItemHandlers, 8);
 	if (sghUseItemDialog)
 	{
 		UIDialogDestroy(sghUseItemDialog);
@@ -495,7 +495,7 @@ static void UIUseItemOpenPanel(void)
 	UICloseOpenPanels(0);
 	sgdwUseItem1014391c = 1;
 	sgdwUseItem10143930 = GetTickCount();
-	WndProcRegister(D2gfxWindowGetHandle(), sgatUseItemHandlers, 8);
+	WndProcRegister(D2GfxWindowGetHandle(), sgatUseItemHandlers, 8);
 	UIInvSetUseItemMode();
 	if (!UIChangeState(14, 0))
 	{
@@ -529,7 +529,7 @@ void __fastcall UIUseItemOnServerState(SCMD_51 *ptCmd)
 		return;
 	case 5:
 		dwInv = UnitGetPlayer()->ptInventory;
-		D2CommonINVENTORYSetCursorItem(dwInv, 0);
+		INVENTORYSetCursorItem_jxd(dwInv, 0);
 		if (ptCmd->bResult)
 			SoundInstCreateOrReuse(5, NULL, 0, 0, 0);
 		else
@@ -576,7 +576,7 @@ void __fastcall UIUseItemOpenFromNpcMenu(DWORD dwArg)
 	UICloseOpenPanels(0);
 	sgdwUseItem1014391c = 1;
 	sgdwUseItem10143930 = GetTickCount();
-	WndProcRegister(D2gfxWindowGetHandle(), sgatUseItemHandlers, 8);
+	WndProcRegister(D2GfxWindowGetHandle(), sgatUseItemHandlers, 8);
 	UIInvSetUseItemMode();
 	if (!UIChangeState(14, 0))
 	{
@@ -586,9 +586,9 @@ void __fastcall UIUseItemOpenFromNpcMenu(DWORD dwArg)
 			UINPCMenuEndInteractionCopy();
 		sgdwUseItem1014391c = 0;
 		dwInv = UnitGetPlayer()->ptInventory;
-		hItem = (UNIT *)D2CommonINVENTORYGetCursorItem(dwInv);
+		hItem = (UNIT *)INVENTORYGetCursorItem_nkc(dwInv);
 		UIUseItemToggleItem(hItem);
-		WndProcUnregister(D2gfxWindowGetHandle(), sgatUseItemHandlers, 8);
+		WndProcUnregister(D2GfxWindowGetHandle(), sgatUseItemHandlers, 8);
 		if (sghUseItemDialog)
 		{
 			UIDialogDestroy(sghUseItemDialog);

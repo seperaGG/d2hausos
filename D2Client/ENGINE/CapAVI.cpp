@@ -41,7 +41,7 @@ static BOOL __fastcall CapAviStart(void);
 
 static void __fastcall CapAviStop(void)
 {
-	WndProcUnregisterOne(D2gfxWindowGetHandle(), 0, CAP_MSG_WAVEDATA, CapAviWaveData);
+	WndProcUnregisterOne(D2GfxWindowGetHandle(), 0, CAP_MSG_WAVEDATA, CapAviWaveData);
 	if (sghCapWaveIn)
 	{
 		waveInClose(sghCapWaveIn);
@@ -195,8 +195,8 @@ static BOOL __fastcall CapAviStart(void)
 			break;
 		if (mmioGetInfo(sghCapMmio, &sgtCapMmioInfo, 0))
 			break;
-		WndProcRegisterOne(D2gfxWindowGetHandle(), 0, CAP_MSG_WAVEDATA, CapAviWaveData);
-		if (waveInOpen(&sghCapWaveIn, WAVE_MAPPER, &tWave, (DWORD)D2gfxWindowGetHandle(), 0, CALLBACK_WINDOW))
+		WndProcRegisterOne(D2GfxWindowGetHandle(), 0, CAP_MSG_WAVEDATA, CapAviWaveData);
+		if (waveInOpen(&sghCapWaveIn, WAVE_MAPPER, &tWave, (DWORD)D2GfxWindowGetHandle(), 0, CALLBACK_WINDOW))
 			break;
 		for (i = 0; i < CAP_NUMBUFFERS; i++)
 		{
@@ -218,7 +218,7 @@ static BOOL __fastcall CapAviStart(void)
 	if (sghCapWaveIn)
 	{
 		waveInClose(sghCapWaveIn);
-		WndProcUnregisterOne(D2gfxWindowGetHandle(), 0, CAP_MSG_WAVEDATA, CapAviWaveData);
+		WndProcUnregisterOne(D2GfxWindowGetHandle(), 0, CAP_MSG_WAVEDATA, CapAviWaveData);
 		sghCapWaveIn = NULL;
 	}
 	if (sghCapMmio)

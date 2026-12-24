@@ -36,7 +36,7 @@ static void __fastcall ViewUpdateShakeSound(int nShake);
 void __fastcall ViewEndShake(void);
 
 #define WALL2_DRAW(ptSeed, nBound) \
-	((nBound) ? (int)D2CommonSeedRand(ptSeed, nBound) : 0)
+	((nBound) ? (int)SeedRand_0fv(ptSeed, nBound) : 0)
 
 void __fastcall ViewInitGouraudTables(void)
 {
@@ -247,7 +247,7 @@ void __fastcall ViewCalcGamePosition(DWORD hView, int nX, int nY, int *plGameX, 
 	D2ASSERT(plGameX);
 #line 396
 	D2ASSERT(plGameY);
-	D2CommonEnvComputeTileBoundsPair(((CLIENTVIEW *)hView)->nX + nX, ((CLIENTVIEW *)hView)->nY + nY, plGameX, plGameY);
+	EnvComputeTileBoundsPair_crr(((CLIENTVIEW *)hView)->nX + nX, ((CLIENTVIEW *)hView)->nY + nY, plGameX, plGameY);
 }
 
 void __fastcall ViewUpdate(DWORD hView, DWORD dwArg)
@@ -274,23 +274,23 @@ void __fastcall ViewDrawWorld(DWORD dwView)
 
 	if (!hView->tRect.right && !hView->tRect.bottom)
 		return;
-	D2gfxScaleApply();
-	sgdw10135100 = D2gfxScaleGet();
+	D2GfxScaleApply();
+	sgdw10135100 = D2GfxScaleGet();
 	if (D2GfxGetPerspective())
 	{
 		ptPlayer = UnitGetPlayer();
-		nX = (int)D2CommonUnitGetXFixed(ptPlayer);
-		nY = (int)D2CommonUnitGetYFixed(ptPlayer);
+		nX = (int)UnitGetXFixed_71h(ptPlayer);
+		nY = (int)UnitGetYFixed_qdz(ptPlayer);
 		if (sgnShakeAmplitude)
 		{
 			int nShakeX, nShakeY;
 			nShakeX = sgnShakeOffsetX << 16;
 			nShakeY = sgnShakeOffsetY << 16;
-			D2CommonEnvScreenToTilePair(&nShakeX, &nShakeY);
+			EnvScreenToTilePair_4dg(&nShakeX, &nShakeY);
 			nX += nShakeX;
 			nY += nShakeY;
 		}
-		D2gfxScaleSetPerspectiveCenter(nX, nY);
+		D2GfxScaleSetPerspectiveCenter(nX, nY);
 	}
 	dwFrame = GameGetFrameNumber();
 	if (dwFrame > sgdwLastDrawFrame)
@@ -299,37 +299,37 @@ void __fastcall ViewDrawWorld(DWORD dwView)
 		DLightMapUpdate();
 	}
 	DWallUpdateFrameLight();
-	if (D2CommonDungeonRoomGetLevelId(D2CommonUnitGetPathRoom(UnitGetPlayer())) == 74)
+	if (DungeonRoomGetLevelId_r3(UnitGetPathRoom_018(UnitGetPlayer())) == 74)
 	{
 		if (!sgfStarsMade)
 		{
-			D2CommonSeedInit(sgptViewSeed);
-			D2CommonSeedSet(sgptViewSeed, D2CommonSeedInvent(sgdwShakeStartTick));
+			SeedInit_99f(sgptViewSeed);
+			SeedSet_zey(sgptViewSeed, SeedInvent_reufe(sgdwShakeStartTick));
 			for (i = 0; i < 8; i++)
 			{
 				nGrey = i * 128 / 7 + 128;
-				nRed = (int)(D2CommonSeedNext(sgptViewSeed) & 63) + nGrey - 32;
+				nRed = (int)(SeedNext_c45(sgptViewSeed) & 63) + nGrey - 32;
 				if (nRed > 255)
 					nRed = 255;
-				nGreen = (int)(D2CommonSeedNext(sgptViewSeed) & 63) + nGrey - 32;
+				nGreen = (int)(SeedNext_c45(sgptViewSeed) & 63) + nGrey - 32;
 				if (nGreen > 255)
 					nGreen = 255;
-				nBlue = (int)(D2CommonSeedNext(sgptViewSeed) & 63) + nGrey - 32;
+				nBlue = (int)(SeedNext_c45(sgptViewSeed) & 63) + nGrey - 32;
 				if (nBlue > 255)
 					nBlue = 255;
 				sgabViewGrey[i] = (BYTE)D2WinPaletteGetColor(nRed, nGreen, nBlue);
 			}
 			for (i = 0; i < 256; i++)
 			{
-				sganViewStarX[i] = (int)D2CommonSeedRand(sgptViewSeed, 640);
-				sganViewStarY[i] = (int)D2CommonSeedRand(sgptViewSeed, 480);
-				sganViewStarSpeed[i] = -1 - (int)D2CommonSeedRand(sgptViewSeed, 5);
-				sgabViewStarGrey[i] = sgabViewGrey[D2CommonSeedRand(sgptViewSeed, 8) & 255];
+				sganViewStarX[i] = (int)SeedRand_0fv(sgptViewSeed, 640);
+				sganViewStarY[i] = (int)SeedRand_0fv(sgptViewSeed, 480);
+				sganViewStarSpeed[i] = -1 - (int)SeedRand_0fv(sgptViewSeed, 5);
+				sgabViewStarGrey[i] = sgabViewGrey[SeedRand_0fv(sgptViewSeed, 8) & 255];
 			}
 			sgfStarsMade = TRUE;
 		}
 		for (i = 0; i < 256; i++)
-			D2gfxScaleDrawLine(sganViewStarX[i], sganViewStarY[i], sganViewStarX[i], sganViewStarY[i], sgabViewStarGrey[i], 255);
+			D2GfxScaleDrawLine(sganViewStarX[i], sganViewStarY[i], sganViewStarX[i], sganViewStarY[i], sgabViewStarGrey[i], 255);
 		dwTick = GetTickCount();
 		if (dwTick - sgdwStarMoveTick > 40)
 		{
@@ -338,10 +338,10 @@ void __fastcall ViewDrawWorld(DWORD dwView)
 				sganViewStarX[i] += sganViewStarSpeed[i];
 				if (sganViewStarX[i] < 0)
 				{
-					sganViewStarX[i] = (int)(D2CommonSeedNext(sgptViewSeed) & 7) + 639;
-					sganViewStarY[i] = (int)D2CommonSeedRand(sgptViewSeed, 480);
-					sganViewStarSpeed[i] = -1 - (int)D2CommonSeedRand(sgptViewSeed, 5);
-					sgabViewStarGrey[i] = sgabViewGrey[D2CommonSeedRand(sgptViewSeed, 8) & 255];
+					sganViewStarX[i] = (int)(SeedNext_c45(sgptViewSeed) & 7) + 639;
+					sganViewStarY[i] = (int)SeedRand_0fv(sgptViewSeed, 480);
+					sganViewStarSpeed[i] = -1 - (int)SeedRand_0fv(sgptViewSeed, 5);
+					sgabViewStarGrey[i] = sgabViewGrey[SeedRand_0fv(sgptViewSeed, 8) & 255];
 				}
 			}
 			sgdwStarMoveTick = dwTick;
@@ -358,7 +358,7 @@ void __fastcall ViewDrawWorld(DWORD dwView)
 		DFloorDrawTilesAbove(dwView);
 	if (sgfDrawLightMap)
 		DLightMapHandToRenderer();
-	D2gfxScaleReset();
+	D2GfxScaleReset();
 	EnvDrawWeather();
 	DWallDrawCover();
 }

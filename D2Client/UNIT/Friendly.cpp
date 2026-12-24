@@ -73,7 +73,7 @@ BOOL __fastcall FriendlyTestUnitsFriendly(UNIT *ptUnit, UNIT *ptOther)
 		case UNIT_PLAYER:
 			return !PlayerListGetFlagsMasked(ptOther->dwId, ptUnit->dwId, 8);
 		case UNIT_MONSTER:
-			return D2CommonStatsUnitsTestSameAlignment(ptUnit, ptOther);
+			return StatsUnitsTestSameAlignment_ed(ptUnit, ptOther);
 		}
 		break;
 	}

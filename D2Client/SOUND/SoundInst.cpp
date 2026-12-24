@@ -224,7 +224,7 @@ static __inline float SoundInstCalcReverbMix(UNIT *hUnit, int eSound)
 		}
 	}
 	hPlayer = UnitGetPlayer();
-	if (D2CommonUnitTestLineBlocked(hPlayer, hUnit, 2))
+	if (UnitTestLineBlocked_zu2(hPlayer, hUnit, 2))
 		return 0.5f;
 	return 0.0f;
 }
@@ -326,8 +326,8 @@ static void __fastcall SoundInstCalcUnitPlace(UNIT *hUnit, int eSound, float *pf
 	int nX, nY;
 
 	UNIT *t07 = UnitGetPlayer();
-	D2CommonUnitGetScreenPosition(t07, &tPlayer);
-	D2CommonUnitGetScreenPosition(hUnit, &tUnit);
+	UnitGetScreenPosition_otz(t07, &tPlayer);
+	UnitGetScreenPosition_otz(hUnit, &tUnit);
 	if (eSound == SOUNDINST_SOUND7E6)
 	{
 		flPlayerX = (float)(int)tPlayer.dwX;

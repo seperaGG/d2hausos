@@ -4,7 +4,7 @@
 
 #define SKILL_RAISESKELETON			70
 #define SKILL_RAISESKELETONMAGE		80
-#define SkillsGetType(hSkill)		D2CommonSkillsGetNodeTypeRaw(hSkill)
+#define SkillsGetType(hSkill)		SkillsGetNodeType_6kRaw(hSkill)
 
 #define NUM_NECROMANCER_SKILLS		30
 #define SKILL_NECROMANCER_FIRST		66
@@ -84,13 +84,13 @@ static BOOL __fastcall SkillsNecSpawnBoneCast(UNIT *ptUnit, int nLevel)
 
 	if (!SkillsGetAimPosition(ptUnit, (DWORD *)&nX, (DWORD *)&nY))
 		return TRUE;
-	nDX = nX - (int)D2CommonUnitGetX(ptUnit);
-	nDY = nY - (int)D2CommonUnitGetY(ptUnit);
-	nDist = D2CommonUnitUtilGetDistance(ptUnit, nX, nY);
+	nDX = nX - (int)UnitGetX_ypi(ptUnit);
+	nDY = nY - (int)UnitGetY_a1(ptUnit);
+	nDist = UnitUtilGetDistance_73(ptUnit, nX, nY);
 	if (!nDist)
 		nDist = 1;
-	nFromX = (int)D2CommonUnitGetX(ptUnit) + nDX * 2 / nDist;
-	nFromY = (int)D2CommonUnitGetY(ptUnit) + nDY * 2 / nDist;
+	nFromX = (int)UnitGetX_ypi(ptUnit) + nDX * 2 / nDist;
+	nFromY = (int)UnitGetY_a1(ptUnit) + nDY * 2 / nDist;
 	memset(&tCreate, 0, sizeof(tCreate));
 	tCreate.nLevel = nLevel;
 	tCreate.nX = nFromX;
@@ -103,7 +103,7 @@ static BOOL __fastcall SkillsNecSpawnBoneCast(UNIT *ptUnit, int nLevel)
 	ptMissile = MissileSpawnFromArgs(&tCreate);
 	if (!ptMissile)
 		return TRUE;
-	D2CommonPathSetFacingSmoothed(ptMissile->ptPath, D2CommonUnitSetPositionExtra(ptUnit, nX, nY));
+	PathSetFacingSmoothed_3d(ptMissile->ptPath, UnitSetPositionExtra_02(ptUnit, nX, nY));
 	return TRUE;
 }
 
@@ -115,11 +115,11 @@ static void __fastcall SkillsNecOnTeethUse(UNIT *ptUnit, int nLevel)
 	int nDY;
 	int nCount;
 
-	nCount = D2CommonSkillsCalcParamOneByLevel(SKILL_TEETH, nLevel);
+	nCount = SkillsCalcParamOneByLevel_001(SKILL_TEETH, nLevel);
 	if (!SkillsGetAimPosition(ptUnit, (DWORD *)&nX, (DWORD *)&nY))
 		return;
-	nDX = nX - (int)D2CommonUnitGetX(ptUnit);
-	nDY = nY - (int)D2CommonUnitGetY(ptUnit);
+	nDX = nX - (int)UnitGetX_ypi(ptUnit);
+	nDY = nY - (int)UnitGetY_a1(ptUnit);
 	SkillsCalcStepLonger(&nDX, &nDY);
 	SkillsCalcStepTurnShort(&nDX, &nDY);
 	nX -= nDX * nCount / 2;
@@ -137,14 +137,14 @@ BOOL __fastcall SkillsNecOnCorpseExplosionStart(UNIT *ptUnit, int nLevel)
 	DWORD hSkill;
 	UNIT *ptTarget;
 
-	hSkill = D2CommonUnitGetSkillThirdCached(ptUnit);
+	hSkill = UnitGetSkillThirdCached_ej(ptUnit);
 	ptTarget = UnitFindPathTarget(ptUnit);
 	if (ptTarget) {
-		if (!D2CommonSkillsUnitTestGuardB(ptTarget) && ptUnit == UnitGetPlayer())
+		if (!SkillsUnitTestGuardB_2y6(ptTarget) && ptUnit == UnitGetPlayer())
 			return FALSE;
-		D2CommonSkillsSetNodeScratchC(hSkill, D2CommonUnitGetX(ptTarget));
-		D2CommonSkillsSetNodeScratchD(hSkill, D2CommonUnitGetY(ptTarget));
-		D2CommonSkillsSetNodeScratchE(hSkill, ptTarget->dwClassId);
+		SkillsSetNodeScratchC_feq(hSkill, UnitGetX_ypi(ptTarget));
+		SkillsSetNodeScratchD_85(hSkill, UnitGetY_a1(ptTarget));
+		SkillsSetNodeScratchE_zgk(hSkill, ptTarget->dwClassId);
 		return TRUE; }
 	return FALSE;
 }
@@ -157,20 +157,20 @@ void __fastcall SkillsNecOnCorpseExplosionUse(UNIT *ptUnit, int nLevel)
 	MONSTATS *ptStats;
 	UNIT *ptMissile;
 
-	hSkill = D2CommonUnitGetSkillThirdCached(ptUnit);
+	hSkill = UnitGetSkillThirdCached_ej(ptUnit);
 	memset(&tCreate, 0, sizeof(tCreate));
 	pdwSeed = &ptUnit->tSeed;
 	tCreate.dwFlags = 8225;
 	tCreate.hSource = ptUnit;
 	tCreate.hSpawnLocation = ptUnit;
 
-	tCreate.nDX = (int)D2CommonSkillsGetNodeScratchC(hSkill) + ((int)D2CommonSeedRand(pdwSeed, 3)) - 1;
+	tCreate.nDX = (int)SkillsGetNodeScratchC_4(hSkill) + ((int)SeedRand_0fv(pdwSeed, 3)) - 1;
 
-	tCreate.nDY = ((int)D2CommonSeedRand(pdwSeed, 3)) + (int)D2CommonSkillsGetNodeScratchD(hSkill) - 1;
-	tCreate.nX = (int)D2CommonSkillsGetNodeScratchC(hSkill);
-	tCreate.nY = (int)D2CommonSkillsGetNodeScratchD(hSkill);
+	tCreate.nDY = ((int)SeedRand_0fv(pdwSeed, 3)) + (int)SkillsGetNodeScratchD_rxu(hSkill) - 1;
+	tCreate.nX = (int)SkillsGetNodeScratchC_4(hSkill);
+	tCreate.nY = (int)SkillsGetNodeScratchD_rxu(hSkill);
 	tCreate.nLevel = nLevel;
-	ptStats = (MONSTATS *)D2CommonMonsterTblsGetStats(D2CommonSkillsGetNodeScratchE(hSkill));
+	ptStats = (MONSTATS *)MonsterTblsGetStats_e3(SkillsGetNodeScratchE_5iq(hSkill));
 	tCreate.dwMissile = 115;
 	if (ptStats->eSmall)
 		SkillsSpawnMissileSpread(ptUnit, &tCreate, 0, 1);
@@ -186,8 +186,8 @@ void __fastcall SkillsNecOnCorpseExplosionUse(UNIT *ptUnit, int nLevel)
 		tCreate.dwMissile = 21;
 		SkillsSpawnMissileSpread(ptUnit, &tCreate, 1, 3);
 	}
-	tCreate.nX = (int)D2CommonSkillsGetNodeScratchC(hSkill);
-	tCreate.nY = (int)D2CommonSkillsGetNodeScratchD(hSkill);
+	tCreate.nX = (int)SkillsGetNodeScratchC_4(hSkill);
+	tCreate.nY = (int)SkillsGetNodeScratchD_rxu(hSkill);
 	tCreate.dwMissile = 42;
 	ptMissile = MissileSpawnFromArgs(&tCreate);
 	tCreate.nLevel = 2;
@@ -198,7 +198,7 @@ void __fastcall SkillsNecOnCorpseExplosionUse(UNIT *ptUnit, int nLevel)
 
 static void __fastcall SkillsNecOnPoisonNovaUse(UNIT *ptUnit, int nLevel)
 {
-	SkillsSpawnMissileCircleAtUnit(ptUnit, ptUnit, MISSILE_POISONNOVA, 65535, (DWORD)nLevel, D2CommonMissileTblsGetVel(MISSILE_POISONNOVA));
+	SkillsSpawnMissileCircleAtUnit(ptUnit, ptUnit, MISSILE_POISONNOVA, 65535, (DWORD)nLevel, MissileTblsGetVel_fq(MISSILE_POISONNOVA));
 }
 
 static BOOL __fastcall SkillsNecOnRaiseSkeletonStart(UNIT *ptUnit, int nLevel)
@@ -206,17 +206,17 @@ static BOOL __fastcall SkillsNecOnRaiseSkeletonStart(UNIT *ptUnit, int nLevel)
 	DWORD hSkill;
 	UNIT *ptTarget;
 
-	hSkill = D2CommonUnitGetSkillThirdCached(ptUnit);
+	hSkill = UnitGetSkillThirdCached_ej(ptUnit);
 	ptTarget = UnitFindPathTarget(ptUnit);
 #line 207
 	D2ASSERT(hSkill);
 #line 208
 	D2ASSERT(SkillsGetType (hSkill) == SKILL_RAISESKELETON ||
 		SkillsGetType (hSkill) == SKILL_RAISESKELETONMAGE);
-	if (!D2CommonSkillsUnitTestGuardF(ptTarget, 0) || ptTarget->dwMode != 12)
+	if (!SkillsUnitTestGuardF_x9n(ptTarget, 0) || ptTarget->dwMode != 12)
 		return FALSE;
-	D2CommonSkillsSetNodeScratchC(hSkill, D2CommonUnitGetX(ptTarget));
-	D2CommonSkillsSetNodeScratchD(hSkill, D2CommonUnitGetY(ptTarget));
+	SkillsSetNodeScratchC_feq(hSkill, UnitGetX_ypi(ptTarget));
+	SkillsSetNodeScratchD_85(hSkill, UnitGetY_a1(ptTarget));
 	return TRUE;
 }
 
@@ -225,7 +225,7 @@ static void __fastcall SkillsNecOnRaiseSkeletonUse(UNIT *ptUnit, int nLevel)
 	CMISSILEARGS tCreate;
 	DWORD hSkill;
 
-	hSkill = D2CommonUnitGetSkillThirdCached(ptUnit);
+	hSkill = UnitGetSkillThirdCached_ej(ptUnit);
 #line 234
 	D2ASSERT(hSkill);
 	memset(&tCreate, 0, sizeof(tCreate));
@@ -233,11 +233,11 @@ static void __fastcall SkillsNecOnRaiseSkeletonUse(UNIT *ptUnit, int nLevel)
 	tCreate.hSource = ptUnit;
 	tCreate.nLevel = 1;
 	tCreate.dwMissile = 115;
-	tCreate.nX = (int)D2CommonSkillsGetNodeScratchC(hSkill);
-	tCreate.nY = (int)D2CommonSkillsGetNodeScratchD(hSkill);
+	tCreate.nX = (int)SkillsGetNodeScratchC_4(hSkill);
+	tCreate.nY = (int)SkillsGetNodeScratchD_rxu(hSkill);
 	MissileSpawnFromArgs(&tCreate);
-	D2CommonSkillsSetNodeScratchC(hSkill, 0);
-	D2CommonSkillsSetNodeScratchD(hSkill, 0);
+	SkillsSetNodeScratchC_feq(hSkill, 0);
+	SkillsSetNodeScratchD_85(hSkill, 0);
 }
 static BOOL __fastcall SkillsNecSpawnCurseCast(UNIT *ptUnit, int nLevel)
 {
@@ -252,7 +252,7 @@ static BOOL __fastcall SkillsNecOnBonePrisonStart(UNIT *ptUnit, int nLevel)
 	ptTarget = UnitFindPathTarget(ptUnit);
 	if (!ptTarget)
 		return FALSE;
-	return !D2CommonDungeonRoomIsTown(D2CommonUnitGetPathRoom(ptTarget));
+	return !DungeonRoomIsTown_5b(UnitGetPathRoom_018(ptTarget));
 }
 
 static BOOL __fastcall SkillsNecOnIronGolemStart(UNIT *ptUnit, int nLevel)
@@ -264,7 +264,7 @@ static BOOL __fastcall SkillsNecOnIronGolemStart(UNIT *ptUnit, int nLevel)
 		return FALSE;
 	if (ptTarget->eType != UNIT_ITEM)
 		return FALSE;
-	return D2CommonITEMSTestTypeBitfieldSecondBit(ptTarget->dwClassId) != 0;
+	return ITEMSTestTypeBitfieldSecondBit_qff(ptTarget->dwClassId) != 0;
 }
 static void __fastcall SkillsNecOnAmplifyDamageUse(UNIT *ptUnit, int nLevel)
 {
@@ -281,8 +281,8 @@ static void __fastcall SkillsNecSpawnCurseCenter(UNIT *ptUnit, int nLevel, DWORD
 	LIGHT *ptLight;
 	if (!SkillsGetAimPosition(ptUnit, (DWORD *)&nX, (DWORD *)&nY))
 		return;
-	nRadius = (int)D2CommonSkillsGetTypeParamTwo(dwSkill) * (nLevel - 1) / 2;
-	nRadius += (int)D2CommonSkillsGetTypeParamOne(dwSkill);
+	nRadius = (int)SkillsGetTypeParamTwo_cmog(dwSkill) * (nLevel - 1) / 2;
+	nRadius += (int)SkillsGetTypeParamOne_9t8(dwSkill);
 	memset(&tCreate, 0, sizeof(tCreate));
 	tCreate.dwFlags = 1;
 	tCreate.hSource = ptUnit;
@@ -300,8 +300,8 @@ static void __fastcall SkillsNecSpawnCurseCenter(UNIT *ptUnit, int nLevel, DWORD
 		DLightMapSetRadius(ptLight, nRadius);
 		ptMissile->field_84 = (DWORD)ptLight;
 	}
-	D2CommonMissileSetSpawnClass(ptMissile, dwSpawnMissile);
-	D2CommonMissileSetSpawnRadius(ptMissile, nRadius);
+	MissileSetSpawnClass_svt(ptMissile, dwSpawnMissile);
+	MissileSetSpawnRadius_6s(ptMissile, nRadius);
 }
 
 static void __fastcall SkillsNecOnWeakenUse(UNIT *ptUnit, int nLevel)
@@ -329,12 +329,12 @@ static BOOL __fastcall SkillsNecOnAttractStart(UNIT *ptUnit, int nLevel)
 	DWORD hSkill;
 	UNIT *ptTarget;
 
-	hSkill = D2CommonSkillsFindByKey(ptUnit, 86);
+	hSkill = SkillsFindByKey_ij(ptUnit, 86);
 	ptTarget = UnitFindPathTarget(ptUnit);
 	if (!ptTarget)
 		return FALSE;
-	D2CommonSkillsSetNodeScratchC(hSkill, ptTarget->eType);
-	D2CommonSkillsSetNodeScratchD(hSkill, ptTarget->dwId);
+	SkillsSetNodeScratchC_feq(hSkill, ptTarget->eType);
+	SkillsSetNodeScratchD_85(hSkill, ptTarget->dwId);
 	SkillsSpawnMissileTowardAim(ptUnit, MISSILE_CURSECAST, (DWORD)nLevel);
 	return TRUE;
 }
@@ -349,13 +349,13 @@ static BOOL __fastcall SkillsNecOnPoisonExplosionStart(UNIT *ptUnit, int nLevel)
 	DWORD hSkill;
 	UNIT *ptTarget;
 
-	hSkill = D2CommonUnitGetSkillThirdCached(ptUnit);
+	hSkill = UnitGetSkillThirdCached_ej(ptUnit);
 	ptTarget = UnitFindPathTarget(ptUnit);
-	if (!ptTarget || !D2CommonSkillsUnitTestGuardB(ptTarget))
+	if (!ptTarget || !SkillsUnitTestGuardB_2y6(ptTarget))
 		return FALSE;
-	D2CommonSkillsSetNodeScratchC(hSkill, D2CommonUnitGetX(ptTarget));
-	D2CommonSkillsSetNodeScratchD(hSkill, D2CommonUnitGetY(ptTarget));
-	D2CommonSkillsSetNodeScratchE(hSkill, ptTarget->dwClassId);
+	SkillsSetNodeScratchC_feq(hSkill, UnitGetX_ypi(ptTarget));
+	SkillsSetNodeScratchD_85(hSkill, UnitGetY_a1(ptTarget));
+	SkillsSetNodeScratchE_zgk(hSkill, ptTarget->dwClassId);
 	return TRUE;
 }
 
@@ -365,14 +365,14 @@ static void __fastcall SkillsNecOnPoisonExplosionUse(UNIT *ptUnit, int nLevel)
 	DWORD hSkill;
 	UNIT *ptMissile;
 
-	hSkill = D2CommonUnitGetSkillThirdCached(ptUnit);
-	if (!D2CommonMonsterTblsGetStats(D2CommonSkillsGetNodeScratchE(hSkill)))
+	hSkill = UnitGetSkillThirdCached_ej(ptUnit);
+	if (!MonsterTblsGetStats_e3(SkillsGetNodeScratchE_5iq(hSkill)))
 		return;
 	memset(&tCreate, 0, sizeof(tCreate));
 	tCreate.dwFlags = 8193;
 	tCreate.hSource = ptUnit;
-	tCreate.nX = (int)D2CommonSkillsGetNodeScratchC(hSkill);
-	tCreate.nY = (int)D2CommonSkillsGetNodeScratchD(hSkill);
+	tCreate.nX = (int)SkillsGetNodeScratchC_4(hSkill);
+	tCreate.nY = (int)SkillsGetNodeScratchD_rxu(hSkill);
 	tCreate.nLevel = nLevel;
 	tCreate.dwMissile = 116;
 	ptMissile = MissileSpawnFromArgs(&tCreate);
@@ -428,13 +428,13 @@ static void __fastcall SkillsNecOnBoneSpiritUse(UNIT *ptUnit, int nLevel)
 		return;
 	if (ptTarget)
 	{
-		D2CommonMissileSetScratchFirst(ptMissile, 1);
+		MissileSetScratchFirst_4s(ptMissile, 1);
 		return;
 	}
-	D2CommonMissileSetScratchFirst(ptMissile, 2);
-	nDX = nX - (int)D2CommonUnitGetX(ptUnit);
-	nDY = nY - (int)D2CommonUnitGetY(ptUnit);
-	D2CommonMissileSetScratchSecond(ptMissile, ((DWORD)(int)(short)nDY << 16) + (DWORD)(int)(short)nDX);
+	MissileSetScratchFirst_4s(ptMissile, 2);
+	nDX = nX - (int)UnitGetX_ypi(ptUnit);
+	nDY = nY - (int)UnitGetY_a1(ptUnit);
+	MissileSetScratchSecond_hj5(ptMissile, ((DWORD)(int)(short)nDY << 16) + (DWORD)(int)(short)nDX);
 }
 
 static BOOL __fastcall SkillsNecOnReviveStart(UNIT *ptUnit, int nLevel)
@@ -447,13 +447,13 @@ static BOOL __fastcall SkillsNecOnReviveStart(UNIT *ptUnit, int nLevel)
 	ptTarget = UnitFindPathTarget(ptUnit);
 	if (!ptTarget || ptTarget->eType != UNIT_MONSTER)
 		return FALSE;
-	if (D2CommonMonsterUnitGetTypeLocalIndex(ptTarget) == 78)
+	if (MonsterUnitGetTypeLocalIndex_82(ptTarget) == 78)
 		return FALSE;
-	if (!D2CommonSkillsUnitTestGuardF(ptTarget, 0))
+	if (!SkillsUnitTestGuardF_x9n(ptTarget, 0))
 		return FALSE;
 	if (!MonsterTestNotUniqueNorSuper(ptTarget))
 		return FALSE;
-	switch (((MONSTATS *)D2CommonMonsterTblsGetStats(ptTarget->dwClassId))->OverlayHeight)
+	switch (((MONSTATS *)MonsterTblsGetStats_e3(ptTarget->dwClassId))->OverlayHeight)
 	{
 	case 1:
 		dwMissile = 268;
@@ -485,7 +485,7 @@ void __fastcall SkillsNecOnSkillUse(UNIT *ptUnit, int nSkillId, int nLevel)
 	DWORD hSkill;
 	DWORD dwLight;
 
-	hSkill = D2CommonUnitGetSkillThirdCached(ptUnit);
+	hSkill = UnitGetSkillThirdCached_ej(ptUnit);
 	nSkillId -= SKILL_NECROMANCER_FIRST;
 #line 799
 	D2ASSERT(nSkillId >= 0 && nSkillId < NUM_NECROMANCER_SKILLS);
@@ -502,7 +502,7 @@ void __fastcall SkillsNecOnSkillUse(UNIT *ptUnit, int nSkillId, int nLevel)
 		sgatNecromancerSkills[nSkillId].pfnDo(ptUnit, nLevel);
 	else
 		ptUnit->dwFlags0 |= 64;
-	dwLight = D2CommonSkillsExchangeSelected(ptUnit, 0);
+	dwLight = SkillsExchangeSelected_tv(ptUnit, 0);
 	if (dwLight)
 		DLightMapDestroyLight((LIGHT *)dwLight);
 }
@@ -514,7 +514,7 @@ void __fastcall SkillsNecOnSkillStart(UNIT *ptUnit, int nSkillId, int nLevel)
 	D2ASSERT(nSkillId >= 0 && nSkillId < NUM_NECROMANCER_SKILLS);
 	if (sgatNecromancerSkills[nSkillId].pfnStart && !sgatNecromancerSkills[nSkillId].pfnStart(ptUnit, nLevel))
 	{
-		D2CommonUnitSetSkillThirdCached(ptUnit, 0);
+		UnitSetSkillThirdCached_zz(ptUnit, 0);
 		if (ptUnit->eType == UNIT_PLAYER)
 			UnitSndChangeMode(ptUnit, 1);
 		if (ptUnit->eType == UNIT_MONSTER)

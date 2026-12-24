@@ -939,7 +939,7 @@ const char * __fastcall RosterGetPlayerName(UNIT *hPlayer)
 	D2ASSERT(UnitGetType (hPlayer) == UNIT_PLAYER);
 	ptRoster = RosterFindEntry(hPlayer->dwId);
 	if (!(ptRoster)) {
-		ptPlayerInfo = (PLRINFO *)D2CommonUnitGetPlrInfo(hPlayer);
+		ptPlayerInfo = (PLRINFO *)UnitGetPlrInfo_n3(hPlayer);
 #line 1490
 		D2ASSERT(ptPlayerInfo);
 		return ptPlayerInfo->szName; }

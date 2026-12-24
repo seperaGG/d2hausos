@@ -132,7 +132,7 @@ BOOL __fastcall D2NetServerAccept(void *pServer, SOCKET hSocket)
 	tPkt.abData[0] = 0;
 	tPkt.tHdr.bMagic = D2NET_MAGIC;
 	tPkt.tHdr.wSize = 5;
-	FogQServerSend(gpD2NetServer, hSocket, &tPkt, 5);
+	QServerSend(gpD2NetServer, hSocket, &tPkt, 5);
 	return TRUE;
 }
 
@@ -144,7 +144,7 @@ BOOL __fastcall D2NetServerClose(void *pServer, SOCKET hSocket)
 	tPkt.tHdr.bQueue = 0;
 	tPkt.tHdr.wSize = 5;
 	tPkt.abData[0] = 9;
-	FogQServerInject(gpD2NetServer, &tPkt, 5, hSocket);
+	QServerInject(gpD2NetServer, &tPkt, 5, hSocket);
 	return TRUE;
 }
 
@@ -156,5 +156,5 @@ void __cdecl D2NetLocalAck(void)
 	tPkt.tHdr.bQueue = 0;
 	tPkt.tHdr.wSize = 5;
 	tPkt.abData[0] = 0;
-	FogQServerSend(gpD2NetServer, 0, &tPkt, 5);
+	QServerSend(gpD2NetServer, 0, &tPkt, 5);
 }

@@ -127,7 +127,7 @@ char * __fastcall D2WinEditBoxGetClipboard(void)
 
 	if (!IsClipboardFormatAvailable(CF_TEXT))
 		return "";
-	hWnd = D2gfxWindowGetHandle();
+	hWnd = D2GfxWindowGetHandle();
 	if (!OpenClipboard(hWnd))
 		return "";
 	hText = GetClipboardData(CF_TEXT);
@@ -151,7 +151,7 @@ BOOL __fastcall D2WinEditBoxSetClipboard(const char *pszText)
 
 	if (sghClipboard)
 		GlobalFree(sghClipboard);
-	if (!OpenClipboard(D2gfxWindowGetHandle()))
+	if (!OpenClipboard(D2GfxWindowGetHandle()))
 		return FALSE;
 	EmptyClipboard();
 	nLength = strlen(pszText);
@@ -832,7 +832,7 @@ static BOOL __fastcall D2WinEditBoxDraw(D2WINEDITBOX *ptChild)
 		tCelContext.hCelFile = ptEditData->hCelFile;
 		tCelContext.dwDirection = 0;
 		tCelContext.dwFrame = 0;
-		D2gfxScaleDrawCel(&tCelContext, ptEditData->nX, ptEditData->nY - 1, -1, 5, 0);
+		D2GfxScaleDrawCel(&tCelContext, ptEditData->nX, ptEditData->nY - 1, -1, 5, 0);
 	}
 	D2WinFontSet(ptEditData->tFont.dwFont);
 	nTextX = ptEditData->nTextMarginX + ptEditData->nX;
@@ -995,7 +995,7 @@ static BOOL __fastcall D2WinEditBoxDrawMultiLine(D2WINEDITBOX *ptChild)
 				szLine[psz - pszLine] = '\0';
 				Unicode::win2Unicode(wszLine, szLine, 256);
 				D2WinFontGetTextSize((const WORD *)wszLine, &nWidth, &nHeight);
-				D2gfxScaleFillSpan(nX, nY - nFontHeight, nWidth + nX, nY, bSelectionColor, 5);
+				D2GfxScaleFillSpan(nX, nY - nFontHeight, nWidth + nX, nY, bSelectionColor, 5);
 			}
 			else if ((nSelStart >= nLineStart && nSelStart < nLineEnd) || (nSelEnd >= nLineStart && nSelEnd < nLineEnd))
 			{
@@ -1015,7 +1015,7 @@ static BOOL __fastcall D2WinEditBoxDrawMultiLine(D2WINEDITBOX *ptChild)
 				szLine[nCount] = '\0';
 				Unicode::win2Unicode(wszLine, szLine, 256);
 				D2WinFontGetTextSize((const WORD *)wszLine, &nWidth, &nHeight);
-				D2gfxScaleFillSpan(nSelectionX, nY - nFontHeight, nWidth + nSelectionX, nY, bSelectionColor, 5);
+				D2GfxScaleFillSpan(nSelectionX, nY - nFontHeight, nWidth + nSelectionX, nY, bSelectionColor, 5);
 			}
 		}
 		strncpy(szLine, pszLine, nIndex);

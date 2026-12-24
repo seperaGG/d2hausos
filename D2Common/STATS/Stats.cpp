@@ -58,7 +58,6 @@ static STATENTRY *StatsListAppendEntry(PTSTATLIST ptStatsList, int eStat, int nV
 	ptContainer = &ptStatsList->tBlock0;
 	while (ptContainer->ptNext != NULL && ptContainer->nNum == 15)
 		ptContainer = ptContainer->ptNext;
-	D2_OPAQUE(ptContainer);
 	if (ptContainer->nNum == 15)
 	{
 		if (ptContainer->ptNext != NULL)

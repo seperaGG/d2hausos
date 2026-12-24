@@ -5,18 +5,18 @@
 
 struct D2CELFILE;
 
-BOOL WINAPI PaletteLoad(const char *pszPalette, int PaletteStartEntry, int PaletteEndEntry);
-DWORD WINAPI PaletteQuantize(const BYTE *pbRgb, BYTE *pbOut, DWORD dwCount, BYTE (WINAPI *pfnMatch)(BYTE bColor2, BYTE bColor1, BYTE bColor0));
-void WINAPI PaletteSetKeyColor(DWORD dwColor);
-void WINAPI PaletteSetMatchKeyColor(BOOL fMatch);
-void WINAPI PaletteSetDarkToBlack(BOOL fDark);
-DWORD WINAPI CelListCreate(int format, DWORD dwNumDirections, const DWORD *pdwKeyColor, BOOL f24Bit);
-void WINAPI CelListFree(DWORD dwHandle);
-void WINAPI CelListAddImage(DWORD dwHandle, const BYTE *pbImage, DWORD dwImageByteStride, DWORD dwPixelHeight, DWORD dwPixelWidth, DWORD dwOffsetX, DWORD dwOffsetY, DWORD dwValue);
-DWORD WINAPI CelListBuild(DWORD dwHandle, D2CELFILE **ppFile);
-BOOL WINAPI CelFileSerialize(D2CELFILE *pFile, D2CELFILE **ppSerializedFile, DWORD *pdwSize);
-void WINAPI CelFileFree(D2CELFILE *pCelFile);
-void WINAPI CelFileFreeSerialized(void *pSerializedFile);
+BOOL WINAPI D2CMPPaletteLoad(const char *pszPalette, int PaletteStartEntry, int PaletteEndEntry);
+DWORD WINAPI D2CMPPaletteQuantize(const BYTE *pbRgb, BYTE *pbOut, DWORD dwCount, BYTE (WINAPI *pfnMatch)(BYTE bColor2, BYTE bColor1, BYTE bColor0));
+void WINAPI D2CMPPaletteSetKeyColor(DWORD dwColor);
+void WINAPI D2CMPPaletteSetMatchKeyColor(BOOL fMatch);
+void WINAPI D2CMPPaletteSetDarkToBlack(BOOL fDark);
+DWORD WINAPI D2CMPCelListCreate(int format, DWORD dwNumDirections, const DWORD *pdwKeyColor, BOOL f24Bit);
+void WINAPI D2CMPCelListFree(DWORD dwHandle);
+void WINAPI D2CMPCelListAddImage(DWORD dwHandle, const BYTE *pbImage, DWORD dwImageByteStride, DWORD dwPixelHeight, DWORD dwPixelWidth, DWORD dwOffsetX, DWORD dwOffsetY, DWORD dwValue);
+DWORD WINAPI D2CMPCelListBuild(DWORD dwHandle, D2CELFILE **ppFile);
+BOOL WINAPI D2CMPCelFileSerialize(D2CELFILE *pFile, D2CELFILE **ppSerializedFile, DWORD *pdwSize);
+void WINAPI D2CMPCelFileFree(D2CELFILE *pCelFile);
+void WINAPI D2CMPCelFileFreeSerialized(void *pSerializedFile);
 void __stdcall StrGetLanguageName(char *pszDst, int eField);
 BOOL __fastcall SafesockStartup(void);
 SAFESOCK *__fastcall SafesockConnectWithFlags(const char *pszHost, u_short nPort, LPTHREAD_START_ROUTINE pfnThread, LPVOID pThreadArg, const char *pszName, DWORD dwFlags);
@@ -52,7 +52,7 @@ BOOL __stdcall SLogCreate(const char *pszFile, DWORD dwUnused, DWORD *pdwLog);
 int __stdcall SLogAddIndent(DWORD dwLog, int nDelta);
 char *__stdcall SStrChr(const char *pszString, char chFind);
 
-#undef StormSFileCloseArchiveRaw
-#define StormSFileCloseArchiveRaw(a, b) StormOrdinal252((DWORD)(b))
+#undef SFileCloseArchiveRaw
+#define SFileCloseArchiveRaw(a, b) StormOrdinal252((DWORD)(b))
 
 #endif

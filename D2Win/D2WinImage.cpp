@@ -113,7 +113,7 @@ BOOL __fastcall D2WinImageDraw(D2WINIMAGE *ptImageData)
 		{
 			for (nCol = 0; nCol < nCols; nCol++)
 			{
-				D2gfxScaleDrawCel(&tCelContext, nLeft + nCol * 256, nY + 256, -1, ptImageData->dwDrawMode, 0);
+				D2GfxScaleDrawCel(&tCelContext, nLeft + nCol * 256, nY + 256, -1, ptImageData->dwDrawMode, 0);
 				tCelContext.dwFrame++;
 			}
 			nY += 256;
@@ -122,7 +122,7 @@ BOOL __fastcall D2WinImageDraw(D2WINIMAGE *ptImageData)
 		{
 			for (nCol = 0; nCol < nCols; nCol++)
 			{
-				D2gfxScaleDrawCel(&tCelContext, nLeft + nCol * 256, ptImageData->nY, -1, ptImageData->dwDrawMode, 0);
+				D2GfxScaleDrawCel(&tCelContext, nLeft + nCol * 256, ptImageData->nY, -1, ptImageData->dwDrawMode, 0);
 				tCelContext.dwFrame++;
 			}
 		}

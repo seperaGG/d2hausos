@@ -743,7 +743,7 @@ PTVISINFO __fastcall DrlgVisInfoSetLevel(PTVISINFO ptVisInfo, int nLevelId, int 
 void __cdecl DrlgAssertReport(void)
 {
 	OutputDebugStringA("\nThis was a DRLG DrlgAssert!\n");
-	FogErrorManagerLog("\nThis was a DRLG DrlgAssert!\n");
+	ErrorManagerLog("\nThis was a DRLG DrlgAssert!\n");
 }
 
 BYTE __stdcall DrlgGetLevelTypeAct(int nType)

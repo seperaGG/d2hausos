@@ -65,7 +65,7 @@ BOOL __fastcall BnMessQueueSendCDKey(void)
 	fValid = FALSE;
 	if (pszKey)
 	{
-		StormSStrCopy(szKey, pszKey, sizeof(szKey));
+		SStrCopy(szKey, pszKey, sizeof(szKey));
 		dwBit = 1;
 		for (i = 0; i < 16; i += 2)
 		{
@@ -113,9 +113,9 @@ BOOL __fastcall BnMessQueueSendCDKey(void)
 				char szValue1[7];
 				char szValue2[9];
 
-				StormSStrCopy(szProduct, szKey, sizeof(szProduct));
-				StormSStrCopy(szValue1, szKey + 2, sizeof(szValue1));
-				StormSStrCopy(szValue2, szKey + 8, sizeof(szValue2));
+				SStrCopy(szProduct, szKey, sizeof(szProduct));
+				SStrCopy(szValue1, szKey + 2, sizeof(szValue1));
+				SStrCopy(szValue2, szKey + 8, sizeof(szValue2));
 				tHashed.dwProduct = strtoul(szProduct, NULL, 16);
 				tHashed.dwValue1 = strtoul(szValue1, NULL, 16);
 				tHashed.dwValue2 = strtoul(szValue2, NULL, 16);
@@ -134,7 +134,7 @@ BOOL __fastcall BnMessQueueSendCDKey(void)
 		tMessage.dwNonce = tHashed.dwNonce;
 		tMessage.dwToken = tHashed.dwToken;
 		GridHash(tMessage.abHash, &tHashed, sizeof(tHashed));
-		fSent = BnConnectSend(54, &tMessage, StormSStrCopy(tMessage.szName, pszName, sizeof(tMessage.szName)) + offsetof(BNMSG36, szName) + 1) != 0;
+		fSent = BnConnectSend(54, &tMessage, SStrCopy(tMessage.szName, pszName, sizeof(tMessage.szName)) + offsetof(BNMSG36, szName) + 1) != 0;
 	}
 	GridFreeCDKey();
 	if (!fSent)

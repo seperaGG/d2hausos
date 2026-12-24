@@ -37,8 +37,8 @@ void __fastcall AsyncDataInit(BOOL fEnable)
 
 #line 87
 	D2ASSERT(!sgfAsyncDataEnabled);
-	StormSFileSetAsyncRate(262144);
-	StormSFileSetDataChunkSize(16384);
+	SFileSetAsyncRate(262144);
+	SFileSetDataChunkSize(16384);
 	if (!fEnable)
 		return;
 #line 100
@@ -229,7 +229,7 @@ void __fastcall AsyncDataWait(ASYNCDATA *ptAsyncData)
 		AsyncDataComplete(ptAsyncData);
 	if (ptAsyncData->fLoaded)
 		return;
-	StormSFilePrioritizeRequest(ptAsyncData->ptBuffer, 1);
+	SFilePrioritizeRequest(ptAsyncData->ptBuffer, 1);
 	dwRet = WaitForSingleObject(ptAsyncData->ptEvent->hEvent, INFINITE);
 #line 418
 	D2ASSERT(dwRet == WAIT_OBJECT_0);
@@ -274,7 +274,7 @@ void __fastcall AsyncDataFree(ASYNCDATA *ptAsyncData)
 		AsyncDataComplete(ptAsyncData);
 	if (!ptAsyncData->fLoaded)
 	{
-		StormSFileCancelRequest(ptAsyncData->ptBuffer);
+		SFileCancelRequest(ptAsyncData->ptBuffer);
 		WaitForSingleObject(ptAsyncData->ptEvent->hEvent, INFINITE);
 		AsyncDataComplete(ptAsyncData);
 	}

@@ -63,8 +63,8 @@
 	((int)D2NetOrdinal10011((DWORD)(pbBuffer), (DWORD)(dwSize)))
 #endif
 
-#ifndef D2NetServerNothing
-#define D2NetServerNothing(dwUnused1, dwUnused2) \
+#ifndef D2NetServerReceiveOtherMessage
+#define D2NetServerReceiveOtherMessage(dwUnused1, dwUnused2) \
 	((int)D2NetOrdinal10012((DWORD)(dwUnused1), (DWORD)(dwUnused2)))
 #endif
 
@@ -78,8 +78,8 @@
 	D2NetOrdinal10014((DWORD)(hSocket), (DWORD)(pszAddress))
 #endif
 
-#ifndef D2NetServerDisconnect
-#define D2NetServerDisconnect(dwValue) \
+#ifndef D2NetServerHackList
+#define D2NetServerHackList(dwValue) \
 	D2NetOrdinal10015((DWORD)(dwValue))
 #endif
 
@@ -174,8 +174,8 @@
 #ifndef D2NetServerReceiveSystemMessageRaw
 #define D2NetServerReceiveSystemMessageRaw D2NetOrdinal10011
 #endif
-#ifndef D2NetServerNothingRaw
-#define D2NetServerNothingRaw D2NetOrdinal10012
+#ifndef D2NetServerReceiveOtherMessageRaw
+#define D2NetServerReceiveOtherMessageRaw D2NetOrdinal10012
 #endif
 #ifndef D2NetClientGetLocalAddressRaw
 #define D2NetClientGetLocalAddressRaw D2NetOrdinal10013
@@ -183,8 +183,8 @@
 #ifndef D2NetServerGetAddressRaw
 #define D2NetServerGetAddressRaw D2NetOrdinal10014
 #endif
-#ifndef D2NetServerDisconnectRaw
-#define D2NetServerDisconnectRaw D2NetOrdinal10015
+#ifndef D2NetServerHackListRaw
+#define D2NetServerHackListRaw D2NetOrdinal10015
 #endif
 #ifndef D2NetServerCloseRaw
 #define D2NetServerCloseRaw D2NetOrdinal10016

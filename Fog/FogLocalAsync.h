@@ -28,22 +28,22 @@ BOOL __fastcall ErrorManagerPoolFree(D2POOLSYSTEM *pPool, void *pMemory, const c
 	ErrorManagerError((int)(nLevel), (const char *)(pszMessage), (const char *)(pszFile), (int)(nLine))
 void __cdecl ErrorManagerLog(const char *pszFormat, ...);
 #define FogErrorManagerLog ErrorManagerLog
-#define FogErrorManagerPoolAllocRaw(pPool, nSize, pszFile, nLine, nUnused) \
+#define ErrorManagerPoolAllocRaw(pPool, nSize, pszFile, nLine, nUnused) \
 	ErrorManagerPoolAlloc((D2POOLSYSTEM *)(pPool), (int)(nSize), (const char *)(pszFile), (int)(nLine), (int)(nUnused))
-#define FogErrorManagerPoolFreeRaw(pPool, pMemory, pszFile, nLine, nUnused) \
+#define ErrorManagerPoolFreeRaw(pPool, pMemory, pszFile, nLine, nUnused) \
 	ErrorManagerPoolFree((D2POOLSYSTEM *)(pPool), (void *)(pMemory), (const char *)(pszFile), (int)(nLine), (int)(nUnused))
 
 extern "C" DWORD __stdcall StormOrdinal282(DWORD, DWORD);
 extern "C" DWORD __stdcall StormOrdinal283(DWORD);
 extern "C" DWORD __stdcall StormOrdinal284(DWORD);
 extern "C" DWORD __stdcall StormOrdinal285(DWORD);
-#define StormSFilePrioritizeRequest(pKey, fUrgent) StormOrdinal282((DWORD)(pKey), (DWORD)(fUrgent))
-#define StormSFileCancelRequest(pKey) ((BOOL)StormOrdinal283((DWORD)(pKey)))
-#define StormSFileSetAsyncRate(dwRate) StormOrdinal284((DWORD)(dwRate))
-#define StormSFileSetDataChunkSize(dwSize) StormOrdinal285((DWORD)(dwSize))
+#define SFilePrioritizeRequest(pKey, fUrgent) StormOrdinal282((DWORD)(pKey), (DWORD)(fUrgent))
+#define SFileCancelRequest(pKey) ((BOOL)StormOrdinal283((DWORD)(pKey)))
+#define SFileSetAsyncRate(dwRate) StormOrdinal284((DWORD)(dwRate))
+#define SFileSetDataChunkSize(dwSize) StormOrdinal285((DWORD)(dwSize))
 
 extern "C" DWORD __stdcall StormOrdinal491(DWORD, DWORD, DWORD);
-#define StormSMemCopy(pDest, pSource, dwBytes) \
+#define SMemCopy(pDest, pSource, dwBytes) \
 	StormOrdinal491((DWORD)(pDest), (DWORD)(pSource), (DWORD)(dwBytes))
 
 #endif

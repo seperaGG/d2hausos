@@ -14,8 +14,8 @@
 #include "../UNIT/PlayerList.h"
 #include "../UNIT/SUnit.h"
 #include "../AI/AiGeneral.h"
-#include "D2NetImports.h"
-#include "FogImports.h"
+#include "D2Net.imports.h"
+#include "Fog.imports.h"
 
 #define NUM_UNITTYPE			6
 #define CHAT_MAX_CHAR_LENGTH	256
@@ -343,7 +343,7 @@ DWORD __fastcall SCmdSendSysGameEnd(DWORD dwClientId)
 	SCMDPACKET1 tPacket;
 
 	tPacket.bCmd = 1;
-	return D2NetServerSend(NETQUEUE_SYSTEM, dwClientId, &tPacket, sizeof(tPacket));
+	return ServerSend(NETQUEUE_SYSTEM, dwClientId, (const BYTE *)&tPacket, sizeof(tPacket));
 }
 
 DWORD __fastcall SCmdSendPumpEndNow(DWORD dwClientId)
@@ -352,7 +352,7 @@ DWORD __fastcall SCmdSendPumpEndNow(DWORD dwClientId)
 
 	tPacket.wSize = 3;
 	tPacket.bCmd = 6;
-	return D2NetServerSend(NETQUEUE_GAME, dwClientId, &tPacket, 3);
+	return ServerSend(NETQUEUE_GAME, dwClientId, (const BYTE *)&tPacket, 3);
 }
 
 DWORD __fastcall SCmdSendJoinError(DWORD dwClientId, DWORD dwError)
@@ -361,7 +361,7 @@ DWORD __fastcall SCmdSendJoinError(DWORD dwClientId, DWORD dwError)
 
 	tPacket.bCmd = 5;
 	tPacket.dwValue = dwError;
-	return D2NetServerSend(NETQUEUE_SYSTEM, dwClientId, &tPacket, sizeof(tPacket));
+	return ServerSend(NETQUEUE_SYSTEM, dwClientId, (const BYTE *)&tPacket, sizeof(tPacket));
 }
 
 void __fastcall SCmdSendCmd(CLIENT *ptClient, BYTE bCmd)
@@ -527,11 +527,10 @@ void __fastcall SCmdSendMonsterMove(CLIENT *ptClient, BYTE bCmd, DWORD dwUnitId,
 	SCMDPACKETMOVE20 tPacket;
 	DWORD i;
 	UNIT *hUnit;
-	void *ptPath;
+	PATH *ptPath;
 	int nVel;
 
-	for (i = 0; i < sizeof(tPacket) / sizeof(DWORD); i++)
-		((DWORD *)&tPacket)[i] = 0;
+	memset(&tPacket, 0, sizeof(tPacket));
 	tPacket.dwUnitId = dwUnitId;
 	tPacket.bCmd = bCmd;
 	tPacket.bMode = bMode;
@@ -539,10 +538,10 @@ void __fastcall SCmdSendMonsterMove(CLIENT *ptClient, BYTE bCmd, DWORD dwUnitId,
 	tPacket.dwTargetId = dwTargetId;
 	hUnit = SUnitFind(ClientGetGame(ptClient), UNIT_MONSTER, dwUnitId);
 	ptPath = hUnit->ptPath;
-	tPacket.wX = (WORD)D2CommonUnitGetX(hUnit);
-	tPacket.wY = (WORD)D2CommonUnitGetY(hUnit);
+	tPacket.wX = (WORD)UnitGetX(hUnit);
+	tPacket.wY = (WORD)UnitGetY(hUnit);
 	tPacket.bField0f = bStopDist;
-	tPacket.bPathType = (BYTE)D2CommonPathGetType(ptPath);
+	tPacket.bPathType = (BYTE)PathGetType(ptPath);
 	if (tPacket.bPathType >= 5)
 	{
 		if (tPacket.bPathType > 6)
@@ -557,7 +556,7 @@ void __fastcall SCmdSendMonsterMove(CLIENT *ptClient, BYTE bCmd, DWORD dwUnitId,
 #line 357
 	D2ASSERT(nVel <= 255);
 	tPacket.bVelocity = (BYTE)nVel;
-	tPacket.bField13 = D2CommonPathGetDistMax(ptPath);
+	tPacket.bField13 = PathGetDistMax(ptPath);
 	SCmdQueue(ptClient, &tPacket, sizeof(tPacket));
 }
 
@@ -565,7 +564,7 @@ void __fastcall SCmdSendMonsterMoveTo(CLIENT *ptClient, BYTE bCmd, DWORD dwUnitI
 {
 	SCMDPACKETMOVE15 tPacket;
 	UNIT *hUnit;
-	void *ptPath;
+	PATH *ptPath;
 	int nVel;
 
 	memset(&tPacket, 0, sizeof(tPacket));
@@ -577,7 +576,7 @@ void __fastcall SCmdSendMonsterMoveTo(CLIENT *ptClient, BYTE bCmd, DWORD dwUnitI
 	hUnit = SUnitFind(ClientGetGame(ptClient), UNIT_MONSTER, dwUnitId);
 	ptPath = hUnit->ptPath;
 	tPacket.bField0a = bStopDist;
-	tPacket.bPathType = (BYTE)D2CommonPathGetType(ptPath);
+	tPacket.bPathType = (BYTE)PathGetType(ptPath);
 	if (tPacket.bPathType >= 5)
 	{
 		if (tPacket.bPathType > 6)
@@ -588,15 +587,15 @@ void __fastcall SCmdSendMonsterMoveTo(CLIENT *ptClient, BYTE bCmd, DWORD dwUnitI
 		else
 		{
 			tPacket.bPathType = 1;
-			tPacket.wX = D2CommonPathGetStepX(ptPath);
-			tPacket.wY = D2CommonPathGetStepY(ptPath);
+			tPacket.wX = (WORD)PathGetStepX(ptPath);
+			tPacket.wY = (WORD)PathGetStepY(ptPath);
 		}
 	}
 	nVel = (int)MonsterModeDataGetVelocity(((MONSTERDATA *)hUnit->uTypeData)->ptModeData);
 #line 407
 	D2ASSERT(nVel <= 255);
 	tPacket.bVelocity = (BYTE)nVel;
-	tPacket.bField0e = D2CommonPathGetDistMax(ptPath);
+	tPacket.bField0e = PathGetDistMax(ptPath);
 	SCmdQueue(ptClient, &tPacket, sizeof(tPacket));
 }
 
@@ -605,11 +604,10 @@ void __fastcall SCmdSendMonsterKnockback(CLIENT *ptClient, BYTE bCmd, DWORD dwUn
 	SCMDPACKETMOVE20 tPacket;
 	DWORD i;
 	UNIT *hUnit;
-	void *ptPath;
+	PATH *ptPath;
 	int nVel;
 
-	for (i = 0; i < sizeof(tPacket) / sizeof(DWORD); i++)
-		((DWORD *)&tPacket)[i] = 0;
+	memset(&tPacket, 0, sizeof(tPacket));
 	tPacket.bMode = bMode;
 	tPacket.bCmd = bCmd;
 	tPacket.dwUnitId = dwUnitId;
@@ -617,11 +615,11 @@ void __fastcall SCmdSendMonsterKnockback(CLIENT *ptClient, BYTE bCmd, DWORD dwUn
 	tPacket.dwTargetId = dwTargetId;
 	hUnit = SUnitFind(ClientGetGame(ptClient), UNIT_MONSTER, dwUnitId);
 	ptPath = hUnit->ptPath;
-	tPacket.wX = (WORD)D2CommonUnitGetX(hUnit);
-	tPacket.wY = (WORD)D2CommonUnitGetY(hUnit);
+	tPacket.wX = (WORD)UnitGetX(hUnit);
+	tPacket.wY = (WORD)UnitGetY(hUnit);
 	tPacket.bField0f = bDistLeft;
 	tPacket.bHitClass = bHitClass;
-	tPacket.bPathType = (BYTE)D2CommonPathGetType(ptPath);
+	tPacket.bPathType = (BYTE)PathGetType(ptPath);
 	if (tPacket.bPathType == 8)
 		tPacket.bPathType = 11;
 	nVel = (int)MonsterModeDataGetVelocity(((MONSTERDATA *)hUnit->uTypeData)->ptModeData);
@@ -636,7 +634,7 @@ void __fastcall SCmdSendMonsterKnockbackTo(CLIENT *ptClient, BYTE bCmd, DWORD dw
 {
 	SCMDPACKETMOVE15 tPacket;
 	UNIT *hUnit;
-	void *ptPath;
+	PATH *ptPath;
 	int nVel;
 
 	memset(&tPacket, 0, sizeof(tPacket));
@@ -649,7 +647,7 @@ void __fastcall SCmdSendMonsterKnockbackTo(CLIENT *ptClient, BYTE bCmd, DWORD dw
 	ptPath = hUnit->ptPath;
 	tPacket.bField0a = bDistLeft;
 	tPacket.bHitClass = bHitClass;
-	tPacket.bPathType = (BYTE)D2CommonPathGetType(ptPath);
+	tPacket.bPathType = (BYTE)PathGetType(ptPath);
 	if (tPacket.bPathType >= 5)
 	{
 		if (tPacket.bPathType > 6)
@@ -660,8 +658,8 @@ void __fastcall SCmdSendMonsterKnockbackTo(CLIENT *ptClient, BYTE bCmd, DWORD dw
 		else
 		{
 			tPacket.bPathType = 1;
-			tPacket.wX = D2CommonPathGetStepX(ptPath);
-			tPacket.wY = D2CommonPathGetStepY(ptPath);
+			tPacket.wX = (WORD)PathGetStepX(ptPath);
+			tPacket.wY = (WORD)PathGetStepY(ptPath);
 		}
 	}
 	nVel = (int)MonsterModeDataGetVelocity(((MONSTERDATA *)hUnit->uTypeData)->ptModeData);
@@ -677,8 +675,7 @@ void __fastcall SCmdSendMonsterInPlace(CLIENT *ptClient, BYTE bCmd, DWORD dwUnit
 	SCMDPACKETBEB0 tPacket;
 	DWORD i;
 
-	for (i = 0; i < sizeof(tPacket) / sizeof(DWORD); i++)
-		((DWORD *)&tPacket)[i] = 0;
+	memset(&tPacket, 0, sizeof(tPacket));
 	tPacket.bCmd = bCmd;
 	tPacket.dwUnitId = dwUnitId;
 	tPacket.bMode = bMode;
@@ -693,8 +690,7 @@ void __fastcall SCmdSendMonsterInPlaceTo(CLIENT *ptClient, BYTE bCmd, DWORD dwUn
 	SCMDPACKETBF00 tPacket;
 	DWORD i;
 
-	for (i = 0; i < sizeof(tPacket) / sizeof(DWORD); i++)
-		((DWORD *)&tPacket)[i] = 0;
+	memset(&tPacket, 0, sizeof(tPacket));
 	tPacket.bCmd = bCmd;
 	tPacket.dwUnitId = dwUnitId;
 	tPacket.bMode = bMode;
@@ -710,8 +706,7 @@ void __fastcall SCmdSendMonsterAttack(CLIENT *ptClient, BYTE bCmd, DWORD dwUnitI
 	SCMDPACKETBF60 tPacket;
 	DWORD i;
 
-	for (i = 0; i < sizeof(tPacket) / sizeof(DWORD); i++)
-		((DWORD *)&tPacket)[i] = 0;
+	memset(&tPacket, 0, sizeof(tPacket));
 	tPacket.bCmd = bCmd;
 	tPacket.dwUnitId = dwUnitId;
 	tPacket.bMode = bMode;
@@ -728,8 +723,7 @@ void __fastcall SCmdSendMonsterAttackTo(CLIENT *ptClient, BYTE bCmd, DWORD dwUni
 	SCMDPACKETBFD0 tPacket;
 	DWORD i;
 
-	for (i = 0; i < sizeof(tPacket) / sizeof(DWORD); i++)
-		((DWORD *)&tPacket)[i] = 0;
+	memset(&tPacket, 0, sizeof(tPacket));
 	tPacket.bCmd = bCmd;
 	tPacket.dwUnitId = dwUnitId;
 	tPacket.bMode = bMode;
@@ -801,7 +795,7 @@ void __fastcall SCmdSendPlayerWithInfo(CLIENT *ptClient, DWORD dwUnitId, BYTE bC
 	tPacket.bCmd = S2C_PLAYER_SPAWN;
 	tPacket.dwUnitId = dwUnitId;
 	tPacket.bClassId = bClassId;
-	StormSStrCopy(tPacket.szName, szName, 2147483647);
+	SStrCopy(tPacket.szName, szName, 2147483647);
 	tPacket.wX = wX;
 	tPacket.wY = wY;
 	SCmdQueue(ptClient, &tPacket, sizeof(tPacket));
@@ -813,7 +807,7 @@ void __fastcall SCmdSendPlayerWithInfo(CLIENT *ptClient, DWORD dwUnitId, BYTE bC
 		memset(&tPlayer, 0, sizeof(tPlayer));
 		tPlayer.bCmd = S2C_PARTY_UPDATE;
 		tPlayer.dwUnitId = hUnit->dwId;
-		tPlayer.wLevel = (WORD)D2CommonStatsUnitGetValue(hUnit, 12);
+		tPlayer.wLevel = (WORD)StatsUnitGetValue(hUnit, 12);
 		tPlayer.wParty = (WORD)SUnitGetParty(hUnit);
 		tPlayer.wFlags = (WORD)PlayerListGetFlags(hPlayer, hUnit);
 		tPlayer.wButton = (WORD)PlayerListGetState(hPlayer, hUnit);
@@ -869,19 +863,19 @@ void __fastcall SCmdSendPlayerStatsPacked(CLIENT *ptClient, DWORD dwUnitId, DWOR
 	BITBUFFER tBits;
 	BYTE abPacket[21 + 3];
 
-	FogBitManipInitBuffer(&tBits, abPacket, 21);
-	FogBitManipWrite(&tBits, 24, 8);
-	FogBitManipWrite(&tBits, dwUnitId, 16);
-	FogBitManipWrite(&tBits, dwHitpoints, 21);
-	FogBitManipWrite(&tBits, dwMana, 21);
-	FogBitManipWrite(&tBits, dwStamina, 21);
-	FogBitManipWrite(&tBits, bHpRegen, 7);
-	FogBitManipWrite(&tBits, bManaRecovery, 7);
-	FogBitManipWrite(&tBits, wX, 16);
-	FogBitManipWrite(&tBits, wY, 16);
-	FogBitManipWrite(&tBits, wTargetX, 16);
-	FogBitManipWrite(&tBits, wTargetY, 16);
-	SCmdQueue(ptClient, abPacket, FogBitManipGetBytesUsed(&tBits));
+	BitManipInitBuffer(&tBits, abPacket, 21);
+	BitManipWrite(&tBits, 24, 8);
+	BitManipWrite(&tBits, dwUnitId, 16);
+	BitManipWrite(&tBits, dwHitpoints, 21);
+	BitManipWrite(&tBits, dwMana, 21);
+	BitManipWrite(&tBits, dwStamina, 21);
+	BitManipWrite(&tBits, bHpRegen, 7);
+	BitManipWrite(&tBits, bManaRecovery, 7);
+	BitManipWrite(&tBits, wX, 16);
+	BitManipWrite(&tBits, wY, 16);
+	BitManipWrite(&tBits, wTargetX, 16);
+	BitManipWrite(&tBits, wTargetY, 16);
+	SCmdQueue(ptClient, abPacket, BitManipGetBytesUsed(&tBits));
 }
 
 void __fastcall SCmdSendSkill(UNIT *hUnit, WORD wSkill, BYTE bSkillLevel, BYTE bRemove)
@@ -894,7 +888,7 @@ void __fastcall SCmdSendSkill(UNIT *hUnit, WORD wSkill, BYTE bSkillLevel, BYTE b
 	tPacket.bCmd = 26;
 	tPacket.dwUnitId = hUnit->dwId;
 	tPacket.bField09 = bSkillLevel;
-	tPacket.bBonus = (BYTE)D2CommonSkillsGetBonusByKey(hUnit, wSkill);
+	tPacket.bBonus = (BYTE)SkillsGetBonusByKey(hUnit, wSkill);
 	SCmdQueue(SUnitGetClient(hUnit), &tPacket, sizeof(tPacket));
 }
 
@@ -909,7 +903,7 @@ void __fastcall SCmdSendSkillState(CLIENT *ptClient, BYTE bType, DWORD dwUnitId,
 	tPacket.wSkill = wSkill;
 	tPacket.bField09 = bCount;
 	hUnit = SUnitFind(ClientGetGame(ptClient), bType, dwUnitId);
-	if (hUnit && D2CommonStatsGetState(hUnit, 7))
+	if (hUnit && StatsGetState(hUnit, 7))
 		tPacket.bField0b = 1;
 	else
 		tPacket.bField0b = 0;
@@ -967,18 +961,17 @@ void __fastcall SCmdSendPlayer(CLIENT *ptClient, UNIT *hUnit, CLIENT *ptOwner)
 	char *pszNext;
 	DWORD i;
 
-	ptPlrInfo = (PLRINFO *)D2CommonUnitGetPlrInfo(hUnit);
-	for (i = 0; i < sizeof(tPacket) / sizeof(DWORD); i++)
-		((DWORD *)&tPacket)[i] = 0;
+	ptPlrInfo = (PLRINFO *)UnitGetPlrInfo(hUnit);
+	memset(&tPacket, 0, sizeof(tPacket));
 	tPacket.bCmd = S2C_PLAYER_LIST_ENTRY;
 	tPacket.dwUnitId = hUnit->dwId;
 	tPacket.bClass = (BYTE)hUnit->dwClassId;
-	tPacket.wLevel = (WORD)D2CommonStatsUnitGetValue(hUnit, 12);
+	tPacket.wLevel = (WORD)StatsUnitGetValue(hUnit, 12);
 	tPacket.wParty = (WORD)SUnitGetParty(hUnit);
 	tPacket.wField1a = 0;
 	tPacket.wButton = 0;
 	tPacket.wField1e = ClientGetGuildField(ptOwner);
-	StormSStrCopy(tPacket.szName, ptPlrInfo, 2147483647);
+	SStrCopy(tPacket.szName, (const char *)ptPlrInfo, 2147483647);
 	ClientGetGuildTag(ptOwner, (DWORD *)tPacket.szText);
 	pszNext = &tPacket.szText[strlen(tPacket.szText) + 1];
 	ClientGetGuildName(ptOwner, pszNext);
@@ -1029,8 +1022,7 @@ void __fastcall SCmdSendHireling(CLIENT *ptClient, BYTE bUnused, DWORD bPetType,
 	SCMDPACKET74 tPacket;
 	DWORD i;
 
-	for (i = 0; i < sizeof(tPacket) / sizeof(DWORD); i++)
-		((DWORD *)&tPacket)[i] = 0;
+	memset(&tPacket, 0, sizeof(tPacket));
 	tPacket.bPetType = (BYTE)bPetType;
 	tPacket.dwUnitId = dwPetId;
 	tPacket.dwOwnerId = dwOwnerId;
@@ -1091,7 +1083,7 @@ static inline BOOL SCmdPartyLifeChanged(UNIT *hPlayer, UNIT *hUnit, int nLife, i
 	wParty = PartyGetId(ptGame, hPlayer);
 	if (wParty == 65535 || wParty != PartyGetId(ptGame, hUnit))
 		return FALSE;
-	ptPlrInfo = (PLRINFO *)D2CommonUnitGetPlrInfo(hPlayer);
+	ptPlrInfo = (PLRINFO *)UnitGetPlrInfo(hPlayer);
 	if (!ptPlrInfo)
 		return FALSE;
 	ptTrack = ptPlrInfo->ptHpTrack;
@@ -1166,8 +1158,8 @@ void __fastcall SCmdSendLife(CLIENT *ptClient, UNIT *hUnit)
 
 #line 1313
 	D2ASSERT(hUnit);
-	nLife = D2CommonStatsUnitGetValue(hUnit, 6);
-	nMaxLife = D2CommonStatsUnitCalcMaxHp(hUnit);
+	nLife = StatsUnitGetValue(hUnit, 6);
+	nMaxLife = StatsUnitCalcMaxHp(hUnit);
 	if (nMaxLife)
 		nLife = nLife * 100 / nMaxLife;
 	else
@@ -1178,19 +1170,19 @@ void __fastcall SCmdSendLife(CLIENT *ptClient, UNIT *hUnit)
 		tPacket.bIsPlayer = TRUE;
 	tPacket.dwUnitId = hUnit->dwId;
 	tPacket.bLife = (BYTE)nLife;
-	tPacket.wLevelId = (WORD)D2CommonDungeonRoomGetLevelId(D2CommonUnitGetPathRoom(hUnit));
+	tPacket.wLevelId = (WORD)DungeonRoomGetLevelId(UnitGetPathRoom(hUnit));
 	if (SCmdUnitLifeChanged(ptClient, hUnit, nLife, tPacket.wLevelId))
 		SCmdQueue(ptClient, &tPacket, sizeof(tPacket));
 	if (!tPacket.bIsPlayer)
 		return;
 	hPlayer = ClientGetPlayerUnit(ptClient, FALSE);
-	if (D2CommonUnitGetProximityMetric(hPlayer, hUnit) > 50)
+	if (UnitGetProximityMetric(hPlayer, hUnit) > 50)
 	{
 		memset(&tPosition, 0, sizeof(tPosition));
 		tPosition.bCmd = 131;
 		tPosition.dwUnitId = hUnit->dwId;
-		tPosition.dwX = D2CommonUnitGetX(hUnit);
-		tPosition.dwY = D2CommonUnitGetY(hUnit);
+		tPosition.dwX = UnitGetX(hUnit);
+		tPosition.dwY = UnitGetY(hUnit);
 		SCmdQueue(ptClient, &tPosition, sizeof(tPosition));
 	}
 }
@@ -1207,25 +1199,25 @@ static inline void SCmdSendSocketedItem(CLIENT *ptClient, UNIT *hItem, UNIT *hSo
 	tPacket.wClass = (WORD)hSocketed->dwClassId;
 	tPacket.dwInitSeed = hSocketed->dwInitSeed;
 	tPacket.bMode = (BYTE)hSocketed->dwMode;
-	tPacket.dwFlags = D2CommonITEMSDataGetFlags(hSocketed) | dwFlags;
+	tPacket.dwFlags = ITEMSDataGetFlags(hSocketed) | dwFlags;
 	tPacket.dwFlags |= SCmdFillItem(&tPacket, hSocketed);
 	SCmdQueue(ptClient, &tPacket, sizeof(tPacket));
 }
 
 static inline BOOL SCmdSendSocketed(CLIENT *ptClient, UNIT *hItem, DWORD dwFlags)
 {
-	void *pNode;
+	INVLISTNODE *pNode;
 	UNIT *hSocketed;
-	void *pInventory;
+	INVENTORY *pInventory;
 
-	if (!D2CommonITEMSGetTypeHasInv(hItem) || D2CommonITEMSMaskFlags(dwFlags, 32))
+	if (!ITEMSGetTypeHasInv(hItem) || ITEMSMaskFlags(dwFlags, 32))
 		return FALSE;
 	pInventory = hItem->ptInventory;
-	for (pNode = D2CommonINVENTORYGetCategoryListHead(pInventory); pNode;
-		pNode = (void *)D2CommonINVENTORYNodeGetNext(pNode))
+	for (pNode = (INVLISTNODE *)INVENTORYGetCategoryListHead(pInventory); pNode;
+		pNode = (INVLISTNODE *)INVENTORYNodeGetNext(pNode))
 	{
-		hSocketed = (UNIT *)D2CommonINVENTORYNodeGetKeyA(pNode);
-		D2CommonITEMSSetOrClearFlags(&dwFlags, 8, TRUE);
+		hSocketed = (UNIT *)INVENTORYNodeGetKeyA(pNode);
+		ITEMSSetOrClearFlags(&dwFlags, 8, TRUE);
 		SCmdSendSocketedItem(ptClient, hItem, hSocketed, dwFlags);
 	}
 	return TRUE;
@@ -1252,13 +1244,13 @@ void __fastcall SCmdSendItemNoOwner(CLIENT *ptClient, UNIT *hItem, DWORD dwFlags
 	tPacket.dwUnitId = hItem->dwId;
 	tPacket.wClass = (WORD)hItem->dwClassId;
 	tPacket.dwInitSeed = hItem->dwInitSeed;
-	tPacket.wX = (WORD)D2CommonUnitGetX(hItem);
-	tPacket.wY = (WORD)D2CommonUnitGetY(hItem);
+	tPacket.wX = (WORD)UnitGetX(hItem);
+	tPacket.wY = (WORD)UnitGetY(hItem);
 	bMode = (BYTE)hItem->dwMode;
-	if (bMode == 3 && D2CommonITEMSDataTestFlags(hItem, 8192))
+	if (bMode == 3 && ITEMSDataTestFlags(hItem, 8192))
 		bMode = 5;
 	tPacket.bMode = bMode;
-	tPacket.dwFlags = D2CommonITEMSDataGetFlags(hItem) | dwFlags;
+	tPacket.dwFlags = ITEMSDataGetFlags(hItem) | dwFlags;
 	tPacket.dwFlags |= SCmdFillItem(&tPacket, hItem);
 	SCmdQueue(ptClient, &tPacket, sizeof(tPacket));
 	SCmdSendSocketed(ptClient, hItem, dwFlags);
@@ -1266,38 +1258,38 @@ void __fastcall SCmdSendItemNoOwner(CLIENT *ptClient, UNIT *hItem, DWORD dwFlags
 
 DWORD __fastcall SCmdFillItem(SCMDPACKETITEM *ptPacket, UNIT *hItem)
 {
-	if (D2CommonITEMSGetType(hItem) == 4)
+	if (ITEMSGetType(hItem) == 4)
 	{
-		ptPacket->dwQuantity = D2CommonStatsUnitGetValue(hItem, 14);
-		ptPacket->bModType = (BYTE)D2CommonITEMSDataGetModType(hItem);
+		ptPacket->dwQuantity = StatsUnitGetValue(hItem, 14);
+		ptPacket->bModType = (BYTE)ITEMSDataGetModType(hItem);
 	}
-	else if (D2CommonITEMSGetType(hItem) == 5 || D2CommonITEMSGetType(hItem) == 6)
+	else if (ITEMSGetType(hItem) == 5 || ITEMSGetType(hItem) == 6)
 	{
-		ptPacket->dwQuantity = D2CommonStatsUnitGetValue(hItem, 70);
-		ptPacket->bModType = (BYTE)D2CommonITEMSDataGetModType(hItem);
+		ptPacket->dwQuantity = StatsUnitGetValue(hItem, 70);
+		ptPacket->bModType = (BYTE)ITEMSDataGetModType(hItem);
 	}
 	else
 	{
-		ptPacket->dwQuantity = D2CommonStatsUnitGetValue(hItem, 70);
-		ptPacket->wStat49 = (WORD)D2CommonStatsUnitGetBaseValue(hItem, 73);
-		ptPacket->wStat48 = (WORD)D2CommonStatsUnitGetValue(hItem, 72);
-		ptPacket->bModType = (BYTE)D2CommonITEMSDataGetModType(hItem);
-		ptPacket->wUniqueOrSetRow = (WORD)D2CommonITEMSDataGetUniqueOrSetRow(hItem);
-		ptPacket->wMagicPrefix = (WORD)D2CommonITEMSDataGetMagicPrefix(hItem);
-		ptPacket->wMagicSuffix = (WORD)D2CommonITEMSDataGetMagicSuffix(hItem);
+		ptPacket->dwQuantity = StatsUnitGetValue(hItem, 70);
+		ptPacket->wStat49 = (WORD)StatsUnitGetBaseValue(hItem, 73);
+		ptPacket->wStat48 = (WORD)StatsUnitGetValue(hItem, 72);
+		ptPacket->bModType = (BYTE)ITEMSDataGetModType(hItem);
+		ptPacket->wUniqueOrSetRow = (WORD)ITEMSDataGetUniqueOrSetRow(hItem);
+		ptPacket->wMagicPrefix = (WORD)ITEMSDataGetMagicPrefix(hItem);
+		ptPacket->wMagicSuffix = (WORD)ITEMSDataGetMagicSuffix(hItem);
 	}
-	ptPacket->bPage = D2CommonITEMSDataGetPage(hItem);
-	if (D2CommonITEMSDataTestFlags(hItem, 16))
+	ptPacket->bPage = ITEMSDataGetPage(hItem);
+	if (ITEMSDataTestFlags(hItem, 16))
 	{
-		ptPacket->dwSeed = D2CommonITEMSGetItemSeedValue(hItem);
-		ptPacket->wLevelId = (WORD)D2CommonITEMSGetLevelId(hItem);
+		ptPacket->dwSeed = ITEMSGetItemSeedValue(hItem);
+		ptPacket->wLevelId = (WORD)ITEMSGetLevelId(hItem);
 	}
 	else
 		ptPacket->dwSeed = 0;
-	if (D2CommonITEMSGetType(hItem) == 7)
+	if (ITEMSGetType(hItem) == 7)
 	{
-		strcpy(ptPacket->szName, D2CommonITEMSGetNameBuffer(hItem));
-		ptPacket->bEarLevel = D2CommonITEMSDataGetEarLevel(hItem);
+		strcpy(ptPacket->szName, ITEMSGetNameBuffer(hItem));
+		ptPacket->bEarLevel = ITEMSDataGetEarLevel(hItem);
 	}
 	return 0;
 }
@@ -1316,7 +1308,7 @@ void __fastcall SCmdSendItemToCursor(CLIENT *ptClient, UNIT *hOwner, UNIT *hItem
 	tPacket.wX = 0;
 	tPacket.wY = 0;
 	tPacket.bMode = (BYTE)hItem->dwMode;
-	tPacket.dwFlags = D2CommonITEMSDataGetFlags(hItem) | dwFlags;
+	tPacket.dwFlags = ITEMSDataGetFlags(hItem) | dwFlags;
 	tPacket.dwFlags |= SCmdFillItem(&tPacket, hItem);
 	SCmdQueue(ptClient, &tPacket, sizeof(tPacket));
 	SCmdSendSocketed(ptClient, hItem, dwFlags);
@@ -1329,16 +1321,16 @@ void __fastcall SCmdSendItemDropped(CLIENT *ptClient, UNIT *hOwner, UNIT *hItem,
 	memset(&tPacket, 0, sizeof(tPacket));
 	tPacket.bCmd = 40;
 	tPacket.bOwnerType = (BYTE)hOwner->eType;
-	tPacket.bField01 = D2CommonUnitTestEquipSlotConflict(hOwner, hItem);
-	tPacket.bBodyLoc = D2CommonITEMSGetCategory(hItem);
+	tPacket.bField01 = UnitTestEquipSlotConflict(hOwner, hItem);
+	tPacket.bBodyLoc = ITEMSGetCategory(hItem);
 	tPacket.dwOwnerId = hOwner->dwId;
 	tPacket.dwUnitId = hItem->dwId;
 	tPacket.wClass = (WORD)hItem->dwClassId;
 	tPacket.dwInitSeed = hItem->dwInitSeed;
-	tPacket.wX = (WORD)D2CommonUnitGetX(hItem);
-	tPacket.wY = (WORD)D2CommonUnitGetY(hItem);
+	tPacket.wX = (WORD)UnitGetX(hItem);
+	tPacket.wY = (WORD)UnitGetY(hItem);
 	tPacket.bMode = (BYTE)hItem->dwMode;
-	tPacket.dwFlags = D2CommonITEMSDataGetFlags(hItem) | dwFlags;
+	tPacket.dwFlags = ITEMSDataGetFlags(hItem) | dwFlags;
 	tPacket.dwFlags |= SCmdFillItem(&tPacket, hItem);
 	SCmdQueue(ptClient, &tPacket, sizeof(tPacket));
 	SCmdSendSocketed(ptClient, hItem, dwFlags);
@@ -1355,10 +1347,10 @@ void __fastcall SCmdSendItemOnGround(CLIENT *ptClient, UNIT *hOwner, UNIT *hItem
 	tPacket.dwUnitId = hItem->dwId;
 	tPacket.wClass = (WORD)hItem->dwClassId;
 	tPacket.dwInitSeed = hItem->dwInitSeed;
-	tPacket.wX = (WORD)D2CommonUnitGetX(hItem);
-	tPacket.wY = (WORD)D2CommonUnitGetY(hItem);
+	tPacket.wX = (WORD)UnitGetX(hItem);
+	tPacket.wY = (WORD)UnitGetY(hItem);
 	tPacket.bMode = (BYTE)hItem->dwMode;
-	tPacket.dwFlags = D2CommonITEMSDataGetFlags(hItem) | dwFlags;
+	tPacket.dwFlags = ITEMSDataGetFlags(hItem) | dwFlags;
 	tPacket.dwFlags |= SCmdFillItem(&tPacket, hItem);
 	SCmdQueue(ptClient, &tPacket, sizeof(tPacket));
 	SCmdSendSocketed(ptClient, hItem, dwFlags);
@@ -1375,10 +1367,10 @@ void __fastcall SCmdSendItemToGrid(CLIENT *ptClient, UNIT *hOwner, UNIT *hItem, 
 	tPacket.dwUnitId = hItem->dwId;
 	tPacket.wClass = (WORD)hItem->dwClassId;
 	tPacket.dwInitSeed = hItem->dwInitSeed;
-	tPacket.wX = (WORD)D2CommonUnitGetX(hItem);
-	tPacket.wY = (WORD)D2CommonUnitGetY(hItem);
+	tPacket.wX = (WORD)UnitGetX(hItem);
+	tPacket.wY = (WORD)UnitGetY(hItem);
 	tPacket.bMode = (BYTE)hItem->dwMode;
-	tPacket.dwFlags = D2CommonITEMSDataGetFlags(hItem) | dwFlags;
+	tPacket.dwFlags = ITEMSDataGetFlags(hItem) | dwFlags;
 	tPacket.dwFlags |= SCmdFillItem(&tPacket, hItem);
 	SCmdQueue(ptClient, &tPacket, sizeof(tPacket));
 	SCmdSendSocketed(ptClient, hItem, dwFlags);
@@ -1395,12 +1387,12 @@ void __fastcall SCmdSendItemFromGrid(CLIENT *ptClient, UNIT *hOwner, UNIT *hItem
 	tPacket.dwUnitId = hItem->dwId;
 	tPacket.wClass = (WORD)hItem->dwClassId;
 	tPacket.dwInitSeed = hItem->dwInitSeed;
-	tPacket.wX = (WORD)D2CommonUnitGetX(hItem);
-	tPacket.wY = (WORD)D2CommonUnitGetY(hItem);
+	tPacket.wX = (WORD)UnitGetX(hItem);
+	tPacket.wY = (WORD)UnitGetY(hItem);
 	tPacket.bMode = (BYTE)hItem->dwMode;
-	tPacket.dwFlags = D2CommonITEMSDataGetFlags(hItem) | dwFlags;
+	tPacket.dwFlags = ITEMSDataGetFlags(hItem) | dwFlags;
 	tPacket.dwFlags |= SCmdFillItem(&tPacket, hItem);
-	tPacket.bPage = D2CommonITEMSDataGetPreviousPage(hItem);
+	tPacket.bPage = ITEMSDataGetPreviousPage(hItem);
 	SCmdQueue(ptClient, &tPacket, sizeof(tPacket));
 	SCmdSendSocketed(ptClient, hItem, dwFlags);
 }
@@ -1412,16 +1404,16 @@ void __fastcall SCmdSendItemEquip(CLIENT *ptClient, UNIT *hOwner, UNIT *hItem, D
 	memset(&tPacket, 0, sizeof(tPacket));
 	tPacket.bCmd = S2C_ITEM_EVENT_2C;
 	tPacket.bOwnerType = (BYTE)hOwner->eType;
-	tPacket.bField01 = D2CommonUnitTestEquipSlotConflict(hOwner, hItem);
-	tPacket.bBodyLoc = D2CommonITEMSGetCategory(hItem);
+	tPacket.bField01 = UnitTestEquipSlotConflict(hOwner, hItem);
+	tPacket.bBodyLoc = ITEMSGetCategory(hItem);
 	tPacket.dwOwnerId = hOwner->dwId;
 	tPacket.dwUnitId = hItem->dwId;
 	tPacket.wClass = (WORD)hItem->dwClassId;
 	tPacket.dwInitSeed = hItem->dwInitSeed;
-	tPacket.wX = (WORD)D2CommonUnitGetX(hItem);
-	tPacket.wY = (WORD)D2CommonUnitGetY(hItem);
+	tPacket.wX = (WORD)UnitGetX(hItem);
+	tPacket.wY = (WORD)UnitGetY(hItem);
 	tPacket.bMode = (BYTE)hItem->dwMode;
-	tPacket.dwFlags = D2CommonITEMSDataGetFlags(hItem) | dwFlags;
+	tPacket.dwFlags = ITEMSDataGetFlags(hItem) | dwFlags;
 	tPacket.dwFlags |= SCmdFillItem(&tPacket, hItem);
 	SCmdQueue(ptClient, &tPacket, sizeof(tPacket));
 	if (SCmdSendSocketed(ptClient, hItem, dwFlags))
@@ -1435,16 +1427,16 @@ void __fastcall SCmdSendItemSwapHands(CLIENT *ptClient, UNIT *hOwner, UNIT *hIte
 	memset(&tPacket, 0, sizeof(tPacket));
 	tPacket.bCmd = 45;
 	tPacket.bOwnerType = (BYTE)hOwner->eType;
-	tPacket.bField01 = D2CommonUnitTestEquipSlotConflict(hOwner, hItem);
-	tPacket.bBodyLoc = D2CommonITEMSGetCategory(hItem);
+	tPacket.bField01 = UnitTestEquipSlotConflict(hOwner, hItem);
+	tPacket.bBodyLoc = ITEMSGetCategory(hItem);
 	tPacket.dwOwnerId = hOwner->dwId;
 	tPacket.dwUnitId = hItem->dwId;
 	tPacket.wClass = (WORD)hItem->dwClassId;
 	tPacket.dwInitSeed = hItem->dwInitSeed;
-	tPacket.wX = (WORD)D2CommonUnitGetX(hItem);
-	tPacket.wY = (WORD)D2CommonUnitGetY(hItem);
+	tPacket.wX = (WORD)UnitGetX(hItem);
+	tPacket.wY = (WORD)UnitGetY(hItem);
 	tPacket.bMode = (BYTE)hItem->dwMode;
-	tPacket.dwFlags = D2CommonITEMSDataGetFlags(hItem) | dwFlags;
+	tPacket.dwFlags = ITEMSDataGetFlags(hItem) | dwFlags;
 	tPacket.dwFlags |= SCmdFillItem(&tPacket, hItem);
 	SCmdQueue(ptClient, &tPacket, sizeof(tPacket));
 	if (SCmdSendSocketed(ptClient, hItem, dwFlags))
@@ -1458,16 +1450,16 @@ void __fastcall SCmdSendItemUnequip(CLIENT *ptClient, UNIT *hOwner, UNIT *hItem,
 	memset(&tPacket, 0, sizeof(tPacket));
 	tPacket.bCmd = 46;
 	tPacket.bOwnerType = (BYTE)hOwner->eType;
-	tPacket.bBodyLoc = D2CommonITEMSGetCategory(hItem);
-	tPacket.bField01 = D2CommonUnitTestEquipSlotConflict(hOwner, hItem);
+	tPacket.bBodyLoc = ITEMSGetCategory(hItem);
+	tPacket.bField01 = UnitTestEquipSlotConflict(hOwner, hItem);
 	tPacket.dwOwnerId = hOwner->dwId;
 	tPacket.dwUnitId = hItem->dwId;
 	tPacket.wClass = (WORD)hItem->dwClassId;
 	tPacket.dwInitSeed = hItem->dwInitSeed;
-	tPacket.wX = (WORD)D2CommonUnitGetX(hItem);
-	tPacket.wY = (WORD)D2CommonUnitGetY(hItem);
+	tPacket.wX = (WORD)UnitGetX(hItem);
+	tPacket.wY = (WORD)UnitGetY(hItem);
 	tPacket.bMode = (BYTE)hItem->dwMode;
-	tPacket.dwFlags = D2CommonITEMSDataGetFlags(hItem) | dwFlags;
+	tPacket.dwFlags = ITEMSDataGetFlags(hItem) | dwFlags;
 	tPacket.dwFlags |= SCmdFillItem(&tPacket, hItem);
 	SCmdQueue(ptClient, &tPacket, sizeof(tPacket));
 	if (SCmdSendSocketed(ptClient, hItem, dwFlags))
@@ -1481,16 +1473,16 @@ void __fastcall SCmdSendItemSwapBodyLoc(CLIENT *ptClient, UNIT *hOwner, UNIT *hI
 	memset(&tPacket, 0, sizeof(tPacket));
 	tPacket.bCmd = 47;
 	tPacket.bOwnerType = (BYTE)hOwner->eType;
-	tPacket.bField01 = D2CommonUnitTestEquipSlotConflict(hOwner, hItem);
-	tPacket.bBodyLoc = D2CommonITEMSGetCategory(hItem);
+	tPacket.bField01 = UnitTestEquipSlotConflict(hOwner, hItem);
+	tPacket.bBodyLoc = ITEMSGetCategory(hItem);
 	tPacket.dwOwnerId = hOwner->dwId;
 	tPacket.dwUnitId = hItem->dwId;
 	tPacket.wClass = (WORD)hItem->dwClassId;
 	tPacket.dwInitSeed = hItem->dwInitSeed;
-	tPacket.wX = (WORD)D2CommonUnitGetX(hItem);
-	tPacket.wY = (WORD)D2CommonUnitGetY(hItem);
+	tPacket.wX = (WORD)UnitGetX(hItem);
+	tPacket.wY = (WORD)UnitGetY(hItem);
 	tPacket.bMode = (BYTE)hItem->dwMode;
-	tPacket.dwFlags = D2CommonITEMSDataGetFlags(hItem) | dwFlags;
+	tPacket.dwFlags = ITEMSDataGetFlags(hItem) | dwFlags;
 	tPacket.dwFlags |= SCmdFillItem(&tPacket, hItem);
 	SCmdQueue(ptClient, &tPacket, sizeof(tPacket));
 	if (SCmdSendSocketed(ptClient, hItem, dwFlags))
@@ -1507,7 +1499,7 @@ void __fastcall SCmdSendItemStack(CLIENT *ptClient, UNIT *hOwner, UNIT *hItem, D
 	tPacket.dwOwnerId = hOwner->dwId;
 	tPacket.dwUnitId = hItem->dwId;
 	tPacket.wClass = (WORD)hItem->dwClassId;
-	tPacket.dwFlags = D2CommonITEMSDataGetFlags(hItem) | dwFlags;
+	tPacket.dwFlags = ITEMSDataGetFlags(hItem) | dwFlags;
 	tPacket.dwFlags |= SCmdFillItem(&tPacket, hItem);
 	SCmdQueue(ptClient, &tPacket, sizeof(tPacket));
 	SCmdSendSocketed(ptClient, hItem, dwFlags);
@@ -1520,16 +1512,16 @@ void __fastcall SCmdSendItemSwapGrid(CLIENT *ptClient, UNIT *hOwner, UNIT *hItem
 	memset(&tPacket, 0, sizeof(tPacket));
 	tPacket.bCmd = 51;
 	tPacket.bOwnerType = (BYTE)hOwner->eType;
-	tPacket.bField01 = D2CommonUnitTestEquipSlotConflict(hOwner, hItem);
-	tPacket.bBodyLoc = D2CommonITEMSGetCategory(hItem);
+	tPacket.bField01 = UnitTestEquipSlotConflict(hOwner, hItem);
+	tPacket.bBodyLoc = ITEMSGetCategory(hItem);
 	tPacket.dwOwnerId = hOwner->dwId;
 	tPacket.dwUnitId = hItem->dwId;
 	tPacket.wClass = (WORD)hItem->dwClassId;
 	tPacket.dwInitSeed = hItem->dwInitSeed;
-	tPacket.wX = (WORD)D2CommonUnitGetX(hItem);
-	tPacket.wY = (WORD)D2CommonUnitGetY(hItem);
+	tPacket.wX = (WORD)UnitGetX(hItem);
+	tPacket.wY = (WORD)UnitGetY(hItem);
 	tPacket.bMode = (BYTE)hItem->dwMode;
-	tPacket.dwFlags = D2CommonITEMSDataGetFlags(hItem) | dwFlags;
+	tPacket.dwFlags = ITEMSDataGetFlags(hItem) | dwFlags;
 	tPacket.dwFlags |= SCmdFillItem(&tPacket, hItem);
 	SCmdQueue(ptClient, &tPacket, sizeof(tPacket));
 	SCmdSendSocketed(ptClient, hItem, dwFlags);
@@ -1546,10 +1538,10 @@ void __fastcall SCmdSendItemToBelt(CLIENT *ptClient, UNIT *hOwner, UNIT *hItem, 
 	tPacket.dwUnitId = hItem->dwId;
 	tPacket.wClass = (WORD)hItem->dwClassId;
 	tPacket.dwInitSeed = hItem->dwInitSeed;
-	tPacket.wX = (WORD)D2CommonUnitGetX(hItem);
+	tPacket.wX = (WORD)UnitGetX(hItem);
 	tPacket.wY = 0;
 	tPacket.bMode = (BYTE)hItem->dwMode;
-	tPacket.dwFlags = D2CommonITEMSDataGetFlags(hItem) | dwFlags;
+	tPacket.dwFlags = ITEMSDataGetFlags(hItem) | dwFlags;
 	tPacket.dwFlags |= SCmdFillItem(&tPacket, hItem);
 	SCmdQueue(ptClient, &tPacket, sizeof(tPacket));
 	SCmdSendSocketed(ptClient, hItem, dwFlags);
@@ -1566,10 +1558,10 @@ void __fastcall SCmdSendItemFromBelt(CLIENT *ptClient, UNIT *hOwner, UNIT *hItem
 	tPacket.dwUnitId = hItem->dwId;
 	tPacket.wClass = (WORD)hItem->dwClassId;
 	tPacket.dwInitSeed = hItem->dwInitSeed;
-	tPacket.wX = (WORD)D2CommonUnitGetX(hItem);
+	tPacket.wX = (WORD)UnitGetX(hItem);
 	tPacket.wY = 0;
 	tPacket.bMode = (BYTE)hItem->dwMode;
-	tPacket.dwFlags = D2CommonITEMSDataGetFlags(hItem) | dwFlags;
+	tPacket.dwFlags = ITEMSDataGetFlags(hItem) | dwFlags;
 	tPacket.dwFlags |= SCmdFillItem(&tPacket, hItem);
 	SCmdQueue(ptClient, &tPacket, sizeof(tPacket));
 	SCmdSendSocketed(ptClient, hItem, dwFlags);
@@ -1586,10 +1578,10 @@ void __fastcall SCmdSendItemSwapBelt(CLIENT *ptClient, UNIT *hOwner, UNIT *hItem
 	tPacket.dwUnitId = hItem->dwId;
 	tPacket.wClass = (WORD)hItem->dwClassId;
 	tPacket.dwInitSeed = hItem->dwInitSeed;
-	tPacket.wX = (WORD)D2CommonUnitGetX(hItem);
+	tPacket.wX = (WORD)UnitGetX(hItem);
 	tPacket.wY = 0;
 	tPacket.bMode = (BYTE)hItem->dwMode;
-	tPacket.dwFlags = D2CommonITEMSDataGetFlags(hItem) | dwFlags;
+	tPacket.dwFlags = ITEMSDataGetFlags(hItem) | dwFlags;
 	tPacket.dwFlags |= SCmdFillItem(&tPacket, hItem);
 	SCmdQueue(ptClient, &tPacket, sizeof(tPacket));
 	SCmdSendSocketed(ptClient, hItem, dwFlags);
@@ -1932,16 +1924,16 @@ void __fastcall SCmdSendItemHandToGrid(CLIENT *ptClient, UNIT *hOwner, UNIT *hIt
 	memset(&tPacket, 0, sizeof(tPacket));
 	tPacket.bCmd = 58;
 	tPacket.bOwnerType = (BYTE)hOwner->eType;
-	tPacket.bField01 = D2CommonUnitTestEquipSlotConflict(hOwner, hItem);
-	tPacket.bBodyLoc = D2CommonITEMSGetCategory(hItem);
+	tPacket.bField01 = UnitTestEquipSlotConflict(hOwner, hItem);
+	tPacket.bBodyLoc = ITEMSGetCategory(hItem);
 	tPacket.dwOwnerId = hOwner->dwId;
 	tPacket.dwUnitId = hItem->dwId;
 	tPacket.wClass = (WORD)hItem->dwClassId;
 	tPacket.dwInitSeed = hItem->dwInitSeed;
-	tPacket.wX = (WORD)D2CommonUnitGetX(hItem);
-	tPacket.wY = (WORD)D2CommonUnitGetY(hItem);
+	tPacket.wX = (WORD)UnitGetX(hItem);
+	tPacket.wY = (WORD)UnitGetY(hItem);
 	tPacket.bMode = (BYTE)hItem->dwMode;
-	tPacket.dwFlags = D2CommonITEMSDataGetFlags(hItem) | dwFlags;
+	tPacket.dwFlags = ITEMSDataGetFlags(hItem) | dwFlags;
 	tPacket.dwFlags |= SCmdFillItem(&tPacket, hItem);
 	SCmdQueue(ptClient, &tPacket, sizeof(tPacket));
 	if (SCmdSendSocketed(ptClient, hItem, dwFlags))
@@ -1971,7 +1963,7 @@ void __fastcall SCmdSendSetHandItem(CLIENT *ptClient, UNIT *hOwner, UNIT *hItem)
 	tPacket.wClass = (WORD)hItem->dwClassId;
 	tPacket.dwInitSeed = hItem->dwInitSeed;
 	tPacket.bMode = (BYTE)hItem->dwMode;
-	tPacket.dwFlags = D2CommonITEMSDataGetFlags(hItem);
+	tPacket.dwFlags = ITEMSDataGetFlags(hItem);
 	tPacket.dwFlags |= SCmdFillItem(&tPacket, hItem);
 	SCmdQueue(ptClient, &tPacket, sizeof(tPacket));
 }
@@ -1983,16 +1975,16 @@ void __fastcall SCmdSendItemEquipFromGrid(CLIENT *ptClient, UNIT *hOwner, UNIT *
 	memset(&tPacket, 0, sizeof(tPacket));
 	tPacket.bCmd = 63;
 	tPacket.bOwnerType = (BYTE)hOwner->eType;
-	tPacket.bField01 = D2CommonUnitTestEquipSlotConflict(hOwner, hItem);
-	tPacket.bBodyLoc = D2CommonITEMSGetCategory(hItem);
+	tPacket.bField01 = UnitTestEquipSlotConflict(hOwner, hItem);
+	tPacket.bBodyLoc = ITEMSGetCategory(hItem);
 	tPacket.dwOwnerId = hOwner->dwId;
 	tPacket.dwUnitId = hItem->dwId;
 	tPacket.wClass = (WORD)hItem->dwClassId;
 	tPacket.dwInitSeed = hItem->dwInitSeed;
-	tPacket.wX = (WORD)D2CommonUnitGetX(hItem);
-	tPacket.wY = (WORD)D2CommonUnitGetY(hItem);
+	tPacket.wX = (WORD)UnitGetX(hItem);
+	tPacket.wY = (WORD)UnitGetY(hItem);
 	tPacket.bMode = (BYTE)hItem->dwMode;
-	tPacket.dwFlags = D2CommonITEMSDataGetFlags(hItem) | dwFlags;
+	tPacket.dwFlags = ITEMSDataGetFlags(hItem) | dwFlags;
 	tPacket.dwFlags |= SCmdFillItem(&tPacket, hItem);
 	SCmdQueue(ptClient, &tPacket, sizeof(tPacket));
 	if (SCmdSendSocketed(ptClient, hItem, dwFlags))
@@ -2028,16 +2020,16 @@ void __fastcall SCmdSendItemHeld(CLIENT *ptClient, UNIT *hOwner, UNIT *hItem, DW
 	memset(&tPacket, 0, sizeof(tPacket));
 	tPacket.bCmd = 66;
 	tPacket.bOwnerType = (BYTE)hOwner->eType;
-	tPacket.bField01 = D2CommonUnitTestEquipSlotConflict(hOwner, hItem);
-	tPacket.bBodyLoc = D2CommonITEMSGetCategory(hItem);
+	tPacket.bField01 = UnitTestEquipSlotConflict(hOwner, hItem);
+	tPacket.bBodyLoc = ITEMSGetCategory(hItem);
 	tPacket.dwOwnerId = hOwner->dwId;
 	tPacket.dwUnitId = hItem->dwId;
 	tPacket.wClass = (WORD)hItem->dwClassId;
 	tPacket.dwInitSeed = hItem->dwInitSeed;
-	tPacket.wX = (WORD)D2CommonUnitGetX(hItem);
-	tPacket.wY = (WORD)D2CommonUnitGetY(hItem);
+	tPacket.wX = (WORD)UnitGetX(hItem);
+	tPacket.wY = (WORD)UnitGetY(hItem);
 	tPacket.bMode = (BYTE)hItem->dwMode;
-	tPacket.dwFlags = D2CommonITEMSDataGetFlags(hItem) | dwFlags;
+	tPacket.dwFlags = ITEMSDataGetFlags(hItem) | dwFlags;
 	tPacket.dwFlags |= SCmdFillItem(&tPacket, hItem);
 	SCmdQueue(ptClient, &tPacket, sizeof(tPacket));
 	SCmdSendSocketed(ptClient, hItem, dwFlags);
@@ -2072,7 +2064,7 @@ void __fastcall SCmdSendItemNoPlace(CLIENT *ptClient, UNIT *hOwner, UNIT *hItem,
 	tPacket.wX = 0;
 	tPacket.wY = 0;
 	tPacket.bMode = (BYTE)hItem->dwMode;
-	tPacket.dwFlags = D2CommonITEMSDataGetFlags(hItem) | dwFlags;
+	tPacket.dwFlags = ITEMSDataGetFlags(hItem) | dwFlags;
 	tPacket.dwFlags |= SCmdFillItem(&tPacket, hItem);
 	SCmdQueue(ptClient, &tPacket, sizeof(tPacket));
 	SCmdSendSocketed(ptClient, hItem, dwFlags);
@@ -2112,11 +2104,11 @@ void __fastcall SCmdSendUnitAt(CLIENT *ptClient, BYTE bSourceType,
 	hUnit = SUnitFind(ClientGetGame(ptClient), bType, dwUnitId);
 	if (!hUnit)
 		return;
-	hRoom = (GAMEROOM *)D2CommonUnitGetPathRoom(ClientGetPlayerUnit(ptClient, FALSE));
+	hRoom = (GAMEROOM *)UnitGetPathRoom(ClientGetPlayerUnit(ptClient, FALSE));
 	if (hRoom)
 	{
-		D2CommonDungeonRoomGetNear(hRoom, &phNear, &dwNumNear);
-		hUnitRoom = (GAMEROOM *)D2CommonUnitGetPathRoom(hUnit);
+		DungeonRoomGetNear(hRoom, &phNear, &dwNumNear);
+		hUnitRoom = (GAMEROOM *)UnitGetPathRoom(hUnit);
 		for (i = 0; i < dwNumNear; i++)
 		{
 			if (hUnitRoom == phNear[i])
@@ -2136,8 +2128,8 @@ void __fastcall SCmdSendUnitAt(CLIENT *ptClient, BYTE bSourceType,
 			}
 		}
 	}
-	wY = D2CommonPathGetTargetY(hUnit->ptPath);
-	wX = D2CommonPathGetTargetX(hUnit->ptPath);
+	wY = (WORD)PathGetTargetY(hUnit->ptPath);
+	wX = (WORD)PathGetTargetX(hUnit->ptPath);
 	{
 		SCMDPACKET46 tPacket;
 
@@ -2164,24 +2156,24 @@ void __fastcall SCmdSendItemCmd(CLIENT *ptClient, UNIT *hOwner, UNIT *hItem, BYT
 	tPacket.dwUnitId = hItem->dwId;
 	tPacket.wClass = (WORD)hItem->dwClassId;
 	tPacket.dwInitSeed = hItem->dwInitSeed;
-	tPacket.wX = (WORD)D2CommonUnitGetX(hItem);
-	tPacket.wY = (WORD)D2CommonUnitGetY(hItem);
+	tPacket.wX = (WORD)UnitGetX(hItem);
+	tPacket.wY = (WORD)UnitGetY(hItem);
 	tPacket.bMode = (BYTE)hItem->dwMode;
 	tPacket.bCmd = bCmd;
-	tPacket.dwFlags = D2CommonITEMSDataGetFlags(hItem);
+	tPacket.dwFlags = ITEMSDataGetFlags(hItem);
 	tPacket.dwFlags |= SCmdFillItem(&tPacket, hItem);
 	if (bCmd == 49)
-		tPacket.bPage = D2CommonITEMSDataGetPage(hItem);
+		tPacket.bPage = ITEMSDataGetPage(hItem);
 	else
-		tPacket.bPage = D2CommonITEMSDataGetPreviousPage(hItem);
-	if (D2CommonITEMSTestModTypeMagicOrAbove(hItem) && !D2CommonITEMSDataTestFlags(hItem, 16))
+		tPacket.bPage = ITEMSDataGetPreviousPage(hItem);
+	if (ITEMSTestModTypeMagicOrAbove(hItem) && !ITEMSDataTestFlags(hItem, 16))
 		tPacket.bModType = 2;
 	SCmdQueue(ptClient, &tPacket, sizeof(tPacket));
 	SCmdSendSocketed(ptClient, hItem, 0);
 }
 
 int __fastcall SCmdSendQuests(CLIENT *ptClient, BYTE bCmd, BYTE bType,
-	DWORD dwUnitId, void *ptQuestRecord, BYTE bField06)
+	DWORD dwUnitId, QUESTBITARRAY *ptQuestRecord, BYTE bField06)
 {
 	SCMDPACKETQUESTS tPacket;
 
@@ -2189,7 +2181,7 @@ int __fastcall SCmdSendQuests(CLIENT *ptClient, BYTE bCmd, BYTE bType,
 	tPacket.dwUnitId = dwUnitId;
 	tPacket.bCmd = bCmd;
 	tPacket.bField06 = bField06;
-	D2CommonQuestRecordCopyOut(ptQuestRecord, tPacket.abQuests, sizeof(tPacket.abQuests), 0);
+	QuestRecordCopyOut(ptQuestRecord, tPacket.abQuests, sizeof(tPacket.abQuests), 0);
 	return SCmdQueue(ptClient, &tPacket, sizeof(tPacket));
 }
 
@@ -2227,7 +2219,7 @@ int __fastcall SCmdSendNpcResult(CLIENT *ptClient, BYTE bCmd, BYTE bResult,
 	return SCmdQueue(ptClient, &tPacket, sizeof(tPacket));
 }
 
-int __fastcall SCmdSendUnitSound(CLIENT *ptClient, const SCMDCOPY8 *ptPacket)
+int __fastcall SCmdSendUnitSound(CLIENT *ptClient, const struct SCMDCOPY8 *ptPacket)
 {
 	SCMDCOPY8 tPacket;
 
@@ -2235,7 +2227,7 @@ int __fastcall SCmdSendUnitSound(CLIENT *ptClient, const SCMDCOPY8 *ptPacket)
 	return SCmdQueue(ptClient, &tPacket, sizeof(tPacket));
 }
 
-int __fastcall SCmdSendHire(CLIENT *ptClient, const SCMDCOPY7 *ptPacket)
+int __fastcall SCmdSendHire(CLIENT *ptClient, const struct SCMDCOPY7 *ptPacket)
 {
 	SCMDCOPY7 tPacket;
 
@@ -2243,7 +2235,7 @@ int __fastcall SCmdSendHire(CLIENT *ptClient, const SCMDCOPY7 *ptPacket)
 	return SCmdQueue(ptClient, &tPacket, sizeof(tPacket));
 }
 
-int __fastcall SCmdSendQuestCommand(CLIENT *ptClient, const SCMDCOPY15 *ptPacket)
+int __fastcall SCmdSendQuestCommand(CLIENT *ptClient, const struct SCMDCOPY15 *ptPacket)
 {
 	SCMDCOPY15 tPacket;
 
@@ -2350,14 +2342,14 @@ void __fastcall SCmdSendMonster(CLIENT *ptClient, UNIT *hUnit, BYTE bMode)
 	tPacket.bCmd = 79;
 	tPacket.dwUnitId = hUnit->dwId;
 	tPacket.wClass = (WORD)hUnit->dwClassId;
-	tPacket.wX = (WORD)D2CommonUnitGetX(hUnit);
-	tPacket.wY = (WORD)D2CommonUnitGetY(hUnit);
+	tPacket.wX = (WORD)UnitGetX(hUnit);
+	tPacket.wY = (WORD)UnitGetY(hUnit);
 	if (bMode == 8 || bMode == 9)
 		tPacket.bMode = bMode;
 	else
 		tPacket.bMode = 1;
-	nLife = D2CommonStatsUnitGetValue(hUnit, 6);
-	nMaxLife = D2CommonStatsUnitCalcMaxHp(hUnit);
+	nLife = StatsUnitGetValue(hUnit, 6);
+	nMaxLife = StatsUnitCalcMaxHp(hUnit);
 	if (nMaxLife)
 		bLife = (BYTE)((nLife << 7) / nMaxLife);
 	else
@@ -2403,7 +2395,7 @@ int __fastcall SCmdSendMonsterMods(CLIENT *ptClient, DWORD dwUnitId,
 	return SCmdQueue(ptClient, &tPacket, sizeof(tPacket));
 }
 
-int __fastcall SCmdSendUseItemState(CLIENT *ptClient, const SCMDCOPY7 *ptPacket)
+int __fastcall SCmdSendUseItemState(CLIENT *ptClient, const struct SCMDCOPY7 *ptPacket)
 {
 	SCMDCOPY7 tPacket;
 
@@ -2416,7 +2408,7 @@ int __fastcall SCmdSendObject(CLIENT *ptClient, UNIT *hObject)
 	SCMDPACKET59 tPacket;
 
 	tPacket.bCmd = 89;
-	tPacket.bFlags = D2CommonUnitGetObjectFlags(hObject);
+	tPacket.bFlags = UnitGetObjectFlags(hObject);
 	tPacket.bLevelId = ((OBJECTDATA *)hObject->uTypeData)->field_04;
 	tPacket.dwUnitId = hObject->dwId;
 	return SCmdQueue(ptClient, &tPacket, sizeof(tPacket));
@@ -2449,7 +2441,7 @@ int __fastcall SCmdSendArenaTag(CLIENT *ptClient, DWORD dwUnitId, WORD wTag)
 	return SCmdQueue(ptClient, &tPacket, sizeof(tPacket));
 }
 
-int __fastcall SCmdSendMissile(CLIENT *ptClient, const SCMDCOPY33 *ptPacket)
+int __fastcall SCmdSendMissile(CLIENT *ptClient, const struct SCMDCOPY33 *ptPacket)
 {
 	SCMDCOPY33 tPacket;
 
@@ -2478,7 +2470,7 @@ int __fastcall SCmdSendPlayerInfo(UNIT *hPlayer, UNIT *hUnit)
 	memset(&tPlayer, 0, sizeof(tPlayer));
 	tPlayer.bCmd = S2C_PARTY_UPDATE;
 	tPlayer.dwUnitId = hUnit->dwId;
-	tPlayer.wLevel = (WORD)D2CommonStatsUnitGetValue(hUnit, 12);
+	tPlayer.wLevel = (WORD)StatsUnitGetValue(hUnit, 12);
 	tPlayer.wParty = (WORD)SUnitGetParty(hUnit);
 	tPlayer.wFlags = (WORD)PlayerListGetFlags(hPlayer, hUnit);
 	tPlayer.wButton = (WORD)PlayerListGetState(hPlayer, hUnit);
@@ -2521,7 +2513,7 @@ void __fastcall SCmdSendPortalOwner(GAME *ptGame, CLIENT *ptClient, DWORD dwObje
 	hPlayer = SUnitFind(ptGame, UNIT_PLAYER, (DWORD)ObjectEvalGetLinkValue(hObject));
 	if (!hPlayer)
 		return;
-	StormSStrCopy(tPacket.szName, D2CommonUnitGetPlrInfo(hPlayer), sizeof(tPacket.szName));
+	SStrCopy(tPacket.szName, (const char *)UnitGetPlrInfo(hPlayer), sizeof(tPacket.szName));
 	tPacket.dwUnitId = hPlayer->dwId;
 	tPacket.dwObjectId = dwObjectId;
 	tPacket.dwObjectIdB = dwObjectIdB;
@@ -2704,7 +2696,7 @@ int __fastcall SCmdSendQuestTrigger(CLIENT *ptClient, const void *pPacket)
 	return SCmdQueue(ptClient, pPacket, 2);
 }
 
-void __fastcall SCmdSendNpcActive(CLIENT *ptClient, const SCMDCOPY6 *ptPacket)
+void __fastcall SCmdSendNpcActive(CLIENT *ptClient, const struct SCMDCOPY6 *ptPacket)
 {
 	SCMDCOPY6 tPacket;
 
@@ -2725,7 +2717,7 @@ void __fastcall SCmdSendPing(CLIENT *ptClient, DWORD dwTick)
 	SCmdQueue(ptClient, &tPacket, sizeof(tPacket));
 }
 
-int __fastcall SCmdSendNpcIntroduced(CLIENT *ptClient, const SCMDCOPY26 *ptPacket)
+int __fastcall SCmdSendNpcIntroduced(CLIENT *ptClient, const struct SCMDCOPY26 *ptPacket)
 {
 	SCMDCOPY26 tPacket;
 

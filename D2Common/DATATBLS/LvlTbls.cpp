@@ -204,9 +204,9 @@ void __fastcall LvlTblsLoadLevels(void *pBuffer, int nBufferSize)
 			((DWORD *)ptLevels[i].wszLevelName)[j] = 0;
 		for (j = 0; j < 20; j++)
 			((DWORD *)ptLevels[i].wszLevelWarp)[j] = 0;
-		(void)D2LangUnicodestrncpy(ptLevels[i].wszLevelName, D2LangStrGetStringByKey(ptLevels[i].LevelName), 40);
+		(void)D2LangUnicodestrncpy(ptLevels[i].wszLevelName, StrGetStringByKey(ptLevels[i].LevelName), 40);
 		ptLevels[i].wszLevelName[39] = 0;
-		(void)D2LangUnicodestrncpy(ptLevels[i].wszLevelWarp, D2LangStrGetStringByKey(ptLevels[i].LevelWarp), 40);
+		(void)D2LangUnicodestrncpy(ptLevels[i].wszLevelWarp, StrGetStringByKey(ptLevels[i].LevelWarp), 40);
 		ptLevels[i].wszLevelWarp[39] = 0;
 	}
 	gptLevelDataTxt = ptLevels;

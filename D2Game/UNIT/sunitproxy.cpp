@@ -9,6 +9,9 @@
 #include "SUnit.h"
 #include "sunitproxy.h"
 
+static void __fastcall SUnitProxyCountStock(NPCPROXY *pInv, UNIT *hNpc, UNIT *hItem, GAME *ptGame, int nDelta);
+static void __fastcall SUnitProxyFreeNpc(GAME *ptGame, NPCPROXY *pInv);
+
 #define SUNITPROXY_NUMMONSTERS	410
 #define SUNITPROXY_NUMVENDORS	14
 #define SUNITPROXY_RENEWTICKS	240000
@@ -71,19 +74,19 @@ static BYTE sgabPageEntries[] =
 };
 static int sgNumPageEntries = sizeof(sgabPageEntries);
 
-static void SUnitProxyFreeItems(GAME *ptGame, void *hInventory)
+static void SUnitProxyFreeItems(GAME *ptGame, INVENTORY *hInventory)
 {
-	void *hNode;
-	void *hNext;
+	INVLISTNODE *hNode;
+	INVLISTNODE *hNext;
 	UNIT *hItem;
 
-	for (hNode = D2CommonINVENTORYGetCategoryListHead(hInventory); hNode; hNode = hNext)
+	for (hNode = (INVLISTNODE *)INVENTORYGetCategoryListHead(hInventory); hNode; hNode = hNext)
 	{
-		hItem = (UNIT *)D2CommonINVENTORYNodeGetKeyA(hNode);
-		hNext = (void *)D2CommonINVENTORYNodeGetNext(hNode);
+		hItem = (UNIT *)INVENTORYNodeGetKeyA(hNode);
+		hNext = (INVLISTNODE *)INVENTORYNodeGetNext(hNode);
 #line 417
 		D2ASSERT(hItem);
-		D2CommonINVENTORYNodeGetCategory(hNode);
+		INVENTORYNodeGetCategory(hNode);
 		SUnitFree(ptGame, hItem);
 	}
 }
@@ -162,21 +165,21 @@ void __fastcall SUnitProxyAlloc(GAME *ptGame  )
 	ptProxy->ptNpcs = NULL;
 	ptProxy->nNpcs = 0;
 	ptProxy->field_10 = 0;
-	D2CommonSeedInit(&ptProxy->tSeed);
-	D2CommonSeedSet(&ptProxy->tSeed, D2CommonSeedInvent(0));
+	SeedInit(&ptProxy->tSeed);
+	SeedSet(&ptProxy->tSeed, SeedInvent(0));
 	if (!sgdwItemTsc)
-		D2CommonItemTblsFindItemByCode(543388532, &sgdwItemTsc);
+		ItemTblsFindItemByCode(543388532, (int *)&sgdwItemTsc);
 	if (!sgdwItemIsc)
-		D2CommonItemTblsFindItemByCode(543388521, &sgdwItemIsc);
+		ItemTblsFindItemByCode(543388521, (int *)&sgdwItemIsc);
 	if (!gdwItemCqv)
-		D2CommonItemTblsFindItemByCode(544633187, &gdwItemCqv);
+		ItemTblsFindItemByCode(544633187, (int *)&gdwItemCqv);
 	if (!gdwItemAqv)
-		D2CommonItemTblsFindItemByCode(544633185, &gdwItemAqv);
-	ptDesc = (ITEMSTATSDATATBLDESC *)D2CommonItemTblsGetItemStatsDesc();
+		ItemTblsFindItemByCode(544633185, (int *)&gdwItemAqv);
+	ptDesc = (ITEMSTATSDATATBLDESC *)ItemTblsGetItemStatsDesc();
 	nIndex = 0;
 	for (mc = 0; mc < SUNITPROXY_NUMMONSTERS; mc++)
 	{
-		if (!((MONSTATSTXT *)D2CommonMonsterTblsGetStats(mc))->bInteract)
+		if (!((MONSTATSTXT *)MonsterTblsGetStats(mc))->bInteract)
 			continue;
 		ptNpcs[nIndex].dwClassId = (DWORD)mc;
 		ptNpcs[nIndex].dwTradeOpened = 0;
@@ -186,7 +189,7 @@ void __fastcall SUnitProxyAlloc(GAME *ptGame  )
 		ptNpcs[nIndex].ItemList.bHiresDrawn = 0;
 		ptNpcs[nIndex].ItemList.dwTick = 0;
 		ptNpcs[nIndex].ItemList.bVendor = 0;
-		ptNpcs[nIndex].ptInventory = (void *)D2CommonINVENTORYCreate(ptGame->pMemPool, 0, NPCINV_MODE, 0, 0);
+		ptNpcs[nIndex].ptInventory = (INVENTORY *)INVENTORYCreate(ptGame->pMemPool, 0, NPCINV_MODE, 0, 0);
 		ptNpcs[nIndex].ptSoldItems = NULL;
 		ptNpcs[nIndex].ptVisits = NULL;
 		ptNpcs[nIndex].ptPlayerInvs = NULL;
@@ -326,7 +329,7 @@ void __fastcall SUnitProxyFree(GAME *ptGame  )
 	ptGame->ptProxy = NULL;
 }
 
-void __fastcall SUnitProxyFreeNpc(GAME *ptGame  , NPCPROXY *pInv )
+static void __fastcall SUnitProxyFreeNpc(GAME *ptGame  , NPCPROXY *pInv )
 {
 	NPCPLAYERINV *ptPlayerInv;
 	NPCPLAYERINV *ptPlayerNext;
@@ -343,7 +346,7 @@ void __fastcall SUnitProxyFreeNpc(GAME *ptGame  , NPCPROXY *pInv )
 			if (ptPlayerInv->ptInventory)
 			{
 				SUnitProxyFreeItems(ptGame, ptPlayerInv->ptInventory);
-				D2CommonINVENTORYDestroy(ptPlayerInv->ptInventory);
+				INVENTORYDestroy(ptPlayerInv->ptInventory);
 				ptPlayerInv->ptInventory = NULL;
 			}
 #line 448
@@ -353,7 +356,7 @@ void __fastcall SUnitProxyFreeNpc(GAME *ptGame  , NPCPROXY *pInv )
 	}
 	if (pInv->ptInventory)
 		SUnitProxyFreeItems(ptGame, pInv->ptInventory);
-	D2CommonINVENTORYDestroy(pInv->ptInventory);
+	INVENTORYDestroy(pInv->ptInventory);
 	pInv->ptInventory = NULL;
 	for (ptSoldNext = pInv->ptSoldItems; ptSoldNext; )
 	{
@@ -456,7 +459,7 @@ static __inline void *SUnitProxyResetI(GAME *ptGame, NPCPROXY *pInv)
 	pInv->abSoldCounts[2] = 0;
 	pInv->abSoldCounts[3] = 0;
 	pInv->ItemList.dwTick = 0;
-	pInv->ptInventory = (void *)D2CommonINVENTORYCreate(ptGame->pMemPool, 0, NPCINV_MODE, 0, 0);
+	pInv->ptInventory = (INVENTORY *)INVENTORYCreate(ptGame->pMemPool, 0, NPCINV_MODE, 0, 0);
 	return pInv->ptInventory;
 }
 
@@ -496,7 +499,7 @@ void __fastcall SUnitProxyRenew(GAME *ptGame  , UNIT *hUnit, BYTE bAct, BOOL bEm
 					if (ptPlayerInv->ptInventory)
 					{
 						SUnitProxyFreeItems(ptGame, ptPlayerInv->ptInventory);
-						D2CommonINVENTORYDestroy(ptPlayerInv->ptInventory);
+						INVENTORYDestroy(ptPlayerInv->ptInventory);
 						ptPlayerInv->ptInventory = NULL;
 					}
 #line 624
@@ -514,7 +517,7 @@ void __fastcall SUnitProxyRenew(GAME *ptGame  , UNIT *hUnit, BYTE bAct, BOOL bEm
 			{
 				if (!MonsterAICountThreats(((MONSTERDATA *)hNpc->uTypeData)->pptThreats))
 				{
-					hNpc->ptInventory = SUnitProxyResetI(ptGame, &pInv[i]);
+					hNpc->ptInventory = (INVENTORY *)SUnitProxyResetI(ptGame, &pInv[i]);
 				}
 				else
 					pInv[i].ItemList.bRenewPending = 1;
@@ -534,25 +537,25 @@ void __fastcall SUnitProxyRenew(GAME *ptGame  , UNIT *hUnit, BYTE bAct, BOOL bEm
 
 void __fastcall SUnitProxyCountInLevel(GAME *ptGame, UNIT *hUnit, void *pArg)
 {
-	void *hRoom;
+	GAMEROOM *hRoom;
 
-	hRoom = (void *)D2CommonUnitGetPathRoom(hUnit);
-	if (hRoom && ((NPCLEVELCOUNT *)pArg)->dwLevelId == D2CommonDungeonRoomGetLevelId(hRoom))
+	hRoom = (GAMEROOM *)UnitGetPathRoom(hUnit);
+	if (hRoom && ((NPCLEVELCOUNT *)pArg)->dwLevelId == DungeonRoomGetLevelId(hRoom))
 		((NPCLEVELCOUNT *)pArg)->nCount++;
 }
 
 void __fastcall SUnitProxyPlayerLeft(GAME *ptGame  , UNIT *hUnit)
 {
 	NPCLEVELCOUNT tCount;
-	void *hRoom;
+	GAMEROOM *hRoom;
 	BYTE bAct;
 
 	if (ptGame->bGameType == GAMETYPE_3)
 		return;
-	hRoom = (void *)D2CommonUnitGetPathRoom(hUnit);
+	hRoom = (GAMEROOM *)UnitGetPathRoom(hUnit);
 	if (!hRoom)
 		return;
-	tCount.dwLevelId = D2CommonDungeonRoomGetLevelId(hRoom);
+	tCount.dwLevelId = DungeonRoomGetLevelId(hRoom);
 	tCount.nCount = 0;
 	switch (tCount.dwLevelId)
 	{
@@ -601,44 +604,16 @@ BYTE __fastcall SUnitProxyGetItemKind(UNIT *hItem  )
 	int Offset;
 	BYTE bKind;
 
-	Offset = (int)D2CommonITEMSGetType(hItem);
+	Offset = (int)ITEMSGetType(hItem);
 #line 1099
 	D2ASSERT(Offset < sgNumPageEntries);
 	bKind = sgabPageEntries[Offset];
-	if (bKind != SUNITPROXY_ITEMKIND_SOLD && D2CommonITEMSTestModTypeMagicOrAbove(hItem))
+	if (bKind != SUNITPROXY_ITEMKIND_SOLD && ITEMSTestModTypeMagicOrAbove(hItem))
 		return SUNITPROXY_ITEMKIND_2;
 	return bKind;
 }
 
-void __fastcall SUnitProxySellItem(GAME *ptGame  , UNIT *hNpc, UNIT *hItem  , DWORD dwArg)
-{
-	NPCPROXY *pInv;
-	NPCSOLD *ptSold;
-	int nIndex;
-
-	pInv = SUnitProxyFindNpcOf(ptGame, hNpc, &nIndex);
-	SUnitProxyCountStock(pInv, hNpc, hItem, ptGame, 1);
-	pInv->abSoldCounts[SUnitProxyGetItemKind(hItem)]++;
-#line 1133
-	ptSold = (NPCSOLD *)D2ALLOCPOOL(ptGame->pMemPool, sizeof(NPCSOLD));
-	ptSold->dwClassId = hItem->dwClassId;
-	ptSold->field_04 = D2CommonITEMSGetTypeLevel(hItem);
-	ptSold->field_08 = dwArg;
-	ptSold->dwUnitId = hItem->dwId;
-	ptSold->dwTick = GetTickCount();
-	if (!(pInv->ptSoldItems))
-	{
-		pInv->ptSoldItems = ptSold;
-		ptSold->ptNext = NULL;
-	}
-	else
-	{
-		ptSold->ptNext = pInv->ptSoldItems;
-		pInv->ptSoldItems = ptSold;
-	}
-}
-
-void __fastcall SUnitProxyCountStock(NPCPROXY *pInv  , UNIT *hNpc, UNIT *hItem  , GAME *ptGame  , int nDelta )
+static void __fastcall SUnitProxyCountStock(NPCPROXY *pInv  , UNIT *hNpc, UNIT *hItem  , GAME *ptGame  , int nDelta )
 {
 	DWORD dwClassId;
 	int nLow;
@@ -650,7 +625,7 @@ void __fastcall SUnitProxyCountStock(NPCPROXY *pInv  , UNIT *hNpc, UNIT *hItem  
 	dwClassId = hItem->dwClassId;
 	nLow = 0;
 	nHigh = pInv->ItemList.nItemStats;
-	bOffset = D2CommonITEMSDataGetModType(hItem) != MONSTER_MAGIC;
+	bOffset = ITEMSDataGetModType(hItem) != MONSTER_MAGIC;
 	nTries = 0;
 	while (nHigh >= nLow)
 	{
@@ -671,6 +646,34 @@ void __fastcall SUnitProxyCountStock(NPCPROXY *pInv  , UNIT *hNpc, UNIT *hItem  
 			nLow = useidx + 1;
 		if (++nTries > pInv->ItemList.nItemStats)
 			return;
+	}
+}
+
+void __fastcall SUnitProxySellItem(GAME *ptGame  , UNIT *hNpc, UNIT *hItem  , DWORD dwArg)
+{
+	NPCPROXY *pInv;
+	NPCSOLD *ptSold;
+	int nIndex;
+
+	pInv = SUnitProxyFindNpcOf(ptGame, hNpc, &nIndex);
+	SUnitProxyCountStock(pInv, hNpc, hItem, ptGame, 1);
+	pInv->abSoldCounts[SUnitProxyGetItemKind(hItem)]++;
+#line 1133
+	ptSold = (NPCSOLD *)D2ALLOCPOOL(ptGame->pMemPool, sizeof(NPCSOLD));
+	ptSold->dwClassId = hItem->dwClassId;
+	ptSold->field_04 = ITEMSGetTypeLevel(hItem);
+	ptSold->field_08 = dwArg;
+	ptSold->dwUnitId = hItem->dwId;
+	ptSold->dwTick = GetTickCount();
+	if (!(pInv->ptSoldItems))
+	{
+		pInv->ptSoldItems = ptSold;
+		ptSold->ptNext = NULL;
+	}
+	else
+	{
+		ptSold->ptNext = pInv->ptSoldItems;
+		pInv->ptSoldItems = ptSold;
 	}
 }
 
@@ -751,7 +754,7 @@ void __fastcall SUnitProxyRemovePlayer(GAME *ptGame  , UNIT *hPlayer , UNIT *hNp
 				if (ptPlayerInv->ptInventory)
 				{
 					SUnitProxyFreeItems(ptGame, ptPlayerInv->ptInventory);
-					D2CommonINVENTORYDestroy(ptPlayerInv->ptInventory);
+					INVENTORYDestroy(ptPlayerInv->ptInventory);
 					ptPlayerInv->ptInventory = NULL;
 				}
 #line 1268
@@ -850,7 +853,7 @@ void __fastcall SUnitProxyResetNpc(GAME *ptGame  , NPCPROXY *pInv , UNIT *hNpc)
 	pInv->abSoldCounts[2] = 0;
 	pInv->abSoldCounts[3] = 0;
 	pInv->ItemList.dwTick = 0;
-	pInv->ptInventory = (void *)D2CommonINVENTORYCreate(ptGame->pMemPool, 0, NPCINV_MODE, 0, 0);
+	pInv->ptInventory = (INVENTORY *)INVENTORYCreate(ptGame->pMemPool, 0, NPCINV_MODE, 0, 0);
 	if (hNpc)
 		hNpc->ptInventory = pInv->ptInventory;
 }
@@ -861,7 +864,7 @@ void __fastcall SUnitProxyInit(void)
 
 	for (mc = 0; mc < SUNITPROXY_NUMMONSTERS; mc++)
 	{
-		if (!((MONSTATSTXT *)D2CommonMonsterTblsGetStats(mc))->bInteract)
+		if (!((MONSTATSTXT *)MonsterTblsGetStats(mc))->bInteract)
 			continue;
 		switch (mc)
 		{
@@ -890,7 +893,7 @@ void __fastcall SUnitProxyBuildVendor(int nVendor)
 	int nCount;
 	int i;
 
-	ptDesc = (ITEMSTATSDATATBLDESC *)D2CommonItemTblsGetItemStatsDesc();
+	ptDesc = (ITEMSTATSDATATBLDESC *)ItemTblsGetItemStatsDesc();
 	if (sgabVendorBuilt[nVendor])
 		return;
 	sgabVendorBuilt[nVendor] = 1;

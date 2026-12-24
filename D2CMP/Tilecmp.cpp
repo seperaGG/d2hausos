@@ -85,7 +85,6 @@ static __inline D2TILELISTCOMP *TileListCompNew(D2TILELISTTILE *ptTileAdd)
 
 static __inline void TileListCompFree(D2TILELISTCOMP *ptComp)
 {
-	D2_OPAQUE(ptComp);
 #line 48
 	D2ASSERT(ptComp);
 	if (ptComp->ptData)
@@ -114,7 +113,6 @@ static __inline void TileListTileFree(D2TILELISTTILE *ptTile)
 	D2TILELISTCOMP *ptComp;
 	D2TILELISTCOMP *ptNext;
 
-	D2_OPAQUE(ptTile);
 #line 83
 	D2ASSERT(ptTile);
 	for (ptComp = ptTile->ptComps; ptComp; ptComp = ptNext)

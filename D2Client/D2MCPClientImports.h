@@ -3,405 +3,405 @@
 
 #include "D2MCPClient.imports.h"
 
-#ifndef D2MCPClientD2MCPConnect
-#define D2MCPClientD2MCPConnect(ptConnect) \
+#ifndef D2MCPConnect
+#define D2MCPConnect(ptConnect) \
 	((HANDLE)D2MCPClientOrdinal10000((DWORD)(ptConnect)))
 #endif
 
-#ifndef D2MCPClientD2MCPClose
-#define D2MCPClientD2MCPClose() \
+#ifndef D2MCPClose
+#define D2MCPClose() \
 	D2MCPClientOrdinal10001()
 #endif
 
-#ifndef D2MCPClientD2MCPIsConnected
-#define D2MCPClientD2MCPIsConnected() \
+#ifndef D2MCPIsConnected
+#define D2MCPIsConnected() \
 	((BOOL)D2MCPClientOrdinal10002())
 #endif
 
-#ifndef D2MCPClientD2MCPPoll
-#define D2MCPClientD2MCPPoll() \
+#ifndef D2MCPPoll
+#define D2MCPPoll() \
 	((BOOL)D2MCPClientOrdinal10003())
 #endif
 
-#ifndef D2MCPClientToMCPSendCreateGame
-#define D2MCPClientToMCPSendCreateGame(ptGame, wToken) \
+#ifndef ToMCPSendCreateGame
+#define ToMCPSendCreateGame(ptGame, wToken) \
 	((BOOL)D2MCPClientOrdinal10004((DWORD)(ptGame), (DWORD)(wToken)))
 #endif
 
-#ifndef D2MCPClientToMCPSendJoinGame
-#define D2MCPClientToMCPSendJoinGame(pszText1, pszText2, wToken) \
+#ifndef ToMCPSendJoinGame
+#define ToMCPSendJoinGame(pszText1, pszText2, wToken) \
 	((BOOL)D2MCPClientOrdinal10005((DWORD)(pszText1), (DWORD)(pszText2), (DWORD)(wToken)))
 #endif
 
-#ifndef D2MCPClientToMCPSendGameListQuery
-#define D2MCPClientToMCPSendGameListQuery(ptQuery, wToken) \
+#ifndef ToMCPSendGameListQuery
+#define ToMCPSendGameListQuery(ptQuery, wToken) \
 	((BOOL)D2MCPClientOrdinal10006((DWORD)(ptQuery), (DWORD)(wToken)))
 #endif
 
-#ifndef D2MCPClientToMCPSendGameDetailsQuery
-#define D2MCPClientToMCPSendGameDetailsQuery(pszText, wToken) \
+#ifndef ToMCPSendGameDetailsQuery
+#define ToMCPSendGameDetailsQuery(pszText, wToken) \
 	((BOOL)D2MCPClientOrdinal10007((DWORD)(pszText), (DWORD)(wToken)))
 #endif
 
-#ifndef D2MCPClientToMCPCreateCharacter
-#define D2MCPClientToMCPCreateCharacter(pszName, dwClass, dwFlags) \
+#ifndef ToMCPCreateCharacter
+#define ToMCPCreateCharacter(pszName, dwClass, dwFlags) \
 	((BOOL)D2MCPClientOrdinal10008((DWORD)(pszName), (DWORD)(dwClass), (DWORD)(dwFlags)))
 #endif
 
-#ifndef D2MCPClientToMCPSelectCharacter
-#define D2MCPClientToMCPSelectCharacter(pszName) \
+#ifndef ToMCPSelectCharacter
+#define ToMCPSelectCharacter(pszName) \
 	((BOOL)D2MCPClientOrdinal10009((DWORD)(pszName)))
 #endif
 
-#ifndef D2MCPClientD2MCPSetCallbackSecond
-#define D2MCPClientD2MCPSetCallbackSecond(pfn) \
+#ifndef D2MCPSetCallbackSecond
+#define D2MCPSetCallbackSecond(pfn) \
 	D2MCPClientOrdinal10010((DWORD)(pfn))
 #endif
 
-#ifndef D2MCPClientD2MCPSetCallbackFirst
-#define D2MCPClientD2MCPSetCallbackFirst(pfn) \
+#ifndef D2MCPSetCallbackFirst
+#define D2MCPSetCallbackFirst(pfn) \
 	D2MCPClientOrdinal10011((DWORD)(pfn))
 #endif
 
-#ifndef D2MCPClientD2MCPSetLadderCallback
-#define D2MCPClientD2MCPSetLadderCallback(pfn) \
+#ifndef D2MCPSetLadderCallback
+#define D2MCPSetLadderCallback(pfn) \
 	D2MCPClientOrdinal10012((DWORD)(pfn))
 #endif
 
-#ifndef D2MCPClientToMCPSendTextAndWordFirst
-#define D2MCPClientToMCPSendTextAndWordFirst(pszText, wToken) \
+#ifndef ToMCPSendTextAndWordFirst
+#define ToMCPSendTextAndWordFirst(pszText, wToken) \
 	((BOOL)D2MCPClientOrdinal10013((DWORD)(pszText), (DWORD)(wToken)))
 #endif
 
-#ifndef D2MCPClientToMCPSendTextAndWordSecond
-#define D2MCPClientToMCPSendTextAndWordSecond(pszText, wToken) \
+#ifndef ToMCPSendTextAndWordSecond
+#define ToMCPSendTextAndWordSecond(pszText, wToken) \
 	((BOOL)D2MCPClientOrdinal10014((DWORD)(pszText), (DWORD)(wToken)))
 #endif
 
-#ifndef D2MCPClientD2MCPGetGameAddress
-#define D2MCPClientD2MCPGetGameAddress() \
+#ifndef D2MCPGetGameAddress
+#define D2MCPGetGameAddress() \
 	((char *)D2MCPClientOrdinal10015())
 #endif
 
-#ifndef D2MCPClientD2MCPGetReplyToken
-#define D2MCPClientD2MCPGetReplyToken() \
+#ifndef D2MCPGetReplyToken
+#define D2MCPGetReplyToken() \
 	((WORD)D2MCPClientOrdinal10016())
 #endif
 
-#ifndef D2MCPClientD2MCPGetGameId
-#define D2MCPClientD2MCPGetGameId() \
+#ifndef D2MCPGetGameId
+#define D2MCPGetGameId() \
 	D2MCPClientOrdinal10017()
 #endif
 
-#ifndef D2MCPClientD2MCPGetGameToken
-#define D2MCPClientD2MCPGetGameToken() \
+#ifndef D2MCPGetGameToken
+#define D2MCPGetGameToken() \
 	D2MCPClientOrdinal10018()
 #endif
 
-#ifndef D2MCPClientD2MCPGetGameInfo
-#define D2MCPClientD2MCPGetGameInfo() \
+#ifndef D2MCPGetGameInfo
+#define D2MCPGetGameInfo() \
 	((void *)D2MCPClientOrdinal10019())
 #endif
 
-#ifndef D2MCPClientD2MCPClearGameInfo
-#define D2MCPClientD2MCPClearGameInfo() \
+#ifndef D2MCPClearGameInfo
+#define D2MCPClearGameInfo() \
 	D2MCPClientOrdinal10020()
 #endif
 
-#ifndef D2MCPClientToMCPSendDeleteCharacter
-#define D2MCPClientToMCPSendDeleteCharacter(wToken) \
+#ifndef ToMCPSendDeleteCharacter
+#define ToMCPSendDeleteCharacter(wToken) \
 	((BOOL)D2MCPClientOrdinal10021((DWORD)(wToken)))
 #endif
 
-#ifndef D2MCPClientToMCPSendTwoTexts
-#define D2MCPClientToMCPSendTwoTexts(pszText1, pszText2) \
+#ifndef ToMCPSendTwoTexts
+#define ToMCPSendTwoTexts(pszText1, pszText2) \
 	((BOOL)D2MCPClientOrdinal10022((DWORD)(pszText1), (DWORD)(pszText2)))
 #endif
 
-#ifndef D2MCPClientToMCPSendText
-#define D2MCPClientToMCPSendText(pszText) \
+#ifndef ToMCPSendText
+#define ToMCPSendText(pszText) \
 	((BOOL)D2MCPClientOrdinal10023((DWORD)(pszText)))
 #endif
 
-#ifndef D2MCPClientToMCPSendBareFirst
-#define D2MCPClientToMCPSendBareFirst() \
+#ifndef ToMCPSendBareFirst
+#define ToMCPSendBareFirst() \
 	((BOOL)((DWORD(__cdecl *)(void))D2MCPClientOrdinal10024)())
 #endif
 
-#ifndef D2MCPClientToMCPSendBareSecond
-#define D2MCPClientToMCPSendBareSecond() \
+#ifndef ToMCPSendBareSecond
+#define ToMCPSendBareSecond() \
 	((BOOL)((DWORD(__cdecl *)(void))D2MCPClientOrdinal10025)())
 #endif
 
-#ifndef D2MCPClientToMCPSendBareThird
-#define D2MCPClientToMCPSendBareThird() \
+#ifndef ToMCPSendBareThird
+#define ToMCPSendBareThird() \
 	((BOOL)((DWORD(__cdecl *)(void))D2MCPClientOrdinal10026)())
 #endif
 
-#ifndef D2MCPClientToMCPSendLadder
-#define D2MCPClientToMCPSendLadder(bValue) \
+#ifndef ToMCPSendLadder
+#define ToMCPSendLadder(bValue) \
 	((BOOL)D2MCPClientOrdinal10027((DWORD)(bValue)))
 #endif
 
-#ifndef D2MCPClientD2MCPSetCreateCharacterReply
-#define D2MCPClientD2MCPSetCreateCharacterReply(f) \
+#ifndef D2MCPSetCreateCharacterReply
+#define D2MCPSetCreateCharacterReply(f) \
 	D2MCPClientOrdinal10028((DWORD)(f))
 #endif
 
-#ifndef D2MCPClientD2MCPGetCreateCharacterReply
-#define D2MCPClientD2MCPGetCreateCharacterReply() \
+#ifndef D2MCPGetCreateCharacterReply
+#define D2MCPGetCreateCharacterReply() \
 	((BOOL)D2MCPClientOrdinal10029())
 #endif
 
-#ifndef D2MCPClientD2MCPSetSelectCharacterReply
-#define D2MCPClientD2MCPSetSelectCharacterReply(f) \
+#ifndef D2MCPSetSelectCharacterReply
+#define D2MCPSetSelectCharacterReply(f) \
 	D2MCPClientOrdinal10030((DWORD)(f))
 #endif
 
-#ifndef D2MCPClientD2MCPGetSelectCharacterReply
-#define D2MCPClientD2MCPGetSelectCharacterReply() \
+#ifndef D2MCPGetSelectCharacterReply
+#define D2MCPGetSelectCharacterReply() \
 	((BOOL)D2MCPClientOrdinal10031())
 #endif
 
-#ifndef D2MCPClientD2MCPSetDeleteCharacterReply
-#define D2MCPClientD2MCPSetDeleteCharacterReply(f) \
+#ifndef D2MCPSetDeleteCharacterReply
+#define D2MCPSetDeleteCharacterReply(f) \
 	D2MCPClientOrdinal10032((DWORD)(f))
 #endif
 
-#ifndef D2MCPClientD2MCPGetDeleteCharacterReply
-#define D2MCPClientD2MCPGetDeleteCharacterReply() \
+#ifndef D2MCPGetDeleteCharacterReply
+#define D2MCPGetDeleteCharacterReply() \
 	((BOOL)D2MCPClientOrdinal10033())
 #endif
 
-#ifndef D2MCPClientD2MCPSetStatusReplyFirst
-#define D2MCPClientD2MCPSetStatusReplyFirst(f) \
+#ifndef D2MCPSetStatusReplyFirst
+#define D2MCPSetStatusReplyFirst(f) \
 	D2MCPClientOrdinal10034((DWORD)(f))
 #endif
 
-#ifndef D2MCPClientD2MCPGetStatusReplyFirst
-#define D2MCPClientD2MCPGetStatusReplyFirst() \
+#ifndef D2MCPGetStatusReplyFirst
+#define D2MCPGetStatusReplyFirst() \
 	((BOOL)D2MCPClientOrdinal10035())
 #endif
 
-#ifndef D2MCPClientD2MCPSetStatusReplySecond
-#define D2MCPClientD2MCPSetStatusReplySecond(f) \
+#ifndef D2MCPSetStatusReplySecond
+#define D2MCPSetStatusReplySecond(f) \
 	D2MCPClientOrdinal10036((DWORD)(f))
 #endif
 
-#ifndef D2MCPClientD2MCPGetStatusReplySecond
-#define D2MCPClientD2MCPGetStatusReplySecond() \
+#ifndef D2MCPGetStatusReplySecond
+#define D2MCPGetStatusReplySecond() \
 	((BOOL)D2MCPClientOrdinal10037())
 #endif
 
-#ifndef D2MCPClientD2MCPGetTextPair
-#define D2MCPClientD2MCPGetTextPair(pszText1, pszText2) \
+#ifndef D2MCPGetTextPair
+#define D2MCPGetTextPair(pszText1, pszText2) \
 	D2MCPClientOrdinal10038((DWORD)(pszText1), (DWORD)(pszText2))
 #endif
 
-#ifndef D2MCPClientD2MCPSetTextPair
-#define D2MCPClientD2MCPSetTextPair(dwValue, pszText1, pszText2) \
+#ifndef D2MCPSetTextPair
+#define D2MCPSetTextPair(dwValue, pszText1, pszText2) \
 	D2MCPClientOrdinal10039((DWORD)(dwValue), (DWORD)(pszText1), (DWORD)(pszText2))
 #endif
 
-#ifndef D2MCPClientD2MCPGetStatusReplyThird
-#define D2MCPClientD2MCPGetStatusReplyThird() \
+#ifndef D2MCPGetStatusReplyThird
+#define D2MCPGetStatusReplyThird() \
 	((BOOL)D2MCPClientOrdinal10040())
 #endif
 
-#ifndef D2MCPClientD2MCPSetStatusReplyThird
-#define D2MCPClientD2MCPSetStatusReplyThird(f) \
+#ifndef D2MCPSetStatusReplyThird
+#define D2MCPSetStatusReplyThird(f) \
 	D2MCPClientOrdinal10041((DWORD)(f))
 #endif
 
-#ifndef D2MCPClientD2MCPGetStatusReplyFourth
-#define D2MCPClientD2MCPGetStatusReplyFourth() \
+#ifndef D2MCPGetStatusReplyFourth
+#define D2MCPGetStatusReplyFourth() \
 	((BOOL)D2MCPClientOrdinal10042())
 #endif
 
-#ifndef D2MCPClientD2MCPSetStatusReplyFourth
-#define D2MCPClientD2MCPSetStatusReplyFourth(f) \
+#ifndef D2MCPSetStatusReplyFourth
+#define D2MCPSetStatusReplyFourth(f) \
 	D2MCPClientOrdinal10043((DWORD)(f))
 #endif
 
-#ifndef D2MCPClientD2MCPGetAddressReply
-#define D2MCPClientD2MCPGetAddressReply() \
+#ifndef D2MCPGetAddressReply
+#define D2MCPGetAddressReply() \
 	((BOOL)D2MCPClientOrdinal10044())
 #endif
 
-#ifndef D2MCPClientD2MCPSetAddressReply
-#define D2MCPClientD2MCPSetAddressReply(f) \
+#ifndef D2MCPSetAddressReply
+#define D2MCPSetAddressReply(f) \
 	D2MCPClientOrdinal10045((DWORD)(f))
 #endif
 
-#ifndef D2MCPClientD2MCPGetStatus
-#define D2MCPClientD2MCPGetStatus() \
+#ifndef D2MCPGetStatus
+#define D2MCPGetStatus() \
 	D2MCPClientOrdinal10046()
 #endif
 
-#ifndef D2MCPClientD2MCPSetStatus
-#define D2MCPClientD2MCPSetStatus(dwStatus) \
+#ifndef D2MCPSetStatus
+#define D2MCPSetStatus(dwStatus) \
 	D2MCPClientOrdinal10047((DWORD)(dwStatus))
 #endif
 
-#ifndef D2MCPClientD2MCPSetNewsCallback
-#define D2MCPClientD2MCPSetNewsCallback(pfn) \
+#ifndef D2MCPSetNewsCallback
+#define D2MCPSetNewsCallback(pfn) \
 	D2MCPClientOrdinal10048((DWORD)(pfn))
 #endif
 
-#ifndef D2MCPClientToMCPSendNewsRequest
-#define D2MCPClientToMCPSendNewsRequest() \
+#ifndef ToMCPSendNewsRequest
+#define ToMCPSendNewsRequest() \
 	((BOOL)((DWORD(__cdecl *)(void))D2MCPClientOrdinal10049)())
 #endif
 
-#ifndef D2MCPClientD2MCPConnectRaw
-#define D2MCPClientD2MCPConnectRaw D2MCPClientOrdinal10000
+#ifndef D2MCPConnectRaw
+#define D2MCPConnectRaw D2MCPClientOrdinal10000
 #endif
-#ifndef D2MCPClientD2MCPCloseRaw
-#define D2MCPClientD2MCPCloseRaw D2MCPClientOrdinal10001
+#ifndef D2MCPCloseRaw
+#define D2MCPCloseRaw D2MCPClientOrdinal10001
 #endif
-#ifndef D2MCPClientD2MCPIsConnectedRaw
-#define D2MCPClientD2MCPIsConnectedRaw D2MCPClientOrdinal10002
+#ifndef D2MCPIsConnectedRaw
+#define D2MCPIsConnectedRaw D2MCPClientOrdinal10002
 #endif
-#ifndef D2MCPClientD2MCPPollRaw
-#define D2MCPClientD2MCPPollRaw D2MCPClientOrdinal10003
+#ifndef D2MCPPollRaw
+#define D2MCPPollRaw D2MCPClientOrdinal10003
 #endif
-#ifndef D2MCPClientToMCPSendCreateGameRaw
-#define D2MCPClientToMCPSendCreateGameRaw D2MCPClientOrdinal10004
+#ifndef ToMCPSendCreateGameRaw
+#define ToMCPSendCreateGameRaw D2MCPClientOrdinal10004
 #endif
-#ifndef D2MCPClientToMCPSendJoinGameRaw
-#define D2MCPClientToMCPSendJoinGameRaw D2MCPClientOrdinal10005
+#ifndef ToMCPSendJoinGameRaw
+#define ToMCPSendJoinGameRaw D2MCPClientOrdinal10005
 #endif
-#ifndef D2MCPClientToMCPSendGameListQueryRaw
-#define D2MCPClientToMCPSendGameListQueryRaw D2MCPClientOrdinal10006
+#ifndef ToMCPSendGameListQueryRaw
+#define ToMCPSendGameListQueryRaw D2MCPClientOrdinal10006
 #endif
-#ifndef D2MCPClientToMCPSendGameDetailsQueryRaw
-#define D2MCPClientToMCPSendGameDetailsQueryRaw D2MCPClientOrdinal10007
+#ifndef ToMCPSendGameDetailsQueryRaw
+#define ToMCPSendGameDetailsQueryRaw D2MCPClientOrdinal10007
 #endif
-#ifndef D2MCPClientToMCPCreateCharacterRaw
-#define D2MCPClientToMCPCreateCharacterRaw D2MCPClientOrdinal10008
+#ifndef ToMCPCreateCharacterRaw
+#define ToMCPCreateCharacterRaw D2MCPClientOrdinal10008
 #endif
-#ifndef D2MCPClientToMCPSelectCharacterRaw
-#define D2MCPClientToMCPSelectCharacterRaw D2MCPClientOrdinal10009
+#ifndef ToMCPSelectCharacterRaw
+#define ToMCPSelectCharacterRaw D2MCPClientOrdinal10009
 #endif
-#ifndef D2MCPClientD2MCPSetCallbackSecondRaw
-#define D2MCPClientD2MCPSetCallbackSecondRaw D2MCPClientOrdinal10010
+#ifndef D2MCPSetCallbackSecondRaw
+#define D2MCPSetCallbackSecondRaw D2MCPClientOrdinal10010
 #endif
-#ifndef D2MCPClientD2MCPSetCallbackFirstRaw
-#define D2MCPClientD2MCPSetCallbackFirstRaw D2MCPClientOrdinal10011
+#ifndef D2MCPSetCallbackFirstRaw
+#define D2MCPSetCallbackFirstRaw D2MCPClientOrdinal10011
 #endif
-#ifndef D2MCPClientD2MCPSetLadderCallbackRaw
-#define D2MCPClientD2MCPSetLadderCallbackRaw D2MCPClientOrdinal10012
+#ifndef D2MCPSetLadderCallbackRaw
+#define D2MCPSetLadderCallbackRaw D2MCPClientOrdinal10012
 #endif
-#ifndef D2MCPClientToMCPSendTextAndWordFirstRaw
-#define D2MCPClientToMCPSendTextAndWordFirstRaw D2MCPClientOrdinal10013
+#ifndef ToMCPSendTextAndWordFirstRaw
+#define ToMCPSendTextAndWordFirstRaw D2MCPClientOrdinal10013
 #endif
-#ifndef D2MCPClientToMCPSendTextAndWordSecondRaw
-#define D2MCPClientToMCPSendTextAndWordSecondRaw D2MCPClientOrdinal10014
+#ifndef ToMCPSendTextAndWordSecondRaw
+#define ToMCPSendTextAndWordSecondRaw D2MCPClientOrdinal10014
 #endif
-#ifndef D2MCPClientD2MCPGetGameAddressRaw
-#define D2MCPClientD2MCPGetGameAddressRaw D2MCPClientOrdinal10015
+#ifndef D2MCPGetGameAddressRaw
+#define D2MCPGetGameAddressRaw D2MCPClientOrdinal10015
 #endif
-#ifndef D2MCPClientD2MCPGetReplyTokenRaw
-#define D2MCPClientD2MCPGetReplyTokenRaw D2MCPClientOrdinal10016
+#ifndef D2MCPGetReplyTokenRaw
+#define D2MCPGetReplyTokenRaw D2MCPClientOrdinal10016
 #endif
-#ifndef D2MCPClientD2MCPGetGameIdRaw
-#define D2MCPClientD2MCPGetGameIdRaw D2MCPClientOrdinal10017
+#ifndef D2MCPGetGameIdRaw
+#define D2MCPGetGameIdRaw D2MCPClientOrdinal10017
 #endif
-#ifndef D2MCPClientD2MCPGetGameTokenRaw
-#define D2MCPClientD2MCPGetGameTokenRaw D2MCPClientOrdinal10018
+#ifndef D2MCPGetGameTokenRaw
+#define D2MCPGetGameTokenRaw D2MCPClientOrdinal10018
 #endif
-#ifndef D2MCPClientD2MCPGetGameInfoRaw
-#define D2MCPClientD2MCPGetGameInfoRaw D2MCPClientOrdinal10019
+#ifndef D2MCPGetGameInfoRaw
+#define D2MCPGetGameInfoRaw D2MCPClientOrdinal10019
 #endif
-#ifndef D2MCPClientD2MCPClearGameInfoRaw
-#define D2MCPClientD2MCPClearGameInfoRaw D2MCPClientOrdinal10020
+#ifndef D2MCPClearGameInfoRaw
+#define D2MCPClearGameInfoRaw D2MCPClientOrdinal10020
 #endif
-#ifndef D2MCPClientToMCPSendDeleteCharacterRaw
-#define D2MCPClientToMCPSendDeleteCharacterRaw D2MCPClientOrdinal10021
+#ifndef ToMCPSendDeleteCharacterRaw
+#define ToMCPSendDeleteCharacterRaw D2MCPClientOrdinal10021
 #endif
-#ifndef D2MCPClientToMCPSendTwoTextsRaw
-#define D2MCPClientToMCPSendTwoTextsRaw D2MCPClientOrdinal10022
+#ifndef ToMCPSendTwoTextsRaw
+#define ToMCPSendTwoTextsRaw D2MCPClientOrdinal10022
 #endif
-#ifndef D2MCPClientToMCPSendTextRaw
-#define D2MCPClientToMCPSendTextRaw D2MCPClientOrdinal10023
+#ifndef ToMCPSendTextRaw
+#define ToMCPSendTextRaw D2MCPClientOrdinal10023
 #endif
-#ifndef D2MCPClientToMCPSendBareFirstRaw
-#define D2MCPClientToMCPSendBareFirstRaw D2MCPClientOrdinal10024
+#ifndef ToMCPSendBareFirstRaw
+#define ToMCPSendBareFirstRaw D2MCPClientOrdinal10024
 #endif
-#ifndef D2MCPClientToMCPSendBareSecondRaw
-#define D2MCPClientToMCPSendBareSecondRaw D2MCPClientOrdinal10025
+#ifndef ToMCPSendBareSecondRaw
+#define ToMCPSendBareSecondRaw D2MCPClientOrdinal10025
 #endif
-#ifndef D2MCPClientToMCPSendBareThirdRaw
-#define D2MCPClientToMCPSendBareThirdRaw D2MCPClientOrdinal10026
+#ifndef ToMCPSendBareThirdRaw
+#define ToMCPSendBareThirdRaw D2MCPClientOrdinal10026
 #endif
-#ifndef D2MCPClientToMCPSendLadderRaw
-#define D2MCPClientToMCPSendLadderRaw D2MCPClientOrdinal10027
+#ifndef ToMCPSendLadderRaw
+#define ToMCPSendLadderRaw D2MCPClientOrdinal10027
 #endif
-#ifndef D2MCPClientD2MCPSetCreateCharacterReplyRaw
-#define D2MCPClientD2MCPSetCreateCharacterReplyRaw D2MCPClientOrdinal10028
+#ifndef D2MCPSetCreateCharacterReplyRaw
+#define D2MCPSetCreateCharacterReplyRaw D2MCPClientOrdinal10028
 #endif
-#ifndef D2MCPClientD2MCPGetCreateCharacterReplyRaw
-#define D2MCPClientD2MCPGetCreateCharacterReplyRaw D2MCPClientOrdinal10029
+#ifndef D2MCPGetCreateCharacterReplyRaw
+#define D2MCPGetCreateCharacterReplyRaw D2MCPClientOrdinal10029
 #endif
-#ifndef D2MCPClientD2MCPSetSelectCharacterReplyRaw
-#define D2MCPClientD2MCPSetSelectCharacterReplyRaw D2MCPClientOrdinal10030
+#ifndef D2MCPSetSelectCharacterReplyRaw
+#define D2MCPSetSelectCharacterReplyRaw D2MCPClientOrdinal10030
 #endif
-#ifndef D2MCPClientD2MCPGetSelectCharacterReplyRaw
-#define D2MCPClientD2MCPGetSelectCharacterReplyRaw D2MCPClientOrdinal10031
+#ifndef D2MCPGetSelectCharacterReplyRaw
+#define D2MCPGetSelectCharacterReplyRaw D2MCPClientOrdinal10031
 #endif
-#ifndef D2MCPClientD2MCPSetDeleteCharacterReplyRaw
-#define D2MCPClientD2MCPSetDeleteCharacterReplyRaw D2MCPClientOrdinal10032
+#ifndef D2MCPSetDeleteCharacterReplyRaw
+#define D2MCPSetDeleteCharacterReplyRaw D2MCPClientOrdinal10032
 #endif
-#ifndef D2MCPClientD2MCPGetDeleteCharacterReplyRaw
-#define D2MCPClientD2MCPGetDeleteCharacterReplyRaw D2MCPClientOrdinal10033
+#ifndef D2MCPGetDeleteCharacterReplyRaw
+#define D2MCPGetDeleteCharacterReplyRaw D2MCPClientOrdinal10033
 #endif
-#ifndef D2MCPClientD2MCPSetStatusReplyFirstRaw
-#define D2MCPClientD2MCPSetStatusReplyFirstRaw D2MCPClientOrdinal10034
+#ifndef D2MCPSetStatusReplyFirstRaw
+#define D2MCPSetStatusReplyFirstRaw D2MCPClientOrdinal10034
 #endif
-#ifndef D2MCPClientD2MCPGetStatusReplyFirstRaw
-#define D2MCPClientD2MCPGetStatusReplyFirstRaw D2MCPClientOrdinal10035
+#ifndef D2MCPGetStatusReplyFirstRaw
+#define D2MCPGetStatusReplyFirstRaw D2MCPClientOrdinal10035
 #endif
-#ifndef D2MCPClientD2MCPSetStatusReplySecondRaw
-#define D2MCPClientD2MCPSetStatusReplySecondRaw D2MCPClientOrdinal10036
+#ifndef D2MCPSetStatusReplySecondRaw
+#define D2MCPSetStatusReplySecondRaw D2MCPClientOrdinal10036
 #endif
-#ifndef D2MCPClientD2MCPGetStatusReplySecondRaw
-#define D2MCPClientD2MCPGetStatusReplySecondRaw D2MCPClientOrdinal10037
+#ifndef D2MCPGetStatusReplySecondRaw
+#define D2MCPGetStatusReplySecondRaw D2MCPClientOrdinal10037
 #endif
-#ifndef D2MCPClientD2MCPGetTextPairRaw
-#define D2MCPClientD2MCPGetTextPairRaw D2MCPClientOrdinal10038
+#ifndef D2MCPGetTextPairRaw
+#define D2MCPGetTextPairRaw D2MCPClientOrdinal10038
 #endif
-#ifndef D2MCPClientD2MCPSetTextPairRaw
-#define D2MCPClientD2MCPSetTextPairRaw D2MCPClientOrdinal10039
+#ifndef D2MCPSetTextPairRaw
+#define D2MCPSetTextPairRaw D2MCPClientOrdinal10039
 #endif
-#ifndef D2MCPClientD2MCPGetStatusReplyThirdRaw
-#define D2MCPClientD2MCPGetStatusReplyThirdRaw D2MCPClientOrdinal10040
+#ifndef D2MCPGetStatusReplyThirdRaw
+#define D2MCPGetStatusReplyThirdRaw D2MCPClientOrdinal10040
 #endif
-#ifndef D2MCPClientD2MCPSetStatusReplyThirdRaw
-#define D2MCPClientD2MCPSetStatusReplyThirdRaw D2MCPClientOrdinal10041
+#ifndef D2MCPSetStatusReplyThirdRaw
+#define D2MCPSetStatusReplyThirdRaw D2MCPClientOrdinal10041
 #endif
-#ifndef D2MCPClientD2MCPGetStatusReplyFourthRaw
-#define D2MCPClientD2MCPGetStatusReplyFourthRaw D2MCPClientOrdinal10042
+#ifndef D2MCPGetStatusReplyFourthRaw
+#define D2MCPGetStatusReplyFourthRaw D2MCPClientOrdinal10042
 #endif
-#ifndef D2MCPClientD2MCPSetStatusReplyFourthRaw
-#define D2MCPClientD2MCPSetStatusReplyFourthRaw D2MCPClientOrdinal10043
+#ifndef D2MCPSetStatusReplyFourthRaw
+#define D2MCPSetStatusReplyFourthRaw D2MCPClientOrdinal10043
 #endif
-#ifndef D2MCPClientD2MCPGetAddressReplyRaw
-#define D2MCPClientD2MCPGetAddressReplyRaw D2MCPClientOrdinal10044
+#ifndef D2MCPGetAddressReplyRaw
+#define D2MCPGetAddressReplyRaw D2MCPClientOrdinal10044
 #endif
-#ifndef D2MCPClientD2MCPSetAddressReplyRaw
-#define D2MCPClientD2MCPSetAddressReplyRaw D2MCPClientOrdinal10045
+#ifndef D2MCPSetAddressReplyRaw
+#define D2MCPSetAddressReplyRaw D2MCPClientOrdinal10045
 #endif
-#ifndef D2MCPClientD2MCPGetStatusRaw
-#define D2MCPClientD2MCPGetStatusRaw D2MCPClientOrdinal10046
+#ifndef D2MCPGetStatusRaw
+#define D2MCPGetStatusRaw D2MCPClientOrdinal10046
 #endif
-#ifndef D2MCPClientD2MCPSetStatusRaw
-#define D2MCPClientD2MCPSetStatusRaw D2MCPClientOrdinal10047
+#ifndef D2MCPSetStatusRaw
+#define D2MCPSetStatusRaw D2MCPClientOrdinal10047
 #endif
-#ifndef D2MCPClientD2MCPSetNewsCallbackRaw
-#define D2MCPClientD2MCPSetNewsCallbackRaw D2MCPClientOrdinal10048
+#ifndef D2MCPSetNewsCallbackRaw
+#define D2MCPSetNewsCallbackRaw D2MCPClientOrdinal10048
 #endif
-#ifndef D2MCPClientToMCPSendNewsRequestRaw
-#define D2MCPClientToMCPSendNewsRequestRaw D2MCPClientOrdinal10049
+#ifndef ToMCPSendNewsRequestRaw
+#define ToMCPSendNewsRequestRaw D2MCPClientOrdinal10049
 #endif
 
 #endif

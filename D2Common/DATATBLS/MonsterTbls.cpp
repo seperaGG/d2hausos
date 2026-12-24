@@ -78,7 +78,6 @@ static __inline void MonsterTblsInitSpeeds(int nSize)
 	DWORD dwToken;
 	int i;
 
-	D2_OPAQUE(sgptMonsterInitStats);
 #line 51
 	D2ASSERT(sgptMonsterInitStats);
 #line 53
@@ -346,8 +345,8 @@ void __fastcall MonsterTblsLoadMonStats(void *pBuffer, int nBufferSize)
 			((DWORD *)ptMonStats[i].awName)[k] = 0;
 		for (k = 0; k < 15; k++)
 			((DWORD *)ptMonStats[i].awDescriptor)[k] = 0;
-		(void)D2LangUnicodestrncpy(ptMonStats[i].awName, D2LangStrGetStringByKey(ptMonStats[i].Class), 60);
-		(void)D2LangUnicodestrncpy(ptMonStats[i].awDescriptor, D2LangStrGetStringByKey(ptMonStats[i].Descriptor), 60);
+		(void)D2LangUnicodestrncpy(ptMonStats[i].awName, StrGetStringByKey(ptMonStats[i].Class), 60);
+		(void)D2LangUnicodestrncpy(ptMonStats[i].awDescriptor, StrGetStringByKey(ptMonStats[i].Descriptor), 60);
 		ptMonStats[i].Rarity++;
 	}
 	sgptMonsterInitStats = ptMonStats;
@@ -499,7 +498,7 @@ void __fastcall MonsterTblsLoadUniqueNames(void *pBuffer, int nBufferSize, int n
 		if (strlen((*pptNames)[i].Name))
 		{
 			memset((*pptNames)[i].wszName, 0, 60);
-			(void)D2LangUnicodestrncpy((*pptNames)[i].wszName, D2LangStrGetStringByKey((*pptNames)[i].Name), 59);
+			(void)D2LangUnicodestrncpy((*pptNames)[i].wszName, StrGetStringByKey((*pptNames)[i].Name), 59);
 		}
 	}
 }
@@ -674,7 +673,7 @@ void __fastcall MonsterTblsLoadSuperUniques(void *pBuffer, int nBufferSize)
 	{
 		for (j = 0; j < 60 / sizeof(DWORD); j++)
 			((DWORD *)ptSuperUniques[i].wszName)[j] = 0;
-		(void)D2LangUnicodestrncpy(ptSuperUniques[i].wszName, D2LangStrGetStringByKey(ptSuperUniques[i].Name), 60);
+		(void)D2LangUnicodestrncpy(ptSuperUniques[i].wszName, StrGetStringByKey(ptSuperUniques[i].Name), 60);
 	}
 	gptSuperUniquesTxt = ptSuperUniques;
 }

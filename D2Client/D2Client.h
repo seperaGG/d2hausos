@@ -3209,7 +3209,7 @@ struct PLRSTATE
 #define D2GameCountPlayers(wGameId) \
 	(((int (__stdcall *)(WORD))D2gameGameCountPlayersRaw)((WORD)(wGameId)))
 #define D2LangStrNewTableArchive(hArchive) \
-	(((DWORD (__fastcall *)(DWORD))D2LangStrNewTableRaw)((DWORD)(hArchive)))
+	(((DWORD (__fastcall *)(DWORD))StrNewTableRaw)((DWORD)(hArchive)))
 struct OBJECTSTXT;
 struct SHRINESTXT;
 
@@ -3552,17 +3552,17 @@ struct CURSORDATA
 #define gdwBitMasks			FoggdwBitMasks
 
 #define UiWidgetAlloc(nSize) \
-	(StormSMemAlloc(nSize, "new", -1, 0))
+	(SMemAlloc(nSize, "new", -1, 0))
 #define UiWidgetFree(pMemory) \
-	{ if (pMemory) StormSMemFree(pMemory, "delete", -1, 0); }
+	{ if (pMemory) SMemFree(pMemory, "delete", -1, 0); }
 #ifndef D2RE_PLACEMENT_NEW
 #define D2RE_PLACEMENT_NEW
 inline void * __cdecl operator new(unsigned int nSize, void *pMemory) { return pMemory; }
 inline void __cdecl operator delete(void *, void *) { }
 #endif
 #ifndef D2RE_NO_PROGRAM_NEW
-inline void __cdecl operator delete(void *pMemory) { if (pMemory) StormSMemFree(pMemory, "delete", -1, 0); }
-inline void * __cdecl operator new(unsigned int nSize) { return StormSMemAlloc(nSize, "new", -1, 0); }
+inline void __cdecl operator delete(void *pMemory) { if (pMemory) SMemFree(pMemory, "delete", -1, 0); }
+inline void * __cdecl operator new(unsigned int nSize) { return SMemAlloc(nSize, "new", -1, 0); }
 #endif
 typedef BOOL (__fastcall *PFNUIWIDGET)(void);
 
@@ -5085,7 +5085,7 @@ static __inline DWORD UnitSndGetHitDelay(UNIT *ptUnit, int nLess)
 {
 	int nDelay;
 
-	nDelay = (int)UnitSndCalcHitClassLength(ptUnit, D2CommonUnitGetStateByte(ptUnit)) - nLess;
+	nDelay = (int)UnitSndCalcHitClassLength(ptUnit, UnitGetStateByte_m9(ptUnit)) - nLess;
 	if (nDelay < 0)
 		return 0;
 	return nDelay;

@@ -15,7 +15,7 @@ int __fastcall CreateRunDialog(void)
 {
 	CreateInit();
 	ShowCursor(TRUE);
-	DialogBoxParamA(sghInst, MAKEINTRESOURCEA(104), D2gfxWindowGetHandle(), (DLGPROC)CreateDlgProc, 0);
+	DialogBoxParamA(sghInst, MAKEINTRESOURCEA(104), D2GfxWindowGetHandle(), (DLGPROC)CreateDlgProc, 0);
 	ShowCursor(FALSE);
 	CreateFree();
 	return 2;
@@ -43,7 +43,7 @@ void __fastcall ClientSpotTimingInit(void)
 			sgdSpotMillisecondFreq = 1000.0;
 		}
 #line 43
-		ptSpot = (SPOTTIMING *)StormSMemAlloc(sizeof(SPOTTIMING) * SPOTTIMING_MAX,
+		ptSpot = (SPOTTIMING *)SMemAlloc(sizeof(SPOTTIMING) * SPOTTIMING_MAX,
 			(DWORD)D2_THIS_FILE, __LINE__, 0);
 		sgptSpot = ptSpot;
 		if (!ptSpot)
@@ -67,7 +67,7 @@ void __fastcall ClientSpotTimingFree(void)
 	if (sgptSpot)
 	{
 #line 68
-		StormSMemFree(sgptSpot, D2_THIS_FILE, __LINE__, 0);
+		SMemFree(sgptSpot, D2_THIS_FILE, __LINE__, 0);
 		sgptSpot = NULL;
 	}
 }

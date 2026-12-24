@@ -700,106 +700,106 @@
 	((int)D2WinOrdinal10134((DWORD)(ptListData)))
 #endif
 
-#ifndef D2WinD2CompFree
-#define D2WinD2CompFree(hCompositeUnit, fFreeUnit) \
+#ifndef D2CompFree
+#define D2CompFree(hCompositeUnit, fFreeUnit) \
 	D2WinOrdinal10135((DWORD)(hCompositeUnit), (DWORD)(fFreeUnit))
 #endif
 
-#ifndef D2WinD2CompSetMode
-#define D2WinD2CompSetMode(hCompositeUnit, eMode) \
+#ifndef D2CompSetMode
+#define D2CompSetMode(hCompositeUnit, eMode) \
 	((BOOL)D2WinOrdinal10136((DWORD)(hCompositeUnit), (DWORD)(eMode)))
 #endif
 
-#ifndef D2WinD2CompCreate
-#define D2WinD2CompCreate(eClass, eMode, pbCodes, pbColors) \
+#ifndef D2CompCreate
+#define D2CompCreate(eClass, eMode, pbCodes, pbColors) \
 	((void *)D2WinOrdinal10137((DWORD)(eClass), (DWORD)(eMode), (DWORD)(pbCodes), (DWORD)(pbColors)))
 #endif
 
-#ifndef D2WinD2CompReset
-#define D2WinD2CompReset(ptUnit, eClass, eMode, pbCodes, pbColors)                               \
+#ifndef D2CompReset
+#define D2CompReset(ptUnit, eClass, eMode, pbCodes, pbColors)                               \
 	((BOOL)D2WinOrdinal10138((DWORD)(ptUnit), (DWORD)(eClass), (DWORD)(eMode), (DWORD)(pbCodes), \
 		(DWORD)(pbColors)))
 #endif
 
-#ifndef D2WinD2CompFreeAll
-#define D2WinD2CompFreeAll() \
+#ifndef D2CompFreeAll
+#define D2CompFreeAll() \
 	D2WinOrdinal10139()
 #endif
 
-#ifndef D2WinD2CompGetFirst
-#define D2WinD2CompGetFirst() \
+#ifndef D2CompGetFirst
+#define D2CompGetFirst() \
 	((void *)D2WinOrdinal10140())
 #endif
 
-#ifndef D2WinD2CompGetNext
-#define D2WinD2CompGetNext(ptUnit) \
+#ifndef D2CompGetNext
+#define D2CompGetNext(ptUnit) \
 	((void *)D2WinOrdinal10141((DWORD)(ptUnit)))
 #endif
 
-#ifndef D2WinD2CompSetDirection
-#define D2WinD2CompSetDirection(ptUnit, bDirection) \
+#ifndef D2CompSetDirection
+#define D2CompSetDirection(ptUnit, bDirection) \
 	D2WinOrdinal10142((DWORD)(ptUnit), (DWORD)(bDirection))
 #endif
 
-#ifndef D2WinD2CompGetDirections
-#define D2WinD2CompGetDirections(ptUnit) \
+#ifndef D2CompGetDirections
+#define D2CompGetDirections(ptUnit) \
 	((BYTE)D2WinOrdinal10143((DWORD)(ptUnit)))
 #endif
 
-#ifndef D2WinD2CompSetFrame
-#define D2WinD2CompSetFrame(ptUnit, nFrame) \
+#ifndef D2CompSetFrame
+#define D2CompSetFrame(ptUnit, nFrame) \
 	D2WinOrdinal10144((DWORD)(ptUnit), (DWORD)(nFrame))
 #endif
 
-#ifndef D2WinD2CompSetX
-#define D2WinD2CompSetX(ptUnit, nX) \
+#ifndef D2CompSetX
+#define D2CompSetX(ptUnit, nX) \
 	D2WinOrdinal10145((DWORD)(ptUnit), (DWORD)(nX))
 #endif
 
-#ifndef D2WinD2CompSetY
-#define D2WinD2CompSetY(ptUnit, nY) \
+#ifndef D2CompSetY
+#define D2CompSetY(ptUnit, nY) \
 	D2WinOrdinal10146((DWORD)(ptUnit), (DWORD)(nY))
 #endif
 
-#ifndef D2WinD2CompSetUserData
-#define D2WinD2CompSetUserData(hCompositeUnit, pwszAccount, pwszCharacter, pwszBraced, pwszRealm, nLevel, \
+#ifndef D2CompSetUserData
+#define D2CompSetUserData(hCompositeUnit, pwszAccount, pwszCharacter, pwszBraced, pwszRealm, nLevel, \
 	dwProduct)                                                                                            \
 	D2WinOrdinal10147((DWORD)(hCompositeUnit), (DWORD)(pwszAccount), (DWORD)(pwszCharacter),              \
 		(DWORD)(pwszBraced), (DWORD)(pwszRealm), (DWORD)(nLevel), (DWORD)(dwProduct))
 #endif
 
-#ifndef D2WinD2CompGetFlags
-#define D2WinD2CompGetFlags(hCompositeUnit) \
+#ifndef D2CompGetFlags
+#define D2CompGetFlags(hCompositeUnit) \
 	D2WinOrdinal10148((DWORD)(hCompositeUnit))
 #endif
 
-#ifndef D2WinD2CompSetFlags
-#define D2WinD2CompSetFlags(hCompositeUnit, dwFlags) \
+#ifndef D2CompSetFlags
+#define D2CompSetFlags(hCompositeUnit, dwFlags) \
 	D2WinOrdinal10149((DWORD)(hCompositeUnit), (DWORD)(dwFlags))
 #endif
 
-#ifndef D2WinD2CompLoadPalettes
-#define D2WinD2CompLoadPalettes() \
+#ifndef D2CompLoadPalettes
+#define D2CompLoadPalettes() \
 	D2WinOrdinal10150()
 #endif
 
-#ifndef D2WinD2CompSetEmblem
-#define D2WinD2CompSetEmblem(hCompositeUnit, bIcon, bColorA, bColorB) \
+#ifndef D2CompSetEmblem
+#define D2CompSetEmblem(hCompositeUnit, bIcon, bColorA, bColorB) \
 	D2WinOrdinal10151((DWORD)(hCompositeUnit), (DWORD)(bIcon), (DWORD)(bColorA), (DWORD)(bColorB))
 #endif
 
-#ifndef D2WinD2CompSetMarkerCels
-#define D2WinD2CompSetMarkerCels(hSquelchCelFile, hSelectedCelFile) \
+#ifndef D2CompSetMarkerCels
+#define D2CompSetMarkerCels(hSquelchCelFile, hSelectedCelFile) \
 	((int)D2WinOrdinal10152((DWORD)(hSquelchCelFile), (DWORD)(hSelectedCelFile)))
 #endif
 
-#ifndef D2WinD2CompGetTitle
-#define D2WinD2CompGetTitle(eClass, nRank) \
+#ifndef D2CompGetTitle
+#define D2CompGetTitle(eClass, nRank) \
 	((const char *)((DWORD(__stdcall *)(DWORD, DWORD))D2WinOrdinal10153)((DWORD)(eClass), (DWORD)(nRank)))
 #endif
 
-#ifndef D2WinD2CompGetTitleOf
-#define D2WinD2CompGetTitleOf(eClass, nNumber, fHigher) \
+#ifndef D2CompGetTitleOf
+#define D2CompGetTitleOf(eClass, nNumber, fHigher) \
 	((const char *)D2WinOrdinal10154((DWORD)(eClass), (DWORD)(nNumber), (DWORD)(fHigher)))
 #endif
 
@@ -839,8 +839,8 @@
 	D2WinOrdinal10161()
 #endif
 
-#ifndef D2WinD2CompGetFrames
-#define D2WinD2CompGetFrames(ptUnit) \
+#ifndef D2CompGetFrames
+#define D2CompGetFrames(ptUnit) \
 	((int)D2WinOrdinal10162((DWORD)(ptUnit)))
 #endif
 
@@ -1364,65 +1364,65 @@
 #ifndef D2WinListGetCountRaw
 #define D2WinListGetCountRaw D2WinOrdinal10134
 #endif
-#ifndef D2WinD2CompFreeRaw
-#define D2WinD2CompFreeRaw D2WinOrdinal10135
+#ifndef D2CompFreeRaw
+#define D2CompFreeRaw D2WinOrdinal10135
 #endif
-#ifndef D2WinD2CompSetModeRaw
-#define D2WinD2CompSetModeRaw D2WinOrdinal10136
+#ifndef D2CompSetModeRaw
+#define D2CompSetModeRaw D2WinOrdinal10136
 #endif
-#ifndef D2WinD2CompCreateRaw
-#define D2WinD2CompCreateRaw D2WinOrdinal10137
+#ifndef D2CompCreateRaw
+#define D2CompCreateRaw D2WinOrdinal10137
 #endif
-#ifndef D2WinD2CompResetRaw
-#define D2WinD2CompResetRaw D2WinOrdinal10138
+#ifndef D2CompResetRaw
+#define D2CompResetRaw D2WinOrdinal10138
 #endif
-#ifndef D2WinD2CompFreeAllRaw
-#define D2WinD2CompFreeAllRaw D2WinOrdinal10139
+#ifndef D2CompFreeAllRaw
+#define D2CompFreeAllRaw D2WinOrdinal10139
 #endif
-#ifndef D2WinD2CompGetFirstRaw
-#define D2WinD2CompGetFirstRaw D2WinOrdinal10140
+#ifndef D2CompGetFirstRaw
+#define D2CompGetFirstRaw D2WinOrdinal10140
 #endif
-#ifndef D2WinD2CompGetNextRaw
-#define D2WinD2CompGetNextRaw D2WinOrdinal10141
+#ifndef D2CompGetNextRaw
+#define D2CompGetNextRaw D2WinOrdinal10141
 #endif
-#ifndef D2WinD2CompSetDirectionRaw
-#define D2WinD2CompSetDirectionRaw D2WinOrdinal10142
+#ifndef D2CompSetDirectionRaw
+#define D2CompSetDirectionRaw D2WinOrdinal10142
 #endif
-#ifndef D2WinD2CompGetDirectionsRaw
-#define D2WinD2CompGetDirectionsRaw D2WinOrdinal10143
+#ifndef D2CompGetDirectionsRaw
+#define D2CompGetDirectionsRaw D2WinOrdinal10143
 #endif
-#ifndef D2WinD2CompSetFrameRaw
-#define D2WinD2CompSetFrameRaw D2WinOrdinal10144
+#ifndef D2CompSetFrameRaw
+#define D2CompSetFrameRaw D2WinOrdinal10144
 #endif
-#ifndef D2WinD2CompSetXRaw
-#define D2WinD2CompSetXRaw D2WinOrdinal10145
+#ifndef D2CompSetXRaw
+#define D2CompSetXRaw D2WinOrdinal10145
 #endif
-#ifndef D2WinD2CompSetYRaw
-#define D2WinD2CompSetYRaw D2WinOrdinal10146
+#ifndef D2CompSetYRaw
+#define D2CompSetYRaw D2WinOrdinal10146
 #endif
-#ifndef D2WinD2CompSetUserDataRaw
-#define D2WinD2CompSetUserDataRaw D2WinOrdinal10147
+#ifndef D2CompSetUserDataRaw
+#define D2CompSetUserDataRaw D2WinOrdinal10147
 #endif
-#ifndef D2WinD2CompGetFlagsRaw
-#define D2WinD2CompGetFlagsRaw D2WinOrdinal10148
+#ifndef D2CompGetFlagsRaw
+#define D2CompGetFlagsRaw D2WinOrdinal10148
 #endif
-#ifndef D2WinD2CompSetFlagsRaw
-#define D2WinD2CompSetFlagsRaw D2WinOrdinal10149
+#ifndef D2CompSetFlagsRaw
+#define D2CompSetFlagsRaw D2WinOrdinal10149
 #endif
-#ifndef D2WinD2CompLoadPalettesRaw
-#define D2WinD2CompLoadPalettesRaw D2WinOrdinal10150
+#ifndef D2CompLoadPalettesRaw
+#define D2CompLoadPalettesRaw D2WinOrdinal10150
 #endif
-#ifndef D2WinD2CompSetEmblemRaw
-#define D2WinD2CompSetEmblemRaw D2WinOrdinal10151
+#ifndef D2CompSetEmblemRaw
+#define D2CompSetEmblemRaw D2WinOrdinal10151
 #endif
-#ifndef D2WinD2CompSetMarkerCelsRaw
-#define D2WinD2CompSetMarkerCelsRaw D2WinOrdinal10152
+#ifndef D2CompSetMarkerCelsRaw
+#define D2CompSetMarkerCelsRaw D2WinOrdinal10152
 #endif
-#ifndef D2WinD2CompGetTitleRaw
-#define D2WinD2CompGetTitleRaw D2WinOrdinal10153
+#ifndef D2CompGetTitleRaw
+#define D2CompGetTitleRaw D2WinOrdinal10153
 #endif
-#ifndef D2WinD2CompGetTitleOfRaw
-#define D2WinD2CompGetTitleOfRaw D2WinOrdinal10154
+#ifndef D2CompGetTitleOfRaw
+#define D2CompGetTitleOfRaw D2WinOrdinal10154
 #endif
 #ifndef D2WinAccountListCreateRaw
 #define D2WinAccountListCreateRaw D2WinOrdinal10155
@@ -1445,8 +1445,8 @@
 #ifndef D2WinScreenshotRaw
 #define D2WinScreenshotRaw D2WinOrdinal10161
 #endif
-#ifndef D2WinD2CompGetFramesRaw
-#define D2WinD2CompGetFramesRaw D2WinOrdinal10162
+#ifndef D2CompGetFramesRaw
+#define D2CompGetFramesRaw D2WinOrdinal10162
 #endif
 #ifndef D2WinMouseInRectRaw
 #define D2WinMouseInRectRaw D2WinOrdinal10163

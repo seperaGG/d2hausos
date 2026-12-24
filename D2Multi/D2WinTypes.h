@@ -289,14 +289,12 @@ struct TCOFHEADER
 };
 typedef TCOFHEADER *PTCOFHEADER;
 
-#pragma pack(push, 1)
 struct TCOFLAYER
 {
  	BYTE		bComponent;
  	BYTE		unobserved_01[4];
  	char		szWClass[4];
 };
-#pragma pack(pop)
 
 struct TCOFNODE
 {
@@ -395,7 +393,6 @@ struct D2WINEDITBOX : D2WINCONTROL
  	BOOL		fMouseDown;
 };
 
-#pragma pack(push, 1)
 struct D2FONTGLYPH
 {
  	WORD		wChar;
@@ -413,7 +410,6 @@ struct D2FONTTABLE
  	BYTE		bHeight;
  	BYTE		unobserved_0b;
 };
-#pragma pack(pop)
 
 struct D2FONT
 {

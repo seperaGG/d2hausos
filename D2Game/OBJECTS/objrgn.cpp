@@ -44,16 +44,16 @@ DWORD __fastcall ObjectRgnCreate(GAME *ptGame  )
 #line 41
 	ptRegion = (OBJREGION *)D2ALLOCPOOL(ptGame->pMemPool, sizeof(OBJREGION));
 	ptGame->ptObjRegion = ptRegion;
-	D2CommonSeedInit(&ptRegion->tSeed);
-	dwSeed = D2CommonSeedInvent(0);
-	D2CommonSeedSet(&ptRegion->tSeed, dwSeed);
+	SeedInit(&ptRegion->tSeed);
+	dwSeed = SeedInvent(0);
+	SeedSet(&ptRegion->tSeed, dwSeed);
 	ptRegion->ptLevels[0] = NULL;
 	ptRegion->ptNodes = NULL;
 	for (nLevelId = 1; nLevelId < OBJRGN_NUM_LEVELS; nLevelId++)
 	{
 #line 53
 		ptLevel = (OBJRGNLEVEL *)D2ALLOCPOOL(ptGame->pMemPool, sizeof(OBJRGNLEVEL));
-		ptLevelTxt = (MISSLEVELDATA *)D2CommonLvlTblsGetLevelData(nLevelId);
+		ptLevelTxt = (MISSLEVELDATA *)LvlTblsGetLevelData(nLevelId);
 		for (i = 0; i < (int)(sizeof(OBJRGNLEVEL) / sizeof(DWORD)); i++)
 			((DWORD *)ptLevel)[i] = 0;
 		ptLevel->nMonClass = OBJRGN_MONCLASS_UNSET;
@@ -62,14 +62,14 @@ DWORD __fastcall ObjectRgnCreate(GAME *ptGame  )
 		ptRegion->ptLevels[nLevelId] = ptLevel;
 	}
 
-	nShrines = D2CommonObjTblsGetShrineCount();
+	nShrines = ObjTblsGetShrineCount();
 	for (i = 0; i < 8; i++)
 		anCount[i] = 0;
 	for (j = 0; j < nShrines; j++)
 	{
 		BYTE bClass;
 
-		ptShrine = (SHRINESTXT *)D2CommonObjTblsGetShrine(j);
+		ptShrine = (SHRINESTXT *)ObjTblsGetShrine(j);
 		bClass = ptShrine->effectclass;
 		if (bClass < 8)
 			anCount[bClass]++;
@@ -91,7 +91,7 @@ DWORD __fastcall ObjectRgnCreate(GAME *ptGame  )
 	{
 		BYTE bClass;
 
-		ptShrine = (SHRINESTXT *)D2CommonObjTblsGetShrine(j);
+		ptShrine = (SHRINESTXT *)ObjTblsGetShrine(j);
 		bClass = ptShrine->effectclass;
 		if (bClass < 8)
 		{
@@ -163,8 +163,8 @@ void __fastcall ObjectRgnAddNode(GAME *ptGame, UNIT *hPlayer, GAMEROOM *hRoom)
 	ptRegion = ptGame->ptObjRegion;
 #line 374
 	ptNode = (OBJRGNNODE *)D2ALLOCPOOL(ptGame->pMemPool, sizeof(OBJRGNNODE));
-	ptNode->nX = D2CommonUnitGetX(hPlayer);
-	ptNode->nY = D2CommonUnitGetY(hPlayer);
+	ptNode->nX = UnitGetX(hPlayer);
+	ptNode->nY = UnitGetY(hPlayer);
 	ptNode->hRoom = hRoom;
 	ptNode->ptNext = ptRegion->ptNodes;
 	ptRegion->ptNodes = ptNode;
@@ -186,14 +186,14 @@ void __fastcall ObjectRgnInitObject(OBJINIT *ptInit)
 		if (hRoom && ptNode->nX >= hRoom->tRect.nX && ptNode->nX < hRoom->tRect.nX + hRoom->tRect.nWidth && ptNode->nY >= hRoom->tRect.nY && ptNode->nY < hRoom->tRect.nY + hRoom->tRect.nHeight)
 			goto lFound;
 	}
-	if (D2CommonDungeonRoomIsTown(ptInit->hRoom))
-		D2CommonUnitSetMode(ptInit->hObject, 2);
+	if (DungeonRoomIsTown((DUNGEONROOM *)ptInit->hRoom))
+		UnitSetMode(ptInit->hObject, 2);
 	return;
 lFound:
 	if (!ptInit->hObject->dwMode)
 	{
-		D2CommonUnitSetMode(ptInit->hObject, 1);
-		ptObjectsTxt = (MISSOBJECTSTXT *)D2CommonObjTblsGetObject(ptInit->hObject->dwClassId);
+		UnitSetMode(ptInit->hObject, 1);
+		ptObjectsTxt = (MISSOBJECTSTXT *)ObjTblsGetObject(ptInit->hObject->dwClassId);
 		EventAdd(ptInit->ptGame, ptInit->hObject, 1, ptInit->ptGame->nFrame + ((DWORD)ptObjectsTxt->FrameCnt[1] >> 8));
 	}
 #line 410
@@ -230,6 +230,7 @@ BYTE __fastcall ObjectRgnTestOrientedSpotsFull(GAME *ptGame, int nLevelId)
 		return TRUE;
 	return FALSE;
 }
+
 void __fastcall ObjectRgnCount(GAME *ptGame, int nLevelId)
 {
 	ptGame->ptObjRegion->ptLevels[nLevelId]->field_10++;
@@ -257,6 +258,7 @@ BYTE __fastcall ObjectRgnSpotIsFar(GAME *ptGame, int nLevelId, int nX, int nY)
 	}
 	return TRUE;
 }
+
 void __fastcall ObjectRgnAddSpot(GAME *ptGame, int nLevelId, int nX, int nY)
 {
 	OBJRGNLEVEL *ptLevel;
@@ -292,6 +294,7 @@ BYTE __fastcall ObjectRgnIsOrientedSpotFar(GAME *ptGame, int nLevelId, int nX, i
 	}
 	return TRUE;
 }
+
 void __fastcall ObjectRgnAddOrientedSpot(GAME *ptGame, int nLevelId, int nX, int nY)
 {
 	OBJRGNLEVEL *ptLevel;
@@ -319,8 +322,8 @@ int __fastcall ObjectRgnGetMonClass(OBJOPERATE *pObjectParam)
 	int i, j;
 	BYTE bAct;
 
-	nLevelId = D2CommonDungeonRoomGetLevelId(D2CommonUnitGetPathRoom(pObjectParam->hObject));
-	bAct = D2CommonGetActNum(nLevelId);
+	nLevelId = DungeonRoomGetLevelId((GAMEROOM *)UnitGetPathRoom(pObjectParam->hObject));
+	bAct = DrlgGetActNum(nLevelId);
 	ptGame = pObjectParam->ptGame;
 	ptLevel = ptGame->ptObjRegion->ptLevels[nLevelId];
 	if (ptLevel->nMonClass == OBJRGN_MONCLASS_UNSET)
@@ -336,7 +339,7 @@ int __fastcall ObjectRgnGetMonClass(OBJOPERATE *pObjectParam)
 		pnBase = &nActBase1;
 		if (bAct == 1)
 			pnBase = &nActBase2;
-		ptMonRegion = (MONREGION *)D2CommonMonsterRegionArrayGetDword(&ptGame->pMonRegions, nLevelId);
+		ptMonRegion = (MONREGION *)MonsterRegionArrayGetDword((DWORD *)&ptGame->pMonRegions, nLevelId);
 		ptLevel->nMonClass = OBJRGN_MONCLASS_DEFAULT;
 		nSlots = ptMonRegion->bNumLevelSlots;
 		for (i = 0; i < nSlots; i++)
@@ -378,8 +381,7 @@ void __fastcall PartyScreenOnLoot(GAME *ptGame, UNIT *hUnit, UNIT *hTarget, DWOR
 		bType = 2;
 	dwUnitId = hUnit->dwId;
 	ptClient = SUnitGetClient(hTarget);
-	for (i = 0; i < (int)(sizeof(tMsg) / sizeof(DWORD)); i++)
-		((DWORD *)&tMsg)[i] = 0;
+	memset(&tMsg, 0, sizeof(tMsg));
 	tMsg.bSubKind = (BYTE)bType;
 	tMsg.bCmd = PARTY_MSG_CMD;
 	tMsg.bEvent = PARTY_MSG_EVENT;
@@ -429,6 +431,7 @@ void __fastcall PartyScreenOnSquelch(GAME *ptGame, UNIT *hUnit, UNIT *hTarget, D
 	SCmdSendPlayerInfo(hUnit, hTarget);
 	SCmdSendPlayerInfo(hTarget, hUnit);
 }
+
 void __fastcall PartyScreenOnAccept(GAME *ptGame, UNIT *hUnit, UNIT *hTarget, DWORD dwArg)
 {
 	GAMEPLAYERMSG tMsg;
@@ -461,16 +464,14 @@ void __fastcall PartyScreenOnAccept(GAME *ptGame, UNIT *hUnit, UNIT *hTarget, DW
 	PlayerListRefresh(ptGame, hUnit);
 	dwUnitId = hTarget->dwId;
 	ptClient = SUnitGetClient(hUnit);
-	for (i = 0; i < (int)(sizeof(tMsg) / sizeof(DWORD)); i++)
-		((DWORD *)&tMsg)[i] = 0;
+	memset(&tMsg, 0, sizeof(tMsg));
 	tMsg.dwArg = dwUnitId;
 	tMsg.bCmd = PARTY_MSG_CMD;
 	tMsg.bEvent = PARTY_MSG_EVENT;
 	tMsg.bSubKind = 8;
 	tMsg.bColor = 2;
 	SCmdSendSystemMsg(ptClient, (SCMDSYSTEMMSG *)&tMsg);
-	for (i = 0; i < (int)(sizeof(tArg) / sizeof(DWORD)); i++)
-		((DWORD *)&tArg)[i] = 0;
+	memset(&tArg, 0, sizeof(tArg));
 	tArg.hTarget = hTarget;
 	tArg.hUnit = hUnit;
 	tArg.wParty = wParty;
@@ -539,8 +540,7 @@ void __fastcall PartyScreenJoinEach(GAME *ptGame, UNIT *hPlayer, void *pArg)
 	{
 		dwUnitId = ptArg->hUnit->dwId;
 		ptClient = SUnitGetClient(hPlayer);
-		for (i = 0; i < (int)(sizeof(tMsg) / sizeof(DWORD)); i++)
-			((DWORD *)&tMsg)[i] = 0;
+		memset(&tMsg, 0, sizeof(tMsg));
 		tMsg.bCmd = PARTY_MSG_CMD;
 		tMsg.bEvent = PARTY_MSG_EVENT;
 		tMsg.dwArg = dwUnitId;
