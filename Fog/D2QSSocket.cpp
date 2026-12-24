@@ -58,9 +58,9 @@ BOOL __stdcall D2QSSocketSend(D2QSSOCKET *pSocket, const BYTE *pbData, WORD wByt
 	if (!pbData)
 		wBytes = 0;
 	nTotal = wBytes + sizeof(tMsg.wBytes);
-	StormSMemCopy(abBuffer, &tMsg.wBytes, sizeof(tMsg.wBytes));
+	SMemCopy(abBuffer, &tMsg.wBytes, sizeof(tMsg.wBytes));
 	if (pbData && nTotal < MAXBUFFERSIZE)
-		StormSMemCopy(abBuffer + sizeof(tMsg.wBytes), pbData, wBytes);
+		SMemCopy(abBuffer + sizeof(tMsg.wBytes), pbData, wBytes);
 	SafesockSend(pSocket->ptConnection, (const char *)abBuffer, nTotal);
 	return TRUE;
 }
@@ -251,11 +251,11 @@ D2QSSOCKET * __stdcall D2QSSocketCreate(const char *szIpAddr, DWORD nPort, const
 	{
 		for (i = 0; i < (int)(sizeof(D2QSSOCKET) / sizeof(DWORD)); i++)
 			((DWORD *)pSocket)[i] = 0;
-		StormSStrCopy(pSocket->szIpAddr, szIpAddr, sizeof(pSocket->szIpAddr));
+		SStrCopy(pSocket->szIpAddr, szIpAddr, sizeof(pSocket->szIpAddr));
 		if (pszName)
-			StormSStrCopy(pSocket->szName, pszName, sizeof(pszName));
+			SStrCopy(pSocket->szName, pszName, sizeof(pszName));
 		else
-			StormSStrCopy(pSocket->szName, "UNKNOWN", sizeof(pSocket->szName));
+			SStrCopy(pSocket->szName, "UNKNOWN", sizeof(pSocket->szName));
 		pSocket->dwPort = nPort;
 		D2QSQueueInit(&pSocket->tQueue);
 		pSocket->nHeaderSize = 2;

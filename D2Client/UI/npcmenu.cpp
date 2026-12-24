@@ -989,13 +989,13 @@ WORD __fastcall UINPCMenuFindFollowUpText(WORD wString)
 	}
 	dwList = UITextGetTextList();
 	dwIndex = 0;
-	wText = D2CommonTextListFindOpeningTextId(dwList, dwIndex);
+	wText = TextListFindOpeningTextId_xs(dwList, dwIndex);
 	while (wText != 65535)
 	{
 		if (wText != wString && wText != 65535 && UINPCMenuTestTextNotShown(wText))
 			return wText;
 		dwIndex++;
-		wText = D2CommonTextListFindOpeningTextId(dwList, dwIndex);
+		wText = TextListFindOpeningTextId_xs(dwList, dwIndex);
 	}
 	return 65535;
 }
@@ -1025,7 +1025,7 @@ static BOOL UINPCMenuGetDialogPos(GAMECOORD *ptPos)
 
 	if (UINPCMenuGetActive())
 	{
-		D2CommonUnitGetScreenPosition(UINPCMenuGetActive(), (GAMECOORD *)ptPos);
+		UnitGetScreenPosition_otz(UINPCMenuGetActive(), (GAMECOORD *)ptPos);
 		ViewGetRect(sgdwView, &tRect.left, &tRect.top, &tRect.right, &tRect.bottom);
 		ViewGetPosition(sgdwView, &nViewX, &nViewY);
 		SetRect(&tView, nViewX, nViewY, tRect.right - tRect.left + nViewX, nViewY - tRect.top + tRect.bottom);
@@ -1071,14 +1071,14 @@ static void __fastcall UINPCMenuCreateTalkMenu(DWORD dwUnused1, DWORD dwString, 
 	hTextList = UITextGetTextList();
 #line 1733
 	D2ASSERT(hTextList != NULL);
-	nTexts = (int)D2CommonTextListCountMenuLines(hTextList);
+	nTexts = (int)TextListCountMenuLines_83(hTextList);
 	sgUIState.dwRecordIndex = (DWORD)nRecord;
 	if (!sgatNpcRecords[nRecord].bNoIntroduction)
 		UIDialogAddLine(sgUIState.hDialogTalkMenu, (const WCHAR *)D2LangStrGetStringByIndex(3399), 15, 0, 0, 1, UINPCMenuOnIntroduction, TRUE);
 	UIDialogAddLine(sgUIState.hDialogTalkMenu, (const WCHAR *)D2LangStrGetStringByIndex(3395), 15, 0, 0, 1, UINPCMenuOnGossip, TRUE);
 	for (i = 0; i < nTexts; i++)
 	{
-		wLine = D2CommonTextListFindMenuLineId(hTextList, i);
+		wLine = TextListFindMenuLineId_53j(hTextList, i);
 		UIDialogAddLine(sgUIState.hDialogTalkMenu, (const WCHAR *)UITextGetKeyString(wLine), 15, 0, 0, 1, UINPCMenuOnTalkTextLine, TRUE);
 	}
 	if (sgUIState.dwNpcClass == 201)
@@ -1088,10 +1088,10 @@ static void __fastcall UINPCMenuCreateTalkMenu(DWORD dwUnused1, DWORD dwString, 
 		dwInventory = ptPlayer->ptInventory;
 		if (dwInventory)
 		{
-			for (dwNode = (DWORD)D2CommonINVENTORYGetCategoryListHead(dwInventory); dwNode; dwNode = D2CommonINVENTORYNodeGetNext(dwNode))
+			for (dwNode = (DWORD)INVENTORYGetCategoryListHead_3rh(dwInventory); dwNode; dwNode = INVENTORYNodeGetNext_0t(dwNode))
 			{
-				hItem = (UNIT *)D2CommonINVENTORYNodeGetKeyA(dwNode);
-				if (hItem && D2CommonITEMSGetTypeCode(hItem) == 544763746)
+				hItem = (UNIT *)INVENTORYNodeGetKeyA_omb(dwNode);
+				if (hItem && ITEMSGetTypeCode_3bi(hItem) == 544763746)
 				{
 					UIDialogAddLine(sgUIState.hDialogTalkMenu, (const WCHAR *)D2LangStrGetStringByIndex(2231), 15, 0, 0, 1, UINPCMenuOnHoradricCube, TRUE);
 					break;
@@ -1170,7 +1170,7 @@ static void __fastcall UINPCMenuRollEntry(NPCRECORD *ptRecord)
 	{
 		nDraws--;
 		if (ptRecord->dwEntries)
-			dwEntry = D2CommonSeedRand(pdwSeed, ptRecord->dwEntries);
+			dwEntry = SeedRand_0fv(pdwSeed, ptRecord->dwEntries);
 		else
 			dwEntry = 0;
 		ptRecord->dwEntry = dwEntry;
@@ -1180,7 +1180,7 @@ static void __fastcall UINPCMenuRollEntry(NPCRECORD *ptRecord)
 			{
 				if (!ptRecord->ptEntries[dwEntry].bQuestTest)
 					return;
-				if ((DWORD)D2CommonStepTestGridBit(sgUIState.dwPlayerQuestRecord, ptRecord->ptEntries[dwEntry].dwQuest, 0) == ptRecord->ptEntries[ptRecord->dwEntry].dwQuestTestWanted)
+				if ((DWORD)StepTestGridBit_u70(sgUIState.dwPlayerQuestRecord, ptRecord->ptEntries[dwEntry].dwQuest, 0) == ptRecord->ptEntries[ptRecord->dwEntry].dwQuestTestWanted)
 					break;
 			}
 		}
@@ -1190,7 +1190,7 @@ static void __fastcall UINPCMenuRollEntry(NPCRECORD *ptRecord)
 			return;
 		}
 	}
-	if (ptRecord->ptEntries == sgatNpcEntries100fc8c8 && ptRecord->ptEntries[ptRecord->dwEntry].wText == 255 && D2CommonStepTestGridBit(sgUIState.dwGameQuestRecord, 12, 13) == 1)
+	if (ptRecord->ptEntries == sgatNpcEntries100fc8c8 && ptRecord->ptEntries[ptRecord->dwEntry].wText == 255 && StepTestGridBit_u70(sgUIState.dwGameQuestRecord, 12, 13) == 1)
 		ptRecord->dwEntry = 2;
 }
 
@@ -1270,7 +1270,7 @@ static BOOL __fastcall UINPCMenuOnTalkTextLine(void)
 	hTextList = UITextGetTextList();
 #line 1631
 	D2ASSERT(hTextList != NULL);
-	wText = D2CommonTextListFindMenuLineId(hTextList, nText);
+	wText = TextListFindMenuLineId_53j(hTextList, nText);
 	sgUIState.wChosenText = wText;
 	UITextBeginNpcScroll(UINPCMenuGetActive(), wText, 0);
 	UINPCMenuSetTalkTextDone();
@@ -1331,8 +1331,8 @@ static BOOL __fastcall UINPCMenuOnHire(void)
 	sgUIState.hDialogHireList = UIDialogCreateWithFrame(75, 30, UINPCMenuOnHireListCancel, 0, 0, 0, 0, 490, 350, 0, 1);
 	UIDialogSetHighlightMode(sgUIState.hDialogHireList, 1);
 	Unicode wszTitle[300];
-	nStat = D2CommonStatsUnitGetValue(UnitGetPlayer(), 15);
-	nStat += D2CommonStatsUnitGetValue(UnitGetPlayer(), 14);
+	nStat = StatsUnitGetValue_8t(UnitGetPlayer(), 15);
+	nStat += StatsUnitGetValue_8t(UnitGetPlayer(), 14);
 	D2LangUnicodesprintf(300, wszTitle, (DWORD)D2LangStrGetStringByIndex(3364), nStat);
 	UIDialogAddLine(sgUIState.hDialogHireList, (const WCHAR *)wszTitle, 21, 0, 4, 1, NULL, FALSE);
 	UIDialogAddLine(sgUIState.hDialogHireList, (const WCHAR *)D2LangStrGetStringByIndex(3400), 315, 0, 0, 1, UINPCMenuOnHireListCancel, TRUE);
@@ -1357,10 +1357,10 @@ static BOOL __fastcall UINPCMenuOnHire(void)
 	{
 		if (!ptRow->fUsed)
 			continue;
-		tRecord.nKind = D2CommonMonsterKillsLogClassify(0, ptRow->wNameString);
+		tRecord.nKind = MonsterKillsLogClassify_zdh(0, ptRow->wNameString);
 		if (tRecord.nKind < 0)
 			return FALSE;
-		D2CommonMonsterKillsLogRollRecord(ptRow->dwSeed, &tRecord, GameGetDifficulty());
+		MonsterKillsLogRollRecord_xzd(ptRow->dwSeed, &tRecord, GameGetDifficulty());
 		Unicode wszName[150];
 		Unicode wszInfo[150];
 		wNameString = ptRow->wNameString;
@@ -1420,12 +1420,12 @@ static BOOL __fastcall UINPCMenuOnHire(void)
 		D2LangUnicodestrcat(wszInfo, wszLabel);
 		D2LangUnicodestrcat(wszInfo, (const WORD *)D2LangStrGetStringByIndex(3995));
 		D2LangUnicodestrcat(wszInfo, (const WORD *)D2LangStrGetStringByIndex(3995));
-		if (D2CommonMonsterKillsLogGetString(tRecord.nHireSpecial))
+		if (MonsterKillsLogGetString_0p2(tRecord.nHireSpecial))
 		{
 			Unicode wszSpecial[150];
 			Unicode wszFormat[6] = { 'a', '0', ':', '%', '0', 0 };
 
-			UIInvFormatText((WORD *)wszSpecial, (const WORD *)wszFormat, D2CommonMonsterKillsLogGetString(tRecord.nHireSpecial), NULL);
+			UIInvFormatText((WORD *)wszSpecial, (const WORD *)wszFormat, MonsterKillsLogGetString_0p2(tRecord.nHireSpecial), NULL);
 			D2LangUnicodestrcat(wszInfo, wszSpecial);
 		}
 		sgUIState.ptList->AddEntry((const WORD *)wszName, (const WORD *)wszInfo, NULL, NULL, NULL, NULL, (DWORD)i, 0, 1, 14);
@@ -1594,7 +1594,7 @@ static inline void UINPCMenuOnTradeResult(void)
 		D2ASSERT(sgUIState.hDialogResults == NULL);
 		if (sgUIState.Transaction == 2)
 		{
-			hItem = (UNIT *)D2CommonINVENTORYGetCursorItem(dwInventory);
+			hItem = (UNIT *)INVENTORYGetCursorItem_nkc(dwInventory);
 			if (sgUIState.dwSoldFromCursor == 1 && hItem && !CursorGetHeldItem())
 				CursorSetHeldItem(hItem);
 		}
@@ -1613,7 +1613,7 @@ static inline void UINPCMenuOnTradeResult(void)
 void __fastcall UINPCMenuOnTransactionResult(SCMD_23 *ptCmd)
 {
 	sgUIState.tCmd = *ptCmd;
-	sgUIState.dwPlayerGold = D2CommonStatsUnitGetValue(UnitGetPlayer(), 14);
+	sgUIState.dwPlayerGold = StatsUnitGetValue_8t(UnitGetPlayer(), 14);
 	if (sgUIState.CurrentState == 5)
 		UINPCMenuOnTradeResult();
 	else if (sgUIState.CurrentState == 10)
@@ -1747,7 +1747,7 @@ void __fastcall UINPCMenuUpdate(void)
 	}
 	if (sgUIState.hDialogConfirm)
 	{
-		if (D2CommonINVENTORYGetCursorItem(UnitGetPlayer()->ptInventory) || CursorGetHeldItem())
+		if (INVENTORYGetCursorItem_nkc(UnitGetPlayer()->ptInventory) || CursorGetHeldItem())
 		{
 			sgUIState.CurrentState = 3;
 			UIInvRestoreNPCModeNotify();
@@ -1930,10 +1930,10 @@ static void __fastcall UINPCMenuCreateMainMenu(void)
 		fLine = TRUE;
 		if (sgatNpcMenus[nMenu].awString[i] == 3337)
 		{
-			nStat = D2CommonStatsUnitGetValue(UnitGetPlayer(), 6);
-			if (nStat >= D2CommonStatsUnitCalcMaxHp(UnitGetPlayer()))
+			nStat = StatsUnitGetValue_8t(UnitGetPlayer(), 6);
+			if (nStat >= StatsUnitCalcMaxHp_kb(UnitGetPlayer()))
 				continue;
-			nCost = (int)D2CommonUnitGetCombinedStatDelta(UnitGetPlayer());
+			nCost = (int)UnitGetCombinedStatDelta_2xy(UnitGetPlayer());
 			if (!nCost)
 				nCost = 1;
 			D2LangUnicodestrcpy(wszLine, (const WORD *)D2LangStrGetStringByIndex(sgatNpcMenus[nMenu].awString[i]));
@@ -1948,9 +1948,9 @@ static void __fastcall UINPCMenuCreateMainMenu(void)
 		else if (sgatNpcMenus[nMenu].awString[i] == 4020)
 		{
 			fNone = FALSE;
-			if (!D2CommonStepTestGridBit(sgUIState.dwPlayerQuestRecord, 4, 0) && !D2CommonStepTestGridBit(sgUIState.dwPlayerQuestRecord, 4, 1))
+			if (!StepTestGridBit_u70(sgUIState.dwPlayerQuestRecord, 4, 0) && !StepTestGridBit_u70(sgUIState.dwPlayerQuestRecord, 4, 1))
 				fNone = TRUE;
-			dwPrice = D2CommonITEMSCountUnidentified(UnitGetPlayer());
+			dwPrice = ITEMSCountUnidentified_49b(UnitGetPlayer());
 			if (dwPrice)
 			{
 				sgatNpcMenus[nMenu].nItems = 3;
@@ -2110,21 +2110,21 @@ __inline void __fastcall UINPCMenuClearRowsAndItems(UNIT *ptUnit)
 	dwInventory = ptUnit->ptInventory;
 	if (!dwInventory)
 		return;
-	dwNode = (DWORD)D2CommonINVENTORYGetCategoryListHead(dwInventory);
+	dwNode = (DWORD)INVENTORYGetCategoryListHead_3rh(dwInventory);
 	if (dwNode)
 	{
 		do
 		{
-			dwNext = D2CommonINVENTORYNodeGetNext(dwNode);
-			hItem = (UNIT *)D2CommonINVENTORYNodeGetKeyA(dwNode);
+			dwNext = INVENTORYNodeGetNext_0t(dwNode);
+			hItem = (UNIT *)INVENTORYNodeGetKeyA_omb(dwNode);
 			if (hItem)
 				UnitDestroyById(hItem->dwId, hItem->eType);
 			dwNode = dwNext;
 		}
 		while (dwNext);
 	}
-	D2CommonINVENTORYClearCategoryList(dwInventory);
-	D2CommonINVENTORYClearGrid(dwInventory);
+	INVENTORYClearCategoryList_lq(dwInventory);
+	INVENTORYClearGrid_o14(dwInventory);
 }
 
 void __fastcall UINPCMenuDropItemsStopSpeech(DWORD dwUnitId)
@@ -2132,7 +2132,7 @@ void __fastcall UINPCMenuDropItemsStopSpeech(DWORD dwUnitId)
 	UNIT *ptNpc;
 
 	if (dwUnitId != sgUIState.dwNpcId)
-		FogErrorManagerLog("mismatch npc ids\n");
+		ErrorManagerLog("mismatch npc ids\n");
 	ptNpc = UnitGetFromId(dwUnitId, UNIT_MONSTER);
 	if (ptNpc)
 		UINPCMenuClearRowsAndItems(ptNpc);
@@ -2144,7 +2144,7 @@ void __fastcall UINPCMenuDropItemsStopSpeech(DWORD dwUnitId)
 
 void __fastcall UINPCMenuRemoveNpcOverlay(UNIT *ptUnit)
 {
-	if (((MONSTATS *)D2CommonMonsterTblsGetStats(ptUnit->dwClassId))->bIsNPC)
+	if (((MONSTATS *)MonsterTblsGetStats_e3(ptUnit->dwClassId))->bIsNPC)
 		GfxUnitRemoveOverlayClass(ptUnit, 0, 72);
 }
 
@@ -2156,8 +2156,8 @@ void __fastcall UINPCMenuInit(void)
 
 	sgUIState.dwTradeKind = 0;
 	memset(&sgUIState, 0, sizeof(UISTATE));
-	sgUIState.dwPlayerQuestRecord = D2CommonQuestRecordNew(0);
-	sgUIState.dwGameQuestRecord = D2CommonQuestRecordNew(0);
+	sgUIState.dwPlayerQuestRecord = QuestRecordNew_12(0);
+	sgUIState.dwGameQuestRecord = QuestRecordNew_12(0);
 	sgUIState.CurrentState = 0;
 	sprintf(szPath, "%s\\ui\\panel\\buysell", "DATA\\GLOBAL");
 	hCelFile = ArchiveLoadCel(szPath, 0);
@@ -2170,8 +2170,8 @@ void __fastcall UINPCMenuInit(void)
 
 void __fastcall UINPCMenuShutdown(void)
 {
-	D2CommonQuestRecordFree(0, sgUIState.dwPlayerQuestRecord);
-	D2CommonQuestRecordFree(0, sgUIState.dwGameQuestRecord);
+	QuestRecordFree_hwy(0, sgUIState.dwPlayerQuestRecord);
+	QuestRecordFree_hwy(0, sgUIState.dwGameQuestRecord);
 	sgUIState.dwPlayerQuestRecord = 0;
 	sgUIState.dwGameQuestRecord = 0;
 	ArchiveFreeCel(sghNpcMenu1013dfcc);
@@ -2260,19 +2260,19 @@ void __fastcall UINPCMenuOnQuestMessage(SCMD_49 *ptCmd)
 		if (sgUIState.dwQuestMessagePending == 1)
 		{
 #line 3485
-			FogErrorManagerLog("%d %s\n", __LINE__, D2_THIS_FILE);
+			ErrorManagerLog("%d %s\n", __LINE__, D2_THIS_FILE);
 		}
 		sgUIState.dwQuestMessagePending = 1;
 		sgUIState.wQuestMessageKind = ptCmd->wKind;
 		return;
 	}
 #line 3494
-	FogErrorManagerLog("%d %s\n", __LINE__, D2_THIS_FILE);
+	ErrorManagerLog("%d %s\n", __LINE__, D2_THIS_FILE);
 }
 
 void __fastcall UINPCMenuCopyQuestRecord(BYTE *pbData)
 {
-	D2CommonQuestRecordCopyAndSweep(sgUIState.dwGameQuestRecord, pbData, 96, 0);
+	QuestRecordCopyAndSweep_g9(sgUIState.dwGameQuestRecord, pbData, 96, 0);
 }
 
 void __fastcall UINPCMenuOnInteractionStop(BYTE bUnitType, DWORD dwUnitId)
@@ -2291,21 +2291,21 @@ void __fastcall UINPCMenuOnInteractionStop(BYTE bUnitType, DWORD dwUnitId)
 		if (nState == 1)
 		{
 			sgUIState.fText = 0;
-			FogErrorManagerLog("SCMD_INTERACTION_STOP while menus active");
+			ErrorManagerLog("SCMD_INTERACTION_STOP while menus active");
 			UINPCMenuEndInteraction();
 		}
 		else if (nState >= 3 && nState <= 6)
 		{
 			UINPCMenuClosePanelAndEnd();
 			UIInvClearModeAndPoint();
-			FogErrorManagerLog("SCMD_INTERACTION_STOP");
+			ErrorManagerLog("SCMD_INTERACTION_STOP");
 		}
 		else if (nState == 7)
 			UIUseItemCancel();
 		else if (sgUIState.fText)
 		{
 			sgUIState.fText = 0;
-			FogErrorManagerLog("SCMD_INTERACTION_STOP while text active");
+			ErrorManagerLog("SCMD_INTERACTION_STOP while text active");
 			UINPCMenuEndInteraction();
 		}
 		UINPCMenuCloseDialogs();
@@ -2345,7 +2345,7 @@ static void UINPCMenuStartTalk(UNIT *ptUnit)
 	}
 	sgUIState.CurrentState = 1;
 	sgUIState.Transaction = 0;
-	sgUIState.dwPlayerGold = D2CommonStatsUnitGetValue(UnitGetPlayer(), 14);
+	sgUIState.dwPlayerGold = StatsUnitGetValue_8t(UnitGetPlayer(), 14);
 	UICloseOpenPanels(0, 0);
 	GameButtonsRelease();
 #line 3029
@@ -2383,7 +2383,7 @@ void __fastcall UINPCMenuOnInteractionStart(BYTE bUnitType, DWORD dwUnitId, BYTE
 
 	if (bUnitType == 6)
 	{
-		D2CommonQuestRecordCopyAndSweep(sgUIState.dwPlayerQuestRecord, pbArg3, 96, 0);
+		QuestRecordCopyAndSweep_g9(sgUIState.dwPlayerQuestRecord, pbArg3, 96, 0);
 		return;
 	}
 	if (!(ptUnit = UnitGetFromId(dwUnitId, bUnitType)))
@@ -2395,7 +2395,7 @@ void __fastcall UINPCMenuOnInteractionStart(BYTE bUnitType, DWORD dwUnitId, BYTE
 	}
 	UnitWalkMonsters(UINPCMenuRemoveNpcOverlay);
 	ptUnit->dwFlags0 |= CUNITFLAG_02;
-	D2CommonQuestRecordCopyAndSweep(sgUIState.dwPlayerQuestRecord, pbArg3, 96, 0);
+	QuestRecordCopyAndSweep_g9(sgUIState.dwPlayerQuestRecord, pbArg3, 96, 0);
 	UINPCMenuInitMenuLines();
 	MsgSendCommandTwoDwords(47, bUnitType, dwUnitId);
 	GameButtonsRelease();
@@ -2411,12 +2411,12 @@ void __fastcall UINPCMenuOnInteractionStart(BYTE bUnitType, DWORD dwUnitId, BYTE
 	hTextList = UITextGetTextList();
 #line 3617
 	D2ASSERT(hTextList != NULL);
-	wText = D2CommonTextListFindOpeningTextId(hTextList, 0);
-	ptMonStats = (MONSTATS *)D2CommonMonsterTblsGetStats(ptUnit->dwClassId);
+	wText = TextListFindOpeningTextId_xs(hTextList, 0);
+	ptMonStats = (MONSTATS *)MonsterTblsGetStats_e3(ptUnit->dwClassId);
 	if (ptMonStats->bInteract)
 		UnitSetModeFacingControlUnit(ptUnit);
 	dwInventory = UnitGetPlayer()->ptInventory;
-	if (D2CommonINVENTORYGetCursorItem(dwInventory))
+	if (INVENTORYGetCursorItem_nkc(dwInventory))
 	{
 		UINPCMenuSetActive(ptUnit);
 		UINPCMenuEndInteractionForId(sgUIState.dwNpcId);
@@ -2438,10 +2438,10 @@ void __fastcall UINPCMenuOnInteractionStart(BYTE bUnitType, DWORD dwUnitId, BYTE
 		sgUIState.dwTradeKind = 0;
 		return;
 	}
-	wText = D2CommonTextListFindFallbackTextId(hTextList, 0);
+	wText = TextListFindFallbackTextId_uyb(hTextList, 0);
 	UnitTurnControlUnitToUnit(ptUnit);
 	if (ptUnit->ptPath)
-		D2CommonPathClearSteps(ptUnit->ptPath);
+		PathClearSteps_1l(ptUnit->ptPath);
 	if (wText != 65535)
 	{
 		UIInvClearDescAndSelection();
@@ -2592,7 +2592,7 @@ static void __fastcall UINPCMenuAddIdentifyLine(int nMenu)
 
 static DWORD UINPCMenuSeedRand(DWORD *ptSeed, DWORD nMax)
 {
-	return D2CommonSeedRand(ptSeed, nMax);
+	return SeedRand_0fv(ptSeed, nMax);
 }
 
 static WORD UINPCMenuToLower(WORD wChar)
@@ -2706,7 +2706,7 @@ static void __fastcall UINPCMenuOpenForUnit(UNIT *ptUnit, DWORD dwAfterText)
 	}
 	sgUIState.CurrentState = 1;
 	sgUIState.Transaction = 0;
-	sgUIState.dwPlayerGold = D2CommonStatsUnitGetValue(UnitGetPlayer(), 14);
+	sgUIState.dwPlayerGold = StatsUnitGetValue_8t(UnitGetPlayer(), 14);
 	UICloseOpenPanels(0, 0);
 	if (!dwAfterText)
 	{
@@ -2721,14 +2721,14 @@ static void __fastcall UINPCMenuOpenForUnit(UNIT *ptUnit, DWORD dwAfterText)
 	else if (ptUnit != UINPCMenuGetActive())
 	{
 #line 3090
-		FogErrorManagerLog("log at %d %s\n", __LINE__, D2_THIS_FILE);
+		ErrorManagerLog("log at %d %s\n", __LINE__, D2_THIS_FILE);
 	}
 	UINPCMenuSetActive(ptUnit);
 	ptUnit->dwFlags0 &= ~CUNITFLAG_02;
 	dwClass = ptUnit->dwClassId;
 	UINPCMenuAddClassLines(dwClass, UINPCMenuGetFirstQuestRecord(), sgtNpcMenuLines.atLines100fc028, sgtNpcMenuLines.nLines100fc028[0]);
 	UINPCMenuStopSound();
-	if (D2CommonStatsUnitGetValue(UnitGetPlayer(), 12) >= 8)
+	if (StatsUnitGetValue_8t(UnitGetPlayer(), 12) >= 8)
 	{
 		sgatNpcMenus[11].nItems = 3;
 		sgatNpcMenus[11].apfn[1] = UINPCMenuOnHire;
@@ -2799,12 +2799,12 @@ static BOOL __fastcall UINPCMenuAddClassLines(DWORD dwClass, DWORD dwRecord, con
 		{
 			if (ptLines[i].fSet)
 			{
-				if (D2CommonStepTestGridBit(dwRecord, ptLines[i].dwQuest, ptLines[i].dwQuestFlag))
+				if (StepTestGridBit_u70(dwRecord, ptLines[i].dwQuest, ptLines[i].dwQuestFlag))
 					fResult = ptLines[i].pfn();
 			}
 			else
 			{
-				if (!D2CommonStepTestGridBit(dwRecord, ptLines[i].dwQuest, ptLines[i].dwQuestFlag))
+				if (!StepTestGridBit_u70(dwRecord, ptLines[i].dwQuest, ptLines[i].dwQuestFlag))
 					fResult = ptLines[i].pfn();
 			}
 		}
@@ -2852,19 +2852,19 @@ static BOOL UINPCMenuTestRepairable(UNIT *hItem)
 {
 	DWORD dwMax;
 
-	if (D2CommonITEMSGetType(hItem) == 4 || !D2CommonITEMSTestRepairable(hItem))
+	if (ITEMSGetType_4qv(hItem) == 4 || !ITEMSTestRepairable_nd0(hItem))
 		return FALSE;
-	dwMax = D2CommonStatsUnitCalcMaxDurability(hItem);
-	if (!dwMax || (DWORD)D2CommonStatsUnitGetValue(hItem, 72) == dwMax)
+	dwMax = StatsUnitCalcMaxDurability_0a(hItem);
+	if (!dwMax || (DWORD)StatsUnitGetValue_8t(hItem, 72) == dwMax)
 		return FALSE;
 	return TRUE;
 }
 
 static BOOL UINPCMenuTestNotIdentifiable(UNIT *hItem)
 {
-	if (D2CommonITEMSGetType(hItem) == 4 || D2CommonITEMSDataTestFlags(hItem, 16) == 1 || D2CommonITEMSGetTypeQuest(hItem))
+	if (ITEMSGetType_4qv(hItem) == 4 || ITEMSDataTestFlags_z4(hItem, 16) == 1 || ITEMSGetTypeQuest_qd(hItem))
 		return TRUE;
-	return !D2CommonITEMSTestTypeIdentifiable(D2CommonITEMSGetType(hItem));
+	return !ITEMSTestTypeIdentifiable_qzy0(ITEMSGetType_4qv(hItem));
 }
 
 BOOL __fastcall UINPCMenuStartTransaction(UNIT *ptPlayer, UNIT *hItem, BOOL fOwn, int nX, int nY, DWORD dwFromGrid)
@@ -2873,7 +2873,7 @@ BOOL __fastcall UINPCMenuStartTransaction(UNIT *ptPlayer, UNIT *hItem, BOOL fOwn
 	DWORD dwKind;
 	DWORD dwInventory;
 
-	if (D2CommonITEMSGetType(hItem) == 4)
+	if (ITEMSGetType_4qv(hItem) == 4)
 		return FALSE;
 	if (dwFromGrid && GetTickCount() - sgNpcMenuTrade.dwSendTick < 500)
 		return FALSE;
@@ -2892,11 +2892,11 @@ BOOL __fastcall UINPCMenuStartTransaction(UNIT *ptPlayer, UNIT *hItem, BOOL fOwn
 				if (!UINPCMenuTestRepairable(hItem))
 					return FALSE;
 				sgUIState.Transaction = 3;
-				sgUIState.dwPrice = D2CommonITEMSGetPrice(hItem, GameGetDifficulty(), sgUIState.dwPlayerQuestRecord, UINPCMenuGetActive()->dwClassId, 3);
+				sgUIState.dwPrice = ITEMSGetPrice_dmz(hItem, GameGetDifficulty(), sgUIState.dwPlayerQuestRecord, UINPCMenuGetActive()->dwClassId, 3);
 				break;
 			}
-			sgUIState.dwPrice = D2CommonITEMSGetPrice(hItem, GameGetDifficulty(), sgUIState.dwPlayerQuestRecord, UINPCMenuGetActive()->dwClassId, 1);
-			if (!D2CommonITEMSTestSellable(hItem))
+			sgUIState.dwPrice = ITEMSGetPrice_dmz(hItem, GameGetDifficulty(), sgUIState.dwPlayerQuestRecord, UINPCMenuGetActive()->dwClassId, 1);
+			if (!ITEMSTestSellable_i2w(hItem))
 				return FALSE;
 			sgUIState.Transaction = 2;
 			break;
@@ -2910,8 +2910,8 @@ BOOL __fastcall UINPCMenuStartTransaction(UNIT *ptPlayer, UNIT *hItem, BOOL fOwn
 		case 254:
 		case 255:
 		case 405:
-			sgUIState.dwPrice = D2CommonITEMSGetPrice(hItem, GameGetDifficulty(), sgUIState.dwPlayerQuestRecord, UINPCMenuGetActive()->dwClassId, 1);
-			if (!D2CommonITEMSTestSellable(hItem))
+			sgUIState.dwPrice = ITEMSGetPrice_dmz(hItem, GameGetDifficulty(), sgUIState.dwPlayerQuestRecord, UINPCMenuGetActive()->dwClassId, 1);
+			if (!ITEMSTestSellable_i2w(hItem))
 				return FALSE;
 			sgUIState.Transaction = 2;
 			break;
@@ -2929,13 +2929,13 @@ BOOL __fastcall UINPCMenuStartTransaction(UNIT *ptPlayer, UNIT *hItem, BOOL fOwn
 	else
 	{
 		dwInventory = UnitGetPlayer()->ptInventory;
-		if (D2CommonINVENTORYGetCursorItem(dwInventory))
+		if (INVENTORYGetCursorItem_nkc(dwInventory))
 			return FALSE;
 		sgUIState.Transaction = 1;
 		dwKind = 0;
 		if (sgUIState.dwTradeKind)
 			dwKind = 2;
-		sgUIState.dwPrice = D2CommonITEMSGetPrice(hItem, GameGetDifficulty(), sgUIState.dwPlayerQuestRecord, UINPCMenuGetActive()->dwClassId, dwKind);
+		sgUIState.dwPrice = ITEMSGetPrice_dmz(hItem, GameGetDifficulty(), sgUIState.dwPlayerQuestRecord, UINPCMenuGetActive()->dwClassId, dwKind);
 	}
 	sgNpcMenuTrade.bHasItem = 1;
 	sgNpcMenuTrade.dwItemId = hItem->dwId;
@@ -2967,7 +2967,7 @@ static void __fastcall UINPCMenuSendTransaction(BOOL fArg)
 	if (!sgNpcMenuTrade.bHasItem)
 	{
 #line 3777
-		FogErrorManagerLog("Error at line %d of file %s\n", __LINE__, D2_THIS_FILE);
+		ErrorManagerLog("Error at line %d of file %s\n", __LINE__, D2_THIS_FILE);
 		UIInvEndBuySellVerify();
 		return;
 	}
@@ -2996,7 +2996,7 @@ static void __fastcall UINPCMenuSendTransaction(BOOL fArg)
 	if (sgUIState.Transaction == 2)
 	{
 		dwInventory = ((UNIT *)sgdwNpcMenu1013dfd0)->ptInventory;
-		sgUIState.dwSoldFromCursor = D2CommonINVENTORYGetCursorItem(dwInventory) == (DWORD)hItem;
+		sgUIState.dwSoldFromCursor = INVENTORYGetCursorItem_nkc(dwInventory) == (DWORD)hItem;
 	}
 	if (fArg)
 		UIInvSetBuySellWaiting();
@@ -3015,7 +3015,7 @@ static void __fastcall UINPCMenuSendTransaction(BOOL fArg)
 	}
 	else if (bCmd == 53)
 	{
-		dwStat = D2CommonStatsUnitGetValue(hItem, 72);
+		dwStat = StatsUnitGetValue_8t(hItem, 72);
 		MsgSendCommandFourDwords(bCmd, sgUIState.dwNpcId, sgNpcMenuTrade.dwItemId, wWord, dwStat);
 	}
 	else
@@ -3033,7 +3033,7 @@ static void __fastcall UINPCMenuSendTransaction(BOOL fArg)
 	{
 		sgUIState.CurrentState = 3;
 		UIInvRestoreNPCModeNotify();
-		FogErrorManagerLog("buy cancelled for non existant item?");
+		ErrorManagerLog("buy cancelled for non existant item?");
 		sgNpcMenuTrade.dwCancelTick = GetTickCount();
 		sgNpcMenuTrade.dwNumCancelled++;
 		sgNpcMenuTrade.bHasItem = 0;
@@ -3063,7 +3063,7 @@ static inline void UINPCMenuItemAnswered(DWORD dwItemId, BYTE bKind)
 	if (!sgNpcMenuTrade.bHasItem)
 	{
 #line 4097
-		FogErrorManagerLog("got overlapping item msgs at line %d of file %s\n", __LINE__, D2_THIS_FILE);
+		ErrorManagerLog("got overlapping item msgs at line %d of file %s\n", __LINE__, D2_THIS_FILE);
 	}
 	sgNpcMenuTrade.bHasItem = 0;
 	sgNpcMenuTrade.dwItemClassId = 0;
@@ -3204,7 +3204,7 @@ BOOL __fastcall UINPCMenuFormatItemPrice(UNIT *ptItem, DWORD dwOwn, DWORD *pdwVa
 	*pdwValue = 0;
 	if (!ptItem)
 		return FALSE;
-	if (D2CommonITEMSGetType(ptItem) == 4)
+	if (ITEMSGetType_4qv(ptItem) == 4)
 		return FALSE;
 	if (dwOwn)
 	{
@@ -3212,7 +3212,7 @@ BOOL __fastcall UINPCMenuFormatItemPrice(UNIT *ptItem, DWORD dwOwn, DWORD *pdwVa
 		if (!UINPCMenuGetActive())
 			return FALSE;
 		dwClass = UINPCMenuGetActive()->dwClassId;
-		D2CommonItemTblsGetItemStats(dwItemClass);
+		ItemTblsGetItemStats_wb2(dwItemClass);
 		switch (dwClass)
 		{
 		case 147:
@@ -3225,9 +3225,9 @@ BOOL __fastcall UINPCMenuFormatItemPrice(UNIT *ptItem, DWORD dwOwn, DWORD *pdwVa
 		case 254:
 		case 255:
 		case 405:
-			if (!D2CommonITEMSTestSellable(ptItem))
+			if (!ITEMSTestSellable_i2w(ptItem))
 				return FALSE;
-			*pdwValue = D2CommonITEMSGetPrice(ptItem, GameGetDifficulty(), sgUIState.dwPlayerQuestRecord, UINPCMenuGetActive()->dwClassId, 1);
+			*pdwValue = ITEMSGetPrice_dmz(ptItem, GameGetDifficulty(), sgUIState.dwPlayerQuestRecord, UINPCMenuGetActive()->dwClassId, 1);
 			wString = 3331;
 			break;
 		case 244:
@@ -3238,7 +3238,7 @@ BOOL __fastcall UINPCMenuFormatItemPrice(UNIT *ptItem, DWORD dwOwn, DWORD *pdwVa
 				*(DWORD *)pwszOut = 0;
 				return TRUE;
 			}
-			*pdwValue = D2CommonStepTestGridBit(sgUIState.dwPlayerQuestRecord, 4, 0) ? 0 : 100;
+			*pdwValue = StepTestGridBit_u70(sgUIState.dwPlayerQuestRecord, 4, 0) ? 0 : 100;
 			wString = 3332;
 			break;
 		case 154:
@@ -3247,7 +3247,7 @@ BOOL __fastcall UINPCMenuFormatItemPrice(UNIT *ptItem, DWORD dwOwn, DWORD *pdwVa
 		case 257:
 			if (UIInvTestRepairMode())
 			{
-				if (!D2CommonITEMSDataTestFlags(ptItem, 16))
+				if (!ITEMSDataTestFlags_z4(ptItem, 16))
 				{
 					D2LangUnicodestrcat(pwszOut, (const WORD *)D2LangStrGetStringByIndex(4022));
 					UIPrependColorCode(pwszOut, 1);
@@ -3255,13 +3255,13 @@ BOOL __fastcall UINPCMenuFormatItemPrice(UNIT *ptItem, DWORD dwOwn, DWORD *pdwVa
 				}
 				if (!UINPCMenuTestRepairable(ptItem))
 					return FALSE;
-				*pdwValue = D2CommonITEMSGetPrice(ptItem, GameGetDifficulty(), sgUIState.dwPlayerQuestRecord, UINPCMenuGetActive()->dwClassId, 3);
+				*pdwValue = ITEMSGetPrice_dmz(ptItem, GameGetDifficulty(), sgUIState.dwPlayerQuestRecord, UINPCMenuGetActive()->dwClassId, 3);
 				wString = 3330;
 				break;
 			}
-			if (!D2CommonITEMSTestSellable(ptItem))
+			if (!ITEMSTestSellable_i2w(ptItem))
 				return FALSE;
-			*pdwValue = D2CommonITEMSGetPrice(ptItem, GameGetDifficulty(), sgUIState.dwPlayerQuestRecord, UINPCMenuGetActive()->dwClassId, 1);
+			*pdwValue = ITEMSGetPrice_dmz(ptItem, GameGetDifficulty(), sgUIState.dwPlayerQuestRecord, UINPCMenuGetActive()->dwClassId, 1);
 			wString = 3331;
 			break;
 		default:
@@ -3273,7 +3273,7 @@ BOOL __fastcall UINPCMenuFormatItemPrice(UNIT *ptItem, DWORD dwOwn, DWORD *pdwVa
 		dwKind = 0;
 		if (sgUIState.dwTradeKind)
 			dwKind = 2;
-		*pdwValue = D2CommonITEMSGetPrice(ptItem, GameGetDifficulty(), sgUIState.dwPlayerQuestRecord, UINPCMenuGetActive()->dwClassId, dwKind);
+		*pdwValue = ITEMSGetPrice_dmz(ptItem, GameGetDifficulty(), sgUIState.dwPlayerQuestRecord, UINPCMenuGetActive()->dwClassId, dwKind);
 		wString = 3329;
 	}
 	pwszString = (const WORD *)D2LangStrGetStringByIndex(wString);
@@ -3338,7 +3338,7 @@ static void __fastcall UINPCMenuCreateConfirm(void)
 	if (!sgNpcMenuTrade.bHasItem)
 	{
 #line 4799
-		FogErrorManagerLog("Error at line %d of file %s\n", __LINE__, D2_THIS_FILE);
+		ErrorManagerLog("Error at line %d of file %s\n", __LINE__, D2_THIS_FILE);
 	}
 	hItem = UnitGetFromId(sgNpcMenuTrade.dwItemId, UNIT_ITEM);
 	if (!hItem)
@@ -3491,8 +3491,8 @@ void __fastcall UINPCMenuResetState(void)
 	UINPCMenuShutdown();
 	sgUIState.dwTradeKind = 0;
 	memset(&sgUIState, 0, sizeof(sgUIState));
-	sgUIState.dwPlayerQuestRecord = D2CommonQuestRecordNew(0);
-	sgUIState.dwGameQuestRecord = D2CommonQuestRecordNew(0);
+	sgUIState.dwPlayerQuestRecord = QuestRecordNew_12(0);
+	sgUIState.dwGameQuestRecord = QuestRecordNew_12(0);
 	sgUIState.CurrentState = 0;
 	sprintf(szPath, "%s\\ui\\panel\\buysell", "DATA\\GLOBAL");
 	sghNpcMenu1013dfcc = ArchiveLoadCel(szPath, 0);
@@ -3553,9 +3553,9 @@ void __fastcall UINPCMenuOnNpcHail(SCMD_7D *ptCmd)
 		return;
 	if (!sgUIState.dwPlayerQuestRecord)
 		return;
-	if (D2CommonStepTestGridBit(sgUIState.dwPlayerQuestRecord, 12, 8))
+	if (StepTestGridBit_u70(sgUIState.dwPlayerQuestRecord, 12, 8))
 		return;
-	if (D2CommonStepTestGridBit(sgUIState.dwPlayerQuestRecord, 12, 1))
+	if (StepTestGridBit_u70(sgUIState.dwPlayerQuestRecord, 12, 1))
 		return;
 	sgbNpcMenu1013dfd6 = 0;
 	UnitWalkObjects(UINPCMenuMarkUnitOfClassMode);
@@ -3571,7 +3571,7 @@ void __fastcall UINPCMenuOnScrollTextEnd(DWORD dwUnitId)
 	if (dwUnitId != sgUIState.dwNpcId)
 	{
 #line 5059
-		FogErrorManagerLog(" different ids at line %d file %s\n", __LINE__, D2_THIS_FILE);
+		ErrorManagerLog(" different ids at line %d file %s\n", __LINE__, D2_THIS_FILE);
 	}
 	UINPCMenuEndInteractionForId(dwUnitId);
 	ptNpc = UnitGetFromId(dwUnitId, UNIT_MONSTER);

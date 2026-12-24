@@ -314,25 +314,25 @@ static void __fastcall GridCopyCDKey(char **ppszKey, char **ppszOwner)
 	if (ppszKey)
 	{
 #line 407
-		*ppszKey = (char *)StormSMemAlloc(sgdwCDKeyBytes, (DWORD)D2_THIS_FILE, __LINE__, 0);
+		*ppszKey = (char *)SMemAlloc(sgdwCDKeyBytes, (DWORD)D2_THIS_FILE, __LINE__, 0);
 		memcpy(*ppszKey, sgpCDKey, sgdwCDKeyBytes);
 	}
 	if (ppszOwner)
 	{
 #line 412
-		*ppszOwner = (char *)StormSMemAlloc(sgdwOwnerBytes, (DWORD)D2_THIS_FILE, __LINE__, 0);
+		*ppszOwner = (char *)SMemAlloc(sgdwOwnerBytes, (DWORD)D2_THIS_FILE, __LINE__, 0);
 		memcpy(*ppszOwner, sgpOwner, sgdwOwnerBytes);
 	}
 	if (ppszKey && !GridDecryptText(*ppszKey, sgdwCDKeyBytes))
 	{
 #line 420
-		StormSMemFree(*ppszKey, (DWORD)D2_THIS_FILE, __LINE__, 0);
+		SMemFree(*ppszKey, (DWORD)D2_THIS_FILE, __LINE__, 0);
 		*ppszKey = NULL;
 	}
 	if (ppszOwner && !GridDecryptText(*ppszOwner, sgdwOwnerBytes))
 	{
 #line 424
-		StormSMemFree(*ppszOwner, (DWORD)D2_THIS_FILE, __LINE__, 0);
+		SMemFree(*ppszOwner, (DWORD)D2_THIS_FILE, __LINE__, 0);
 		*ppszOwner = NULL;
 	}
 }
@@ -343,13 +343,13 @@ static void __fastcall GridFreeCopies(char *pszKey, char *pszOwner)
 	{
 		memset(pszKey, 0, SStrLen(pszKey));
 #line 438
-		StormSMemFree(pszKey, (DWORD)D2_THIS_FILE, __LINE__, 0);
+		SMemFree(pszKey, (DWORD)D2_THIS_FILE, __LINE__, 0);
 	}
 	if (pszOwner)
 	{
 		memset(pszOwner, 0, SStrLen(pszOwner));
 #line 444
-		StormSMemFree(pszOwner, (DWORD)D2_THIS_FILE, __LINE__, 0);
+		SMemFree(pszOwner, (DWORD)D2_THIS_FILE, __LINE__, 0);
 	}
 }
 
@@ -359,7 +359,7 @@ DWORD __fastcall GridHashCDKey(void)
 	DWORD dwHash;
 
 	GridCopyCDKey(&pszKey, NULL);
-	dwHash = StormSStrHash(pszKey, 0, 0);
+	dwHash = SStrHash(pszKey, 0, 0);
 	GridFreeCopies(pszKey, NULL);
 	return dwHash;
 }

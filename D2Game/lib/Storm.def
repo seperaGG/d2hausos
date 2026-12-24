@@ -1,13 +1,13 @@
 LIBRARY Storm
 EXPORTS
-    StormOrdinal403@16 @403 NONAME
+    ?SMemFree@@YGHPAXPBDHK@Z @403 NONAME
     StormOrdinal401@16 @401 NONAME
-    StormOrdinal501@12 @501 NONAME
-    StormOrdinal491@12 @491 NONAME
-    StormOrdinal425@16 @425 NONAME
-    StormOrdinal422@20 @422 NONAME
-    StormOrdinal423@16 @423 NONAME
-    StormOrdinal508@12 @508 NONAME
-    StormOrdinal405@20 @405 NONAME
-    StormOrdinal509@12 @509 NONAME
-    StormOrdinal506@4 @506 NONAME
+    ?SStrCopy@@YGKPADPBDK@Z @501 NONAME
+    ?SMemCopy@@YGXPAXPBXK@Z @491 NONAME
+    ?SRegSaveString@@YGHPBD0K0@Z @425 NONAME
+    ?SRegLoadString@@YGHPBD0KPADK@Z @422 NONAME
+    ?SRegLoadValue@@YGHPBD0KPAK@Z @423 NONAME
+    ?SStrCmp@@YGHPBD0K@Z @508 NONAME
+    ?SMemReAlloc@@YGPAXPAXKPBDHK@Z @405 NONAME
+    ?SStrCmpI@@YGHPBD0K@Z @509 NONAME
+    ?SStrLen@@YGKPBD@Z @506 NONAME

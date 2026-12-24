@@ -162,7 +162,7 @@ DWORD __fastcall Wall2BuildCells(CLIENTVIEW *hView, DWORD dwArg)
 #line 705
 	D2ASSERT(pWall->pSquares != NULL);
 	memset(pWall->pSquares, 0, pWall->dwNumSquares * sizeof (VIEWCELL));
-	D2CommonDungeonCalcScreenToTileFloor(hView->nX, hView->nY, &tTile.x, &tTile.y);
+	DungeonCalcScreenToTileFloor_3e(hView->nX, hView->nY, &tTile.x, &tTile.y);
 	tTile.x -= 3;
 	tTile.y -= hView->nViewTilesAcross;
 	pWall->nFirstTileX = tTile.x;
@@ -180,12 +180,12 @@ DWORD __fastcall Wall2BuildCells(CLIENTVIEW *hView, DWORD dwArg)
 #line 726
 	D2ASSERT(hUnit);
 	tContext.hRoom = UnitGetControlRoom();
-	sgnPlayerTileX = (int)(D2CommonUnitGetX(hUnit) / 5);
-	sgnPlayerTileY = (int)(D2CommonUnitGetY(hUnit) / 5);
-	dwUnitY = D2CommonUnitGetY(hUnit);
+	sgnPlayerTileX = (int)(UnitGetX_ypi(hUnit) / 5);
+	sgnPlayerTileY = (int)(UnitGetY_a1(hUnit) / 5);
+	dwUnitY = UnitGetY_a1(hUnit);
 
-	sgnPlayerLogic = D2CommonDungeonGetLogicValue(D2CommonUnitGetPathRoom(hUnit), D2CommonUnitGetX(hUnit), dwUnitY);
-	return D2CommonDungeonRoomForEachNear(tContext.hRoom, Wall2AddRoom, &tContext);
+	sgnPlayerLogic = DungeonGetLogicValue_qd(UnitGetPathRoom_018(hUnit), UnitGetX_ypi(hUnit), dwUnitY);
+	return DungeonRoomForEachNear_n5m(tContext.hRoom, Wall2AddRoom, &tContext);
 }
 
 #define WALL2_PLACE(ptNode, atCoords, ptTile) \
@@ -210,7 +210,7 @@ static inline void Wall2AddBeforeFloorNode(VIEWFRAME *ptFrame, VIEWCELL *ptSquar
 	{
 		GAMERECT atCoords[2];
 
-		D2CommonDungeonRoomCopyRects(hRoom, atCoords);
+		DungeonRoomCopyRects_d2(hRoom, atCoords);
 		WALL2_PLACE(ptNode, atCoords, ptTile);
 	}
 	ptFrame->dwFlags |= gdwBitMasks[0];
@@ -267,7 +267,7 @@ static inline void Wall2AddWallNode(VIEWFRAME *ptFrame, VIEWCELL *ptSquare, GAME
 	{
 		GAMERECT atCoords[2];
 
-		D2CommonDungeonRoomCopyRects(hRoom, atCoords);
+		DungeonRoomCopyRects_d2(hRoom, atCoords);
 		WALL2_PLACE(ptNode, atCoords, ptTile);
 	}
 	Wall2Link(&ptSquare->ptWallNodes, ptNode);
@@ -289,7 +289,7 @@ static inline void Wall2AddAboveFloorNode(VIEWFRAME *ptFrame, VIEWCELL *ptSquare
 	{
 		GAMERECT atCoords[2];
 
-		D2CommonDungeonRoomCopyRects(hRoom, atCoords);
+		DungeonRoomCopyRects_d2(hRoom, atCoords);
 		WALL2_PLACE(ptNode, atCoords, ptTile);
 	}
 	ptFrame->dwFlags |= gdwBitMasks[1];
@@ -322,10 +322,10 @@ static BOOL __stdcall Wall2AddRoom(GAMEROOM *hRoom, WALL2CONTEXT *ptContext)
 	UNIT *hUnit;
 
 	pWall = &ptContext->pWall->tFrame;
-	D2CommonDungeonRoomGetScaledBounds(hRoom, &tRoom);
+	DungeonRoomGetScaledBounds_t6(hRoom, &tRoom);
 	if (tRoom.left > ptContext->tRect.right || tRoom.top > ptContext->tRect.bottom + 400 || tRoom.right < ptContext->tRect.left - 200 || tRoom.bottom < ptContext->tRect.top)
 		return TRUE;
-	patTiles = (DRLGTILE *)D2CommonDungeonRoomGetFirstTileArray(hRoom, &dwTiles);
+	patTiles = (DRLGTILE *)DungeonRoomGetFirstTileArray_kg(hRoom, &dwTiles);
 	for (i = 0; i < dwTiles; i++)
 	{
 		LONG lTileX, lTileY;
@@ -333,7 +333,7 @@ static BOOL __stdcall Wall2AddRoom(GAMEROOM *hRoom, WALL2CONTEXT *ptContext)
 
 		ptTile = &patTiles[i];
 		ptLibTile = (D2TILE *)ptTile->pTile;
-		D2CommonDungeonCalcScreenToTileFloor(ptTile->nScreenX, ptTile->nScreenY, &lTileX, &lTileY);
+		DungeonCalcScreenToTileFloor_3e(ptTile->nScreenX, ptTile->nScreenY, &lTileX, &lTileY);
 		lTileY--;
 		nHeight = (int)D2CMPTileGetHeight(ptTile->pTile);
 		if (ptTile->nScreenX > ptContext->tRect.right || ptTile->nScreenX < ptContext->tRect.left - 160)
@@ -373,14 +373,14 @@ static BOOL __stdcall Wall2AddRoom(GAMEROOM *hRoom, WALL2CONTEXT *ptContext)
 			break;
 		}
 	}
-	patTiles = (DRLGTILE *)D2CommonDungeonRoomGetThirdTileArray(hRoom, &dwTiles);
+	patTiles = (DRLGTILE *)DungeonRoomGetThirdTileArray_d6(hRoom, &dwTiles);
 	for (i = 0; i < dwTiles; i++)
 	{
 		LONG lTileX, lTileY;
 		DWORD dwSide;
 
 		ptTile = &patTiles[i];
-		D2CommonDungeonCalcScreenToTileFloor(ptTile->nScreenX, ptTile->nScreenY, &lTileX, &lTileY);
+		DungeonCalcScreenToTileFloor_3e(ptTile->nScreenX, ptTile->nScreenY, &lTileX, &lTileY);
 		lTileY--;
 		nHeight = (int)D2CMPTileGetHeight(ptTile->pTile);
 		if (ptTile->nScreenX > ptContext->tRect.right || ptTile->nScreenX < ptContext->tRect.left - 160)
@@ -399,14 +399,14 @@ static BOOL __stdcall Wall2AddRoom(GAMEROOM *hRoom, WALL2CONTEXT *ptContext)
 	}
 	if (ptContext->dwArg)
 		return TRUE;
-	for (hUnit = (UNIT *)D2CommonDungeonRoomGetUnitList(hRoom); hUnit; hUnit = hUnit->ptRoomNext)
+	for (hUnit = (UNIT *)DungeonRoomGetUnitList_7aa(hRoom); hUnit; hUnit = hUnit->ptRoomNext)
 	{
 		LONG lTileX, lTileY;
 		DWORD dwSide;
 
-		lTileX = (LONG)D2CommonUnitGetScreenX(hUnit);
-		lTileY = (LONG)D2CommonUnitGetScreenY(hUnit);
-		D2CommonDungeonCalcScreenToTileFloor(lTileX, lTileY, &lTileX, &lTileY);
+		lTileX = (LONG)UnitGetScreenX_1my(hUnit);
+		lTileY = (LONG)UnitGetScreenY_az(hUnit);
+		DungeonCalcScreenToTileFloor_3e(lTileX, lTileY, &lTileX, &lTileY);
 		if (!Wall2InGrid(pWall, lTileX, lTileY))
 			continue;
 		lX = lTileX - pWall->nFirstTileX;
@@ -431,8 +431,8 @@ static BOOL __stdcall Wall2AddRoom(GAMEROOM *hRoom, WALL2CONTEXT *ptContext)
 			ptNode->dwFlags = 0;
 			ptNode->pTileOrUnit = hUnit;
 			ptNode->ptNext = NULL;
-			ptNode->nX = (int)(D2CommonUnitGetX(hUnit) << 3);
-			ptNode->nY = (int)(D2CommonUnitGetY(hUnit) << 3);
+			ptNode->nX = (int)(UnitGetX_ypi(hUnit) << 3);
+			ptNode->nY = (int)(UnitGetY_a1(hUnit) << 3);
 			Wall2Last(&ptSquare->ptUnitNodes, ptNode);
 		}
 		if (Wall2UnitIsReady(hUnit))
@@ -445,8 +445,8 @@ static BOOL __stdcall Wall2AddRoom(GAMEROOM *hRoom, WALL2CONTEXT *ptContext)
 				ptNode->dwFlags = 2;
 				ptNode->pTileOrUnit = hUnit;
 				ptNode->ptNext = NULL;
-				ptNode->nX = (int)(D2CommonUnitGetX(hUnit) << 3);
-				ptNode->nY = (int)(D2CommonUnitGetY(hUnit) << 3);
+				ptNode->nX = (int)(UnitGetX_ypi(hUnit) << 3);
+				ptNode->nY = (int)(UnitGetY_a1(hUnit) << 3);
 				pWall->dwFlags |= gdwBitMasks[3];
 				Wall2Last(&ptSquare->field_10, ptNode);
 			}
@@ -475,7 +475,7 @@ static BOOL __fastcall Wall2TestWallBeforePlayer(GAMEROOM *hRoom, DRLGTILE *ptTi
 	}
 	else
 	{
-		D2CommonDungeonRoomCopyRects(hRoom, atCoords);
+		DungeonRoomCopyRects_d2(hRoom, atCoords);
 		nTileX = atCoords[0].nX + ptTile->nX * 5;
 		nTileY = atCoords[0].nY + ptTile->nY * 5;
 		nUnitX = sgnPlayerTileX * 5;
@@ -528,7 +528,7 @@ static void __fastcall Wall2AddTileNode(VIEWFRAME *ptFrame, VIEWCELL *ptSquare, 
 		ptNode->dwFlags = 1;
 		ptNode->pTileOrUnit = ptTile;
 		ptNode->ptNext = NULL;
-		D2CommonDungeonRoomCopyRects(hRoom, atCoords);
+		DungeonRoomCopyRects_d2(hRoom, atCoords);
 		WALL2_PLACE(ptNode, atCoords, ptTile);
 		ptFrame->dwFlags |= gdwBitMasks[3];
 		if (!ptSquare->field_10)
@@ -557,8 +557,8 @@ static void __fastcall Wall2AddUnitNode(VIEWFRAME *ptFrame, VIEWCELL *ptSquare, 
 	ptNode->dwFlags = 0;
 	ptNode->pTileOrUnit = hUnit;
 	ptNode->ptNext = NULL;
-	ptNode->nX = (int)(D2CommonUnitGetX(hUnit) << 3);
-	ptNode->nY = (int)(D2CommonUnitGetY(hUnit) << 3);
+	ptNode->nX = (int)(UnitGetX_ypi(hUnit) << 3);
+	ptNode->nY = (int)(UnitGetY_a1(hUnit) << 3);
 	ptFrame->dwFlags |= gdwBitMasks[3];
 	if (!ptSquare->field_10)
 	{

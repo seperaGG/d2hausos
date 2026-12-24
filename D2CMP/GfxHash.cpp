@@ -30,7 +30,7 @@ static DWORD __fastcall GfxHashKey(D2CELCONTEXT *ptCelContext, D2CELDATA *ptCelD
 	{
 #line 44
 		D2ASSERT(ptCelContext->tUnitInfo.pszFileName);
-		dwHash = StormSStrHash(ptCelContext->tUnitInfo.pszFileName, 1, 0) + *pdwDirBlock;
+		dwHash = SStrHash(ptCelContext->tUnitInfo.pszFileName, 1, 0) + *pdwDirBlock;
 	}
 	return ((((dwHash & 536805376) ^ (dwHash >> 8)) >> 8 ^ (dwHash & 2096896)) >> 8) ^ (dwHash & 8191);
 }
@@ -137,7 +137,7 @@ static __inline void GfxHashFreeElement(void *pPool, D2GFXHASH *ptHashTable, D2G
 				D2FREEPOOL(pPool, lpParent);
 			}
 		}
-		FogAsyncDataFree(hAsyncData);
+		AsyncDataFree(hAsyncData);
 	}
 #line 149
 	D2FREEPOOL(pPool, ptElement);

@@ -175,7 +175,7 @@ static void __fastcall MonUniqueRollName(UNIT *ptUnit, DWORD eMod, BOOL fUnique)
 	pwNameNumber = MonUniqueGetNameNumber(MonsterGetUnique(ptMonData));
 	if (*pwNameNumber >= 65493)
 	{
-		ptSuperUnique = (SUPERUNIQUESTXT *)D2CommonMonsterTblsGetSuperUnique(*pwNameNumber - 65493);
+		ptSuperUnique = (SUPERUNIQUESTXT *)MonsterTblsGetSuperUnique_l5c(*pwNameNumber - 65493);
 		MonsterSetName(ptMonData, ptSuperUnique->wszName);
 		return;
 	}
@@ -183,7 +183,7 @@ static void __fastcall MonUniqueRollName(UNIT *ptUnit, DWORD eMod, BOOL fUnique)
 	ptSeed = (D2SEED *)&ptUnit->tSeed;
 	if (MonsterIsChampion(ptUnit))
 	{
-		ptMonStats = (MONSTATS *)D2CommonMonsterTblsGetStats(dwClass);
+		ptMonStats = (MONSTATS *)MonsterTblsGetStats_e3(dwClass);
 		Unicode wszCopy[10];
 		for (i = 0; i < 5; i++)
 			wszCopy[i].wChar = 0;
@@ -193,7 +193,7 @@ static void __fastcall MonUniqueRollName(UNIT *ptUnit, DWORD eMod, BOOL fUnique)
 	}
 	else
 	{
-		D2CommonSeedSet(ptSeed, *pwNameNumber);
+		SeedSet_zey(ptSeed, *pwNameNumber);
 		if (eMod == 12)
 		{
 			MonsterSetName(ptMonData, (const WORD *)D2LangStrGetStringByIndex(3111));
@@ -224,10 +224,10 @@ static void __fastcall MonUniqueRollName(UNIT *ptUnit, DWORD eMod, BOOL fUnique)
 			MonsterSetName(ptMonData, (const WORD *)D2LangStrGetStringByIndex(3060));
 			return;
 		}
-		UIInvFormatText((WORD *)wszText, (const WORD *)D2LangStrGetStringByIndex(1721), D2CommonMonsterTblsGetRandomUniquePrefix(ptUnit), D2CommonMonsterTblsRollUniqueSuffix(ptUnit), 0);
-		if (D2CommonSeedRand(ptSeed, 100) < 50)
+		UIInvFormatText((WORD *)wszText, (const WORD *)D2LangStrGetStringByIndex(1721), MonsterTblsGetRandomUniquePrefix_h1(ptUnit), MonsterTblsRollUniqueSuffix_e(ptUnit), 0);
+		if (SeedRand_0fv(ptSeed, 100) < 50)
 		{
-			UIInvFormatText((WORD *)wszText, (const WORD *)D2LangStrGetStringByIndex(1722), D2CommonMonsterTblsGetRandomUniquePrefix(ptUnit), D2CommonMonsterTblsRollUniqueSuffix(ptUnit), D2CommonMonsterTblsRollUniqueAppellation(ptUnit), 0);
+			UIInvFormatText((WORD *)wszText, (const WORD *)D2LangStrGetStringByIndex(1722), MonsterTblsGetRandomUniquePrefix_h1(ptUnit), MonsterTblsRollUniqueSuffix_e(ptUnit), MonsterTblsRollUniqueAppellation_e0(ptUnit), 0);
 		}
 		MonsterSetName(ptMonData, (const WORD *)wszText);
 	}
@@ -242,11 +242,11 @@ static void __fastcall MonUniqueCreateLight(UNIT *ptUnit, DWORD eMod, BOOL fUniq
 	if (!fUnique)
 		return;
 	UnitDestroyLight(ptUnit);
-	ptMonStats = (MONSTATS *)D2CommonMonsterTblsGetStats(ptUnit->dwClassId);
+	ptMonStats = (MONSTATS *)MonsterTblsGetStats_e3(ptUnit->dwClassId);
 	if (MonsterTestDataFlag(CMonsterData(ptUnit), 4))
 	{
 		ptSeed = (D2SEED *)&ptUnit->tSeed;
-		dwLight = (DWORD)DLightMapCreateLight(ptUnit, 0, 7, 255, (BYTE)D2CommonSeedRand(ptSeed, 256), (BYTE)D2CommonSeedRand(ptSeed, 256), (BYTE)D2CommonSeedRand(ptSeed, 256));
+		dwLight = (DWORD)DLightMapCreateLight(ptUnit, 0, 7, 255, (BYTE)SeedRand_0fv(ptSeed, 256), (BYTE)SeedRand_0fv(ptSeed, 256), (BYTE)SeedRand_0fv(ptSeed, 256));
 	}
 	else
 	{
@@ -265,8 +265,8 @@ static void __fastcall MonUniqueAddTeleportSkill(UNIT *ptUnit, DWORD eMod, BOOL 
 {
 	if (!fUnique)
 		return;
-	D2CommonSkillsSetSkillLevel(ptUnit, SKILL_MONTELEPORT, 1, 1);
-	D2CommonSkillsSetNodeMode(D2CommonSkillsFindByKey(ptUnit, 184), 4);
+	SkillsSetSkillLevel_4dz(ptUnit, SKILL_MONTELEPORT, 1, 1);
+	SkillsSetNodeMode_5i(SkillsFindByKey_ij(ptUnit, 184), 4);
 }
 
 void __fastcall MonUniqueApplyMods(UNIT *ptUnit)
@@ -312,13 +312,13 @@ static void __fastcall MonUniqueSpawnFireExplosion(UNIT *ptUnit, DWORD eMod, BOO
 
 	if (!fUnique)
 		return;
-	D2CommonUnitGetAnimFrameAndCount(ptUnit, &dwEvent, &dwFrameCount);
+	UnitGetAnimFrameAndCount_34k(ptUnit, &dwEvent, &dwFrameCount);
 	if (ptUnit->dwMode != 0)
 		return;
 	if (dwEvent != 4)
 		return;
-	nX = D2CommonUnitGetX(ptUnit);
-	nY = D2CommonUnitGetY(ptUnit);
+	nX = UnitGetX_ypi(ptUnit);
+	nY = UnitGetY_a1(ptUnit);
 	MissileSpawnAtPosition(ptUnit, MISSILE_FIREEXPLOSION, nX, nY, 1);
 	MissileSpawnAtPosition(ptUnit, MISSILE_FIREEXPLOSION, nX + 1, nY + 1, 1);
 	MissileSpawnAtPosition(ptUnit, MISSILE_FIREEXPLOSION, nX + 1, nY - 1, 1);
@@ -336,13 +336,13 @@ static void __fastcall MonUniqueSpawnCorpseExplodeFire(UNIT *ptUnit, DWORD eMod,
 
 	if (!fUnique)
 		return;
-	D2CommonUnitGetAnimFrameAndCount(ptUnit, &dwEvent, &dwFrameCount);
+	UnitGetAnimFrameAndCount_34k(ptUnit, &dwEvent, &dwFrameCount);
 	if (ptUnit->dwMode != 0)
 		return;
 	if (dwEvent != 4)
 		return;
-	nX = D2CommonUnitGetX(ptUnit);
-	nY = D2CommonUnitGetY(ptUnit);
+	nX = UnitGetX_ypi(ptUnit);
+	nY = UnitGetY_a1(ptUnit);
 	MissileSpawnAtPosition(ptUnit, MISSILE_MONSTERCORPSEEXPLODE, nX, nY, 1);
 	MissileSpawnAtPosition(ptUnit, MISSILE_MONSTERCORPSEEXPLODE, nX + 1, nY + 1, 1);
 	MissileSpawnAtPosition(ptUnit, MISSILE_MONSTERCORPSEEXPLODE, nX + 1, nY - 1, 1);
@@ -410,19 +410,19 @@ static void __fastcall MonUniqueSpawnDeathMissiles(UNIT *ptUnit, DWORD eMod, BOO
 
 	if (!fUnique && eMod == 18)
 		return;
-	D2CommonUnitGetAnimFrameAndCount(ptUnit, &dwEvent, &dwFrameCount);
+	UnitGetAnimFrameAndCount_34k(ptUnit, &dwEvent, &dwFrameCount);
 	if (ptUnit->dwMode != 0)
 		return;
 	if (dwEvent != 4)
 		return;
 	if (eMod == 10)
 	{
-		MissileSpawnTowardsPosition(ptUnit, MISSILE_CORPSEPOISONCLOUD, D2CommonUnitGetX(ptUnit), D2CommonUnitGetY(ptUnit), D2CommonStatsUnitGetValue(ptUnit, 12));
+		MissileSpawnTowardsPosition(ptUnit, MISSILE_CORPSEPOISONCLOUD, UnitGetX_ypi(ptUnit), UnitGetY_a1(ptUnit), StatsUnitGetValue_8t(ptUnit, 12));
 		return;
 	}
 	if (eMod == 18)
 	{
-		SkillsSpawnMissileCircleAtUnit(ptUnit, ptUnit, MISSILE_COLDUNIQUE, 65535, D2CommonStatsUnitGetValue(ptUnit, 12), D2CommonMissileTblsGetVel(MISSILE_FROSTNOVA));
+		SkillsSpawnMissileCircleAtUnit(ptUnit, ptUnit, MISSILE_COLDUNIQUE, 65535, StatsUnitGetValue_8t(ptUnit, 12), MissileTblsGetVel_fq(MISSILE_FROSTNOVA));
 	}
 }
 
@@ -434,7 +434,7 @@ static void __fastcall MonUniqueUpdateDeathAndDead(UNIT *ptUnit, DWORD eMod, BOO
 
 	if (ptUnit->dwMode == 0)
 	{
-		D2CommonUnitGetAnimFrameAndCount(ptUnit, &dwEvent, &dwFrameCount);
+		UnitGetAnimFrameAndCount_34k(ptUnit, &dwEvent, &dwFrameCount);
 		if (dwEvent != 13)
 			return;
 		GfxUnitRemoveAllOverlays(ptUnit);
@@ -446,12 +446,12 @@ static void __fastcall MonUniqueUpdateDeathAndDead(UNIT *ptUnit, DWORD eMod, BOO
 	if (ptUnit->dwMode != 12)
 		return;
 	ptUnique = MonsterGetUnique(CMonsterData(ptUnit));
-	if (D2CommonSeedRand(&ptUnit->tSeed, 100) != 0)
+	if (SeedRand_0fv(&ptUnit->tSeed, 100) != 0)
 		return;
 	if (ptUnique->nCrittersAsked >= 100)
 		return;
-	D2CommonUnitGetX(ptUnit);
-	D2CommonUnitGetY(ptUnit);
+	UnitGetX_ypi(ptUnit);
+	UnitGetY_a1(ptUnit);
 	CritterSpawnNear(ptUnit, MISSILE_PANTHERJAV2, 4);
 	ptUnique->nCrittersAsked += 4;
 }
@@ -462,31 +462,31 @@ static void __fastcall MonUniqueCreateRatesForUnique(UNIT *ptUnit, DWORD eMod, B
 
 	if (eMod != 6)
 		return;
-	D2CommonStatsUnitFreeStateLists(ptUnit);
-	hList = D2CommonStatsAllocList(0, 4, 0, 1, ptUnit->dwId);
-	D2CommonStatsListSetValueA(hList, 67, 100);
-	D2CommonStatsUnitLinkList(ptUnit, hList);
+	StatsUnitFreeStateLists_m78(ptUnit);
+	hList = StatsAllocList_67n(0, 4, 0, 1, ptUnit->dwId);
+	StatsListSetValueA_clo(hList, 67, 100);
+	StatsUnitLinkList_bw(ptUnit, hList);
 	if (fUnique)
 	{
-		hList = D2CommonStatsAllocList(0, 4, 0, 1, ptUnit->dwId);
-		D2CommonStatsListSetValueA(hList, 68, 100);
-		D2CommonStatsUnitLinkList(ptUnit, hList);
+		hList = StatsAllocList_67n(0, 4, 0, 1, ptUnit->dwId);
+		StatsListSetValueA_clo(hList, 68, 100);
+		StatsUnitLinkList_bw(ptUnit, hList);
 	}
-	D2CommonUnitUpdateAnimRate(ptUnit);
+	UnitUpdateAnimRate_jz(ptUnit);
 }
 
 static void __fastcall MonUniqueCreateFixedRates(UNIT *ptUnit, DWORD eMod, BOOL fUnique)
 {
 	DWORD hList;
 
-	D2CommonStatsUnitFreeStateLists(ptUnit);
-	hList = D2CommonStatsAllocList(0, 4, 0, 1, ptUnit->dwId);
-	D2CommonStatsListSetValueA(hList, 67, 20);
-	D2CommonStatsUnitLinkList(ptUnit, hList);
-	hList = D2CommonStatsAllocList(0, 4, 0, 1, ptUnit->dwId);
-	D2CommonStatsListSetValueA(hList, 68, 120);
-	D2CommonStatsUnitLinkList(ptUnit, hList);
-	D2CommonUnitUpdateAnimRate(ptUnit);
+	StatsUnitFreeStateLists_m78(ptUnit);
+	hList = StatsAllocList_67n(0, 4, 0, 1, ptUnit->dwId);
+	StatsListSetValueA_clo(hList, 67, 20);
+	StatsUnitLinkList_bw(ptUnit, hList);
+	hList = StatsAllocList_67n(0, 4, 0, 1, ptUnit->dwId);
+	StatsListSetValueA_clo(hList, 68, 120);
+	StatsUnitLinkList_bw(ptUnit, hList);
+	UnitUpdateAnimRate_jz(ptUnit);
 }
 
 static void __fastcall MonUniqueSpawnLightMissiles(UNIT *ptUnit, DWORD eMod, BOOL fUnique)
@@ -496,12 +496,12 @@ static void __fastcall MonUniqueSpawnLightMissiles(UNIT *ptUnit, DWORD eMod, BOO
 
 	if (!fUnique)
 		return;
-	D2CommonUnitGetAnimFrameAndCount(ptUnit, &dwEvent, &dwFrameCount);
+	UnitGetAnimFrameAndCount_34k(ptUnit, &dwEvent, &dwFrameCount);
 	if (ptUnit->dwMode != 3)
 		return;
 	if (dwEvent != 2)
 		return;
-	MonUniqueSpawnRingMissiles(ptUnit, MISSILE_LIGHTUNIQUE, D2CommonStatsUnitGetValue(ptUnit, 12) >> 1);
+	MonUniqueSpawnRingMissiles(ptUnit, MISSILE_LIGHTUNIQUE, StatsUnitGetValue_8t(ptUnit, 12) >> 1);
 }
 
 static void __fastcall MonUniqueSpawnRingMissiles(UNIT *ptUnit, DWORD dwMissile, DWORD dwCount)
@@ -521,8 +521,8 @@ static void __fastcall MonUniqueSpawnRingMissiles(UNIT *ptUnit, DWORD dwMissile,
 	memset(&tMissile, 0, sizeof(tMissile));
 	tMissile.dwFlags = 33;
 	tMissile.hSource = ptUnit;
-	tMissile.nX = D2CommonUnitGetX(ptUnit);
-	tMissile.nY = D2CommonUnitGetY(ptUnit);
+	tMissile.nX = UnitGetX_ypi(ptUnit);
+	tMissile.nY = UnitGetY_a1(ptUnit);
 	tMissile.nLevel = dwCount;
 	tMissile.dwMissile = dwMissile;
 	if (dwMissile != 321)
@@ -537,8 +537,8 @@ static void __fastcall MonUniqueSpawnRingMissiles(UNIT *ptUnit, DWORD dwMissile,
 	anY[3] = 0;
 	for (i = 0; i < 4; i++)
 	{
-		nX = D2CommonUnitGetX(ptUnit) + anX[i];
-		nY = D2CommonUnitGetY(ptUnit) + anY[i];
+		nX = UnitGetX_ypi(ptUnit) + anX[i];
+		nY = UnitGetY_a1(ptUnit) + anY[i];
 		for (j = 0; j < 2; j++)
 		{
 			tMissile.dwModifyArg = j;
@@ -555,7 +555,7 @@ static void __fastcall MonUniqueSpawnLightOnHit(UNIT *ptUnit, DWORD eMod, BOOL f
 		return;
 	if (ptUnit->dwMode == 3)
 		return;
-	MonUniqueSpawnRingMissiles(ptUnit, MISSILE_LIGHTUNIQUE, D2CommonStatsUnitGetValue(ptUnit, 12) >> 1);
+	MonUniqueSpawnRingMissiles(ptUnit, MISSILE_LIGHTUNIQUE, StatsUnitGetValue_8t(ptUnit, 12) >> 1);
 }
 
 static void __fastcall MonUniqueSpawnBugLightning(UNIT *ptUnit, DWORD eMod, BOOL fUnique)
@@ -563,12 +563,12 @@ static void __fastcall MonUniqueSpawnBugLightning(UNIT *ptUnit, DWORD eMod, BOOL
 	DWORD dwEvent;
 	DWORD dwFrameCount;
 
-	D2CommonUnitGetAnimFrameAndCount(ptUnit, &dwEvent, &dwFrameCount);
+	UnitGetAnimFrameAndCount_34k(ptUnit, &dwEvent, &dwFrameCount);
 	if (ptUnit->dwMode != 3 && ptUnit->dwMode != 0)
 		return;
 	if (dwEvent != 2)
 		return;
-	MonUniqueSpawnRingMissiles(ptUnit, MISSILE_BUGLIGHTNING, D2CommonStatsUnitGetValue(ptUnit, 12));
+	MonUniqueSpawnRingMissiles(ptUnit, MISSILE_BUGLIGHTNING, StatsUnitGetValue_8t(ptUnit, 12));
 }
 
 static void __fastcall MonUniqueSpawnSideMissiles(UNIT *ptMissile, DWORD eMod, BOOL fUnique)
@@ -595,7 +595,7 @@ static void __fastcall MonUniqueSpawnSideMissiles(UNIT *ptMissile, DWORD eMod, B
 	ptOwner = UnitFindReferenced(ptMissile);
 	if (!ptOwner)
 		return;
-	ptStats = (MISSILESTXT *)D2CommonMissileTblsGetMissile(dwClass);
+	ptStats = (MISSILESTXT *)MissileTblsGetMissile_ga(dwClass);
 	if (!ptStats || dwClass == 327 || ptStats->Explosion)
 		return;
 	ptUnique = MonsterGetUnique(CMonsterData(ptOwner));
@@ -605,19 +605,19 @@ static void __fastcall MonUniqueSpawnSideMissiles(UNIT *ptMissile, DWORD eMod, B
 	ptTarget = UnitFindPathTarget(ptOwner);
 	if (!ptTarget)
 	{
-		nX = D2CommonPathGetTargetXRaw((DWORD)hPath);
-		nY = D2CommonPathGetTargetYRaw((DWORD)hPath);
+		nX = PathGetTargetX_lcRaw((DWORD)hPath);
+		nY = PathGetTargetY_ojRaw((DWORD)hPath);
 	}
 	else
 	{
-		nX = D2CommonUnitGetX(ptTarget);
-		nY = D2CommonUnitGetY(ptTarget);
+		nX = UnitGetX_ypi(ptTarget);
+		nY = UnitGetY_a1(ptTarget);
 	}
-	D2CommonSeedInit(&tSeed);
-	D2CommonSeedSet(&tSeed, 1397049683);
+	SeedInit_99f(&tSeed);
+	SeedSet_zey(&tSeed, 1397049683);
 	tSeed.dwHigh = ptOwner->dwId;
-	nStepX = (int)D2CommonUnitGetX(ptOwner) - nX;
-	nStepY = (int)D2CommonUnitGetY(ptOwner) - nY;
+	nStepX = (int)UnitGetX_ypi(ptOwner) - nX;
+	nStepY = (int)UnitGetY_a1(ptOwner) - nY;
 	if (nStepX < 0)
 		nStepX = -1;
 	else if (nStepX > 0)
@@ -631,13 +631,13 @@ static void __fastcall MonUniqueSpawnSideMissiles(UNIT *ptMissile, DWORD eMod, B
 		nStepY = 0;
 		nStepX = 0;
 	}
-	nCount = (int)D2CommonSeedRand(&tSeed, 2) + 1;
+	nCount = (int)SeedRand_0fv(&tSeed, 2) + 1;
 	ptUnique->wFlags |= 1;
 	for (; nCount > 0; nCount--)
 	{
-		dwMissileLevel = D2CommonMissileGetLevel(ptMissile);
+		dwMissileLevel = MissileGetLevel_a07(ptMissile);
 		MissileSpawnTowardsPosition(ptOwner, dwClass, nX - nStepY, nY + nStepX, dwMissileLevel);
-		dwMissileLevel = D2CommonMissileGetLevel(ptMissile);
+		dwMissileLevel = MissileGetLevel_a07(ptMissile);
 		MissileSpawnTowardsPosition(ptOwner, dwClass, nX + nStepY, nY - nStepX, dwMissileLevel);
 		nStepX += nStepX;
 		nStepY += nStepY;

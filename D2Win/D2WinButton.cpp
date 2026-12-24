@@ -39,7 +39,7 @@ D2WINBUTTON * __fastcall D2WinButtonCreate(int nX, int nY, int nWidth, int nHeig
 	ptBtnData->nFirstCel = nFirstCel;
 	if (dwStringId)
 	{
-		(void)D2LangUnicodestrcpy(ptBtnData->wszText, D2LangStrGetStringByIndex(dwStringId));
+		(void)D2LangUnicodestrcpy(ptBtnData->wszText, StrGetStringByIndex(dwStringId));
 	}
 	ptBtnData->nCelsPerState = ((nWidth + 255) >> 8) * ((nHeight + 255) >> 8);
 	ptBtnData->pfnHover = pfnHover;
@@ -78,7 +78,7 @@ void __fastcall D2WinButtonSetText(D2WINBUTTON *ptBtnData, DWORD dwFont, DWORD d
 	D2ASSERT(ptBtnData->eType == D2WIN_BUTTON);
 	ptBtnData->dwFont = dwFont;
 	ptBtnData->dwColor = dwColor;
-	(void)D2LangUnicodestrcpy(ptBtnData->wszText, D2LangStrGetStringByIndex(dwStringId));
+	(void)D2LangUnicodestrcpy(ptBtnData->wszText, StrGetStringByIndex(dwStringId));
 }
 
 void __fastcall D2WinButtonSetRect(D2WINBUTTON *ptBtnData, int nX, int nY, int nWidth, int nHeight)
@@ -198,7 +198,7 @@ BOOL __fastcall D2WinButtonDraw(D2WINBUTTON *ptBtnData)
 			for (nCol = 0; nCol < nCols; nCol++)
 			{
 				tCelContext.dwFrame = nCel + nRow * 4 + nCol;
-				D2gfxScaleDrawCel(&tCelContext, nLeft + nCol * 256, nY + (nRow + 1) * 256, -1, dwDrawMode, 0);
+				D2GfxScaleDrawCel(&tCelContext, nLeft + nCol * 256, nY + (nRow + 1) * 256, -1, dwDrawMode, 0);
 			}
 		}
 		if (nRows >= 0)
@@ -206,7 +206,7 @@ BOOL __fastcall D2WinButtonDraw(D2WINBUTTON *ptBtnData)
 			for (nCol = 0; nCol < nCols; nCol++)
 			{
 				tCelContext.dwFrame = nCel + nRows * 4 + nCol;
-				D2gfxScaleDrawCel(&tCelContext, nLeft + nCol * 256, ptBtnData->nY, -1, dwDrawMode, 0);
+				D2GfxScaleDrawCel(&tCelContext, nLeft + nCol * 256, ptBtnData->nY, -1, dwDrawMode, 0);
 			}
 		}
 		if (ptBtnData->nHeight >= 35)

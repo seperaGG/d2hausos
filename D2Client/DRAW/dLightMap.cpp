@@ -71,8 +71,8 @@ LIGHT * __fastcall DLightMapCreateLight(UNIT *ptUnit, int nType, int nRadius, BY
 			ptLight->fClientId = 1;
 		else
 			ptLight->fClientId = 0;
-		ptLight->nX = (int)((D2CommonUnitGetXFixed(ptUnit) >> 13) + 4);
-		ptLight->nY = (int)((D2CommonUnitGetYFixed(ptUnit) >> 13) + 4);
+		ptLight->nX = (int)((UnitGetXFixed_71h(ptUnit) >> 13) + 4);
+		ptLight->nY = (int)((UnitGetYFixed_qdz(ptUnit) >> 13) + 4);
 		ptLight->nRadius = nRadius * 8;
 		ptLight->nTargetRadius = nRadius * 8;
 		ptLight->nType = nType;
@@ -203,12 +203,12 @@ static inline DWORD DLightMapRoom(DWORD hRoom)
 	dwLight = (DWORD)QuestsFXGetRoomLight(hRoom, &bRed, &bGreen, &bBlue);
 	if (!bRed && !bGreen && !bBlue)
 	{
-		D2CommonDungeonRoomGetLight(hRoom, &bLight, &bRed, &bGreen, &bBlue);
+		DungeonRoomGetLight_gkn(hRoom, &bLight, &bRed, &bGreen, &bBlue);
 		dwLight = bLight;
 		if (!bRed && !bGreen && !bBlue)
 		{
-			D2CommonEnvGetColor(ghAct, &bRed, &bGreen, &bBlue);
-			dwLight = D2CommonEnvGetIntensity(ghAct);
+			EnvGetColor_k1(ghAct, &bRed, &bGreen, &bBlue);
+			dwLight = EnvGetIntensity_sbc(ghAct);
 		}
 	}
 	return ((((DWORD)bBlue << 8 | bGreen) << 8 | bRed) << 8) | dwLight;
@@ -246,19 +246,19 @@ static void __fastcall DLightMapFillRoomLight(BOOL fClear)
 	int i;
 
 	ptPlayer = UnitGetPlayer();
-	if (!ptPlayer || !(hRoom = D2CommonUnitGetPathRoom(ptPlayer)) || fClear)
+	if (!ptPlayer || !(hRoom = UnitGetPathRoom_018(ptPlayer)) || fClear)
 	{
 		DLightMapFillRect(0, 0, 47, 0, 47);
 		return;
 	}
-	D2CommonDungeonRoomGetNear(hRoom, &phNear, &nNear);
+	DungeonRoomGetNear_tm2(hRoom, &phNear, &nNear);
 	DLightMapFillRect(0, 0, 47, DLightMapRoom(hRoom), 47);
 	for (i = 0; i < nNear; i++)
 	{
 		if (phNear[i] == hRoom)
 			continue;
 		dwLight = DLightMapRoom(phNear[i]);
-		D2CommonDungeonRoomCopyRects(phNear[i], atCoords);
+		DungeonRoomCopyRects_d2(phNear[i], atCoords);
 		nLeft = atCoords[0].nX - sgnLightMapX;
 		nRight = atCoords[0].nWidth + nLeft;
 		if (nLeft > 48 || nRight < 0)
@@ -283,7 +283,7 @@ void __fastcall DLightMapInit(void)
 {
 	int i;
 
-	D2CommonDungeonActSetRoomMadeCallback(ghAct, DLightMapInvalidateForRoom);
+	DungeonActSetRoomMadeCallback_wt(ghAct, DLightMapInvalidateForRoom);
 	sganReciprocals[0] = 0;
 	for (i = 1; i < 256; i++)
 		sganReciprocals[i] = 65536 / i;
@@ -649,15 +649,15 @@ static void __fastcall DLightMapFillStaticMap(LIGHT *ptLight)
 	hSrcUnit = DLightMapUnit(ptLight);
 	if (!hSrcUnit)
 		return;
-	hRoom = D2CommonUnitGetPathRoom(hSrcUnit);
+	hRoom = UnitGetPathRoom_018(hSrcUnit);
 #line 890
 	D2ASSERT(hRoom);
-	nUnitX = (int)D2CommonUnitGetX(hSrcUnit) - 32;
-	nUnitY = (int)D2CommonUnitGetY(hSrcUnit) - 32;
+	nUnitX = (int)UnitGetX_ypi(hSrcUnit) - 32;
+	nUnitY = (int)UnitGetY_a1(hSrcUnit) - 32;
 	for (j = 0; j < 64; j++)
 		for (i = 0; i < 64; i++)
 		{
-			if (D2CommonCollisnTestPoint(hRoom, i + nUnitX, j + nUnitY, 34))
+			if (CollisnTestPoint_gu6(hRoom, i + nUnitX, j + nUnitY, 34))
 				sgaanLightWays[j][i] = 16;
 			else
 				sgaanLightWays[j][i] = 0;
@@ -733,19 +733,19 @@ static inline void DLightMapSetWindow(void)
 	int nX, nY;
 
 	ptPlayer = UnitGetPlayer();
-	nX = (int)D2CommonUnitGetX(ptPlayer);
-	nY = (int)D2CommonUnitGetY(ptPlayer);
+	nX = (int)UnitGetX_ypi(ptPlayer);
+	nY = (int)UnitGetY_a1(ptPlayer);
 	sgnLightMapX = nX - 24;
 	sgnLightMapY = nY - 24;
 	sgnLightMapEndX = sgnLightMapX + 48;
 	sgnLightMapEndY = sgnLightMapY + 48;
 	DLightMapFillRoomLight(FALSE);
 	ptPlayer = UnitGetPlayer();
-	if (ptPlayer && (hRoom = D2CommonUnitGetPathRoom(ptPlayer)) != 0)
+	if (ptPlayer && (hRoom = UnitGetPathRoom_018(ptPlayer)) != 0)
 	{
 		for (nY = 0; nY < 48; nY++)
 			for (nX = 0; nX < 48; nX++)
-				if (D2CommonCollisnTestPoint(hRoom, sgnLightMapX + nX, sgnLightMapY + nY, 34))
+				if (CollisnTestPoint_gu6(hRoom, sgnLightMapX + nX, sgnLightMapY + nY, 34))
 					sgaatLightMap[nY][nX].dwBlocked = 1;
 	}
 }
@@ -758,8 +758,8 @@ static inline void DLightMapUpdateLight(LIGHT *ptLight)
 
 	if (!ptLight->dwEnded && (hSrcUnit = DLightMapUnit(ptLight)) != NULL)
 	{
-		nX = (int)D2CommonUnitGetXFixed(hSrcUnit);
-		nY = (int)D2CommonUnitGetYFixed(hSrcUnit);
+		nX = (int)UnitGetXFixed_71h(hSrcUnit);
+		nY = (int)UnitGetYFixed_qdz(hSrcUnit);
 		ptLight->nX = (nX >> 13) + 4;
 		ptLight->nY = (nY >> 13) + 4;
 	}
@@ -838,19 +838,19 @@ void __fastcall DLightMapInvalidateForRoom(DWORD hRoom)
 		hSrcUnit = DLightMapUnit(ptLight);
 #line 1180
 		D2ASSERT(hSrcUnit);
-		hUnitRoom = D2CommonUnitGetPathRoom(hSrcUnit);
+		hUnitRoom = UnitGetPathRoom_018(hSrcUnit);
 		if (hUnitRoom == hRoom)
 			continue;
-		nX = (int)D2CommonUnitGetX(hSrcUnit);
-		nY = (int)D2CommonUnitGetY(hSrcUnit);
+		nX = (int)UnitGetX_ypi(hSrcUnit);
+		nY = (int)UnitGetY_a1(hSrcUnit);
 		nRadius = ptLight->nRadius >> 3;
-		if ((DWORD)D2CommonDungeonFindRoomGame(hUnitRoom, nX + nRadius, nY) == hRoom)
+		if ((DWORD)DungeonFindRoomGame_pr(hUnitRoom, nX + nRadius, nY) == hRoom)
 			ptLight->fStaticValid = 0;
-		else if ((DWORD)D2CommonDungeonFindRoomGame(hUnitRoom, nX - nRadius, nY) == hRoom)
+		else if ((DWORD)DungeonFindRoomGame_pr(hUnitRoom, nX - nRadius, nY) == hRoom)
 			ptLight->fStaticValid = 0;
-		else if ((DWORD)D2CommonDungeonFindRoomGame(hUnitRoom, nX, nY + nRadius) == hRoom)
+		else if ((DWORD)DungeonFindRoomGame_pr(hUnitRoom, nX, nY + nRadius) == hRoom)
 			ptLight->fStaticValid = 0;
-		else if ((DWORD)D2CommonDungeonFindRoomGame(hUnitRoom, nX, nY - nRadius) == hRoom)
+		else if ((DWORD)DungeonFindRoomGame_pr(hUnitRoom, nX, nY - nRadius) == hRoom)
 			ptLight->fStaticValid = 0;
 	}
 }
@@ -882,7 +882,7 @@ void __fastcall DLightMapGetLightAt(int nX, int nY, BYTE *pbLight, BYTE *pbRed, 
 
 void __fastcall DLightMapHandToRenderer(void)
 {
-	D2gfxScaleSetDebugLightGrid(sgaanLightShades, sgaatLightMap, sgptLights->nX, sgptLights->nY);
+	D2GfxScaleSetDebugLightGrid(sgaanLightShades, sgaatLightMap, sgptLights->nX, sgptLights->nY);
 }
 
 int __fastcall DLightMapCalcLength(int nX, int nY)

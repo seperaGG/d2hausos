@@ -440,7 +440,7 @@ static void __fastcall DataTblsLoadCharStats(void *pBuffer, int nBufferSize)
 	for (i = 0; i < (DWORD)nRows; i++)
 	{
 		memset(ptCharStats[i].wszClassName, 0, 16);
-		(void)D2LangUnicodestrncpy(ptCharStats[i].wszClassName, D2LangStrGetStringByKey(ptCharStats[i].Class), 16);
+		(void)D2LangUnicodestrncpy(ptCharStats[i].wszClassName, StrGetStringByKey(ptCharStats[i].Class), 16);
 	}
 	sgtDataTables.ptCharStatsTxt = ptCharStats;
 }

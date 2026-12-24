@@ -134,14 +134,14 @@ extern "C" DWORD __stdcall FogOrdinal10108(DWORD);
 extern "C" DWORD __stdcall StormOrdinal494(DWORD, DWORD);
 extern "C" DWORD __stdcall StormOrdinal426(DWORD, DWORD, DWORD, DWORD);
 
-#define D2LangStrDeleteTable() \
+#define StrDeleteTable() \
 	D2LangOrdinal10001()
-#define D2LangStrFormatUInt64SuffixRaw D2LangOrdinal10012
-#define D2LangStrGetStringByIndex(wStringId) \
+#define StrFormatUInt64SuffixRaw D2LangOrdinal10012
+#define StrGetStringByIndex(wStringId) \
 	((void *)D2LangOrdinal10004((WORD)(wStringId)))
-#define D2LangStrNewTable(hArchive, pszLanguage) \
+#define StrNewTable(hArchive, pszLanguage) \
 	((BOOL)D2LangOrdinal10000((DWORD)(hArchive), (DWORD)(pszLanguage)))
-#define D2LangStrNewTableRaw D2LangOrdinal10000
+#define StrNewTableRaw D2LangOrdinal10000
 #define D2LangUnicodeDefaultConstructorClosure(ptThis) \
 	D2LangOrdinal10017((DWORD)(ptThis))
 #define D2LangUnicodeDefaultConstructorClosureRaw D2LangOrdinal10017
@@ -167,47 +167,47 @@ extern "C" DWORD __stdcall StormOrdinal426(DWORD, DWORD, DWORD, DWORD);
 	((unsigned int)D2LangOrdinal10055((DWORD)(pszSrc), (DWORD)(nBytes)))
 #define D2LangUnicodewin2Unicode(pszDst, pszSrc, nCount) \
 	((void *)Unicode::win2Unicode((Unicode *)(DWORD)(pszDst), (const char *)(DWORD)(pszSrc), (int)(nCount)))
-#define D2MCPClientD2MCPClearGameInfo() \
+#define D2MCPClearGameInfo() \
 	D2MCPClientOrdinal10020()
-#define D2MCPClientD2MCPGetGameAddress() \
+#define D2MCPGetGameAddress() \
 	((char *)D2MCPClientOrdinal10015())
-#define D2MCPClientD2MCPGetGameId() \
+#define D2MCPGetGameId() \
 	D2MCPClientOrdinal10017()
-#define D2MCPClientD2MCPGetGameInfo() \
+#define D2MCPGetGameInfo() \
 	((void *)D2MCPClientOrdinal10019())
-#define D2MCPClientD2MCPGetGameToken() \
+#define D2MCPGetGameToken() \
 	D2MCPClientOrdinal10018()
-#define D2MCPClientD2MCPGetReplyToken() \
+#define D2MCPGetReplyToken() \
 	((WORD)D2MCPClientOrdinal10016())
-#define D2MCPClientD2MCPGetStatus() \
+#define D2MCPGetStatus() \
 	D2MCPClientOrdinal10046()
-#define D2MCPClientD2MCPIsConnected() \
+#define D2MCPIsConnected() \
 	((BOOL)D2MCPClientOrdinal10002())
-#define D2MCPClientD2MCPPoll() \
+#define D2MCPPoll() \
 	((BOOL)D2MCPClientOrdinal10003())
-#define D2MCPClientD2MCPGetQueuePosition() \
+#define D2MCPGetQueuePosition() \
 	D2MCPClientOrdinal10050()
-#define D2MCPClientD2MCPGetQueueReply() \
+#define D2MCPGetQueueReply() \
 	((BOOL)D2MCPClientOrdinal10052())
-#define D2MCPClientD2MCPSetQueueReply(fReply) \
+#define D2MCPSetQueueReply(fReply) \
 	D2MCPClientOrdinal10053((BOOL)(fReply))
-#define D2MCPClientToMCPSendQueueCancel() \
+#define ToMCPSendQueueCancel() \
 	((BOOL)D2MCPClientOrdinal10054())
-#define D2MCPClientD2MCPSetLadderCallback(pfn) \
+#define D2MCPSetLadderCallback(pfn) \
 	D2MCPClientOrdinal10012((DWORD)(pfn))
-#define D2MCPClientD2MCPSetNewsCallback(pfn) \
+#define D2MCPSetNewsCallback(pfn) \
 	D2MCPClientOrdinal10048((DWORD)(pfn))
-#define D2MCPClientToMCPSendCreateGame(ptGame, wToken) \
+#define ToMCPSendCreateGame(ptGame, wToken) \
 	((BOOL)D2MCPClientOrdinal10004((DWORD)(ptGame), (WORD)(wToken)))
-#define D2MCPClientToMCPSendGameDetailsQuery(pszText, wToken) \
+#define ToMCPSendGameDetailsQuery(pszText, wToken) \
 	((BOOL)D2MCPClientOrdinal10007((DWORD)(pszText), (DWORD)(wToken)))
-#define D2MCPClientToMCPSendGameListQuery(ptQuery, wToken) \
+#define ToMCPSendGameListQuery(ptQuery, wToken) \
 	((BOOL)D2MCPClientOrdinal10006((DWORD)(ptQuery), (WORD)(wToken)))
-#define D2MCPClientToMCPSendJoinGame(pszText1, pszText2, wToken) \
+#define ToMCPSendJoinGame(pszText1, pszText2, wToken) \
 	((BOOL)D2MCPClientOrdinal10005((DWORD)(pszText1), (DWORD)(pszText2), (WORD)(wToken)))
-#define D2MCPClientToMCPSendLadder(bValue) \
+#define ToMCPSendLadder(bValue) \
 	((BOOL)D2MCPClientOrdinal10027((BYTE)(bValue)))
-#define D2MCPClientToMCPSendNewsRequestRaw D2MCPClientOrdinal10049
+#define ToMCPSendNewsRequestRaw D2MCPClientOrdinal10049
 #define D2SoundFastInit() \
 	((DWORD(__fastcall *)(void))D2soundOrdinal10036)()
 #define D2SoundFastLoad(pszFile) \
@@ -253,40 +253,40 @@ extern "C" DWORD __stdcall StormOrdinal426(DWORD, DWORD, DWORD, DWORD);
 	D2WinOrdinal10013(ptWindow)
 #define D2WinCreateParent() \
 	((BOOL)D2WinOrdinal10011())
-#define D2WinD2CompCreate(eClass, eMode, pbCodes, pbColors) \
+#define D2CompCreate(eClass, eMode, pbCodes, pbColors) \
 	((void *)D2WinOrdinal10137((DWORD)(eClass), (DWORD)(eMode), (DWORD)(pbCodes), (DWORD)(pbColors)))
-#define D2WinD2CompFree(hCompositeUnit, fFreeUnit) \
+#define D2CompFree(hCompositeUnit, fFreeUnit) \
 	D2WinOrdinal10135((DWORD)(hCompositeUnit), (DWORD)(fFreeUnit))
-#define D2WinD2CompFreeAll() \
+#define D2CompFreeAll() \
 	D2WinOrdinal10139()
-#define D2WinD2CompGetFlags(hCompositeUnit) \
+#define D2CompGetFlags(hCompositeUnit) \
 	D2WinOrdinal10148((DWORD)(hCompositeUnit))
-#define D2WinD2CompGetFrames(ptUnit) \
+#define D2CompGetFrames(ptUnit) \
 	((int)D2WinOrdinal10162((DWORD)(ptUnit)))
-#define D2WinD2CompGetTitle(eClass, nRank) \
+#define D2CompGetTitle(eClass, nRank) \
 	((const char *)((DWORD(__stdcall *)(DWORD, DWORD))D2WinOrdinal10153)((DWORD)(eClass), (DWORD)(nRank)))
-#define D2WinD2CompGetTitleOf(eClass, nNumber, fHigher) \
+#define D2CompGetTitleOf(eClass, nNumber, fHigher) \
 	((const char *)D2WinOrdinal10154((DWORD)(eClass), (DWORD)(nNumber), (DWORD)(fHigher)))
-#define D2WinD2CompReset(ptUnit, eClass, eMode, pbCodes, pbColors)                               \
+#define D2CompReset(ptUnit, eClass, eMode, pbCodes, pbColors)                               \
 	((BOOL)D2WinOrdinal10138((DWORD)(ptUnit), (DWORD)(eClass), (DWORD)(eMode), (DWORD)(pbCodes), \
 		(DWORD)(pbColors)))
-#define D2WinD2CompSetDirection(ptUnit, bDirection) \
+#define D2CompSetDirection(ptUnit, bDirection) \
 	D2WinOrdinal10142((DWORD)(ptUnit), (DWORD)(bDirection))
-#define D2WinD2CompSetEmblem(hCompositeUnit, bIcon, bColorA, bColorB) \
+#define D2CompSetEmblem(hCompositeUnit, bIcon, bColorA, bColorB) \
 	D2WinOrdinal10151((DWORD)(hCompositeUnit), (DWORD)(bIcon), (DWORD)(bColorA), (DWORD)(bColorB))
-#define D2WinD2CompSetFlags(hCompositeUnit, dwFlags) \
+#define D2CompSetFlags(hCompositeUnit, dwFlags) \
 	D2WinOrdinal10149((DWORD)(hCompositeUnit), (DWORD)(dwFlags))
-#define D2WinD2CompSetFrame(ptUnit, nFrame) \
+#define D2CompSetFrame(ptUnit, nFrame) \
 	D2WinOrdinal10144((DWORD)(ptUnit), (DWORD)(nFrame))
-#define D2WinD2CompSetMarkerCels(hSquelchCelFile, hSelectedCelFile) \
+#define D2CompSetMarkerCels(hSquelchCelFile, hSelectedCelFile) \
 	((int)D2WinOrdinal10152((DWORD)(hSquelchCelFile), (DWORD)(hSelectedCelFile)))
-#define D2WinD2CompSetUserData(hCompositeUnit, pwszAccount, pwszCharacter, pwszBraced, pwszRealm, nLevel, \
+#define D2CompSetUserData(hCompositeUnit, pwszAccount, pwszCharacter, pwszBraced, pwszRealm, nLevel, \
 	dwProduct)                                                                                            \
 	D2WinOrdinal10147((DWORD)(hCompositeUnit), (DWORD)(pwszAccount), (DWORD)(pwszCharacter),              \
 		(DWORD)(pwszBraced), (DWORD)(pwszRealm), (DWORD)(nLevel), (DWORD)(dwProduct))
-#define D2WinD2CompSetX(ptUnit, nX) \
+#define D2CompSetX(ptUnit, nX) \
 	D2WinOrdinal10145((DWORD)(ptUnit), (DWORD)(nX))
-#define D2WinD2CompSetY(ptUnit, nY) \
+#define D2CompSetY(ptUnit, nY) \
 	D2WinOrdinal10146((DWORD)(ptUnit), (DWORD)(nY))
 #define D2WinDestroyChild(pptChild) \
 	D2WinOrdinal10014(pptChild)
@@ -364,29 +364,29 @@ extern "C" DWORD __stdcall StormOrdinal426(DWORD, DWORD, DWORD, DWORD);
 	((int)D2WinOrdinal10046((DWORD)(hChild), (DWORD)(nLine)))
 #define D2WinTextBoxSetTop(hChild, nLine) \
 	((BOOL)D2WinOrdinal10049((DWORD)(hChild), (DWORD)(nLine)))
-#define FogD2QSSocketReadSevenBitPair(pbData) \
+#define D2QSSocketReadSevenBitPair(pbData) \
 	((int)FogOrdinal10063((DWORD)(pbData)))
-#define FogSafesockAddressToString(dwAddress) \
+#define SafesockAddressToString(dwAddress) \
 	((const char *)FogOrdinal10013((DWORD)(dwAddress)))
-#define FogSafesockCloseHandle(hObject) \
+#define SafesockCloseHandle(hObject) \
 	((BOOL)FogOrdinal10082((DWORD)(hObject)))
-#define FogSafesockCreateFile(pszFileName, dwDesiredAccess, dwShareMode, lpSecurityAttributes,        \
+#define SafesockCreateFile(pszFileName, dwDesiredAccess, dwShareMode, lpSecurityAttributes,        \
 	dwCreationDisposition, dwFlagsAndAttributes, hTemplateFile)                                       \
 	((HANDLE)FogOrdinal10080((DWORD)(pszFileName), (DWORD)(dwDesiredAccess), (DWORD)(dwShareMode),    \
 		(DWORD)(lpSecurityAttributes), (DWORD)(dwCreationDisposition), (DWORD)(dwFlagsAndAttributes), \
 		(DWORD)(hTemplateFile)))
-#define FogSafesockDeleteFile(pszFileName) \
+#define SafesockDeleteFile(pszFileName) \
 	((BOOL)FogOrdinal10081((DWORD)(pszFileName)))
-#define FogSafesockGetLocalAddress() \
+#define SafesockGetLocalAddress() \
 	((const char *)FogOrdinal10012())
-#define FogSafesockWriteFile(hFile, lpBuffer, dwToWrite, lpdwWritten, lpOverlapped)                     \
+#define SafesockWriteFile(hFile, lpBuffer, dwToWrite, lpdwWritten, lpOverlapped)                     \
 	((BOOL)FogOrdinal10084((DWORD)(hFile), (DWORD)(lpBuffer), (DWORD)(dwToWrite), (DWORD)(lpdwWritten), \
 		(DWORD)(lpOverlapped)))
 #define FogStringCapitalize(pszString) \
 	FogOrdinal10108((DWORD)(pszString))
-#define StormSRegSaveValue(pszKey, pszValue, dwFlags, dwValue) \
+#define SRegSaveValue(pszKey, pszValue, dwFlags, dwValue) \
 	((BOOL)StormOrdinal426((DWORD)(pszKey), (DWORD)(pszValue), (DWORD)(dwFlags), (DWORD)(dwValue)))
-#define StormSMemZero(pDest, dwBytes) \
+#define SMemZero(pDest, dwBytes) \
 	StormOrdinal494((DWORD)(pDest), (DWORD)(dwBytes))
 
 #endif

@@ -118,7 +118,7 @@ void BNGATEWAYS::Save()
 	if (regionList)
 	{
 #line 172
-		StormSMemFree(regionList, D2_THIS_FILE, __LINE__, 0);
+		SMemFree(regionList, D2_THIS_FILE, __LINE__, 0);
 		regionList = NULL;
 		regionListSize = 0;
 	}
@@ -213,11 +213,11 @@ void BNGATEWAYS::Read(const char *pszValue)
 		return;
 	regionListSize = dwBytes;
 #line 283
-	regionList = (char *)StormSMemAlloc(dwBytes, D2_THIS_FILE, __LINE__, 0);
+	regionList = (char *)SMemAlloc(dwBytes, D2_THIS_FILE, __LINE__, 0);
 	if (!SRegLoadData("Configuration", pszValue, 130, regionList, regionListSize, 0))
 	{
 #line 291
-		StormSMemFree(regionList, D2_THIS_FILE, __LINE__, 0);
+		SMemFree(regionList, D2_THIS_FILE, __LINE__, 0);
 		regionList = NULL;
 		regionListSize = 0;
 	}
@@ -260,7 +260,7 @@ void BNGATEWAYS::WriteDefault()
 		return;
 	bufferlength = 2 * nText;
 #line 395
-	buffer = (char *)StormSMemAlloc(bufferlength, D2_THIS_FILE, __LINE__, 0);
+	buffer = (char *)SMemAlloc(bufferlength, D2_THIS_FILE, __LINE__, 0);
 	p = pszDefault;
 	pEnd = pszDefault + nText;
 	sprintf(buffer, "%d", BASE_REGIONLIST_VERSION);
@@ -402,7 +402,7 @@ void BNGATEWAYS::Update(char *pszIni)
 		regionListVersion = dwVersion;
 		bufferlength = 2 * strlen(pszIni);
 #line 592
-		buffer = (char *)StormSMemAlloc(bufferlength, D2_THIS_FILE, __LINE__, 0);
+		buffer = (char *)SMemAlloc(bufferlength, D2_THIS_FILE, __LINE__, 0);
 		sprintf(buffer, "%d", dwVersion);
 		curr = buffer + SStrLen(buffer) + 1;
 		*curr++ = '0';
@@ -416,7 +416,7 @@ void BNGATEWAYS::Update(char *pszIni)
 			if (!pszLine)
 				break;
 			nLength = BNetGWSkipToLineEnd(pszLine, pszEnd) - pszLine;
-			StormSStrCopy(curr, pszLine, nLength + 1);
+			SStrCopy(curr, pszLine, nLength + 1);
 			pszHost = curr;
 			pszServer = FindSection(pszIni, pszHost);
 			if (!pszServer)
@@ -426,12 +426,12 @@ void BNGATEWAYS::Update(char *pszIni)
 			if (pszValue)
 			{
 				nLength = BNetGWSkipToLineEnd(pszValue, pszEnd) - pszValue;
-				StormSStrCopy(curr, pszValue, nLength + 1);
+				SStrCopy(curr, pszValue, nLength + 1);
 			}
 			else
 			{
 				nLength = 1;
-				StormSStrCopy(curr, "0", 2);
+				SStrCopy(curr, "0", 2);
 			}
 			curr += nLength + 1;
 			StrGetLanguageName(szLanguage, 0);
@@ -441,12 +441,12 @@ void BNGATEWAYS::Update(char *pszIni)
 			if (pszValue)
 			{
 				nLength = BNetGWSkipToLineEnd(pszValue, pszEnd) - pszValue;
-				StormSStrCopy(curr, pszValue, nLength + 1);
+				SStrCopy(curr, pszValue, nLength + 1);
 			}
 			else
 			{
 				nLength = strlen(pszHost);
-				StormSStrCopy(curr, pszHost, nLength + 1);
+				SStrCopy(curr, pszHost, nLength + 1);
 			}
 			curr += nLength + 1;
 		}

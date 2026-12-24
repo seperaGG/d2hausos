@@ -115,19 +115,20 @@ void __fastcall UIShowItemsDraw(void)
 	UNIT *ptPlayer;
 	int nScroll;
 	int nTry;
+	BOOL fFree;
 	int i;
 
 	dwPerspective = D2GfxGetPerspective();
 	ptPlayer = UnitGetPlayer();
 	if (!ptPlayer)
 		return;
-	hRoom = D2CommonUnitGetPathRoom(ptPlayer);
+	hRoom = UnitGetPathRoom_018(ptPlayer);
 	if (!hRoom)
 		return;
 	ptSelected = SelectFindSelectedUnit();
 	nCursorX = (int)CursorGetX();
 	nCursorY = (int)CursorGetY();
-	D2CommonDungeonRoomGetNear(hRoom, &pptNear, &dwNumNear);
+	DungeonRoomGetNear_tm2(hRoom, &pptNear, &dwNumNear);
 	bAnswer = (BYTE)D2WinPaletteGetColor(0, 64, 128);
 	sgnNumShowItems = 0;
 	fOver = FALSE;
@@ -141,11 +142,11 @@ void __fastcall UIShowItemsDraw(void)
 			ptShow->ptItem = ptItem;
 			if (dwPerspective)
 			{
-				dwX = D2CommonUnitGetXFixed(ptItem);
-				dwY = D2CommonUnitGetYFixed(ptItem);
-				if (!D2gfxScaleTestPerspectiveRange(dwX, dwY))
+				dwX = UnitGetXFixed_71h(ptItem);
+				dwY = UnitGetYFixed_qdz(ptItem);
+				if (!D2GfxScaleTestPerspectiveRange(dwX, dwY))
 					continue;
-				D2gfxScaleProjectPoint(dwX, dwY, 0, &nScreenX, &nScreenY);
+				D2GfxScaleProjectPoint(dwX, dwY, 0, &nScreenX, &nScreenY);
 				nScroll = ScrollGetSplit();
 				if (nScroll == -160)
 					nScreenX -= 160;
@@ -156,8 +157,8 @@ void __fastcall UIShowItemsDraw(void)
 			}
 			else
 			{
-				nLeft = (int)D2CommonUnitGetScreenX(ptItem) - ScrollGetOffsetX();
-				nBottom = -16 - ScrollGetOffsetY() + (int)D2CommonUnitGetScreenY(ptItem);
+				nLeft = (int)UnitGetScreenX_1my(ptItem) - ScrollGetOffsetX();
+				nBottom = -16 - ScrollGetOffsetY() + (int)UnitGetScreenY_az(ptItem);
 			}
 			nMinX = 0;
 			nMaxX = 640;
@@ -180,16 +181,14 @@ void __fastcall UIShowItemsDraw(void)
 			nLeft -= nWidth >> 1;
 			nRight = nWidth + nLeft;
 			nTop = nBottom - nTop + 4;
-			for (nTry = 0; ; nTry++)
+			for (nTry = 0; nTry < 12; nTry++)
 			{
-				if (nTry >= 12)
-				{
-					fPlaced = FALSE;
-					break;
-				}
-				if (UIShowItemsPlaceBox(&nLeft, &nTop, &nRight, &nBottom, nTry, nMaxX, nMinX))
+				fFree = UIShowItemsPlaceBox(&nLeft, &nTop, &nRight, &nBottom, nTry, nMaxX, nMinX);
+				if (fFree)
 					break;
 			}
+			if (!fFree)
+				fPlaced = FALSE;
 			if (nRight > nMaxX || nLeft < nMinX || !fPlaced)
 				continue;
 			ptShow->nLeft = nLeft;
@@ -218,7 +217,7 @@ void __fastcall UIShowItemsDraw(void)
 				dwColor = 0;
 				ptShow->dwRectColor = 0;
 				ptShow->dwRectMode = 1;
-				switch (D2CommonITEMSDataGetModType(ptItem))
+				switch (ITEMSDataGetModType_wcb(ptItem))
 				{
 				case 4:
 					dwColor = 3;
@@ -233,11 +232,11 @@ void __fastcall UIShowItemsDraw(void)
 					dwColor = 2;
 					break;
 				default:
-					if (D2CommonITEMSDataTestFlags(ptItem, 2048) && D2CommonITEMSGetTypeHasInv(ptItem) && D2CommonITEMSGetTypeGemSockets(ptItem) > 0)
+					if (ITEMSDataTestFlags_z4(ptItem, 2048) && ITEMSGetTypeHasInv_wu0(ptItem) && ITEMSGetTypeGemSockets_jab(ptItem) > 0)
 						dwColor = 5;
 					break;
 				}
-				ptItemStats = (const ITEMSTXT *)D2CommonItemTblsGetItemStats(ptItem->dwClassId);
+				ptItemStats = (const ITEMSTXT *)ItemTblsGetItemStats_wb2(ptItem->dwClassId);
 				if (ptItemStats->quest && ptItemStats->code != 543647084)
 					dwColor = 4;
 				ptShow->dwColor = dwColor;

@@ -56,7 +56,7 @@ D2WINLIST * __fastcall D2WinListCreate(int nX, int nY, int nWidth, int nHeight, 
 		int nTextWidth, nTextHeight;
 #line 86
 		ptItem = (D2WINLISTITEM *)D2ALLOC2(sizeof(D2WINLISTITEM));
-		pszStr = (const WORD *)D2LangStrGetStringByIndex((WORD)ptEntry->dwStringId);
+		pszStr = (const WORD *)StrGetStringByIndex((WORD)ptEntry->dwStringId);
 #line 88
 		D2ASSERT(Unicode::strlen( pszStr ) < MAX_LIST_STRCHARS);
 		Unicode::strcpy(ptItem->wszText, pszStr);
@@ -263,8 +263,8 @@ BOOL __fastcall D2WinListDraw(D2WINLIST *ptListData)
 				nPentY += 6;
 			nPentOffset = (ptListData->nWidth - ptListData->nMaxTextWidth) >> 2;
 			nPentRightX = ptListData->nX - nPentOffset + ptListData->nWidth - 25;
-			D2gfxScaleDrawCel(&tCelContext, ptListData->nX + nPentOffset - 25, nPentY, -1, 5, 0);
-			D2gfxScaleDrawCel(&tCelContext, nPentRightX, nPentY, -1, 5, 0);
+			D2GfxScaleDrawCel(&tCelContext, ptListData->nX + nPentOffset - 25, nPentY, -1, 5, 0);
+			D2GfxScaleDrawCel(&tCelContext, nPentRightX, nPentY, -1, 5, 0);
 		}
 		D2WinFontDrawText(ptItem->wszText, nTextX, nY, 0, FALSE);
 		ptItem->nLeft = ptListData->nX;

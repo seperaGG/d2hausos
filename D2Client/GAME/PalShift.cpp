@@ -16,7 +16,7 @@ static inline int PalShiftCode(int nClass)
 	int nCode;
 
 	nCode = 0;
-	ptStats = (MONSTATS *)D2CommonMonsterTblsGetStats(nClass);
+	ptStats = (MONSTATS *)MonsterTblsGetStats_e3(nClass);
 	if (ptStats)
 		nCode = (ptStats->Code[1] << 8) + ptStats->Code[0];
 	return nCode;
@@ -36,7 +36,7 @@ void __fastcall PalShiftInit(void)
 	for (i = 0; i < 410; i++)
 	{
 		nCode = 0;
-		ptStats = (MONSTATS *)D2CommonMonsterTblsGetStats(i);
+		ptStats = (MONSTATS *)MonsterTblsGetStats_e3(i);
 		if (ptStats)
 			nCode = (ptStats->Code[1] << 8) + ptStats->Code[0];
 		sgatShiftClass[i].nCode = nCode;
@@ -99,7 +99,7 @@ void __fastcall PalShiftLoadClass(int nClass)
 	int nCode;
 	int i, k;
 
-	ptStats = (MONSTATS *)D2CommonMonsterTblsGetStats(nClass);
+	ptStats = (MONSTATS *)MonsterTblsGetStats_e3(nClass);
 	nCode = PalShiftCode(nClass);
 	for (ptOther = sgptShifts; ptOther; ptOther = ptOther->ptNext)
 	{
@@ -123,7 +123,7 @@ void __fastcall PalShiftLoadClass(int nClass)
 	ArchiveCloseFile(NULL, hFile);
 	ptBlood = sgptBlood;
 	memcpy(ptShift->aabShiftAlt, ptShift->aabShift, 2048);
-	if (((MONSTATS *)D2CommonMonsterTblsGetStats(nClass))->BloodLocal == 2)
+	if (((MONSTATS *)MonsterTblsGetStats_e3(nClass))->BloodLocal == 2)
 	{
 		for (k = 0; k < 8; k++)
 		{
@@ -211,8 +211,8 @@ BYTE *__fastcall PalShiftFindTable(UNIT *ptUnit)
 
 DWORD __fastcall PalShiftRollUnique(UNIT *ptUnit, WORD wNameNumber)
 {
-	D2CommonSeedSet(&ptUnit->tSeed, ptUnit->dwClassId + wNameNumber);
-	return D2CommonSeedRand(&ptUnit->tSeed, 29) + 9;
+	SeedSet_zey(&ptUnit->tSeed, ptUnit->dwClassId + wNameNumber);
+	return SeedRand_0fv(&ptUnit->tSeed, 29) + 9;
 }
 
 DWORD __fastcall PalShiftGetGreenBlood(void)

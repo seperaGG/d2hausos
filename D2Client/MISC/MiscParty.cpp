@@ -87,7 +87,7 @@ static __inline void PartyDrawMembers(D2CELCONTEXT *ptCelContext, WORD wParty, D
 		}
 		ptCelContext->hCelFile = hCel;
 		ptCelContext->dwFrame = 0;
-		D2gfxScaleDrawCel(ptCelContext, *pnX, 60, -1, 1, 0);
+		D2GfxScaleDrawCel(ptCelContext, *pnX, 60, -1, 1, 0);
 		*pnX += 56;
 		*pfDrawn = TRUE;
 	}
@@ -143,7 +143,7 @@ static __inline void PartyDrawHireling(D2CELCONTEXT *ptCelContext, UNIT *ptPlaye
 			}
 			ptCelContext->hCelFile = hCel;
 			ptCelContext->dwFrame = 0;
-			D2gfxScaleDrawCel(ptCelContext, *pnX, 60, -1, 1, 0);
+			D2GfxScaleDrawCel(ptCelContext, *pnX, 60, -1, 1, 0);
 			*pnX += 56;
 			*pfDrawn = TRUE;
 		}
@@ -194,7 +194,7 @@ static __inline void PartyDrawGolem(D2CELCONTEXT *ptCelContext, UNIT *ptPlayer, 
 			}
 			ptCelContext->hCelFile = hCel;
 			ptCelContext->dwFrame = 0;
-			D2gfxScaleDrawCel(ptCelContext, *pnX, 60, -1, 1, 0);
+			D2GfxScaleDrawCel(ptCelContext, *pnX, 60, -1, 1, 0);
 			*pnX += 56;
 			*pfDrawn = TRUE;
 		}
@@ -258,7 +258,7 @@ void __fastcall PartyDrawIcons(void)
 		}
 		tCelContext.hCelFile = sgahPetIcons[15];
 		tCelContext.dwFrame = 0;
-		D2gfxScaleDrawCel(&tCelContext, nX, 60, -1, 1, 0);
+		D2GfxScaleDrawCel(&tCelContext, nX, 60, -1, 1, 0);
 		nX += 56;
 		fDrawn = TRUE;
 	}
@@ -282,7 +282,7 @@ void __fastcall PartyDrawIcons(void)
 		}
 		tCelContext.hCelFile = sgahPetIcons[8];
 		tCelContext.dwFrame = 0;
-		D2gfxScaleDrawCel(&tCelContext, nX, 60, -1, 1, 0);
+		D2GfxScaleDrawCel(&tCelContext, nX, 60, -1, 1, 0);
 		nX += 56;
 		fDrawn = TRUE;
 	}
@@ -306,7 +306,7 @@ void __fastcall PartyDrawIcons(void)
 		}
 		tCelContext.hCelFile = sgahPetIcons[9];
 		tCelContext.dwFrame = 0;
-		D2gfxScaleDrawCel(&tCelContext, nX, 60, -1, 1, 0);
+		D2GfxScaleDrawCel(&tCelContext, nX, 60, -1, 1, 0);
 		nX += 56;
 		fDrawn = TRUE;
 	}
@@ -330,7 +330,7 @@ void __fastcall PartyDrawIcons(void)
 		}
 		tCelContext.hCelFile = sgahPetIcons[10];
 		tCelContext.dwFrame = 0;
-		D2gfxScaleDrawCel(&tCelContext, nX, 60, -1, 1, 0);
+		D2GfxScaleDrawCel(&tCelContext, nX, 60, -1, 1, 0);
 		nX += 56;
 		fDrawn = TRUE;
 	}
@@ -364,8 +364,8 @@ static void __fastcall PartyDrawLifeBar(DWORD dwId, int nX, DWORD dwPetType)
 		bColor = sgabPetColors[1];
 	if (nLife < 25)
 		bColor = sgabPetColors[2];
-	D2gfxScaleFillSpan(nX, 14, nRight, 19, (dwPetType & 0xFFFFFF00) | bColor, 5);
-	D2gfxScaleFillSpan(nRight, 14, nEnd, 19, 0, 5);
+	D2GfxScaleFillSpan(nX, 14, nRight, 19, (dwPetType & 0xFFFFFF00) | bColor, 5);
+	D2GfxScaleFillSpan(nRight, 14, nEnd, 19, 0, 5);
 }
 
 static void __fastcall PartyDrawLabel(WORD *pwszText, int nX, int nY, DWORD dwArg)
@@ -438,7 +438,7 @@ void __stdcall PartyOnKeySelectUnit(_PARAMS *ptMsg)
 	{
 		ptMsg->dwHandled = 1;
 		ptMsg->dwResult = 0;
-		StormSMsgBreakHandlerChain(ptMsg);
+		SMsgBreakHandlerChain(ptMsg);
 	}
 	ptPlayer = UnitGetPlayer();
 	if (RosterPetsFindFirstOfKind(ptPlayer, 7) != (DWORD)-1)
@@ -455,7 +455,7 @@ void __stdcall PartyOnKeySelectUnit(_PARAMS *ptMsg)
 	SelectSetPetInfoValue(ptPlayer, ptUnit, 1);
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 void __cdecl PartyToggleIcons(void)

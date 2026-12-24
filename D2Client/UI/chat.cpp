@@ -60,12 +60,12 @@ void __stdcall ChatOnImeComposition(_PARAMS *ptMsg)
 	char szComposition[100];
 
 	memset(szComposition, 0, sizeof(szComposition));
-	ImmGetCompositionStringA(ImmGetContext(D2gfxWindowGetHandle()), GCS_COMPSTR, szComposition, 100);
+	ImmGetCompositionStringA(ImmGetContext(D2GfxWindowGetHandle()), GCS_COMPSTR, szComposition, 100);
 	MultiByteToWideChar(CP_ACP, MB_PRECOMPOSED, szComposition, 100, (WCHAR *)sgwszChatIme, 20);
 	sgwszChatIme[19] = 0;
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 void __stdcall ChatOnImeStartComposition(_PARAMS *ptMsg)
@@ -73,7 +73,7 @@ void __stdcall ChatOnImeStartComposition(_PARAMS *ptMsg)
 	sgwszChatIme[0] = 0;
 	sgbChatComposing = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 void __stdcall ChatOnImeEndComposition(_PARAMS *ptMsg)
@@ -81,7 +81,7 @@ void __stdcall ChatOnImeEndComposition(_PARAMS *ptMsg)
 	char szResult[100];
 
 	memset(szResult, 0, sizeof(szResult));
-	ImmGetCompositionStringA(ImmGetContext(D2gfxWindowGetHandle()), GCS_RESULTSTR, szResult, 100);
+	ImmGetCompositionStringA(ImmGetContext(D2GfxWindowGetHandle()), GCS_RESULTSTR, szResult, 100);
 	MultiByteToWideChar(CP_ACP, MB_PRECOMPOSED, szResult, 100, (WCHAR *)sgwszChatIme, 20);
 	sgwszChatIme[19] = 0;
 	{
@@ -93,7 +93,7 @@ void __stdcall ChatOnImeEndComposition(_PARAMS *ptMsg)
 	}
 	sgbChatComposing = 0;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 void __stdcall ChatOnImeNotify(_PARAMS *ptMsg)
@@ -108,45 +108,45 @@ void __stdcall ChatOnImeNotify(_PARAMS *ptMsg)
 		if (sgnChatLanguage != 6)
 			break;
 		sgwszChatIme[0] = 0;
-		if (ImmGetOpenStatus(ImmGetContext(D2gfxWindowGetHandle())))
+		if (ImmGetOpenStatus(ImmGetContext(D2GfxWindowGetHandle())))
 		{
 			sgbChatComposing = 1;
 			sgnChatImeMode = 3;
-			StormSMsgBreakHandlerChain(ptMsg);
+			SMsgBreakHandlerChain(ptMsg);
 			return;
 		}
 		sgnChatImeMode = 0;
 		break;
 	case IMN_SETCONVERSIONMODE:
-		ImmGetConversionStatus(ImmGetContext(D2gfxWindowGetHandle()), &dwConversion, &dwSentence);
+		ImmGetConversionStatus(ImmGetContext(D2GfxWindowGetHandle()), &dwConversion, &dwSentence);
 		if (sgnChatLanguage != 7)
 			break;
 		if (dwConversion & IME_CMODE_NATIVE)
 		{
 			sgnChatImeMode = 1;
 			sgbChatComposing = 1;
-			StormSMsgBreakHandlerChain(ptMsg);
+			SMsgBreakHandlerChain(ptMsg);
 			return;
 		}
 		sgnChatImeMode = 0;
 		break;
 	}
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 void __fastcall ChatRegister(void)
 {
-	WndProcRegister(D2gfxWindowGetHandle(), sgatChatHandlers, 4);
-	sgnChatLanguage = D2LangStrGetUseLanguage();
+	WndProcRegister(D2GfxWindowGetHandle(), sgatChatHandlers, 4);
+	sgnChatLanguage = StrGetUseLanguage();
 	if (sgnChatLanguage >= 6 && sgnChatLanguage <= 9)
 		sgbChatIme = 0;
 }
 
 void __fastcall ChatUnregister(void)
 {
-	WndProcUnregister(D2gfxWindowGetHandle(), sgatChatHandlers, 4);
+	WndProcUnregister(D2GfxWindowGetHandle(), sgatChatHandlers, 4);
 	if (sgbChatIme)
-		WndProcUnregister(D2gfxWindowGetHandle(), sgatChatImeHandlers, 4);
+		WndProcUnregister(D2GfxWindowGetHandle(), sgatChatImeHandlers, 4);
 }
 
 void __fastcall ChatOnOpen(void)
@@ -269,7 +269,7 @@ void __stdcall ChatOnHistoryKey(_PARAMS *ptMsg)
 {
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 	if (ptMsg->dwLParam & 1073741824)
 		return;
 	switch (ptMsg->dwWParam)
@@ -289,7 +289,7 @@ static __inline void ChatMsgDone(_PARAMS *ptMsg)
 {
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 BYTE __fastcall ChatTestAnsi(const Unicode *pwszText)
@@ -336,13 +336,13 @@ static void ChatSendLine(char *pszLine, const Unicode *pwszLine)
 	}
 	if (stricmp(pszText, "dumpui") == 0)
 	{
-		FogErrorManagerLog("%d is ScrollGetWindow()\n", ScrollGetSplit());
+		ErrorManagerLog("%d is ScrollGetWindow()\n", ScrollGetSplit());
 		for (i = 0; i < 35; i++)
 		{
 			if (UIGetState((DWORD)i))
-				FogErrorManagerLog("%d is active\n", i);
+				ErrorManagerLog("%d is active\n", i);
 			else
-				FogErrorManagerLog("%d is not active\n", i);
+				ErrorManagerLog("%d is not active\n", i);
 		}
 		UIChangeState(5, 1, 0);
 		return;
@@ -521,29 +521,29 @@ static BOOL __fastcall ChatFindPrefix(char **ppszText, BYTE *pbType, char *pszNa
 	pszCur = szCopy;
 	*pszName = 0;
 	strncpy(szCopy, *ppszText, 256);
-	nLength = (int)StormSStrLen(pszCur);
+	nLength = (int)SStrLen(pszCur);
 	for (i = 0; i < sgnChatCommands; i++)
 	{
-		nPrefix = (int)StormSStrLen(sgatChatCommands[i].pszName);
+		nPrefix = (int)SStrLen(sgatChatCommands[i].pszName);
 		if (sgatChatCommands[i].wKind == 3)
 		{
-			if (nLength >= nPrefix && !StormSStrCmpI(pszCur, sgatChatCommands[i].pszName, nPrefix))
+			if (nLength >= nPrefix && !SStrCmpI(pszCur, sgatChatCommands[i].pszName, nPrefix))
 			{
 				*pbType = (BYTE)sgatChatCommands[i].wKind;
 				return TRUE;
 			}
 		}
-		else if (nLength > nPrefix && !StormSStrCmpI(pszCur, sgatChatCommands[i].pszName, nPrefix) && pszCur[nPrefix])
+		else if (nLength > nPrefix && !SStrCmpI(pszCur, sgatChatCommands[i].pszName, nPrefix) && pszCur[nPrefix])
 		{
 			pszCur += nPrefix;
 			if (sgatChatCommands[i].dwNameFollows)
 			{
-				StormSStrTokenize(&pszCur, szWord, 256, " ", 0);
+				SStrTokenize(&pszCur, szWord, 256, " ", 0);
 				if (strlen(pszCur) == 0)
 					return FALSE;
 				if (strlen(szWord) >= 16)
 					return FALSE;
-				StormSStrCopy(pszName, szWord, 2147483647);
+				SStrCopy(pszName, szWord, 2147483647);
 				*ppszText += strlen(szWord) + nPrefix + 1;
 			}
 			else

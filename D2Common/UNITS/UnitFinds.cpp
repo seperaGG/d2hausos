@@ -247,7 +247,7 @@ DWORD __stdcall UnitFindsFindUnits(PTUNITFINDDATA ufData)
 	D2ASSERT(ufData);
 	if (!ufData->hRoom)
 	{
-		FogErrorManagerLog(" ----- RJS NOTE: Would have crashed, see code at UnitFindCullRange.");
+		ErrorManagerLog(" ----- RJS NOTE: Would have crashed, see code at UnitFindCullRange.");
 		ufData->nNumUnits = 0;
 		return 0;
 	}

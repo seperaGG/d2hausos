@@ -16,7 +16,7 @@ static __inline DWORD CelDataHashKey(const char *pszFileName)
 
 #line 29
 	D2ASSERT(pszFileName[0]);
-	dwHash = StormSStrHash(pszFileName, 1, 0);
+	dwHash = SStrHash(pszFileName, 1, 0);
 	return ((((dwHash & 33488896) ^ (dwHash >> 8)) >> 8 ^ (dwHash & 130816)) >> 8) ^ (dwHash & 511);
 }
 

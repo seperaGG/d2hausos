@@ -3,7 +3,7 @@
 
 #define StrFormatInt64 StrFormatInt64_u2m7
 #define StrGetStringByIndex StrGetStringByIndex_nii
-#define StrGetStringIndexByKey StrGetStringIndexByKey_y
+#define StrGetStringIdByKey StrGetStringIndexByKey_y
 #define StrCRCInit StrCRCInit_jiw
 #define StrLocaleToLanguage StrLocaleToLanguage_q
 #define StrOpenArchives StrOpenArchives_v7
@@ -46,5 +46,6 @@
 #define sghD2ArchivePatch sghD2ArchivePatch_da7l
 #define sgbUseLoaded sgbUseLoaded_h1
 #define sgnUseLanguage sgnUseLanguage_e1yk
+
 
 #endif

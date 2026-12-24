@@ -36,7 +36,7 @@ void __fastcall A2Q7Init(QUEST *pQuest  )
 	pQuest->bCallbacksEnabled = 1;
 #line 194
 	pQuestRecord = (A2Q7RECORD *)D2ALLOCPOOL(pQuest->ptGame->pMemPool, sizeof(A2Q7RECORD));
-	pQuest->pQuestRecord = pQuestRecord;
+	pQuest->pQuestRecord = (QUESTBITARRAY *)pQuestRecord;
 	pQuestRecord->field_00 = 0;
 	pQuest->eFilter = 30;
 	pQuest->pStatusFilter = A2Q8StatusFilter;
@@ -46,7 +46,7 @@ void __fastcall A2Q7Init(QUEST *pQuest  )
 void __fastcall A2Q7NpcMessage(QUEST *pQuest  , QUESTPARAM *pqParam )
 {
 	WORD wMessage;
-	void *pRecord;
+	QUESTBITARRAY *pRecord;
 	UNIT *hPlayer;
 	GAME *ptGame;
 
@@ -55,14 +55,14 @@ void __fastcall A2Q7NpcMessage(QUEST *pQuest  , QUESTPARAM *pqParam )
 	hPlayer = pqParam->hPlayer;
 	wMessage = (WORD)pqParam->field_18;
 	ptGame = pqParam->ptGame;
-	pRecord = ((PLRINFO *)D2CommonUnitGetPlrInfo(hPlayer))
+	pRecord = ((PLRINFO *)UnitGetPlrInfo(hPlayer))
 		->apQuestRecords[ptGame->bDifficultyLevel];
 	if (wMessage != 59 && wMessage != 60)
 	{
-		D2CommonQuestRecordSetBit(pRecord, 30, 0);
+		QuestRecordSetBit(pRecord, 30, 0);
 		return;
 	}
-	D2CommonQuestRecordSetBit(pRecord, 30, 13);
+	QuestRecordSetBit(pRecord, 30, 13);
 	pQuest->pCallback[2] = A2Q7NpcActivated;
 }
 
@@ -81,7 +81,7 @@ void __fastcall A2Q7NpcActivated(QUEST *pQuest  , QUESTPARAM *pqParam )
 
 void __fastcall A2Q7Talk(QUEST *pQuest  , QUESTPARAM *pqParam )
 {
-	void *pRecord;
+	QUESTBITARRAY *pRecord;
 	QUEST *pQuest8;
 	GAME *ptGame;
 	DWORD nClass;
@@ -94,15 +94,15 @@ void __fastcall A2Q7Talk(QUEST *pQuest  , QUESTPARAM *pqParam )
 		return;
 	ptGame = pqParam->ptGame;
 	hPlayer = pqParam->hPlayer;
-	pRecord = ((PLRINFO *)D2CommonUnitGetPlrInfo(hPlayer))->apQuestRecords[ptGame->bDifficultyLevel];
-	if (!D2CommonStepTestGridBit(pRecord, 30, 0) && !D2CommonStepTestGridBit(pRecord, 9, 0) && !D2CommonStepTestGridBit(pRecord, 9, 13) && !D2CommonStepTestGridBit(pRecord, 9, 1) && !QuestsGetRecordBit(pqParam->ptGame, 9, 13))
+	pRecord = ((PLRINFO *)UnitGetPlrInfo(hPlayer))->apQuestRecords[ptGame->bDifficultyLevel];
+	if (!StepTestGridBit(pRecord, 30, 0) && !StepTestGridBit(pRecord, 9, 0) && !StepTestGridBit(pRecord, 9, 13) && !StepTestGridBit(pRecord, 9, 1) && !QuestsGetRecordBit(pqParam->ptGame, 9, 13))
 	{
 		pQuest8 = QuestsFind(pQuest->ptGame, 8);
-		if ((!pQuest8 || pQuest8->bActive) && !D2CommonStepTestGridBit(pRecord, 30, 13))
+		if ((!pQuest8 || pQuest8->bActive) && !StepTestGridBit(pRecord, 30, 13))
 		{
-			QuestsNpcTable(pQuest, (void *)pqParam->field_14, 377, (int)D2CommonSeedRand(&pqParam->hPlayer->tSeed, 2));
+			QuestsNpcTable(pQuest, (void *)pqParam->field_14, 377, (int)SeedRand(&pqParam->hPlayer->tSeed, 2));
 			return;
 		}
 	}
-	QuestsNpcTable(pQuest, (void *)pqParam->field_14, 377, (int)D2CommonSeedRand(&pqParam->hPlayer->tSeed, 3) + 2);
+	QuestsNpcTable(pQuest, (void *)pqParam->field_14, 377, (int)SeedRand(&pqParam->hPlayer->tSeed, 3) + 2);
 }

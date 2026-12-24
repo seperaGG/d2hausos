@@ -176,7 +176,7 @@ BOOL __fastcall BnSendLogin(const char *pszAccount, const char *pszPassword)
 	DWORD dwLength;
 
 	BnConnectClearMessage(58);
-	StormSStrCopy(szPassword, pszPassword, sizeof(szPassword));
+	SStrCopy(szPassword, pszPassword, sizeof(szPassword));
 	dwLength = SStrLen(szPassword);
 	CharLowerBuffA(szPassword, dwLength);
 	tHashed.dwTick = GetTickCount();
@@ -185,7 +185,7 @@ BOOL __fastcall BnSendLogin(const char *pszAccount, const char *pszPassword)
 	tMessage.dwTick = tHashed.dwTick;
 	tMessage.dwNonce = tHashed.dwNonce;
 	GridHash(tMessage.abHash, &tHashed, sizeof(tHashed));
-	BnConnectSend(58, &tMessage, StormSStrCopy(tMessage.szAccount, pszAccount, sizeof(tMessage.szAccount)) + offsetof(BNMSG3A, szAccount) + 1);
+	BnConnectSend(58, &tMessage, SStrCopy(tMessage.szAccount, pszAccount, sizeof(tMessage.szAccount)) + offsetof(BNMSG3A, szAccount) + 1);
 	return TRUE;
 }
 
@@ -195,11 +195,11 @@ BOOL __fastcall BnSendCreateAccount(const char *pszAccount, const char *pszPassw
 	BNMSG3D tMessage;
 	DWORD dwLength;
 
-	StormSStrCopy(szPassword, pszPassword, sizeof(szPassword));
+	SStrCopy(szPassword, pszPassword, sizeof(szPassword));
 	dwLength = SStrLen(szPassword);
 	CharLowerBuffA(szPassword, dwLength);
 	GridHash(tMessage.abHash, szPassword, dwLength);
-	BnConnectSend(61, &tMessage, StormSStrCopy(tMessage.szAccount, pszAccount, sizeof(tMessage.szAccount)) + offsetof(BNMSG3D, szAccount) + 1);
+	BnConnectSend(61, &tMessage, SStrCopy(tMessage.szAccount, pszAccount, sizeof(tMessage.szAccount)) + offsetof(BNMSG3D, szAccount) + 1);
 	return TRUE;
 }
 
@@ -215,8 +215,8 @@ int __fastcall BnSendVersionResult(DWORD dwFirst, DWORD dwSecond, const char *ps
 	tMessage.field_08 = BN_VERSION;
 	tMessage.dwFirst = dwFirst;
 	tMessage.dwSecond = dwSecond;
-	StormSStrCopy(tMessage.szText, pszText, sizeof(tMessage.szText));
-	FogErrorManagerLog("%x %x, %d %d, %d %s\n", BN_PLATFORM, BN_PRODUCT, BN_VERSION, dwFirst, dwSecond, pszText);
+	SStrCopy(tMessage.szText, pszText, sizeof(tMessage.szText));
+	ErrorManagerLog("%x %x, %d %d, %d %s\n", BN_PLATFORM, BN_PRODUCT, BN_VERSION, dwFirst, dwSecond, pszText);
 	return BnConnectSend(7, &tMessage, strlen(tMessage.szText) + 1 + offsetof(BNMSG07, szText)) != 0;
 }
 
@@ -266,7 +266,7 @@ void __fastcall BnSendStoreRealmList(const BYTE *pbData, DWORD dwLength)
 	BnSendFreeRealmList();
 #line 296
 	sgpbRealmList = (BYTE *)D2ALLOC2(dwLength);
-	FogErrorManagerLog("Storing Realm List.\n");
+	ErrorManagerLog("Storing Realm List.\n");
 	memcpy(sgpbRealmList, pbData, dwLength);
 }
 
@@ -274,7 +274,7 @@ void __fastcall BnSendFreeRealmList(void)
 {
 	if (sgpbRealmList)
 	{
-		FogErrorManagerLog("Freeing Realm List.\n");
+		ErrorManagerLog("Freeing Realm List.\n");
 #line 331
 		D2FREE2(sgpbRealmList);
 	}
@@ -290,14 +290,14 @@ BYTE *__fastcall BnSendRequestRealmList(const char *pszText)
 	for (i = 0; i < (int)(sizeof(tMessage) / sizeof(DWORD)); i++)
 		((DWORD *)&tMessage)[i] = 0;
 	if (pszText)
-		StormSStrCopy(tMessage.szText, pszText, sizeof(tMessage.szText));
+		SStrCopy(tMessage.szText, pszText, sizeof(tMessage.szText));
 	else
 		tMessage.szText[0] = 0;
 	dwLength = strlen(tMessage.szText) + offsetof(BNMSG34, szText) + 1;
 	BnConnectClearMessage(52);
 	if (!BnConnectSend(52, &tMessage, dwLength))
 	{
-		FogErrorManagerLog("Failed to send Realm List\n");
+		ErrorManagerLog("Failed to send Realm List\n");
 		return NULL;
 	}
 	BnConnectWaitMessage(52);
@@ -343,12 +343,12 @@ BOOL __fastcall BnSendJoinChannel(const char *pszChannel)
 	if (pszChannel && *pszChannel)
 	{
 		tMessage.dwFlags = 2;
-		StormSStrCopy(tMessage.szChannel, pszChannel, sizeof(tMessage.szChannel));
+		SStrCopy(tMessage.szChannel, pszChannel, sizeof(tMessage.szChannel));
 	}
 	else
 	{
 		tMessage.dwFlags = 1;
-		StormSStrCopy(tMessage.szChannel, "Diablo II", sizeof(tMessage.szChannel));
+		SStrCopy(tMessage.szChannel, "Diablo II", sizeof(tMessage.szChannel));
 	}
 	BnConnectSend(12, &tMessage, strlen(tMessage.szChannel) + 1 + offsetof(BNMSG0C, szChannel));
 	return TRUE;
@@ -389,8 +389,8 @@ BOOL __fastcall BnSendEnterChat(const char *pszFirst, const char *pszSecond, DWO
 	dwProduct = BN_PRODUCT;
 	BnConnectSend(11, &dwProduct, sizeof(dwProduct));
 	char szTexts[256] = "";
-	StormSStrCopy(szTexts, pszFirst, 128);
-	StormSStrCopy(szTexts + strlen(szTexts) + 1, pszSecond, 128);
+	SStrCopy(szTexts, pszFirst, 128);
+	SStrCopy(szTexts + strlen(szTexts) + 1, pszSecond, 128);
 	return BnConnectSend(10, szTexts, strlen(szTexts) + strlen(szTexts + strlen(szTexts) + 1) + 2) != 0;
 }
 
@@ -450,9 +450,9 @@ BOOL __fastcall BnSendCreateGame(const char *pszFirst, const char *pszSecond, co
 		pszThird = "";
 	if (*pszSecond)
 		tMessage.dwSecondGiven = 1;
-	pszText = tMessage.szTexts + StormSStrCopy(tMessage.szTexts, pszFirst, 128) + 1;
-	pszText += StormSStrCopy(pszText, pszSecond, 128) + 1;
-	nLength = StormSStrCopy(pszText, pszThird, 128) + (pszText - tMessage.szTexts) + offsetof(BNMSG1C, szTexts) + 1;
+	pszText = tMessage.szTexts + SStrCopy(tMessage.szTexts, pszFirst, 128) + 1;
+	pszText += SStrCopy(pszText, pszSecond, 128) + 1;
+	nLength = SStrCopy(pszText, pszThird, 128) + (pszText - tMessage.szTexts) + offsetof(BNMSG1C, szTexts) + 1;
 	BnConnectSend(28, &tMessage, nLength);
 	return TRUE;
 }
@@ -498,14 +498,14 @@ BYTE *__fastcall BnSendRequestGameList(const char *pszFirst, const char *pszSeco
 	tMessage.field_08 = 0;
 	tMessage.field_0c = 25;
 	if (pszFirst)
-		pszText = tMessage.szTexts + StormSStrCopy(tMessage.szTexts, pszFirst, 128) + 1;
+		pszText = tMessage.szTexts + SStrCopy(tMessage.szTexts, pszFirst, 128) + 1;
 	else
-		pszText = tMessage.szTexts + StormSStrCopy(tMessage.szTexts, "", 128) + 1;
+		pszText = tMessage.szTexts + SStrCopy(tMessage.szTexts, "", 128) + 1;
 	if (pszSecond)
-		pszText += StormSStrCopy(pszText, pszSecond, 128) + 1;
+		pszText += SStrCopy(pszText, pszSecond, 128) + 1;
 	else
-		pszText += StormSStrCopy(pszText, "", 128) + 1;
-	dwLength = StormSStrCopy(pszText, "", 128) + (pszText - tMessage.szTexts) + offsetof(BNMSG09, szTexts) + 1;
+		pszText += SStrCopy(pszText, "", 128) + 1;
+	dwLength = SStrCopy(pszText, "", 128) + (pszText - tMessage.szTexts) + offsetof(BNMSG09, szTexts) + 1;
 	BnConnectClearMessage(9);
 	BnConnectSend(9, &tMessage, dwLength);
 	BnConnectWaitMessage(9);
@@ -520,8 +520,8 @@ BOOL __fastcall BnSendProductAndTwoTexts(const char *pszFirst, const char *pszSe
 
 	tMessage.dwProduct = BN_PRODUCT;
 	tMessage.field_04 = BN_VERSION;
-	pszText = tMessage.szTexts + StormSStrCopy(tMessage.szTexts, pszFirst, 128) + 1;
-	nLength = StormSStrCopy(pszText, pszSecond, 128) + (pszText - tMessage.szTexts) + offsetof(BNMSG22, szTexts) + 1;
+	pszText = tMessage.szTexts + SStrCopy(tMessage.szTexts, pszFirst, 128) + 1;
+	nLength = SStrCopy(pszText, pszSecond, 128) + (pszText - tMessage.szTexts) + offsetof(BNMSG22, szTexts) + 1;
 	BnConnectSend(34, &tMessage, nLength);
 	return TRUE;
 }
@@ -563,7 +563,7 @@ BNREPLY35 *__fastcall BnSendRequestRealmLogon(const char *pszRealm, const char *
 	GridHash(tHashed.abSecondHash, pszSecond, strlen(pszSecond));
 	tMessage.dwCount = sgdwRealmLogons;
 	GridHash(tMessage.abHash, &tHashed, sizeof(tHashed));
-	dwLength = StormSStrCopy(tMessage.szRealm, pszRealm, sizeof(tMessage.szRealm)) + 1;
+	dwLength = SStrCopy(tMessage.szRealm, pszRealm, sizeof(tMessage.szRealm)) + 1;
 	BnConnectClearMessage(53);
 	dwLength += offsetof(BNMSG35, szRealm);
 	if (!BnConnectSend(53, &tMessage, dwLength))
@@ -596,7 +596,7 @@ BYTE *__fastcall BnSendRequestCharacterList(DWORD dwFirst)
 	DWORD dwLength;
 
 	tMessage.dwFirst = dwFirst;
-	dwLength = StormSStrCopy(tMessage.szText, "", sizeof(tMessage.szText)) + offsetof(BNMSG37, szText) + 1;
+	dwLength = SStrCopy(tMessage.szText, "", sizeof(tMessage.szText)) + offsetof(BNMSG37, szText) + 1;
 	BnConnectClearMessage(55);
 	if (!BnConnectSend(55, &tMessage, dwLength))
 		return NULL;
@@ -615,8 +615,8 @@ void __fastcall BnSendCreateCharacter(const char *pszFirst, const char *pszSecon
 	if (!pszSecond)
 		pszSecond = "";
 	tMessage.field_08 = 0;
-	pszText = tMessage.szTexts + StormSStrCopy(tMessage.szTexts, pszFirst, 128) + 1;
-	dwLength = StormSStrCopy(pszText, pszSecond, 128) + (pszText - tMessage.szTexts) + offsetof(BNMSG38, szTexts) + 1;
+	pszText = tMessage.szTexts + SStrCopy(tMessage.szTexts, pszFirst, 128) + 1;
+	dwLength = SStrCopy(pszText, pszSecond, 128) + (pszText - tMessage.szTexts) + offsetof(BNMSG38, szTexts) + 1;
 	BnConnectClearMessage(56);
 	BnConnectSend(56, &tMessage, dwLength);
 }
@@ -628,7 +628,7 @@ void __fastcall BnSendSelectCharacter(const char *pszText)
 
 	if (!pszText)
 		return;
-	dwLength = StormSStrCopy(szText, pszText, sizeof(szText)) + 1;
+	dwLength = SStrCopy(szText, pszText, sizeof(szText)) + 1;
 	BnConnectClearMessage(57);
 	BnConnectSend(57, szText, dwLength);
 }
@@ -694,11 +694,11 @@ int __fastcall BnSendWriteUserData(const char *pszSubject, DWORD dwCount, const 
 	ptMessage->dwOne = 1;
 	ptMessage->dwCount = dwCount;
 	pszText = ptMessage->szTexts;
-	pszText += StormSStrCopy(pszText, pszSubject, 2147483647) + 1;
+	pszText += SStrCopy(pszText, pszSubject, 2147483647) + 1;
 	for (i = 0; i < dwCount; i++)
-		pszText += StormSStrCopy(pszText, ppszKeys[i], 2147483647) + 1;
+		pszText += SStrCopy(pszText, ppszKeys[i], 2147483647) + 1;
 	for (i = 0; i < dwCount; i++)
-		pszText += StormSStrCopy(pszText, ppszValues[i], 2147483647) + 1;
+		pszText += SStrCopy(pszText, ppszValues[i], 2147483647) + 1;
 	BnConnectClearMessage(39);
 	nSent = BnConnectSend(39, ptMessage, pszText - (char *)ptMessage);
 #line 1080
@@ -735,9 +735,9 @@ BOOL __fastcall BnSendReadUserData(const char *pszSubject, DWORD dwCount, DWORD 
 	ptMessage->dwCount = dwCount;
 	ptMessage->dwId = dwId;
 	pszText = ptMessage->szTexts;
-	pszText += StormSStrCopy(pszText, pszSubject, 2147483647) + 1;
+	pszText += SStrCopy(pszText, pszSubject, 2147483647) + 1;
 	for (i = 0; i < dwCount; i++)
-		pszText += StormSStrCopy(pszText, ppszKeys[i], 2147483647) + 1;
+		pszText += SStrCopy(pszText, ppszKeys[i], 2147483647) + 1;
 	BnConnectClearMessage(38);
 	nSent = BnConnectSend(38, ptMessage, pszText - (char *)ptMessage);
 #line 1141

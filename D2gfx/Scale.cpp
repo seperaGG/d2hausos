@@ -1,11 +1,11 @@
 #define D2_THIS_FILE "C:\\D2\\Source\\D2Gfx\\SRC\\Scale.cpp"
 #include "D2gfx.h"
-#include "D2Macros.h"
+#include "Macros.h"
 
 static int sgnPerspectiveX;
 static int sgnPerspectiveY;
 
-void __stdcall ScaleSetPerspectiveCenter(int nX, int nY)
+void __stdcall D2GfxScaleSetPerspectiveCenter(int nX, int nY)
 {
 #line 96
 	D2ASSERT(gtGfxSystem.eDispType == DISPLAYTYPE_GLIDE || gtGfxSystem.eDispType == DISPLAYTYPE_OPENGL ||
@@ -17,7 +17,7 @@ void __stdcall ScaleSetPerspectiveCenter(int nX, int nY)
 	gpfnGraphics->field_60(nX, nY);
 }
 
-BOOL __stdcall ScaleTestPerspectiveRange(int nX, int nY)
+BOOL __stdcall D2GfxScaleTestPerspectiveRange(int nX, int nY)
 {
 	int nDistance;
 
@@ -37,7 +37,7 @@ BOOL __stdcall ScaleTestPerspectiveRange(int nX, int nY)
 	return nDistance <= 3276800;
 }
 
-void __stdcall ScaleProjectPoint(DWORD dwX, DWORD dwY, DWORD dwZ, DWORD dwScreenX, DWORD dwScreenY)
+void __stdcall D2GfxScaleProjectPoint(DWORD dwX, DWORD dwY, DWORD dwZ, DWORD dwScreenX, DWORD dwScreenY)
 {
 #line 139
 	D2ASSERT(IsDisplayTypeAccelerated(gtGfxSystem.eDispType));
@@ -46,7 +46,7 @@ void __stdcall ScaleProjectPoint(DWORD dwX, DWORD dwY, DWORD dwZ, DWORD dwScreen
 	gpfnGraphics->field_64(dwX, dwY, dwZ, dwScreenX, dwScreenY);
 }
 
-void __stdcall ScaleProjectPointDepth(DWORD dwX, DWORD dwY, DWORD dwZ, DWORD dwScreenX, DWORD dwScreenY, DWORD dwFar)
+void __stdcall D2GfxScaleProjectPointDepth(DWORD dwX, DWORD dwY, DWORD dwZ, DWORD dwScreenX, DWORD dwScreenY, DWORD dwFar)
 {
 #line 151
 	D2ASSERT(gtGfxSystem.eDispType == DISPLAYTYPE_GLIDE || gtGfxSystem.eDispType == DISPLAYTYPE_OPENGL ||
@@ -56,7 +56,7 @@ void __stdcall ScaleProjectPointDepth(DWORD dwX, DWORD dwY, DWORD dwZ, DWORD dwS
 	gpfnGraphics->field_68(dwX, dwY, 0, dwScreenX, dwScreenY, dwFar);
 }
 
-DWORD __fastcall ScaleResetPerspectiveDepth(void)
+DWORD __fastcall D2GfxScaleResetPerspectiveDepth(void)
 {
 #line 167
 	D2ASSERT(gtGfxSystem.eDispType == DISPLAYTYPE_GLIDE || gtGfxSystem.eDispType == DISPLAYTYPE_OPENGL ||

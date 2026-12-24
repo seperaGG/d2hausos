@@ -49,7 +49,7 @@ void __fastcall BNetConnectBox(void)
 	D2WinChildSetOnTop(ptChild, TRUE);
 	ptChild = MainMenusCreateBoxChild(118);
 	D2WinChildSetOnTop(ptChild, TRUE);
-	D2WinTextBoxAddColorLineUnicode(ptChild, (const WORD *)D2LangStrGetStringByIndex(5171), 0, 0);
+	D2WinTextBoxAddColorLineUnicode(ptChild, (const WORD *)StrGetStringByIndex(5171), 0, 0);
 	sgptConnectStage = MainMenusCreateBoxChild(119);
 	D2WinChildSetOnTop(sgptConnectStage, TRUE);
 	sgptConnectDots = MainMenusCreateBoxChild(120);
@@ -98,7 +98,7 @@ void __fastcall BNetConnectShow(void)
 	}
 	D2WinClearTextBox(sgptConnectStage);
 	if (sgnConnectString >= 0)
-		D2WinTextBoxAddColorLineUnicode(sgptConnectStage, (const WORD *)D2LangStrGetStringByIndex(sgnConnectString), 0, 0);
+		D2WinTextBoxAddColorLineUnicode(sgptConnectStage, (const WORD *)StrGetStringByIndex(sgnConnectString), 0, 0);
 	nDots = (int)((GetTickCount() - sgdwConnectStart) / 250 % 20 + 1);
 	sprintf(szDots, "%.*s", nDots, "....................");
 	D2WinClearTextBox(sgptConnectDots);

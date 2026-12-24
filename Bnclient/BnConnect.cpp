@@ -256,8 +256,8 @@ DWORD WINAPI GetServersList(LPVOID pArg)
 	pszOut = pszResult;
 	for (ppszAddress = ptHost->h_addr_list; *ppszAddress; ppszAddress++)
 	{
-		pszOut += StormSStrCopy(pszOut, inet_ntoa(*(struct in_addr *)*ppszAddress), 2147483647);
-		pszOut += StormSStrCopy(pszOut, ";", 2147483647);
+		pszOut += SStrCopy(pszOut, inet_ntoa(*(struct in_addr *)*ppszAddress), 2147483647);
+		pszOut += SStrCopy(pszOut, ";", 2147483647);
 	}
 	if (pszOut > pszResult)
 		pszOut[-1] = 0;
@@ -292,9 +292,9 @@ void __fastcall BnConnectGetGateway(char *pszHost, int nSize)
 	*pszHost = 0;
 	gtGateways.Load();
 	nGateway = gtGateways.nGateway;
-	StormSStrCopy(pszHost, gtGateways.GetHost(nGateway), nSize);
+	SStrCopy(pszHost, gtGateways.GetHost(nGateway), nSize);
 	if (SRegLoadString("Diablo II", "BNETIP", 0, szValue, sizeof(szValue)))
-		StormSStrCopy(pszHost, szValue, nSize);
+		SStrCopy(pszHost, szValue, nSize);
 }
 
 DWORD __cdecl BattleConnectFastest(void)

@@ -17,7 +17,7 @@ void __stdcall ITEMSCreateItemData(DWORD dwPool, HUNIT hItem)
 	if (!hItem || UnitGetType(hItem) != UNIT_ITEM)
 	{
 #line 372
-		FogErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSDataInit. From FILE: %s  LINE: %d", D2_THIS_FILE, __LINE__);
+		ErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSDataInit. From FILE: %s  LINE: %d", D2_THIS_FILE, __LINE__);
 #line 373
 		D2ASSERT(hItem);
 #line 374
@@ -38,7 +38,7 @@ void __stdcall ITEMSFreeItemData(DWORD dwPool, HUNIT hItem)
 	if (!hItem || UnitGetType(hItem) != UNIT_ITEM)
 	{
 #line 393
-		FogErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSDataRelease. From FILE: %s  LINE: %d", D2_THIS_FILE, __LINE__);
+		ErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSDataRelease. From FILE: %s  LINE: %d", D2_THIS_FILE, __LINE__);
 #line 394
 		D2ASSERT(hItem);
 #line 395
@@ -55,7 +55,7 @@ BYTE __stdcall ITEMSGetCategory(HUNIT hItem)
 	if (!hItem || UnitGetType(hItem) != UNIT_ITEM)
 	{
 #line 411
-		FogErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSDataGetBodyLocation. From FILE: %s  LINE: %d", D2_THIS_FILE, __LINE__);
+		ErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSDataGetBodyLocation. From FILE: %s  LINE: %d", D2_THIS_FILE, __LINE__);
 		return 0;
 	}
 	ptItemData = (PTITEMDATA)hItem->uTypeData;
@@ -85,7 +85,7 @@ struct D2SEED * __stdcall ITEMSGetItemSeed(HUNIT hItem)
 	if (!hItem || UnitGetType(hItem) != UNIT_ITEM)
 	{
 #line 442
-		FogErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSDataGetHRand. From FILE: %s  LINE: %d", D2_THIS_FILE, __LINE__);
+		ErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSDataGetHRand. From FILE: %s  LINE: %d", D2_THIS_FILE, __LINE__);
 		return NULL;
 	}
 	ptItemData = (PTITEMDATA)hItem->uTypeData;
@@ -283,7 +283,7 @@ DWORD __stdcall ITEMSDataTestFlags(HUNIT hItem, DWORD dwMask)
 	if (!hItem || UnitGetType(hItem) != UNIT_ITEM)
 	{
 #line 629
-		FogErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSDataTestFlags. From FILE: %s  LINE: %d", D2_THIS_FILE, __LINE__);
+		ErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSDataTestFlags. From FILE: %s  LINE: %d", D2_THIS_FILE, __LINE__);
 		return 0;
 	}
 	ptItemData = (PTITEMDATA)hItem->uTypeData;
@@ -330,7 +330,7 @@ DWORD __stdcall ITEMSDataTestCmdFlags(HUNIT hItem, DWORD dwMask)
 	if (!hItem || UnitGetType(hItem) != UNIT_ITEM)
 	{
 #line 673
-		FogErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSDataTestCmdFlags. From FILE: %s  LINE: %d", D2_THIS_FILE, __LINE__);
+		ErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSDataTestCmdFlags. From FILE: %s  LINE: %d", D2_THIS_FILE, __LINE__);
 		return 0;
 	}
 	ptItemData = (PTITEMDATA)hItem->uTypeData;
@@ -437,7 +437,7 @@ DWORD __stdcall ITEMSGetLevelId(HUNIT hItem)
 	if (!hItem || UnitGetType(hItem) != UNIT_ITEM)
 	{
 #line 775
-		FogErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSDataGetLevelId. From FILE: %s  LINE: %d", D2_THIS_FILE, __LINE__);
+		ErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSDataGetLevelId. From FILE: %s  LINE: %d", D2_THIS_FILE, __LINE__);
 		return -1;
 	}
 	ptItemData = (PTITEMDATA)hItem->uTypeData;
@@ -471,7 +471,7 @@ BYTE __stdcall ITEMSDataGetPage(HUNIT hItem)
 	if (!hItem || UnitGetType(hItem) != UNIT_ITEM)
 	{
 #line 808
-		FogErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSDataGetPage. From FILE: %s  LINE: %d", D2_THIS_FILE, __LINE__);
+		ErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSDataGetPage. From FILE: %s  LINE: %d", D2_THIS_FILE, __LINE__);
 		return 255;
 	}
 	ptItemData = (PTITEMDATA)hItem->uTypeData;
@@ -786,7 +786,7 @@ DWORD __stdcall ITEMSTestRepairable(HUNIT hItem)
 	if (!hItem || UnitGetType(hItem) != UNIT_ITEM)
 	{
 #line 988
-		FogErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSCanBeRepaired. From FILE: %s  LINE: %d", D2_THIS_FILE, __LINE__);
+		ErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSCanBeRepaired. From FILE: %s  LINE: %d", D2_THIS_FILE, __LINE__);
 		return 0;
 	}
 	if (!ITEMSDataTestFlags(hItem, 16))
@@ -881,7 +881,7 @@ void __stdcall ITEMSGetTypeInvWidthHeight(HUNIT hItem, BYTE *pbInvWidth, BYTE *p
 	if (!hItem || UnitGetType(hItem) != UNIT_ITEM)
 	{
 #line 1091
-		FogErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSGetItemDimensions. From FILE: %s  LINE: %d", D2_THIS_FILE, __LINE__);
+		ErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSGetItemDimensions. From FILE: %s  LINE: %d", D2_THIS_FILE, __LINE__);
 		return;
 	}
 	ptStats = (PTITEMTYPEDATA)ItemTblsGetItemStats(hItem->dwClassId);
@@ -898,7 +898,7 @@ void __stdcall ITEMSGetTypeBodyLocs(HUNIT hItem, BYTE *pbBodyLoc1, BYTE *pbBodyL
 	if (!hItem || UnitGetType(hItem) != UNIT_ITEM)
 	{
 #line 1114
-		FogErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSGetBodyLocs. From FILE: %s  LINE: %d", D2_THIS_FILE, __LINE__);
+		ErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSGetBodyLocs. From FILE: %s  LINE: %d", D2_THIS_FILE, __LINE__);
 		return;
 	}
 	ptStats = (PTITEMTYPEDATA)ItemTblsGetItemStats(hItem->dwClassId);
@@ -1137,7 +1137,7 @@ DWORD __stdcall ITEMSTestTypeBodyLocEqual(HUNIT hItem, DWORD dwValue)
 	if (!hItem || UnitGetType(hItem) != UNIT_ITEM)
 	{
 #line 1426
-		FogErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSCheckBodyLocation. From FILE: %s  LINE: %d", D2_THIS_FILE, __LINE__);
+		ErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSCheckBodyLocation. From FILE: %s  LINE: %d", D2_THIS_FILE, __LINE__);
 		return FALSE;
 	}
 	ITEMSGetTypeBodyLocs(hItem, &bBodyLoc1, &bBodyLoc2);
@@ -1347,7 +1347,7 @@ DWORD __stdcall ITEMSGetTypeUseable(HUNIT hItem)
 	if (!hItem || UnitGetType(hItem) != UNIT_ITEM)
 	{
 #line 1696
-		FogErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSIsUseable. From FILE: %s  LINE: %d", D2_THIS_FILE, __LINE__);
+		ErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSIsUseable. From FILE: %s  LINE: %d", D2_THIS_FILE, __LINE__);
 		return 0;
 	}
 	ptItemStats = (PTITEMTYPEDATA)ItemTblsGetItemStats(hItem->dwClassId);
@@ -2552,7 +2552,6 @@ BOOL __stdcall ITEMSTestSetComplete(HUNIT hUnit, HUNIT hItem)
 #line 3127
 	D2ASSERT(ptSetMods);
 	ptSetItemInfo = (PTSETITEMINFO)&ptSetMods->item1;
-	D2_OPAQUE(ptSetItemInfo);
 #line 3129
 	D2ASSERT(ptSetItemInfo);
 	if (hUnit->ptInventory != 0)

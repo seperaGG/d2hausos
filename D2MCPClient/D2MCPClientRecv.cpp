@@ -1,5 +1,5 @@
 #include "D2MCPClient.h"
-#include "StormImports.h"
+#include "Storm.h"
 
 #pragma pack(push, 1)
 struct D2MCPREPLYSTATUS

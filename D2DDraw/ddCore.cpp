@@ -1,8 +1,8 @@
 #define D2_THIS_FILE "C:\\D2\\Source\\D2DDraw\\Src\\ddCore.cpp"
 #include "ddCore.h"
-#include "StormImports.h"
+#include "Storm.h"
 #include "D2DDrawImports.h"
-#include "D2Macros.h"
+#include "Macros.h"
 
 char gszRegistrationBlock2[128] = "REGISTRATION_BLOCK";
 static int sganScreenWidth[2] = { 640, 800 };
@@ -52,16 +52,16 @@ BOOL WINAPI DdDetectBoards(void)
 	ERRORMANAGERSYSINFO *tSystemInfo;
 	DWORD dwSize;
 
-	tSystemInfo = (ERRORMANAGERSYSINFO *)FogErrorManagerGetSysInfo();
+	tSystemInfo = ErrorManagerGetSysInfo();
 #line 95
 	D2ASSERT(tSystemInfo);
 	if (tSystemInfo->dwOsType == 3 && !(tSystemInfo->flVersion >= 5.0f))
 		sgfDirectX3 = TRUE;
 	if (sgfDirectX3)
-		FogErrorManagerLog("Restricted to DirectX 3 support.");
-	FogErrorManagerLog("Detecting boards which support DirectDraw...");
+		ErrorManagerLog("Restricted to DirectX 3 support.");
+	ErrorManagerLog("Detecting boards which support DirectDraw...");
 	char szKey[] = "Diablo II\\VideoConfig";
-	if (SRegLoadString(szKey, "DeviceName", 0, gtVideoConfig.szDeviceName, sizeof(gtVideoConfig.szDeviceName)) && StormSRegLoadValue(szKey, "dwFlags", 0, &gtVideoConfig.dwFlags))
+	if (SRegLoadString(szKey, "DeviceName", 0, gtVideoConfig.szDeviceName, sizeof(gtVideoConfig.szDeviceName)) && SRegLoadValue(szKey, "dwFlags", 0, &gtVideoConfig.dwFlags))
 	{
 		if (gdwBitMasks[0] & gtVideoConfig.dwFlags)
 			return TRUE;
@@ -82,15 +82,15 @@ BOOL __fastcall DdSetup(DDDRAWCTX *ptDrawCtx, DDBLITTABLE *ptBlitTable)
 	gptDrawCtx = ptDrawCtx;
 	gptBlitTable = ptBlitTable;
 	DdCreateDebugFont();
-	FogErrorManagerLog("Initializing for DirectDraw on %s", gtVideoConfig.szDeviceName);
+	ErrorManagerLog("Initializing for DirectDraw on %s", gtVideoConfig.szDeviceName);
 	if (gtVideoConfig.dwFlags & gdwBitMasks[1])
-		FogErrorManagerLog("\t%s: Yes", "32 Bit Cutscenes");
+		ErrorManagerLog("\t%s: Yes", "32 Bit Cutscenes");
 	else
-		FogErrorManagerLog("\t%s: No", "32 Bit Cutscenes");
+		ErrorManagerLog("\t%s: No", "32 Bit Cutscenes");
 	if (gtVideoConfig.dwFlags & gdwBitMasks[2])
-		FogErrorManagerLog("\t%s: Yes", "24 Bit Cutscenes");
+		ErrorManagerLog("\t%s: Yes", "24 Bit Cutscenes");
 	else
-		FogErrorManagerLog("\t%s: No", "24 Bit Cutscenes");
+		ErrorManagerLog("\t%s: No", "24 Bit Cutscenes");
 	if (gdwBitMasks[0] & gtVideoConfig.dwFlags)
 		hResult = DirectDrawCreate(NULL, &sglpDD, NULL);
 	else
@@ -102,7 +102,7 @@ BOOL __fastcall DdSetup(DDDRAWCTX *ptDrawCtx, DDBLITTABLE *ptBlitTable)
 	}
 	atexit(DdShutdown);
 	sgfInitialized = TRUE;
-	FogErrorManagerLog("\n----------------------------------------------\n");
+	ErrorManagerLog("\n----------------------------------------------\n");
 #line 221
 	pcsPause = (CRITICAL_SECTION *)D2ALLOC2(sizeof(CRITICAL_SECTION));
 	InitializeCriticalSection(pcsPause);
@@ -114,10 +114,10 @@ static void __cdecl DdShutdown(void)
 	if (!sgfInitialized)
 		return;
 	DdCloseWindowAndPalette();
-	FogErrorManagerLog("Shutting down DirectDraw...");
+	ErrorManagerLog("Shutting down DirectDraw...");
 	do { if (sglpUnknown) { sglpUnknown->Release(); sglpUnknown = NULL; } } while (0);
 	do { if (sglpDD) { sglpDD->Release(); sglpDD = NULL; } } while (0);
-	FogErrorManagerLog("...DirectDraw shut down.");
+	ErrorManagerLog("...DirectDraw shut down.");
 	if (pcsPause)
 	{
 		DeleteCriticalSection(pcsPause);
@@ -184,7 +184,7 @@ static BOOL __fastcall DdOpenWindow(int nResolution)
 		nHeight = 600;
 		gnBufferHeight = 600;
 	}
-	FogErrorManagerLog("Opening DirectDraw window at %dx%d...", nWidth, nHeight);
+	ErrorManagerLog("Opening DirectDraw window at %dx%d...", nWidth, nHeight);
 	DdSmackInit(nResolution);
 	sgnModeWidth = sganScreenWidth[nResolution];
 	sgnModeHeight = sganScreenHeight[nResolution];
@@ -264,18 +264,18 @@ static BOOL __fastcall DdOpenWindow(int nResolution)
 							switch (sgnBackBuffers)
 							{
 							case 0:
-								FogErrorManagerLog("Opening DirectDraw window succeeded. (Single buffering)");
+								ErrorManagerLog("Opening DirectDraw window succeeded. (Single buffering)");
 								return TRUE;
 
 							case 1:
-								FogErrorManagerLog("Opening DirectDraw window succeeded. (Double buffering)");
+								ErrorManagerLog("Opening DirectDraw window succeeded. (Double buffering)");
 								return TRUE;
 
 							case 2:
-								FogErrorManagerLog("Opening DirectDraw window succeeded. (Triple buffering)");
+								ErrorManagerLog("Opening DirectDraw window succeeded. (Triple buffering)");
 								return TRUE;
 							}
-							FogErrorManagerLog("Opening DirectDraw window succeeded (somehow).");
+							ErrorManagerLog("Opening DirectDraw window succeeded (somehow).");
 							return TRUE;
 						}
 					}
@@ -283,7 +283,7 @@ static BOOL __fastcall DdOpenWindow(int nResolution)
 			}
 		}
 	}
-	FogErrorManagerLog("Opening DirectDraw window failed!");
+	ErrorManagerLog("Opening DirectDraw window failed!");
 	return FALSE;
 }
 
@@ -325,7 +325,7 @@ static void WINAPI DdCloseWindow(void)
 
 	if (!sgfWindowOpen)
 		return;
-	FogErrorManagerLog("Closing DirectDraw window...");
+	ErrorManagerLog("Closing DirectDraw window...");
 	for (i = 3; i; i--)
 	{
 		DdClearRender(FALSE);
@@ -334,7 +334,7 @@ static void WINAPI DdCloseWindow(void)
 	do { if (sglpddsRender) { sglpddsRender->Release(); sglpddsRender = NULL; } } while (0);
 	do { if (sglpddsBack) { sglpddsBack->Release(); sglpddsBack = NULL; } } while (0);
 	do { if (glpddsPrimary) { glpddsPrimary->Release(); glpddsPrimary = NULL; } } while (0);
-	FogErrorManagerLog("... DirectDraw window closed.");
+	ErrorManagerLog("... DirectDraw window closed.");
 	gptBlitTable->pfnSetSurface(NULL, 0, 0, 0);
 	sgfWindowOpen = FALSE;
 	sgfWindowState = FALSE;
@@ -355,7 +355,7 @@ static BOOL DdOpenCutsceneWindow(void)
 		nBits = 32;
 	else if (gdwBitMasks[2] & gtVideoConfig.dwFlags)
 		nBits = 24;
-	FogErrorManagerLog("Opening DirectDraw window at %dx%d at %d bit for cutscenes...", 640, 480, nBits);
+	ErrorManagerLog("Opening DirectDraw window at %dx%d at %d bit for cutscenes...", 640, 480, nBits);
 	hResult = sglpDD->SetDisplayMode(sgnModeWidth, sgnModeHeight, nBits);
 	if (hResult)
 		DdLogError("SetDisplayMode failed!", hResult);
@@ -372,11 +372,11 @@ static BOOL DdOpenCutsceneWindow(void)
 		{
 			sgfWindowOpen = TRUE;
 			sgfWindowState = TRUE;
-			FogErrorManagerLog("Opening DirectDraw window for cutscenes succeeded.");
+			ErrorManagerLog("Opening DirectDraw window for cutscenes succeeded.");
 			return TRUE;
 		}
 	}
-	FogErrorManagerLog("Opening DirectDraw window for cutscenes failed!");
+	ErrorManagerLog("Opening DirectDraw window for cutscenes failed!");
 	return FALSE;
 }
 
@@ -1117,5 +1117,5 @@ void __fastcall DdLogError(const char *pszMessage, HRESULT hResult)
 		pszName = "< unknown >";
 		break;
 	}
-	FogErrorManagerLog("***** DirectDraw error: %s - %s (0x%x)", pszMessage, pszName, hResult);
+	ErrorManagerLog("***** DirectDraw error: %s - %s (0x%x)", pszMessage, pszName, hResult);
 }

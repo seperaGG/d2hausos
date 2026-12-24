@@ -5,6 +5,7 @@
 #include "../UNIT/SUnit.h"
 #include "../UNIT/SUnitDmg.h"
 #include "../SKILLS/Skills.h"
+#include "MonsterMode.h"
 
 #define NUM_DIFFICULTY_LEVELS	3
 #define UNIT_MONSTER			1
@@ -25,7 +26,7 @@ FORMATIONPOINT * __fastcall MonsterPickFormation(GAMEROOM *hRoom)
 		ptSeed = &ROOM5(hRoom)->tSeed;
 	else
 		ptSeed = 0;
-	return (FORMATIONPOINT *)sgaptFormations[D2CommonSeedRand(ptSeed, 1)];
+	return (FORMATIONPOINT *)sgaptFormations[SeedRand(ptSeed, 1)];
 }
 
 int __fastcall MonsterRegionGetKind(MONREGION *ptRegion, GAMEROOM *hRoom)
@@ -40,22 +41,22 @@ int __fastcall MonsterRegionGetKind(MONREGION *ptRegion, GAMEROOM *hRoom)
 	if (bCount < ptRegion->bMonUMin && (nRooms = ptRegion->nRooms) != 0)
 	{
 		nPop = ptRegion->dwRoomsPopulated;
-		if ((int)D2CommonSeedRand(hRoom ? (DWORD)&ROOM5(hRoom)->tSeed : 0, 100) < (int)(nPop * 100) / nRooms)
+		if ((int)SeedRand((D2SEED *)(hRoom ? (DWORD)&ROOM5(hRoom)->tSeed : 0), 100) < (int)(nPop * 100) / nRooms)
 			return 0;
 	}
 	if (bCount < bMax2)
 	{
-		if ((int)D2CommonSeedRand(hRoom ? (DWORD)&ROOM5(hRoom)->tSeed : 0, 100) <= 5)
+		if ((int)SeedRand((D2SEED *)(hRoom ? (DWORD)&ROOM5(hRoom)->tSeed : 0), 100) <= 5)
 			return 0;
 	}
-	return ((int)D2CommonSeedRand(hRoom ? (DWORD)&ROOM5(hRoom)->tSeed : 0, 100) > 35) + 1;
+	return ((int)SeedRand((D2SEED *)(hRoom ? (DWORD)&ROOM5(hRoom)->tSeed : 0), 100) > 35) + 1;
 }
 
 BOOL __fastcall MonsterEvalIsAlive(UNIT *hUnit)
 {
 	if (hUnit->eType != UNIT_MONSTER)
 		return FALSE;
-	return D2CommonStatsUnitGetValue(hUnit, 6) > 0;
+	return StatsUnitGetValue(hUnit, 6) > 0;
 }
 
 void __fastcall MonsterEvalKilled(UNIT *hKiller  , UNIT *hUnit, GAME *ptGame)
@@ -66,8 +67,8 @@ void __fastcall MonsterEvalKilled(UNIT *hKiller  , UNIT *hUnit, GAME *ptGame)
 	D2ASSERT(hKiller);
 	if ((hUnit->dwFlags0 & 67108864) == 67108864)
 		return;
-	nStat13 = D2CommonStatsUnitGetBaseValue(hUnit, 13);
-	DWORD nBase = D2CommonStatsUnitGetBaseValue(hUnit, 12);
+	nStat13 = StatsUnitGetBaseValue(hUnit, 13);
+	DWORD nBase = StatsUnitGetBaseValue(hUnit, 12);
 	SUnitDmgAwardExp(ptGame, hKiller, hUnit, nBase, nStat13);
 }
 
@@ -89,8 +90,8 @@ void __fastcall MonsterEvalSetDamage(UNIT *hUnit, int eMode)
 	ptStats = ((MONSTERDATA *)(hUnit->uTypeData))->ptMonStats;
 	memset(anBonus, 0, sizeof(anBonus));
 	SkillsGetDamage(hUnit, eMode, anBonus);
-	dwStatList = D2CommonStatsFindListByMask(hUnit, 1);
-	D2CommonStatsListReset(dwStatList);
+	dwStatList = (DWORD)(STATLIST *)StatsFindListByMask(hUnit, 1);
+	StatsListReset((void *)dwStatList);
 	ptGame = SUnitGetGame(hUnit);
 	nDifficulty = ptGame->bDifficultyLevel;
 #line 81
@@ -112,60 +113,60 @@ void __fastcall MonsterEvalSetDamage(UNIT *hUnit, int eMode)
 		nMaxDamage = ptStats->S1MaxD[nDifficulty] + anBonus[1];
 		nToHit = ptStats->S1ToHit[nDifficulty] + anBonus[2];
 	setdamage:
-		D2CommonStatsListSetValueB(dwStatList, 21, nMinDamage);
-		D2CommonStatsListSetValueB(dwStatList, 22, nMaxDamage);
-		D2CommonStatsListSetValueB(dwStatList, 19, nToHit);
+		StatsListSetValueB((void *)dwStatList, 21, nMinDamage);
+		StatsListSetValueB((void *)dwStatList, 22, nMaxDamage);
+		StatsListSetValueB((void *)dwStatList, 19, nToHit);
 		break;
 	}
-	D2CommonStatsListSetValueB(dwStatList, 20, anBonus[3]);
+	StatsListSetValueB((void *)dwStatList, 20, anBonus[3]);
 	if (ptStats->ElMode <= 0 || eMode != ptStats->ElMode)
 		return;
-	if (ptStats->ElPct < 100 && D2CommonSeedRand(&hUnit->tSeed, 100) >= ptStats->ElPct)
+	if (ptStats->ElPct < 100 && SeedRand(&hUnit->tSeed, 100) >= ptStats->ElPct)
 		return;
 	nElMin = ptStats->ElMinD;
 	nElMax = ptStats->ElMaxD;
 	nElDur = ptStats->ElDur;
 	bElType = ptStats->ElType;
 	if (bElType == 10)
-		bElType = (BYTE)(D2CommonSeedRand(&hUnit->tSeed, 5) + 1);
+		bElType = (BYTE)(SeedRand(&hUnit->tSeed, 5) + 1);
 	switch (bElType)
 	{
 	case 1:
-		D2CommonStatsListSetValueB(dwStatList, 48, nElMin);
-		D2CommonStatsListSetValueB(dwStatList, 49, nElMax);
+		StatsListSetValueB((void *)dwStatList, 48, nElMin);
+		StatsListSetValueB((void *)dwStatList, 49, nElMax);
 		break;
 	case 2:
-		D2CommonStatsListSetValueB(dwStatList, 50, nElMin);
-		D2CommonStatsListSetValueB(dwStatList, 51, nElMax);
+		StatsListSetValueB((void *)dwStatList, 50, nElMin);
+		StatsListSetValueB((void *)dwStatList, 51, nElMax);
 		break;
 	case 3:
-		D2CommonStatsListSetValueB(dwStatList, 52, nElMin);
-		D2CommonStatsListSetValueB(dwStatList, 53, nElMax);
+		StatsListSetValueB((void *)dwStatList, 52, nElMin);
+		StatsListSetValueB((void *)dwStatList, 53, nElMax);
 		break;
 	case 4:
-		D2CommonStatsListSetValueB(dwStatList, 54, nElMin);
-		D2CommonStatsListSetValueB(dwStatList, 55, nElMax);
-		D2CommonStatsListSetValueB(dwStatList, 56, nElDur);
+		StatsListSetValueB((void *)dwStatList, 54, nElMin);
+		StatsListSetValueB((void *)dwStatList, 55, nElMax);
+		StatsListSetValueB((void *)dwStatList, 56, nElDur);
 		break;
 	case 5:
-		D2CommonStatsListSetValueB(dwStatList, 57, nElMin);
-		D2CommonStatsListSetValueB(dwStatList, 58, nElMax);
-		D2CommonStatsListSetValueB(dwStatList, 59, nElDur * 5);
+		StatsListSetValueB((void *)dwStatList, 57, nElMin);
+		StatsListSetValueB((void *)dwStatList, 58, nElMax);
+		StatsListSetValueB((void *)dwStatList, 59, nElDur * 5);
 		break;
 	case 6:
-		D2CommonStatsListSetValueB(dwStatList, 60, nElMin);
-		D2CommonStatsListSetValueB(dwStatList, 61, nElMax);
+		StatsListSetValueB((void *)dwStatList, 60, nElMin);
+		StatsListSetValueB((void *)dwStatList, 61, nElMax);
 		break;
 	case 7:
-		D2CommonStatsListSetValueB(dwStatList, 62, nElMin);
-		D2CommonStatsListSetValueB(dwStatList, 63, nElMax);
+		StatsListSetValueB((void *)dwStatList, 62, nElMin);
+		StatsListSetValueB((void *)dwStatList, 63, nElMax);
 		break;
 	case 8:
-		D2CommonStatsListSetValueB(dwStatList, 64, nElMin);
-		D2CommonStatsListSetValueB(dwStatList, 65, nElMax);
+		StatsListSetValueB((void *)dwStatList, 64, nElMin);
+		StatsListSetValueB((void *)dwStatList, 65, nElMax);
 		break;
 	case 9:
-		D2CommonStatsListSetValueB(dwStatList, 66, nElDur);
+		StatsListSetValueB((void *)dwStatList, 66, nElDur);
 		break;
 	}
 }
@@ -186,8 +187,7 @@ void __fastcall MonsterEvalAttack(UNIT *hUnit, GAME *ptGame)
 	hTarget = SUnitGetTarget(ptGame, hUnit);
 	if (!hTarget)
 		return;
-	for (i = 0; i < (int)(sizeof(DAMAGE) / sizeof(DWORD)); i++)
-		((DWORD *)&tDamage)[i] = 0;
+	memset(&tDamage, 0, sizeof(tDamage));
 	tDamage.wFlags = (WORD)SUnitDmgHit(ptGame, hUnit, hTarget, 0);
 	SUnitDmgHold(ptGame, hUnit, hTarget, &tDamage);
 }
@@ -196,8 +196,8 @@ void __fastcall MonsterEvalDamageFlags(GAME *ptGame, UNIT *hAttacker, UNIT *hUni
 {
 	if (!(ptDamage->wFlags & 4))
 		return;
-	if (D2CommonMonsterUnitGetTypeLocalIndex(hUnit) != 78)
+	if (MonsterUnitGetTypeLocalIndex(hUnit) != 78)
 		return;
-	if ((ptDamage->wFlags & 4) && !D2CommonStatsGetState(hUnit, 1))
+	if ((ptDamage->wFlags & 4) && !StatsGetState(hUnit, 1))
 		ptDamage->wFlags |= 8;
 }

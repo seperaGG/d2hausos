@@ -812,7 +812,7 @@ DWORD __cdecl MemPoolSystemInit(D2POOLSYSTEM **pptPoolSystem, const char *pszNam
 	FOG_ENTER_CRITICAL_SECTION(&ptPoolSystem->tLock);
 	if (pszName)
 	{
-		StormSStrCopy(ptPoolSystem->szName, pszName, sizeof(ptPoolSystem->szName));
+		SStrCopy(ptPoolSystem->szName, pszName, sizeof(ptPoolSystem->szName));
 		ptPoolSystem->szName[sizeof(ptPoolSystem->szName) - 1] = '\0';
 	}
 	nPools = MemGetPoolClass(nLargestSize);

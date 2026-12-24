@@ -137,12 +137,12 @@ int __fastcall D2NetGetServerMessageSize(const BYTE *pbData, int nBytes, int *nM
 			if (nBytes < 10)
 				return 0;
 			pszText = (const char *)&pbData[10];
-			nLen = StormSStrLen(pszText) + 11;
+			nLen = SStrLen(pszText) + 11;
 			if (nBytes < nLen)
 				return 0;
-			nLength = StormSStrLen(pszText);
+			nLength = SStrLen(pszText);
 			pszText += nLength + 1;
-			nLen += StormSStrLen(pszText) + 1;
+			nLen += SStrLen(pszText) + 1;
 			if (nBytes < nLen)
 				return 0;
 			*nMsgSize = nLen;
@@ -197,14 +197,14 @@ int __fastcall D2NetGetClientMessageSize(const BYTE *pbData, int nBytes, int *nM
 			if (nBytes < 3)
 				return 0;
 			pszText = (const char *)&pbData[3];
-			nLen = StormSStrLen(pszText) + 4;
+			nLen = SStrLen(pszText) + 4;
 			if (nBytes < nLen)
 				return 0;
-			pszNext = pszText + StormSStrLen(pszText) + 1;
-			nLen += StormSStrLen(pszNext) + 1;
+			pszNext = pszText + SStrLen(pszText) + 1;
+			nLen += SStrLen(pszNext) + 1;
 			if (nBytes < nLen)
 				return 0;
-			pszText = pszNext + StormSStrLen(pszNext) + 1;
+			pszText = pszNext + SStrLen(pszNext) + 1;
 			nLen += *pszText + 1;
 			if (nBytes < nLen)
 				return 0;

@@ -1,3 +1,3 @@
 LIBRARY D2Lang
 EXPORTS
-    @D2LangOrdinal10004@4 @10004 NONAME
+    ?StrGetStringByIndex@@YIPAXG@Z @10004 NONAME

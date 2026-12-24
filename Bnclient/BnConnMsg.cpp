@@ -389,7 +389,7 @@ BOOL __fastcall BnConnectOnCDKeyReply(BYTE *pbData, DWORD dwLength)
 		break;
 	case 5:
 		BnMessQueueForceReason(6);
-		StormSStrCopy(sgszCDKeyText, pbData + sizeof(DWORD), sizeof(sgszCDKeyText));
+		SStrCopy(sgszCDKeyText, pbData + sizeof(DWORD), sizeof(sgszCDKeyText));
 		BnMessQueueSetInfo(sgszCDKeyText);
 		break;
 	}

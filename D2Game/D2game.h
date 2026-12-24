@@ -2,8 +2,9 @@
 #define D2RE_D2GAME_H
 
 #include <windows.h>
-#include "D2CommonImports.h"
-#include "D2CommonFog.h"
+#include "D2Common.imports.h"
+#include "Fog.imports.h"
+#include "FogLock.h"
 #include "Storm.imports.h"
 #include "D2Net.imports.h"
 #include "StormTables.h"
@@ -30,7 +31,7 @@ struct UNIT
  	DWORD		dwClassId;
  	DWORD		dwId;
  	DWORD		dwMode;
- 	DWORD		dwMemPool;
+ 	struct D2POOLSYSTEM	*pMemPool;
  	BYTE		bAct;
  	BYTE		unobserved_15[24 - 21];
  	DWORD		dwKeptCmdPending;
@@ -39,8 +40,8 @@ struct UNIT
  	DWORD		dwKeptTargetId;
  	D2SEED		tSeed;
  	DWORD		dwInitSeed;
- 	void		*ptPath;
- 	void		*hAnimSequence;
+ 	struct PATH	*ptPath;
+ 	BYTE	*hAnimSequence;
  	int			nSeqLength;
  	int			nSeqPos;
  	int			nSeqRate;
@@ -55,7 +56,7 @@ struct UNIT
  	void		*hStats;
  	void		*uTypeData;
  	BYTE		abComponentVariations[16];
- 	void		*ptInventory;
+ 	struct INVENTORY	*ptInventory;
  	DWORD		field_84;
  	DWORD		field_88;
  	BYTE		field_8c;
@@ -71,7 +72,7 @@ struct UNIT
  	DWORD		dwLinkedUnitId;
  	DWORD		dwLastAttackerType;
  	DWORD		dwLastAttackerId;
- 	void		*ptChatNode;
+ 	struct CHATNODE	*ptChatNode;
  	void		*field_c8;
  	struct DAMAGEHOLD	*ptDamageHold;
  	DWORD		dwHitClass;
@@ -191,7 +192,7 @@ typedef struct PLRTRAILPOINT PLRTRAILPOINT;
 struct PLRINFO
 {
  	char		szName[16];
- 	void		*apQuestRecords[3];
+ 	struct QUESTBITARRAY	*apQuestRecords[3];
  	WORD		*apwWaypoints[3];
  	BYTE		unobserved_028[1688 - 40];
  	ARENAUNIT	*ptArenaUnit;
@@ -463,7 +464,7 @@ struct ITEMUNIQUENODE;
 struct GAME : TSHashObject<GAME, HASHKEY_NONE>
 {
  	CRITICAL_SECTION	*ptLock;
- 	void		*pMemPool;
+ 	struct D2POOLSYSTEM	*pMemPool;
  	DWORD		field_20;
  	WORD		wGameId;
  	char		szGameName[16];
@@ -600,7 +601,7 @@ struct GAMEINFO
  	BYTE		bField4a;
  	BYTE		unobserved_87;
  	DWORD		dwArenaFlags;
- 	void		*pMemPool;
+ 	struct D2POOLSYSTEM	*pMemPool;
 };
 
 struct GAMEUNITINFO
@@ -652,8 +653,6 @@ struct GAMEITEMSTXT
  	char		szName[1];
 };
 
-#define ITEMSDataTestCmdFlags(hItem, dwFlag) \
-	D2CommonITEMSDataTestCmdFlagsRaw((DWORD)(hItem), (DWORD)(dwFlag))
 #define ITEM_CMDFLAG_SETHANDITEM	1048576
 
 struct GAMECOORD
@@ -685,7 +684,7 @@ struct BELTSTXT
 struct UNITD2GAME5
 {
  	BYTE		unobserved_000[196];
- 	void		*ptChatNode;
+ 	struct CHATNODE	*ptChatNode;
  	BYTE		unobserved_0c8[208 - 200];
  	DWORD		dwHitClass;
 };
@@ -1129,8 +1128,6 @@ typedef struct MISSILESTXT MISSILESTXT;
 
 typedef BOOL (__fastcall *PFNMISSILECOLLIDE)(UNIT *hUnit);
 
-#define D2CommonGetActNum(nLevelId) \
-	((BYTE)D2CommonOrdinal10001((DWORD)(nLevelId)))
 
 struct UNITD2GAME8
 {
@@ -1317,7 +1314,7 @@ struct UNITFINDARGS
  	int			nDistance;
  	int			nMaxMatches;
  	int			nMatches;
- 	void		*pFieldPair;
+ 	DWORD	*pFieldPair;
  	void		*pfnFind;
  	BYTE		unobserved_28[56 - 40];
 };
@@ -1845,7 +1842,7 @@ struct QUEST
  	DWORD		dwNextQuestId;
  	BYTE		bStatusFlags;
  	BYTE		unobserved_15[3];
- 	void		*pQuestRecord;
+ 	QUESTBITARRAY	*pQuestRecord;
  	QUESTPLAYERS	tPlayers;
  	PFNQUESTCALLBACK	pCallback[NUM_QUESTCALLBACKS];
  	const QUESTNPCTABLE	*ptNpcTables;
@@ -1877,7 +1874,7 @@ struct QUESTHEAD
  	QUEST		*pQuestList;
  	BOOL		bExecuting;
  	BOOL		bPickedSet;
- 	void		*pQuestRecord;
+ 	QUESTBITARRAY	*pQuestRecord;
  	QUESTTIMER	*pTimers;
  	DWORD		dwTick;
  	D2SEED		tSeed;
@@ -2310,7 +2307,7 @@ struct PRESETUNIT
  	int			nX;
  	int			nY;
  	DWORD		dwFlags;
- 	void		*ptPath;
+ 	struct PATH	*ptPath;
  	struct PRESETUNIT	*ptNext;
 };
 typedef struct PRESETUNIT PRESETUNIT;
@@ -2351,7 +2348,7 @@ typedef struct NPCITEMLIST NPCITEMLIST;
 
 struct NPCPLAYERINV
 {
- 	void		*ptInventory;
+ 	struct INVENTORY	*ptInventory;
  	DWORD		dwUnitId;
  	struct NPCPLAYERINV	*ptNext;
 };
@@ -2408,7 +2405,7 @@ typedef struct NPCSTATE NPCSTATE;
 struct NPCPROXY
 {
  	DWORD		dwClassId;
- 	void		*ptInventory;
+ 	struct INVENTORY	*ptInventory;
  	NPCPLAYERINV	*ptPlayerInvs;
  	DWORD		dwGambler;
  	struct MONPETDESC	*ptHires;
@@ -2483,7 +2480,7 @@ struct AIGENERAL
  	DWORD		dwOwnerId;
  	DWORD		dwOwnerType;
  	AIMINION	*ptMinions;
- 	void		*pCell;
+ 	PRESETFILELIST	*pCell;
 };
 typedef struct AIGENERAL AIGENERAL;
 

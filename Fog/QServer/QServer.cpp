@@ -737,7 +737,7 @@ void __stdcall QServerGetAddressString(QSERVER *ptServer, SOCKET hSocket, char *
 		if (ptClient->hSocket == hSocket)
 		{
 			pszText = inet_ntoa(*(struct in_addr *)&ptClient->dwAddress);
-			StormSStrCopy(pszAddress, pszText, 2147483647);
+			SStrCopy(pszAddress, pszText, 2147483647);
 			LeaveCriticalSection(&ptServer->tLock);
 			return;
 		}

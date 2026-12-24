@@ -35,7 +35,6 @@ BOOL __fastcall SkillsLeftHandThrow(GAME *ptGame, UNIT *hUnit, int nLevel);
 void __fastcall SkillsTransmogrify(GAME *ptGame, UNIT *hUnit, UNIT *hItem);
 BOOL __fastcall SkillsIsClassSkill(UNIT *hUnit, int nSkillId);
 BOOL __fastcall SkillsStart(GAME *ptGame, UNIT *hUnit);
-BOOL __fastcall SkillsDispatch(GAME *ptGame, UNIT *hUnit, int eSkillId, int nLevel, int nTableColumn);
 void __fastcall SkillsUse(GAME *ptGame, UNIT *hUnit);
 void __fastcall SkillsEventPeriodic(GAME *ptGame, UNIT *hUnit);
 void __fastcall SkillsEventAura(GAME *ptGame, UNIT *hUnit);
@@ -67,4 +66,5 @@ void __fastcall SkillsSlowAnim(UNIT *hUnit, int nPercent);
 BOOL __fastcall SkillsWhirlAt(GAME *ptGame, UNIT *hPlayer, UNIT *hTarget);
 BOOL __fastcall SkillsCanBeAffected(UNIT *hUnit, int nKind);
 
+BOOL __fastcall SkillsDispatch(GAME *ptGame, UNIT *hUnit, int eSkillId, int nLevel, int nTableColumn);
 #endif

@@ -8,7 +8,7 @@ int __fastcall CreateRunDialog(void)
 {
 	CreateInit();
 	ShowCursor(TRUE);
-	DialogBoxParamA(sghInst, MAKEINTRESOURCEA(104), D2gfxWindowGetHandle(), (DLGPROC)CreateDlgProc, 0);
+	DialogBoxParamA(sghInst, MAKEINTRESOURCEA(104), D2GfxWindowGetHandle(), (DLGPROC)CreateDlgProc, 0);
 	ShowCursor(FALSE);
 	CreateFree();
 	return 2;

@@ -29,7 +29,7 @@ void WINAPI ServerSetMaxConnections(DWORD dwCount)
 
 DWORD __cdecl ServerGetNumClients(void)
 {
-	return FogQServerGetNumClients(gpD2NetServer);
+	return QServerGetNumClients(gpD2NetServer);
 }
 
 DWORD WINAPI ServerSetBlocking(DWORD dwValue)
@@ -74,7 +74,7 @@ void WINAPI ServerGetAddress(SOCKET hSocket, char *pszAddress)
 
 void WINAPI ServerHackList(SOCKET hSocket, const char *pszFile, int nLine)
 {
-	FogQServerHackList(gpD2NetServer, hSocket, pszFile, nLine);
+	QServerDisconnect(gpD2NetServer, hSocket, pszFile, nLine);
 }
 
 void WINAPI ServerClose(DWORD dwValue)
@@ -129,10 +129,10 @@ DWORD WINAPI ServerService(DWORD dwTimeout)
 
 void __cdecl ServerNothing(void)
 {
-	FogQServerNothing(gpD2NetServer);
+	QServerNothing(gpD2NetServer);
 }
 
 void WINAPI ServerNothing2(DWORD dwValue)
 {
-	FogQServerNothing2(gpD2NetServer, dwValue);
+	QServerNothing2(gpD2NetServer, dwValue);
 }

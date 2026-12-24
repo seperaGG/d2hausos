@@ -57,7 +57,7 @@ void WINAPI SpriteCacheMakeFileName(char *pszFileName, BOOL fDcc, const char *ps
 
 void WINAPI SpriteCacheLoadSettings(BOOL fAllow)
 {
-	StormSRegLoadValue("Diablo II", "CompressedData", 1, &sgbCompressedData);
+	SRegLoadValue("Diablo II", "CompressedData", 1, &sgbCompressedData);
 	if (!fAllow)
 		sgbCompressedData = FALSE;
 }
@@ -274,21 +274,21 @@ static D2CELDATA * __fastcall sValidateCelData(D2CELCONTEXT *ptCelContext, char 
 		}
 		else
 		{
-			FogSafesockOpenStormFile(pszPath, &hFile);
+			SafesockOpenStormFile(pszPath, &hFile);
 			if (hFile)
 			{
 				{
 					DWORD tHeader[7];
 
 					memset(tHeader, 0, sizeof(tHeader));
-					FogSafesockReadStormFile(hFile, tHeader, 6 * sizeof(DWORD), 0, 0, 0);
+					SafesockReadStormFile(hFile, tHeader, 6 * sizeof(DWORD), 0, 0, 0);
 					dwNumDirections = tHeader[4];
 					dwNumFrames = tHeader[5];
 					dwHeader1 = tHeader[1];
 					dwHeader0 = tHeader[0];
 					dwHeader2 = tHeader[2];
 				}
-				dwFileSize = FogSafesockGetStormFileSize(hFile, 0);
+				dwFileSize = SafesockGetStormFileSize(hFile, 0);
 				ptCelData->tHeader[CELHDR_DIRS] = dwNumDirections;
 				ptCelData->tHeader[CELHDR_FRAMES] = dwNumFrames;
 				ptCelData->tHeader[1] = dwHeader1;
@@ -297,8 +297,8 @@ static D2CELDATA * __fastcall sValidateCelData(D2CELCONTEXT *ptCelContext, char 
 				dwTotalCels = dwNumFrames * dwNumDirections;
 #line 889
 				D2ASSERT(dwTotalCels < OFFSET_ARRAYSIZE);
-				FogSafesockReadStormFile(hFile, sgdwCelOffsets, dwTotalCels * sizeof(DWORD), 0, 0, 0);
-				FogSafesockCloseStormFile(hFile);
+				SafesockReadStormFile(hFile, sgdwCelOffsets, dwTotalCels * sizeof(DWORD), 0, 0, 0);
+				SafesockCloseStormFile(hFile);
 #line 894
 				D2ASSERTMSG(ptCelData->tHeader[CELHDR_DIRS] < MAX_DIROFFSETS, "ptCelData->tHeader.dwNumDirections < MAX_DIROFFSETS");
 
@@ -540,7 +540,6 @@ static __inline void SpriteCacheSetBlock(D2GFXNODE *ptGfxNode, D2CELDATA *ptCelD
 static __inline DWORD SpriteCacheDirection(D2CELCONTEXT *ptCelContext, D2GFXBLOCK *ptGfxBlock)
 {
 	ptCelContext->dwCelsPerDirection = ptGfxBlock->bCelsPerDirection;
-	D2_OPAQUE(ptGfxBlock);
 #line 930
 	D2ASSERT(ptGfxBlock);
 	if (CELCONTEXT_ISOVERLAY(ptCelContext))
@@ -597,9 +596,6 @@ static BOOL __fastcall sValidateSynchLoadDirectionBlock(D2CELCONTEXT *ptCelConte
 	{
 		ptGfxNode->dwClassId = ptCelContext->dwClassId;
 		ptGfxNode->dwMode = ptCelContext->dwMode;
-		D2_OPAQUE(ptCelData);
-		D2_OPAQUE(ptGfxNode);
-		D2_OPAQUE(ptCelContext);
 #line 586
 		D2ASSERT(ptCelData);
 #line 587
@@ -783,9 +779,6 @@ static BOOL __fastcall SpriteCacheLoadAsync(D2CELCONTEXT *ptCelContext, D2CELDAT
 			{
 				ptGfxNode->dwClassId = ptCelContext->dwClassId;
 				ptGfxNode->dwMode = ptCelContext->dwMode;
-				D2_OPAQUE(ptCelData);
-				D2_OPAQUE(ptGfxNode);
-				D2_OPAQUE(ptCelContext);
 #line 724
 				D2ASSERT(ptCelData);
 #line 725
@@ -1052,7 +1045,6 @@ static D2SPRITEBLOCK * __fastcall SpriteCacheTakeFree(D2SPRITECACHE *ptCache, DW
 			ptBlock = ptHead;
 		}
 		SpriteCacheLink(ptCache, ptBlock, fLoad);
-		D2_OPAQUE(ptBlock);
 #line 2131
 		D2ASSERT(ptBlock);
 		ptCache->dwNumUsed++;
@@ -1344,7 +1336,7 @@ void __fastcall SpriteCacheAbandonLoads(void)
 		hAsyncData = ptGfxNode->tGfxBlock.lpAsyncData;
 		if (hAsyncData && !FogAsyncDataIsLoaded(hAsyncData))
 		{
-			FogAsyncDataFree(hAsyncData);
+			AsyncDataFree(hAsyncData);
 			ptGfxNode->tGfxBlock.lpAsyncData = NULL;
 		}
 	}

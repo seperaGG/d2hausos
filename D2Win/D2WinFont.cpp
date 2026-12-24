@@ -102,7 +102,7 @@ void __fastcall D2WinFontInit(void)
 	char szName[80];
 	int eLanguage;
 
-	eLanguage = D2LangStrGetUseLanguage();
+	eLanguage = StrGetUseLanguage();
 	if (eLanguage < 6)
 	{
 		sgpfnGetGlyph = D2WinFontGetGlyphLatin;
@@ -380,7 +380,7 @@ void __fastcall D2WinFontDrawTextRows(const WORD *pwszText, int nX, int nY, DWOR
 				ptGlyph = sgpfnGetGlyph(((const Unicode *)pwszText)[i++ - 1]);
 				tCelContext.hCelFile = sghMonsterIndicators;
 				tCelContext.dwFrame = ptGlyph->wFrame;
-				D2gfxScaleDrawCel(&tCelContext, nX, nY, -1, 5, 0);
+				D2GfxScaleDrawCel(&tCelContext, nX, nY, -1, 5, 0);
 				nY += (FONT_HEIGHT() * 16) / 10;
 			}
 		}
@@ -393,9 +393,9 @@ void __fastcall D2WinFontDrawTextRows(const WORD *pwszText, int nX, int nY, DWOR
 				tCelContext.dwFrame = ptGlyph->wFrame;
 				nCelHeight = (int)D2CMPCelGetHeight(D2CMPCelContextGetCel(&tCelContext));
 				if (nFirstRow + nRows <= nCelHeight)
-					D2gfxScaleDrawSpriteRows(&tCelContext, nX, nY, nFirstRow, nRows, 5);
+					D2GfxScaleDrawSpriteRows(&tCelContext, nX, nY, nFirstRow, nRows, 5);
 				else
-					D2gfxScaleDrawSpriteRows(&tCelContext, nX, nY, 0, nCelHeight, 5);
+					D2GfxScaleDrawSpriteRows(&tCelContext, nX, nY, 0, nCelHeight, 5);
 			}
 			nX += ptGlyph->bWidth;
 		}
@@ -452,7 +452,7 @@ void __fastcall D2WinFontDrawTextWindow(const WORD *pwszText, int nX, int nY, DW
 				ptGlyph = sgpfnGetGlyph(awChar[0]);
 				tCelContext.dwFrame = ptGlyph->wFrame;
 				if (nX > nLeft)
-					D2gfxScaleDrawCelPalette(&tCelContext, nX, nY, -1, 5, dwColor);
+					D2GfxScaleDrawCelPalette(&tCelContext, nX, nY, -1, 5, dwColor);
 				nX += ptGlyph->bWidth;
 			}
 		}
@@ -461,7 +461,7 @@ void __fastcall D2WinFontDrawTextWindow(const WORD *pwszText, int nX, int nY, DW
 			ptGlyph = sgpfnGetGlyph(awChar[0]);
 			tCelContext.dwFrame = ptGlyph->wFrame;
 			if (nX > nLeft)
-				D2gfxScaleDrawCelPalette(&tCelContext, nX, nY, -1, 5, dwColor);
+				D2GfxScaleDrawCelPalette(&tCelContext, nX, nY, -1, 5, dwColor);
 			nX += ptGlyph->bWidth;
 		}
 		else
@@ -507,16 +507,16 @@ void __fastcall D2WinFontDrawHoverText(void)
 			sgbHoverBarColor = (BYTE)D2WinPaletteGetColor(80, 0, 0);
 		nFill = (sgnHoverPercent * nWidth) >> 7;
 		nSplit = nLeft + nFill;
-		D2gfxScaleFillSpan(nLeft, nBottom - nTextHeight, nSplit, nBottom, sgbHoverBarColor, 1);
+		D2GfxScaleFillSpan(nLeft, nBottom - nTextHeight, nSplit, nBottom, sgbHoverBarColor, 1);
 		nFill = nWidth - nFill;
 		if (nFill)
 		{
-			D2gfxScaleFillSpan(nSplit, nBottom - nTextHeight, nSplit + nFill, nBottom, 0, 2);
+			D2GfxScaleFillSpan(nSplit, nBottom - nTextHeight, nSplit + nFill, nBottom, 0, 2);
 		}
 	}
 	else
 	{
-		D2gfxScaleFillSpan(nLeft, nBottom - nTextHeight, nLeft + nWidth, nBottom, 0, 2);
+		D2GfxScaleFillSpan(nLeft, nBottom - nTextHeight, nLeft + nWidth, nBottom, 0, 2);
 	}
 	sFontDrawText((const WORD *)sgwszHoverText, nLeft, nBottom - (FONT_HEIGHT() * 3) / 10, nWidth, sgdwHoverColor, TRUE);
 }
@@ -605,7 +605,7 @@ static void __fastcall sFontDrawText(const WORD *pwszText, int nX, int nY, int n
 				i--;
 				ptGlyph = sgpfnGetGlyph(awChar[0]);
 				tCelContext.dwFrame = ptGlyph->wFrame;
-				D2gfxScaleDrawCelPalette(&tCelContext, nX, nY, -1, 5, dwColor);
+				D2GfxScaleDrawCelPalette(&tCelContext, nX, nY, -1, 5, dwColor);
 				nX += ptGlyph->bWidth;
 			}
 		}
@@ -613,7 +613,7 @@ static void __fastcall sFontDrawText(const WORD *pwszText, int nX, int nY, int n
 		{
 			ptGlyph = sgpfnGetGlyph(awChar[0]);
 			tCelContext.dwFrame = ptGlyph->wFrame;
-			D2gfxScaleDrawCelPalette(&tCelContext, nX, nY, -1, 5, dwColor);
+			D2GfxScaleDrawCelPalette(&tCelContext, nX, nY, -1, 5, dwColor);
 			nX += ptGlyph->bWidth;
 		}
 		else
@@ -757,7 +757,7 @@ static inline void sFontDrawTextMode(const WORD *pwszText, int nX, int nY, int n
 				i--;
 				ptGlyph = sgpfnGetGlyph(awChar[0]);
 				tCelContext.dwFrame = ptGlyph->wFrame;
-				D2gfxScaleDrawCelPalette(&tCelContext, nX, nY, -1, dwDrawMode, dwColor);
+				D2GfxScaleDrawCelPalette(&tCelContext, nX, nY, -1, dwDrawMode, dwColor);
 				nX += ptGlyph->bWidth;
 			}
 		}
@@ -765,7 +765,7 @@ static inline void sFontDrawTextMode(const WORD *pwszText, int nX, int nY, int n
 		{
 			ptGlyph = sgpfnGetGlyph(awChar[0]);
 			tCelContext.dwFrame = ptGlyph->wFrame;
-			D2gfxScaleDrawCelPalette(&tCelContext, nX, nY, -1, dwDrawMode, dwColor);
+			D2GfxScaleDrawCelPalette(&tCelContext, nX, nY, -1, dwDrawMode, dwColor);
 			nX += ptGlyph->bWidth;
 		}
 		else
@@ -815,7 +815,7 @@ static inline void sFontDrawTextPlain(const WORD *pwszText, int nX, int nY)
 		{
 			ptGlyph = sgpfnGetGlyph(awChar[0]);
 			tCelContext.dwFrame = ptGlyph->wFrame;
-			D2gfxScaleDrawCel(&tCelContext, nX, nY, -1, 5, 0);
+			D2GfxScaleDrawCel(&tCelContext, nX, nY, -1, 5, 0);
 			nX += ptGlyph->bWidth;
 		}
 		else
@@ -846,7 +846,7 @@ void __fastcall D2WinFontDrawBoxedText(const WORD *pwszText, int nX, int nY, DWO
 	nScreenHeight = SCREEN_HEIGHT();
 	nLeft = D2WinFontClamp(nLeft, 0, nScreenWidth - nWidth);
 	nBottom = D2WinFontClamp(nBottom, nTextHeight, nScreenHeight - 31);
-	D2gfxScaleFillSpan(nLeft, nBottom - nTextHeight, nLeft + nWidth, nBottom, dwRectColor, dwRectMode);
+	D2GfxScaleFillSpan(nLeft, nBottom - nTextHeight, nLeft + nWidth, nBottom, dwRectColor, dwRectMode);
 	sFontDrawText(pwszText, nLeft, nBottom - (FONT_HEIGHT() * 3) / 10, nWidth, dwColor, TRUE);
 }
 
@@ -870,7 +870,7 @@ void __fastcall D2WinFontDrawFramedText(const WORD *pwszText, int nX, int nY, DW
 		nBottom = nScreenHeight - 31;
 	if (nBottom - nHeight < 0)
 		nBottom += nBottom;
-	D2gfxScaleFillSpan(nLeft, nBottom - nHeight, nLeft + nWidth, nBottom, dwRectColor, dwRectMode);
+	D2GfxScaleFillSpan(nLeft, nBottom - nHeight, nLeft + nWidth, nBottom, dwRectColor, dwRectMode);
 	sFontDrawText(pwszText, nLeft, nBottom - 2, nWidth, dwColor, TRUE);
 }
 
@@ -913,7 +913,7 @@ void __fastcall D2WinFontDrawTextInBox(const WORD *pwszText, int nX, int nY, int
 	if (nBottom - nTextHeight < 0)
 		nBottom += nBottom;
 	nLeft = nX - 4;
-	D2gfxScaleFillSpan(nLeft, nPad - nTextHeight + nBottom, nLeft + nWidth, nBottom, dwRectColor, dwRectMode);
+	D2GfxScaleFillSpan(nLeft, nPad - nTextHeight + nBottom, nLeft + nWidth, nBottom, dwRectColor, dwRectMode);
 	sFontDrawText(pwszText, nX, nBottom - 2, 0, dwColor, FALSE);
 }
 
@@ -947,9 +947,9 @@ void __fastcall D2WinFontDrawCelFile(HCELFILE hCelFile, int nX, int nY, int eAli
 	{
 		tCelContext.dwFrame = i;
 		if (dwColor == (DWORD)-1)
-			D2gfxScaleDrawCel(&tCelContext, nX + 256 * i, nY, dwColor, dwDrawMode, 0);
+			D2GfxScaleDrawCel(&tCelContext, nX + 256 * i, nY, dwColor, dwDrawMode, 0);
 		else
-			D2gfxScaleDrawCelPalette(&tCelContext, nX + 256 * i, nY, -1, dwDrawMode, dwColor);
+			D2GfxScaleDrawCelPalette(&tCelContext, nX + 256 * i, nY, -1, dwDrawMode, dwColor);
 	}
 }
 
@@ -979,16 +979,16 @@ void __fastcall D2WinFontDrawHoverTextAt(const WORD *pwszText, int nX, int nY, D
 			sgbHoverBarColor = (BYTE)D2WinPaletteGetColor(80, 0, 0);
 		nFill = (nWidth * nPercent) >> 7;
 		nSplit = nLeft + nFill;
-		D2gfxScaleFillSpan(nLeft, nBottom - nTextHeight, nSplit, nBottom, sgbHoverBarColor, 1);
+		D2GfxScaleFillSpan(nLeft, nBottom - nTextHeight, nSplit, nBottom, sgbHoverBarColor, 1);
 		nRest = nWidth - nFill;
 		if (nRest)
 		{
-			D2gfxScaleFillSpan(nSplit, nBottom - nTextHeight, nSplit + nRest, nBottom, 0, 2);
+			D2GfxScaleFillSpan(nSplit, nBottom - nTextHeight, nSplit + nRest, nBottom, 0, 2);
 		}
 	}
 	else
 	{
-		D2gfxScaleFillSpan(nLeft, nBottom - nTextHeight, nLeft + nWidth, nBottom, 0, 2);
+		D2GfxScaleFillSpan(nLeft, nBottom - nTextHeight, nLeft + nWidth, nBottom, 0, 2);
 	}
 	sFontDrawText(pwszText, nLeft, nBottom - (FONT_HEIGHT() * 3) / 10, nWidth, dwColor, TRUE);
 }

@@ -515,7 +515,6 @@ void __fastcall D2WinTextBoxSetColumnAlign(D2WINTEXTBOX *hChild, int nColumn, DW
 #line 531
 	D2ASSERT(nColumn >= 0);
 	pdwAlign = ptTextData->adwColumnAlign;
-	D2_OPAQUE(pdwAlign);
 	pdwAlign[nColumn] = dwAlign;
 }
 
@@ -580,7 +579,7 @@ BOOL __fastcall D2WinTextBoxDraw(D2WINTEXTBOX *ptChild)
 		tCelContext.hCelFile = ptTextData->hCelFile;
 		tCelContext.dwDirection = 0;
 		tCelContext.dwFrame = 0;
-		D2gfxScaleDrawCel(&tCelContext, ptTextData->nX, ptTextData->nY - 1, -1, 5, 0);
+		D2GfxScaleDrawCel(&tCelContext, ptTextData->nX, ptTextData->nY - 1, -1, 5, 0);
 	}
 	D2WinFontSet(ptTextData->tFont.dwFont);
 	nLeft = ptTextData->nTextMarginX + ptTextData->nX;

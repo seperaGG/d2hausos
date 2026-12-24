@@ -2,33 +2,33 @@
 #define FOGLOCALSAFESOCK_H
 #include <windows.h>
 
-#define StormSFileEnableDirectAccess(dwFlags) \
+#define SFileEnableDirectAccess(dwFlags) \
 	((BOOL)StormOrdinal263((DWORD)(dwFlags)))
-#define StormSFileGetFileSize(hFile, pdwFileSizeHigh) \
+#define SFileGetFileSize(hFile, pdwFileSizeHigh) \
 	StormOrdinal265((DWORD)(hFile), (DWORD)(pdwFileSizeHigh))
-#define StormSFileOpenFile(pszName, phFile) \
+#define SFileOpenFile(pszName, phFile) \
 	((BOOL)StormOrdinal267((DWORD)(pszName), (DWORD)(phFile)))
-#define StormSFileSetBasePath(pszPath) \
+#define SFileSetBasePath(pszPath) \
 	((BOOL)StormOrdinal270((DWORD)(pszPath)))
-#define StormSFileSetFilePointer(hFile, lDistance, plDistanceHigh, dwMethod) \
+#define SFileSetFilePointer(hFile, lDistance, plDistanceHigh, dwMethod) \
 	StormOrdinal271((DWORD)(hFile), (DWORD)(lDistance), (DWORD)(plDistanceHigh), (DWORD)(dwMethod))
-#define StormSFileSetIoErrorMode(dwMode, pfnCallback) \
+#define SFileSetIoErrorMode(dwMode, pfnCallback) \
 	((BOOL)StormOrdinal274((DWORD)(dwMode), (DWORD)(pfnCallback)))
-#define StormSFileEnableSeekOptimization(fEnable) \
+#define SFileEnableSeekOptimization(fEnable) \
 	StormOrdinal286((DWORD)(fEnable))
-#define StormSFileReadFileEx(hFile, pBuffer, dwBytes, pdwRead, ptOverlapped, ptCallback)         \
+#define SFileReadFileEx(hFile, pBuffer, dwBytes, pdwRead, ptOverlapped, ptCallback)         \
 	((BOOL)StormOrdinal287((DWORD)(hFile), (DWORD)(pBuffer), (DWORD)(dwBytes), (DWORD)(pdwRead), \
 		(DWORD)(ptOverlapped), (DWORD)(ptCallback)))
-#define StormSRegLoadString(pszKey, pszValue, dwFlags, pszBuffer, dwBufferChars)                     \
+#define SRegLoadString(pszKey, pszValue, dwFlags, pszBuffer, dwBufferChars)                     \
 	((BOOL)StormOrdinal422((DWORD)(pszKey), (DWORD)(pszValue), (DWORD)(dwFlags), (DWORD)(pszBuffer), \
 		(DWORD)(dwBufferChars)))
-#define StormSRegSaveString(pszKey, pszValue, dwFlags, pszString) \
+#define SRegSaveString(pszKey, pszValue, dwFlags, pszString) \
 	((BOOL)StormOrdinal425((DWORD)(pszKey), (DWORD)(pszValue), (DWORD)(dwFlags), (DWORD)(pszString)))
-#define StormSStrLen(pszString) \
+#define SStrLen(pszString) \
 	StormOrdinal506((DWORD)(pszString))
-#define StormSStrChr(pszString, chFind) \
+#define SStrChr(pszString, chFind) \
 	((char *)StormOrdinal571((DWORD)(pszString), (DWORD)(chFind)))
-#define StormSStrChrR(pszString, chFind) \
+#define SStrChrR(pszString, chFind) \
 	((char *)StormOrdinal572((DWORD)(pszString), (DWORD)(chFind)))
 #define StormSetOption(dwOption, pValue, dwSize) \
 	((BOOL)StormOrdinal304((DWORD)(dwOption), (DWORD)(pValue), (DWORD)(dwSize)))
@@ -48,6 +48,6 @@ extern "C" DWORD __stdcall StormOrdinal571(DWORD, BYTE);
 extern "C" DWORD __stdcall StormOrdinal572(DWORD, BYTE);
 extern "C" DWORD __stdcall StormOrdinal253(DWORD);
 extern "C" DWORD __cdecl StormOrdinal578(...);
-#define StormSStrPrintf StormOrdinal578
+#define SStrPrintf StormOrdinal578
 
 #endif

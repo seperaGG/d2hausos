@@ -1,0 +1,230 @@
+#define D2_THIS_FILE "C:\\D2\\Source\\D2Common\\Monsters\\Hireling.cpp"
+#include "../D2Common.h"
+#include "../D2CommonFog.h"
+#include "../D2CommonExt.h"
+#include "D2Macros.h"
+
+struct MONKILLSROW4
+{
+ 	DWORD		dwComponent;
+ 	DWORD		dwStatValue;
+ 	DWORD		dwCostBonus;
+ 	DWORD		dwLevelBonus;
+};
+
+struct MONKILLSROW6
+{
+ 	DWORD		dwHandVariation;
+ 	DWORD		field_04;
+ 	DWORD		dwDamageMin;
+ 	DWORD		dwDamageMax;
+ 	DWORD		dwCost;
+ 	DWORD		dwLevel;
+};
+
+struct MONKILLSROW5
+{
+ 	DWORD		dwHireSpecial;
+ 	DWORD		dwCostBonus;
+ 	DWORD		dwLevelBonus;
+ 	DWORD		dwSkillLevel;
+ 	DWORD		dwStringId;
+};
+
+struct MONKILLSROW7
+{
+ 	int			nLifeBonus;
+ 	int			nDefenseBonus;
+ 	int			nLevelBonus;
+ 	int			nDamageMinFactor;
+ 	int			nDamageMaxFactor;
+ 	int			nSkillLevelBonus;
+ 	int			nCostFactor;
+};
+
+struct MONKILLSROLL
+{
+ 	int			nRows;
+ 	int			anBase[4];
+ 	int			anRange[4];
+};
+
+static MONKILLSROLL sgcatMonKillsRolls[4] =
+{
+	{ 6, { 0, 2, 4, 0 }, { 2, 2, 2, 0 } },
+	{ 6, { 0, 2, 4, 0 }, { 2, 2, 2, 0 } },
+	{ 6, { 0, 2, 4, 0 }, { 2, 2, 2, 0 } },
+	{ 12, { 0, 3, 6, 0 }, { 3, 3, 6, 0 } },
+};
+
+static int sgcanMonKillsStart[4][2] =
+{
+	{ 150, 3 }, { 300, 9 }, { 600, 15 }, { 0, 0 },
+};
+
+static struct MONKILLSROW4 sgcatMonKillsRowsA[6] =
+{
+	{ 0, 30, 0, 0 }, { 0, 60, 100, 2 }, { 0, 120, 0, 0 }, { 1, 180, 110, 3 }, { 0, 240, 0, 0 },
+	{ 1, 400, 170, 3 },
+};
+
+static struct MONKILLSROW4 sgcatMonKillsRowsB[6] =
+{
+	{ 0, 15, 0, 0 }, { 1, 45, 80, 1 }, { 0, 25, 0, 0 }, { 1, 60, 90, 2 }, { 0, 80, 0, 0 }, { 1, 150, 125, 2 },
+};
+
+static struct MONKILLSROW6 sgcatMonKillsRowsC[6] =
+{
+	{ 0, 1, 1, 3, 0, 0 }, { 1, 1, 2, 4, 75, 2 }, { 0, 1, 2, 6, 0, 0 }, { 1, 1, 3, 8, 125, 2 },
+	{ 1, 1, 4, 10, 200, 4 }, { 0, 1, 3, 8, 0, 0 },
+};
+
+static struct MONKILLSROW5 sgcatMonKillsRowsD[12] =
+{
+	{ 0, 0, 0, 0, 0 },
+	{ 1, 55, 2, 0, 3371 },
+	{ 2, 85, 2, 0, 3372 },
+	{ 3, 0, 0, 0, 0 },
+	{ 4, 65, 1, 3, 3373 },
+	{ 5, 75, 1, 0, 3374 },
+	{ 6, 0, 0, 2, 3375 },
+	{ 7, 50, 1, 2, 3376 },
+	{ 8, 0, 0, 2, 3377 },
+	{ 9, 145, 1, 3, 3378 },
+	{ 10, 190, 2, 3, 3379 },
+	{ 11, 130, 1, 3, 3380 },
+};
+
+static struct MONKILLSROW7 sgcatMonKillsDifficulty[3] =
+{
+	{ 0, 0, 0, 1, 1, 0, 1 }, { 80, 40, 25, 2, 2, 3, 2 }, { 120, 60, 40, 3, 3, 5, 3 },
+};
+
+struct MONKILLSRECORD
+{
+ 	int			nKind;
+ 	DWORD		dwComponentTR;
+ 	DWORD		dwComponentHD;
+ 	DWORD		dwComponentLH;
+ 	DWORD		dwComponentSH;
+ 	DWORD		dwComponentRH;
+ 	int			nLife;
+ 	int			nDefense;
+ 	int			nLevel;
+ 	int			nDamageMin;
+ 	int			nDamageMax;
+ 	DWORD		nHireSpecial;
+ 	int			nSkillLevel;
+ 	int			nCost;
+ 	WORD		wFlags;
+};
+typedef struct MONKILLSRECORD MONKILLSRECORD, *PTMONKILLSRECORD;
+
+
+BOOL __fastcall MonsterKillsLogRollRecord(DWORD dwSeed, PTMONKILLSRECORD ptRecord, BYTE bDifficulty)
+{
+	D2SEED tSeed;
+	int nKind;
+	int nRow;
+	int nBase;
+	int nHireSpecial;
+
+	if (!dwSeed || ptRecord == NULL || bDifficulty > 2)
+		return FALSE;
+	nKind = ptRecord->nKind;
+	if (nKind < 0 || nKind > 3)
+		return FALSE;
+	ptRecord->wFlags = 0;
+	SeedInit(&tSeed);
+	SeedSet(&tSeed, dwSeed);
+	ptRecord->nCost = sgcanMonKillsStart[nKind][0];
+	ptRecord->nLevel = sgcanMonKillsStart[nKind][1];
+
+	nBase = sgcatMonKillsRolls[0].anBase[nKind];
+	nRow = (sgcatMonKillsRolls[0].anRange[nKind] ? (int)SeedRand(&tSeed, sgcatMonKillsRolls[0].anRange[nKind]) : 0) + nBase;
+	ptRecord->dwComponentTR = sgcatMonKillsRowsA[nRow].dwComponent;
+	ptRecord->nLife = sgcatMonKillsRowsA[nRow].dwStatValue;
+	ptRecord->nLevel += sgcatMonKillsRowsA[nRow].dwLevelBonus;
+	ptRecord->nCost += sgcatMonKillsRowsA[nRow].dwCostBonus;
+
+	nBase = sgcatMonKillsRolls[1].anBase[nKind];
+	nRow = (sgcatMonKillsRolls[1].anRange[nKind] ? (int)SeedRand(&tSeed, sgcatMonKillsRolls[1].anRange[nKind]) : 0) + nBase;
+	ptRecord->dwComponentHD = sgcatMonKillsRowsB[nRow].dwComponent;
+	ptRecord->nDefense = sgcatMonKillsRowsB[nRow].dwStatValue;
+	ptRecord->nLevel += sgcatMonKillsRowsB[nRow].dwLevelBonus;
+	ptRecord->nCost += sgcatMonKillsRowsB[nRow].dwCostBonus;
+
+	nBase = sgcatMonKillsRolls[2].anBase[nKind];
+	nRow = (sgcatMonKillsRolls[2].anRange[nKind] ? (int)SeedRand(&tSeed, sgcatMonKillsRolls[2].anRange[nKind]) : 0) + nBase;
+	if (nKind < 3)
+	{
+		ptRecord->dwComponentLH = sgcatMonKillsRowsC[nRow].dwHandVariation;
+		ptRecord->dwComponentRH = 0;
+
+	}
+	else
+	{
+		ptRecord->dwComponentLH = 0;
+		ptRecord->dwComponentRH = sgcatMonKillsRowsC[nRow].dwHandVariation;
+	}
+	ptRecord->nDamageMin = sgcatMonKillsRowsC[nRow].dwDamageMin;
+	ptRecord->nDamageMax = sgcatMonKillsRowsC[nRow].dwDamageMax;
+	if (sgcatMonKillsRowsC[nRow].field_04 == 0)
+		ptRecord->wFlags |= 1;
+	ptRecord->nLevel += sgcatMonKillsRowsC[nRow].dwLevel;
+	ptRecord->nCost += sgcatMonKillsRowsC[nRow].dwCost;
+
+	nBase = sgcatMonKillsRolls[3].anBase[nKind];
+	nRow = (sgcatMonKillsRolls[3].anRange[nKind] ? (int)SeedRand(&tSeed, sgcatMonKillsRolls[3].anRange[nKind]) : 0) + nBase;
+	nHireSpecial = sgcatMonKillsRowsD[nRow].dwHireSpecial;
+	ptRecord->nHireSpecial = nHireSpecial;
+	ptRecord->nSkillLevel = sgcatMonKillsRowsD[nRow].dwSkillLevel;
+	if (nHireSpecial >= 9 && nHireSpecial <= 11)
+		ptRecord->dwComponentSH = 1;
+	else
+		ptRecord->dwComponentSH = 0;
+	ptRecord->nLevel += sgcatMonKillsRowsD[nRow].dwLevelBonus;
+	ptRecord->nCost += sgcatMonKillsRowsD[nRow].dwCostBonus;
+
+	if (bDifficulty)
+	{
+		ptRecord->nLife += sgcatMonKillsDifficulty[bDifficulty].nLifeBonus;
+		ptRecord->nDefense += sgcatMonKillsDifficulty[bDifficulty].nDefenseBonus;
+		ptRecord->nLevel += sgcatMonKillsDifficulty[bDifficulty].nLevelBonus;
+		ptRecord->nDamageMin *= sgcatMonKillsDifficulty[bDifficulty].nDamageMinFactor;
+		ptRecord->nDamageMax *= sgcatMonKillsDifficulty[bDifficulty].nDamageMaxFactor;
+		ptRecord->nSkillLevel += sgcatMonKillsDifficulty[bDifficulty].nSkillLevelBonus;
+		ptRecord->nCost *= sgcatMonKillsDifficulty[bDifficulty].nCostFactor;
+	}
+	return TRUE;
+}
+
+WCHAR * __fastcall MonsterKillsLogGetString(DWORD nIndex)
+{
+	WORD wStringId;
+
+	wStringId = (WORD)sgcatMonKillsRowsD[nIndex].dwStringId;
+	if (wStringId == 0)
+		return NULL;
+	return (WCHAR *)StrGetStringByIndex(wStringId);
+}
+
+int __fastcall MonsterKillsLogClassify(DWORD dwClassId, WORD wNameString)
+{
+	switch (dwClassId)
+	{
+	case 271:
+		return 0;
+	case 338:
+		return 1;
+	case 359:
+		return 2;
+	}
+	if (wNameString >= 3411 && wNameString <= 3451)
+		return 0;
+	if (wNameString >= 1019 && wNameString <= 1039)
+		return 1;
+	if (wNameString >= 1040 && wNameString <= 1059)
+		return 2;
+	return -1;
+}

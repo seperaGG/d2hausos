@@ -9,7 +9,8 @@
 #include "../PLAYER/PlrMsg.h"
 #include "../UNIT/SUnit.h"
 #include "Guilds.h"
-#include "FogImports.h"
+#include "D2Common.imports.h"
+#include "Fog.imports.h"
 
 #define UNIT_OBJECT				2
 #define COMPACTED_ITEM_SIZE		25
@@ -22,7 +23,7 @@
 void __fastcall GuildsInit(GAME *ptGame)
 {
 	if (ArenaHasGuild(ptGame))
-		ptGame->pGuildData = (void *)D2CommonGuildsDataNew(ptGame->pMemPool);
+		ptGame->pGuildData = (void *)GuildsDataNew(ptGame->pMemPool);
 }
 
 void __fastcall GuildsSpawnRankObject(GAME *ptGame, int nLevelId, BYTE bRank)
@@ -33,7 +34,7 @@ void __fastcall GuildsFree(GAME *ptGame)
 {
 	if (!ptGame->pGuildData)
 		return;
-	D2CommonGuildsDataFree(ptGame->pGuildData);
+	GuildsDataFree(ptGame->pGuildData);
 	ptGame->pGuildData = NULL;
 }
 
@@ -48,10 +49,10 @@ void __fastcall GuildsSendSave(GAME *ptGame, CLIENT *ptClient)
 
 	if (!ptGame->pGuildData)
 		return;
-	nLeft = D2CommonGuildsWriteSave(ptGame->pGuildData, abBuffer, GUILDS_SAVE_SIZE, FALSE);
+	nLeft = GuildsWriteSave(ptGame->pGuildData, abBuffer, GUILDS_SAVE_SIZE, FALSE);
 	wOffset = 0;
 	nTotal = nLeft;
-	pszTag = (const char *)D2CommonGuildGetTag(ptGame->pGuildData);
+	pszTag = (const char *)GuildGetTag(ptGame->pGuildData);
 	while (nLeft)
 	{
 		if (nLeft > GUILDS_PIECE_SIZE)
@@ -74,7 +75,7 @@ void __fastcall GuildsSendRoster(GAME *ptGame, CLIENT *ptClient)
 
 	if (!ptGame->pGuildData)
 		return;
-	nLeft = D2CommonGuildsWriteRoster(ptGame->pGuildData, abBuffer, GUILDS_ROSTER_SIZE);
+	nLeft = GuildsWriteRoster(ptGame->pGuildData, abBuffer, GUILDS_ROSTER_SIZE);
 	nTotal = nLeft;
 	wOffset = 0;
 	while (nLeft)
@@ -83,7 +84,7 @@ void __fastcall GuildsSendRoster(GAME *ptGame, CLIENT *ptClient)
 			wLength = GUILDS_PIECE_SIZE;
 		else
 			wLength = (WORD)nLeft;
-		SCmdSendGuildRosterChunk(ptClient, (const char *)D2CommonGuildGetTag(ptGame->pGuildData), wLength, wOffset, (WORD)nTotal, &abBuffer[wOffset]);
+		SCmdSendGuildRosterChunk(ptClient, (const char *)GuildGetTag(ptGame->pGuildData), wLength, wOffset, (WORD)nTotal, &abBuffer[wOffset]);
 		nLeft -= wLength;
 		wOffset += wLength;
 	}
@@ -98,7 +99,7 @@ void __fastcall GuildsSendPosts(GAME *ptGame, CLIENT *ptClient)
 	hGuild = GuildsGetData(ptGame);
 	if (!hGuild)
 		return;
-	nLength = (int)D2CommonGuildsCopyPostBuffer(hGuild, abBuffer);
+	nLength = (int)GuildsCopyPostBuffer(hGuild, abBuffer);
 	SCmdSendBuffer(ptClient, (WORD)nLength, abBuffer);
 }
 
@@ -108,7 +109,7 @@ void __fastcall GuildsPost(GAME *ptGame, CLIENT *ptClient, char *pszText)
 
 	hGuild = GuildsGetData(ptGame);
 	if (hGuild)
-		D2CommonGuildsPostAppend(hGuild, ClientGetName(ptClient), pszText);
+		GuildsPostAppend(hGuild, ClientGetName(ptClient), pszText);
 }
 
 UNIT * __fastcall GuildsGetHall(GAME *ptGame)
@@ -118,14 +119,14 @@ UNIT * __fastcall GuildsGetHall(GAME *ptGame)
 	hGuild = GuildsGetData(ptGame);
 	if (!hGuild)
 		return NULL;
-	return SUnitFind(ptGame, UNIT_OBJECT, D2CommonGuildsGetMessageBoardUnitId(hGuild));
+	return SUnitFind(ptGame, UNIT_OBJECT, GuildsGetMessageBoardUnitId(hGuild));
 }
 
 void * __fastcall GuildsGetData(GAME *ptGame)
 {
 	if (!ptGame->pGuildData)
 		return NULL;
-	if (!D2CommonGuildsGetActive(ptGame->pGuildData))
+	if (!GuildsGetActive(ptGame->pGuildData))
 		return NULL;
 	return ptGame->pGuildData;
 }
@@ -152,13 +153,13 @@ void __fastcall GuildsSave(GAME *ptGame)
 
 	if (!ptGame->pGuildData)
 		return;
-	if (!D2CommonGuildGetChanged(ptGame->pGuildData))
+	if (!GuildGetChanged(ptGame->pGuildData))
 		return;
-	D2CommonGuildSetChanged(ptGame->pGuildData, FALSE);
-	pszTag = (const char *)D2CommonGuildGetTag(ptGame->pGuildData);
+	GuildSetChanged(ptGame->pGuildData, FALSE);
+	pszTag = (const char *)GuildGetTag(ptGame->pGuildData);
 	if (!*pszTag)
 		return;
-	nLength = D2CommonGuildsWriteSave(ptGame->pGuildData, abBuffer, GUILDS_SAVE_SIZE, TRUE);
+	nLength = GuildsWriteSave(ptGame->pGuildData, abBuffer, GUILDS_SAVE_SIZE, TRUE);
 	if (ptEventCallbackTable)
 	{
 		GuildsSaveToDatabase(pszTag, abBuffer, nLength);
@@ -166,7 +167,7 @@ void __fastcall GuildsSave(GAME *ptGame)
 	}
 	if (!nLength)
 		return;
-	FogSafesockGetSavePath(szPath, sizeof(szPath));
+	SafesockGetSavePath(szPath, sizeof(szPath));
 	sprintf(szFile, "%s%s.d2g", szPath, pszTag);
 	pFile = fopen(szFile, "wb");
 	if (!pFile)
@@ -194,9 +195,8 @@ void __fastcall GuildsLoadItems(GAME *ptGame, UNIT *hUnit, BYTE *pbData, WORD wL
 	{
 		for (i = 0; i < dwCount; i++)
 		{
-			for (k = 0; k < (int)(sizeof(ITEMSAVE) / sizeof(DWORD)); k++)
-				((DWORD *)&tItemSave)[k] = 0;
-			D2CommonItemSaveUnpack(&tItemSave, pbData);
+			memset(&tItemSave, 0, sizeof(tItemSave));
+			ItemSaveUnpack(&tItemSave, pbData);
 			pbData += COMPACTED_ITEM_SIZE;
 #line 335
 			D2ASSERT(wLength >= COMPACTED_ITEM_SIZE);
@@ -205,9 +205,8 @@ void __fastcall GuildsLoadItems(GAME *ptGame, UNIT *hUnit, BYTE *pbData, WORD wL
 			PlrMsgLoadItem(ptGame, hUnit, &tItemSave, &hParent, &nAttached);
 			for (j = 0; j < nAttached; j++)
 			{
-				for (k = 0; k < (int)(sizeof(ITEMSAVE) / sizeof(DWORD)); k++)
-					((DWORD *)&tItemSave)[k] = 0;
-				D2CommonItemSaveUnpack(&tItemSave, pbData);
+				memset(&tItemSave, 0, sizeof(tItemSave));
+				ItemSaveUnpack(&tItemSave, pbData);
 				pbData += COMPACTED_ITEM_SIZE;
 #line 349
 				D2ASSERT(wLength >= COMPACTED_ITEM_SIZE);
@@ -223,7 +222,7 @@ void __fastcall GuildsLoadVaultItems(GAME *ptGame, UNIT *hUnit)
 
 	if (!ptGame->pGuildData)
 		return;
-	D2CommonGuildsGetVaultItemData(ptGame->pGuildData, &pbData, &wLength);
+	GuildsGetVaultItemData(ptGame->pGuildData, (void **)&pbData, &wLength);
 	if (pbData && wLength > 2)
 		GuildsLoadItems(ptGame, hUnit, pbData, wLength);
 }
@@ -235,7 +234,7 @@ void __fastcall GuildsLoadTrophyCaseItems(GAME *ptGame, UNIT *hUnit)
 
 	if (!ptGame->pGuildData)
 		return;
-	D2CommonGuildsGetTrophyCaseItemData(ptGame->pGuildData, &pbData, &wLength);
+	GuildsGetTrophyCaseItemData(ptGame->pGuildData, (void **)&pbData, &wLength);
 	if (pbData && wLength > 2)
 		GuildsLoadItems(ptGame, hUnit, pbData, wLength);
 }
@@ -253,7 +252,7 @@ BOOL __stdcall GuildsReceiveSave(WORD wGameId, DWORD dwUnused, WORD wChunk, WORD
 	ptGame = GameLockByHandle(dwGame);
 	if (!ptGame->pGuildData)
 		return FALSE;
-	D2CommonGuildsReceiveSave(ptGame->pGuildData, dwUnused, wChunk, wOffset, wTotal, pbChunk);
+	GuildsReceiveSave(ptGame->pGuildData, dwUnused, wChunk, wOffset, wTotal, pbChunk);
 	GameUnlock(ptGame);
 	return TRUE;
 }
@@ -271,7 +270,7 @@ BOOL __stdcall GuildsReceiveRoster(WORD wGameId, DWORD dwUnused, WORD wChunk, WO
 	ptGame = GameLockByHandle(dwGame);
 	if (!ptGame->pGuildData)
 		return FALSE;
-	D2CommonGuildsReceiveRoster(ptGame->pGuildData, dwUnused, wChunk, wOffset, wTotal, pbChunk);
+	GuildsReceiveRoster(ptGame->pGuildData, dwUnused, wChunk, wOffset, wTotal, pbChunk);
 	GameUnlock(ptGame);
 	return TRUE;
 }

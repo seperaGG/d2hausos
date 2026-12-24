@@ -133,7 +133,7 @@ void __stdcall DungeonRoomCopyRects(GAMEROOM *ptRoom, void *ptCoords)
 	D2ASSERT(ptCoords);
 	if (!ptRoom)
 	{
-		FogErrorManagerLog(" ----- RJS NOTE: Would have crashed, see code");
+		ErrorManagerLog(" ----- RJS NOTE: Would have crashed, see code");
 		memset(ptCoords, 0, sizeof(GAMERECT) * 2);
 		return;
 	}

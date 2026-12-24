@@ -1,7 +1,7 @@
 #define D2_THIS_FILE "C:\\D2\\Source\\D2Hell\\SRC\\Window.cpp"
 #include <windows.h>
 #include <stdlib.h>
-#include "D2Macros.h"
+#include "Macros.h"
 
 BOOL __fastcall WindowCenter(HWND hwndSlave, HWND hwndMaster);
 
