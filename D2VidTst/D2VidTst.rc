@@ -97,8 +97,8 @@ END
 
 // 1.04b: the same dialogs, icon group and string tables in eight more languages (the translations are Blizzard's:
 // not in the repository, taken as raw resource data from the assets, $PROP/D2VidTst/rsrc/<language ID>/,
-// tools/prop/extract.py; BUILD.md). DIALOGBIN: compiled dialog templates; rc reads a numeric type 5 as the DIALOG
-// keyword, so build.sh turns the type name into RT_DIALOG (5) between rc and cvtres (tools/prop/restype.py). The
+// as raw bytes). DIALOGBIN: compiled dialog templates; rc reads a numeric type 5 as the DIALOG
+// keyword, so build.sh turns the type name into RT_DIALOG (5) between rc and cvtres (tools/restype.py). The
 // string tables are in D2VidTstLang.rc: rc writes every STRINGTABLE at the end of its .res, and the original has the
 // English ones first.
 

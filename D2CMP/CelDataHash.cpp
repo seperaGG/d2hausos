@@ -1,7 +1,7 @@
 #define D2_THIS_FILE "C:\\D2\\Source\\D2Cmp\\Src\\CelDataHash.cpp"
 #include "D2Cmp.h"
-#include "StormImports.h"
-#include "D2Macros.h"
+#include "Storm.h"
+#include "Macros.h"
 
 #define CELDATAHASH_SIZE 512
 
@@ -16,11 +16,11 @@ static __inline DWORD CelDataHashKey(const char *pszFileName)
 
 #line 29
 	D2ASSERT(pszFileName[0]);
-	dwHash = StormSStrHash(pszFileName, 1, 0);
+	dwHash = SStrHash(pszFileName, 1, 0);
 	return ((((dwHash & 33488896) ^ (dwHash >> 8)) >> 8 ^ (dwHash & 130816)) >> 8) ^ (dwHash & 511);
 }
 
-static __inline void CelDataHashFreeElement(void *pPool, D2CELDATAHASH *ptHashTable, D2CELDATAELEMENT *ptElement)
+static __inline void CelDataHashFreeElement(D2POOLSYSTEM *pPool, D2CELDATAHASH *ptHashTable, D2CELDATAELEMENT *ptElement)
 {
 	if (ptHashTable->ptBuckets[ptElement->dwKey] == ptElement)
 		ptHashTable->ptBuckets[ptElement->dwKey] = ptElement->ptNext;
@@ -28,7 +28,7 @@ static __inline void CelDataHashFreeElement(void *pPool, D2CELDATAHASH *ptHashTa
 	D2FREEPOOL(pPool, ptElement);
 }
 
-void __fastcall CelDataHashFreeAll(void *pPool, D2CELDATAHASH *ptHashTable)
+void __fastcall CelDataHashFreeAll(D2POOLSYSTEM *pPool, D2CELDATAHASH *ptHashTable)
 {
 	D2CELDATAELEMENT *ptElement;
 	D2CELDATAELEMENT *ptNext;
@@ -58,7 +58,7 @@ D2CELDATAELEMENT *__fastcall CelDataHashFind(D2CELDATAHASH *ptHashTable, const c
 	return NULL;
 }
 
-D2CELDATAELEMENT *__fastcall CelDataHashAdd(void *pPool, D2CELDATAHASH *ptHashTable, D2LRUBLOCK *lpBlock, const char *pszFileName)
+D2CELDATAELEMENT *__fastcall CelDataHashAdd(D2POOLSYSTEM *pPool, D2CELDATAHASH *ptHashTable, D2LRUBLOCK *lpBlock, const char *pszFileName)
 {
 	D2CELDATAELEMENT *ptElement;
 	DWORD dwKey;
@@ -77,7 +77,7 @@ D2CELDATAELEMENT *__fastcall CelDataHashAdd(void *pPool, D2CELDATAHASH *ptHashTa
 	return ptElement;
 }
 
-void __fastcall CelDataHashRemove(void *pPool, D2CELDATAHASH *ptHashTable, D2CELDATAELEMENT *ptElement)
+void __fastcall CelDataHashRemove(D2POOLSYSTEM *pPool, D2CELDATAHASH *ptHashTable, D2CELDATAELEMENT *ptElement)
 {
 #line 169
 	D2ASSERT(ptElement);

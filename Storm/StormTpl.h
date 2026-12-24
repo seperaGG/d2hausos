@@ -139,6 +139,12 @@ template <class T, class TGetLink> struct TSList
 	int			m_linkoffset;
 	mutable TSLink<T>	m_terminator;
 
+private:
+	TSLink<T> *Link(const T *ptElement) const
+	{
+		return (ptElement != NULL) ? TGetLink::Link(ptElement, m_linkoffset) : &m_terminator;
+	}
+public:
 	TSList()
 	{
 		m_linkoffset = 0;
@@ -177,12 +183,6 @@ template <class T, class TGetLink> struct TSList
 	{
 		return m_terminator.Prev();
 	}
-private:
-	TSLink<T> *Link(const T *ptElement) const
-	{
-		return (ptElement != NULL) ? TGetLink::Link(ptElement, m_linkoffset) : &m_terminator;
-	}
-public:
 	T *LinkNext(const T *ptElement)
 	{
 		return Link(ptElement)->m_next;

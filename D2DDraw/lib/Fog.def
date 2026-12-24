@@ -1,12 +1,12 @@
 LIBRARY Fog
 EXPORTS
-    FogOrdinal10021 @10021 NONAME
-    FogOrdinal10026 @10026 NONAME
-    ?SafesockGetFileOption@@YIKXZ @10150 NONAME
-    FogOrdinal10020 @10020 NONAME
-    @FogOrdinal10033@16 @10033 NONAME
-    @FogOrdinal10034@16 @10034 NONAME
-    ?FogGammaBuildRamp@@YIXHPAXNHHH@Z @10181 NONAME
+    ErrorManagerAssert @10021 NONAME
+    ErrorManagerLog @10026 NONAME
+    @SafesockGetFileOption@0 @10150 NONAME
+    @ErrorManagerGetSysInfo@0 @10020 NONAME
+    @ErrorManagerAlloc@16 @10033 NONAME
+    @ErrorManagerFree@16 @10034 NONAME
+    @FogGammaBuildRamp@28 @10181 NONAME
     ExcelIndexAddCode
     ExcelIndexCreate
     ExcelIndexFree

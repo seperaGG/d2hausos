@@ -2,8 +2,7 @@
 #include "D2Client.h"
 #include "D2Macros.h"
 
-HINSTANCE sghInstance = {0};
-HACCEL sghLngAccel = {0};
+extern HINSTANCE sghInstance;
 char sgszLngFile[260] = {0};
 HINSTANCE sghLNGInstance = {0};
 
@@ -40,7 +39,7 @@ static int __fastcall ClientRun(INIT_PARAMS *ptParams)
 
 BOOL __fastcall LngCmdLine(void)
 {
-	StormSCmdRegisterArgument(131072, -1, "lng", sgszLngFile, 260, 0, 0, 0);
+	SCmdRegisterArgument(131072, -1, "lng", sgszLngFile, 260, 0, 0, 0);
 	return TRUE;
 }
 
@@ -49,11 +48,11 @@ BOOL __fastcall LngInit(void)
 	if (sgszLngFile[0])
 	{
 		sghLNGInstance = LoadLibraryExA(sgszLngFile, NULL, LOAD_LIBRARY_AS_DATAFILE);
-		StormSRegSaveString("Diablo II", "LNG File", 0, sgszLngFile);
+		SRegSaveString("Diablo II", "LNG File", 0, sgszLngFile);
 	}
 	if (!sghLNGInstance)
 	{
-		if (StormSRegLoadString("Diablo II", "LNG File", 0, sgszLngFile, 260))
+		if (SRegLoadString("Diablo II", "LNG File", 0, sgszLngFile, 260))
 			sghLNGInstance = LoadLibraryExA(sgszLngFile, NULL, LOAD_LIBRARY_AS_DATAFILE);
 		if (!sghLNGInstance)
 		{
@@ -71,7 +70,7 @@ BOOL __fastcall LngInit(void)
 		}
 	}
 	sghLngAccel = LoadAcceleratorsA(sghLNGInstance, MAKEINTRESOURCEA(100));
-	StormSErrAddMessageSource(4095, sghLNGInstance, 0);
+	SErrAddMessageSource(4095, sghLNGInstance, 0);
 	FaultAddMessageSource(LngLoadString);
 	return TRUE;
 }
@@ -88,7 +87,7 @@ BOOL __stdcall LngLoadString(DWORD dwId, char *pszBuffer, int nSize)
 {
 #line 129
 	D2ASSERT(sghLNGInstance);
-	if (!StormSErrGetErrorStr(dwId, pszBuffer, nSize))
+	if (!SErrGetErrorStr(dwId, pszBuffer, nSize))
 	{
 		lstrcpynA(pszBuffer, sgpszLngError, nSize);
 		return FALSE;

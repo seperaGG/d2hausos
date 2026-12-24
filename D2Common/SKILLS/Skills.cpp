@@ -708,7 +708,7 @@ void SKILLSTHIS::SkillsCacheRightSkill(HUNIT hUnit, DWORD nSkillId)
 DWORD __stdcall SkillsGetNodeType(HSKILL hSkill, const char *pszFile, int nLine)
 {
 	if (hSkill == NULL)
-		FogErrorManagerLog("SkillsGetTypeDebug: Null skill.  File:%s  Line:%d", pszFile, nLine);
+		ErrorManagerLog("SkillsGetTypeDebug: Null skill.  File:%s  Line:%d", pszFile, nLine);
 #line 863
 	D2ASSERT(hSkill);
 	return hSkill->ptType->id;

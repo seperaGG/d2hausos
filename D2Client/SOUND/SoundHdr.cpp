@@ -75,7 +75,7 @@ DWORD __fastcall SoundHdrGetPlayerLevelId(void)
 	ptPlayer = UnitGetPlayer();
 	if (!ptPlayer)
 		return 0;
-	hRoom = D2CommonUnitGetPathRoom(ptPlayer);
+	hRoom = UnitGetPathRoom(ptPlayer);
 	if (!hRoom)
 		return 0;
 	return D2CommonDungeonRoomGetLevelId(hRoom);
@@ -91,13 +91,13 @@ DWORD __fastcall SoundHdrGetPlayerSoundEnv(void)
 	ptPlayer = UnitGetPlayer();
 	if (ptPlayer)
 	{
-		hRoom = D2CommonUnitGetPathRoom(ptPlayer);
+		hRoom = UnitGetPathRoom(ptPlayer);
 		if (hRoom)
 			dwLevel = D2CommonDungeonRoomGetLevelId(hRoom);
 	}
 	if (!dwLevel)
 		return 0;
-	return ((LEVELDATAREC *)D2CommonLvlTblsGetLevelData(dwLevel))->SoundEnv;
+	return ((LEVELDATAREC *)LvlTblsGetLevelData(dwLevel))->SoundEnv;
 }
 
 SOUNDENVIRON * __fastcall SoundHdrGetEnviron(int eSoundEnviron)
@@ -202,22 +202,22 @@ static void __fastcall SoundHdrLoadTables(void)
 	pBuffer = ArchiveAllocBufferAndRead(D2WinArchiveGetArchive(),
 #line 236
 		szPath, &dwSize, D2_THIS_FILE, __LINE__);
-	hFile = D2CommonExcelOpen(pBuffer, dwSize);
-	nSize = (int)D2CommonExcelFileGetRowCount(hFile);
+	hFile = ExcelOpen(pBuffer, dwSize);
+	nSize = (int)ExcelGetRowCount(hFile);
 #line 240
 	D2ASSERT(nSize == NUM_SOUNDS);
 #line 242
 	sgptSoundHeaderTable = (SOUNDHEADER *)D2ALLOC2(NUM_SOUNDS * sizeof(SOUNDHEADER));
 	memset(sgptSoundHeaderTable, 0, NUM_SOUNDS * sizeof(SOUNDHEADER));
-	D2CommonExcelParseRecords(hFile, atSoundCols, sgptSoundHeaderTable, NUM_SOUNDS, sizeof(SOUNDHEADER));
-	D2CommonExcelFileFree(hFile);
+	ExcelReadRecords(hFile, atSoundCols, sgptSoundHeaderTable, NUM_SOUNDS, sizeof(SOUNDHEADER));
+	ExcelClose(hFile);
 
 	wsprintfA(szPath, "%s\\soundenviron.txt", "DATA\\GLOBAL\\EXCEL");
 	pBuffer = ArchiveAllocBufferAndRead(D2WinArchiveGetArchive(),
 #line 249
 		szPath, &dwSize, D2_THIS_FILE, __LINE__);
-	hFile = D2CommonExcelOpen(pBuffer, dwSize);
-	nSize = (int)D2CommonExcelFileGetRowCount(hFile);
+	hFile = ExcelOpen(pBuffer, dwSize);
+	nSize = (int)ExcelGetRowCount(hFile);
 #line 253
 	D2ASSERT(nSize == NUM_ESOUNDENVIRONS);
 #line 255
@@ -225,8 +225,8 @@ static void __fastcall SoundHdrLoadTables(void)
 	pdwClear = (DWORD *)sgptSoundEnvironTable;
 	for (i = 0; i < NUM_ESOUNDENVIRONS * (int)sizeof(SOUNDENVIRON) / 4; i++)
 		pdwClear[i] = 0;
-	D2CommonExcelParseRecords(hFile, atEnvironCols, sgptSoundEnvironTable, NUM_ESOUNDENVIRONS, sizeof(SOUNDENVIRON));
-	D2CommonExcelFileFree(hFile);
+	ExcelReadRecords(hFile, atEnvironCols, sgptSoundEnvironTable, NUM_ESOUNDENVIRONS, sizeof(SOUNDENVIRON));
+	ExcelClose(hFile);
 
 	nGroup = 1;
 	nFirst = 0;
@@ -377,7 +377,7 @@ void __fastcall SoundHdrUnloadWave(int eSound)
 	ptHeader->dwLastUseTick = 0;
 	if (ptHeader->dwAsyncHandle)
 	{
-		FogAsyncDataFree(ptHeader->dwAsyncHandle);
+		AsyncDataFree(ptHeader->dwAsyncHandle);
 		ptHeader->dwAsyncHandle = 0;
 	}
 	else
@@ -442,13 +442,13 @@ void __fastcall SoundHdrLoadWave(int eSound, BOOL fWait, BOOL fRecent)
 	if (ptHeader->eDataState != ESOUNDDATASTATE_NONE)
 		return;
 	SoundHdrWriteFilename(eSound, szFilename);
-	if (!FogSafesockOpenStormFile(szFilename, &hFile))
+	if (!SafesockOpenStormFile(szFilename, &hFile))
 	{
 		ptHeader->bUnplayable = 1;
 		return;
 	}
-	dwSize = FogSafesockGetStormFileSize(hFile, 0);
-	FogSafesockCloseStormFile(hFile);
+	dwSize = SafesockGetStormFileSize(hFile, 0);
+	SafesockCloseStormFile(hFile);
 	if (sgdwSoundHdrBytes + dwSize > sgdwSoundHdrBudget)
 	{
 		dwLimit = sgdwSoundHdrBudget - dwSize;
@@ -489,7 +489,7 @@ void __fastcall SoundHdrLoadWave(int eSound, BOOL fWait, BOOL fRecent)
 		return;
 	}
 #line 699
-	hAsync = (DWORD)FogAsyncDataLoad(0, szFilename, 1, 0, -1, 0, 0, -2, D2_THIS_FILE, __LINE__);
+	hAsync = (DWORD)AsyncDataLoad(0, szFilename, 1, 0, -1, 0, 0, -2, D2_THIS_FILE, __LINE__);
 	ptHeader->dwAsyncHandle = hAsync;
 	if (!ptHeader->dwAsyncHandle)
 		return;

@@ -133,8 +133,8 @@ static BOOL __fastcall PopupDraw(D2WINPOPUP *ptData)
 	tRect.top = ptData->nY - ptData->nHeight - 5;
 	tRect.right = ptData->nWidth + ptData->nX + 5;
 	tRect.bottom = ptData->nY + 5;
-	D2gfxScaleDrawFrame(&tRect, 255);
-	D2gfxScaleFillSpan(tRect.left, tRect.bottom, tRect.right, tRect.top, bColor, 2);
+	D2GfxScaleDrawFrame(&tRect, 255);
+	D2GfxScaleFillSpan(tRect.left, tRect.bottom, tRect.right, tRect.top, bColor, 2);
 	D2WinFontSet(1);
 	for (i = 0; i < ptData->nNumEntries; i++)
 	{

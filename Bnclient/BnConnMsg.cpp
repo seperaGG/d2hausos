@@ -1,6 +1,6 @@
 #include "Bnclient.h"
-#include "FogImports.h"
-#include "StormImports.h"
+#include "Fog.h"
+#include "Storm.h"
 #include "BnConnect.h"
 
 static DWORD sgdwLoginResult = 255;
@@ -57,7 +57,7 @@ static __inline int BnConnectSendInline(BYTE bMessage, const void *pData, DWORD 
 	SMemCopy(abBuffer, &tHeader, sizeof(tHeader));
 	if (pData && dwSize < sizeof(abBuffer))
 		SMemCopy(abBuffer + sizeof(tHeader), pData, dwLength);
-	return FogSafesockSend(sgptConnection, (const char *)abBuffer, dwSize);
+	return SafesockSend(sgptConnection, (const char *)abBuffer, dwSize);
 }
 
 DWORD WINAPI BnConnectPump(LPVOID pArg)
@@ -110,7 +110,7 @@ DWORD WINAPI BnConnectPump(LPVOID pArg)
 BOOL __fastcall BnConnectGetPeerName(SOCKADDR *ptAddress, int *pnLength)
 {
 	if (sgptConnection)
-		return FogSafesockGetPeerName(sgptConnection, ptAddress, pnLength);
+		return SafesockGetPeerName(sgptConnection, ptAddress, pnLength);
 	return FALSE;
 }
 
@@ -404,7 +404,7 @@ BOOL __fastcall BnConnectOnCDKeyReply(BYTE *pbData, DWORD dwLength)
 		break;
 	case 5:
 		BnMessQueueForceReason(6);
-		StormSStrCopy(sgszCDKeyText, pbData + sizeof(DWORD), sizeof(sgszCDKeyText));
+		SStrCopy(sgszCDKeyText, (const char *)pbData + sizeof(DWORD), sizeof(sgszCDKeyText));
 		BnMessQueueSetInfo(sgszCDKeyText);
 		break;
 	}

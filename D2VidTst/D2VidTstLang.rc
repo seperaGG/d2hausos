@@ -1,6 +1,6 @@
 // The string tables of the eight translations (1.04b), raw resource data from the assets (type 6 = RT_STRING; one
 // block = strings 16 * (block - 1) .. 16 * block - 1): a second .res behind D2VidTst.res, so that they follow the
-// English STRINGTABLEs as in the original (BUILD.md).
+// English STRINGTABLEs as in the original.
 #include <windows.h>
 
 // Spanish (1034)

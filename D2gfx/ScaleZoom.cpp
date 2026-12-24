@@ -3,24 +3,24 @@
 static int sgnScaleTarget = 256;
 static int sgnScale = 256;
 
-void __fastcall ScaleApply(void)
+void __fastcall D2GfxScaleApply(void)
 {
 	sgnScale = sgnScaleTarget;
 	gpfnGraphics->field_54(sgnScale);
 }
 
-int __fastcall ScaleGet(void)
+int __fastcall D2GfxScaleGet(void)
 {
 	return sgnScale;
 }
 
-void __fastcall ScaleReset(void)
+void __fastcall D2GfxScaleReset(void)
 {
 	sgnScale = 256;
 	gpfnGraphics->field_54(sgnScale);
 }
 
-void __fastcall ScaleStepUp(void)
+void __fastcall D2GfxScaleStepUp(void)
 {
 	if (sgnScaleTarget < 512)
 	{
@@ -30,7 +30,7 @@ void __fastcall ScaleStepUp(void)
 	}
 }
 
-void __fastcall ScaleStepDown(void)
+void __fastcall D2GfxScaleStepDown(void)
 {
 	if (sgnScaleTarget > 256)
 	{

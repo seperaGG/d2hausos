@@ -1,7 +1,7 @@
 #define D2_THIS_FILE "C:\\D2\\Source\\D2Sound\\Src\\D2SoundFast.cpp"
 #include <string.h>
 #include "D2Sound.h"
-#include "D2Macros.h"
+#include "Macros.h"
 #include "Archive.h"
 #include "D2soundImports.h"
 

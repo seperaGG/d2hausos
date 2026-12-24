@@ -17,19 +17,19 @@ void __fastcall FogGammaBuildRamp(int nGammaValue, void *pGammaTable, double flP
 DWORD __fastcall SafesockGetFileOption(void);
 void __fastcall D2SoundSmpSetMasterVolume(int nVolume);
 BYTE WINAPI PaletteFindNearest(const BYTE *pbPalette, DWORD dwEntries, int nColor0, int nColor1, int nColor2);
-void WINAPI CelContextDraw(D2CELCONTEXT *pCelContext, int nX, int nY, int nClipLeft, int nClipRight, BYTE *pDestSurface, int nSurfaceHeight, DWORD dwStride, const BYTE *pbColorMap, const BYTE *pbBlend, const BYTE *pbPreMap);
+void WINAPI D2CMPCelContextDraw(D2CELCONTEXT *pCelContext, int nX, int nY, int nClipLeft, int nClipRight, BYTE *pDestSurface, int nSurfaceHeight, DWORD dwStride, const BYTE *pbColorMap, const BYTE *pbBlend, const BYTE *pbPreMap);
 void WINAPI CelContextDrawRows(D2CELCONTEXT *pCelContext, int nX, int nY, int nClipLeft, int nClipRight, BYTE *pDestSurface, int nSurfaceHeight, DWORD dwStride, const BYTE *pbColorMap, const BYTE *pbBlend, int nFromBottom, int nRows, const BYTE *pbPreMap);
 void WINAPI CelContextDrawShadow(D2CELCONTEXT *pCelContext, int nX, int nY, int nClipLeft, int nClipRight, BYTE *pDestSurface, int nSurfaceHeight, DWORD dwStride, const BYTE *pbTable, DWORD dwColor);
-DWORD WINAPI CelGetWidth(D2CEL *pCel);
-DWORD WINAPI CelGetHeight(D2CEL *pCel);
-int WINAPI CelGetOffsetX(D2CEL *pCel);
-int WINAPI CelGetOffsetY(D2CEL *pCel);
-D2CELSLOT *WINAPI CelGetSlot(D2CEL *ptCel);
-void WINAPI CelSetHardwareFree(PFNFREEHARDWARE pfnFree);
+DWORD WINAPI D2CMPCelGetWidth(D2CEL *pCel);
+DWORD WINAPI D2CMPCelGetHeight(D2CEL *pCel);
+int WINAPI D2CMPCelGetOffsetX(D2CEL *pCel);
+int WINAPI D2CMPCelGetOffsetY(D2CEL *pCel);
+D2CELSLOT *WINAPI D2CMPCelGetSlot(D2CEL *ptCel);
+void WINAPI D2CMPCelSetHardwareFree(PFNFREEHARDWARE pfnFree);
 void WINAPI FastCmpWarp(BYTE *pbSurface, int nPitch);
-void WINAPI TileLibrarySetHardwareFree(void(__fastcall *pfnFree)(D2TILE *ptTile));
-BOOL WINAPI SpriteCacheGetContextCel(D2CELCONTEXT *ptCelContext, BOOL fPoll, BOOL fAsyncAhead);
-BOOL WINAPI TileCacheLoadTile(D2TILE *ptTile, DWORD dwUnused, DWORD dwUnused2);
+void WINAPI D2CMPTileLibrarySetHardwareFree(void(__fastcall *pfnFree)(D2TILE *ptTile));
+BOOL WINAPI D2CMPSpriteCacheGetContextCel(D2CELCONTEXT *ptCelContext, BOOL fPoll, BOOL fAsyncAhead);
+BOOL WINAPI D2CMPTileCacheLoadTile(D2TILE *ptTile, DWORD dwUnused, DWORD dwUnused2);
 
 extern "C"
 {

@@ -8,7 +8,7 @@
 #include <stdlib.h>
 #include <math.h>
 #include <string.h>
-#include "StormImports.h"
+#include "Storm.h"
 #include "FogLocalSafesock.h"
 #include "Mem/mem.h"
 #include "ErrorManager.h"
@@ -111,7 +111,7 @@ char * __fastcall ErrorManagerEscapeString(char *destbuf, const char *src, int d
 	D2ASSERT(destbuf != NULL);
 	if (!src)
 	{
-		StormSStrPrintf(destbuf, destsize, "<NULL>");
+		SStrPrintf(destbuf, destsize, "<NULL>");
 		return destbuf;
 	}
 	bytesleft = destsize - 1;
@@ -240,7 +240,7 @@ static __inline void ErrorManagerCreateLogDir(char *pszDir)
 	pszDir[0] = 0;
 	if (ErrorManagerGetModuleDir(pszDir, MAX_PATH))
 	{
-		StormSStrAppend(pszDir, "\\", MAX_PATH);
+		SStrAppend(pszDir, "\\", MAX_PATH);
 		SafesockCreateDirectories(pszDir);
 	}
 }
@@ -327,7 +327,7 @@ extern __inline void __fastcall ErrorManagerDeleteOldLogs(const char *pszName)
 	for (i = 0; i < 10; i++)
 	{
 		ErrorManagerGetDate(nDayNumber, &nYear, &nMonth, &nDay);
-		StormSStrPrintf(szPath, MAX_PATH, "%s%s%02d%02d%02d.txt", szDir, pszName, nYear % 100, nMonth, nDay);
+		SStrPrintf(szPath, MAX_PATH, "%s%s%02d%02d%02d.txt", szDir, pszName, nYear % 100, nMonth, nDay);
 		DeleteFileA(szPath);
 		nDayNumber--;
 	}
@@ -377,7 +377,7 @@ extern __inline void __fastcall ErrorManagerSetLogName(const char *pszName)
 	ErrorManagerCloseLogs();
 	GetLocalTime(&tTime);
 	ErrorManagerCreateLogDir(szDir);
-	StormSStrPrintf(sgszLogFile, MAX_PATH, "%s\\%s", szDir, pszName);
+	SStrPrintf(sgszLogFile, MAX_PATH, "%s\\%s", szDir, pszName);
 	ErrorManagerDeleteOldLogs(pszName);
 	ErrorManagerLogHeader();
 }
@@ -393,9 +393,9 @@ void __fastcall ErrorManagerInit(const char *pszAppName, void (__cdecl *pfnCallb
 	int i;
 
 	dwTrace = 0;
-	StormSStrCopy(sgszAppName, pszAppName, MAX_PATH);
+	SStrCopy(sgszAppName, pszAppName, MAX_PATH);
 	if (pszVersion)
-		StormSStrCopy(sgszPatchVersion, pszVersion, MAX_PATH);
+		SStrCopy(sgszPatchVersion, pszVersion, MAX_PATH);
 	if (sgfInitialized)
 		return;
 	sgfIsWindowsNT = FogStringIsWindowsNT();
@@ -403,7 +403,7 @@ void __fastcall ErrorManagerInit(const char *pszAppName, void (__cdecl *pfnCallb
 	InitializeCriticalSection(&sgtReportLock);
 	sgfInitialized = TRUE;
 	AsyncDataTimeInit();
-	StormSRegLoadValue("Diablo II", "TraceUnfreedMemory", 0, &dwTrace);
+	SRegLoadValue("Diablo II", "TraceUnfreedMemory", 0, &dwTrace);
 	gdwTraceUnfreedMemory = dwTrace;
 	MemPoolSystemInit(NULL, "Global Pool System", 262144, 32768);
 	SetUnhandledExceptionFilter(ErrorManagerExceptionFilter);
@@ -506,9 +506,9 @@ void __fastcall ErrorManagerLogCrashHeader(void)
 	if (!GetComputerNameA(szComputer, &dwComputerSize))
 		szComputer[0] = 0;
 	if (sgszPatchVersion[0])
-		StormSStrPrintf(szProgram, MAX_PATH, "%s %s", sgszAppName, sgszPatchVersion);
+		SStrPrintf(szProgram, MAX_PATH, "%s %s", sgszAppName, sgszPatchVersion);
 	else
-		StormSStrCopy(szProgram, sgszAppName, MAX_PATH);
+		SStrCopy(szProgram, sgszAppName, MAX_PATH);
 	FogErrorManagerLog("");
 	FogErrorManagerLog("------------------------------------------------------");
 	FogErrorManagerLog("PROGRAM:       %s", szProgram);
@@ -531,7 +531,7 @@ static __inline void ErrorManagerGetLogicalAddress(void *pAddress, char *pszModu
 	DWORD dwEnd;
 	UINT i;
 
-	StormSStrCopy(pszModule, sgszUnknownModule, dwSize);
+	SStrCopy(pszModule, sgszUnknownModule, dwSize);
 	*pdwSection = 0;
 	*pdwOffset = 0;
 	if (!VirtualQuery(pAddress, &tInfo, sizeof(tInfo)))
@@ -541,7 +541,7 @@ static __inline void ErrorManagerGetLogicalAddress(void *pAddress, char *pszModu
 		hModule = GetModuleHandleA(NULL);
 	if (!GetModuleFileNameA(hModule, pszModule, dwSize))
 	{
-		StormSStrCopy(pszModule, sgszUnknownModule, dwSize);
+		SStrCopy(pszModule, sgszUnknownModule, dwSize);
 		return;
 	}
 	if (!hModule || ((IMAGE_DOS_HEADER *)hModule)->e_magic != IMAGE_DOS_SIGNATURE || !((IMAGE_DOS_HEADER *)hModule)->e_lfanew)
@@ -654,8 +654,8 @@ LONG WINAPI ErrorManagerExceptionFilter(EXCEPTION_POINTERS *ptException)
 		ErrorManagerDumpThread(ptException);
 		if (sgpfnErrorCallback)
 			sgpfnErrorCallback();
-		StormSStrPrintf(szTitle, sizeof(szTitle), "%s Exception", sgszAppName);
-		StormSStrPrintf(szMessage, sizeof(szMessage), "UNHANDLED EXCEPTION:\n%s (%08x)", szName, ptRecord->ExceptionCode);
+		SStrPrintf(szTitle, sizeof(szTitle), "%s Exception", sgszAppName);
+		SStrPrintf(szMessage, sizeof(szMessage), "UNHANDLED EXCEPTION:\n%s (%08x)", szName, ptRecord->ExceptionCode);
 		MessageBoxA(NULL, szMessage, szTitle, MB_ICONEXCLAMATION);
 	}
 	InterlockedDecrement(&sglExceptionDepth);
@@ -720,7 +720,7 @@ void __cdecl ErrorManagerReport(int nLevel, const char *pszFile, int nLine, cons
 	fFatal = nLevel == 5 || nLevel == 6 || nLevel == 2;
 	if (pszFile)
 	{
-		StormSStrPrintf(sgszReportBuffer, sizeof(sgszReportBuffer), "--------  FILE: %s    LINE: %d  --------\n\n", pszFile, nLine);
+		SStrPrintf(sgszReportBuffer, sizeof(sgszReportBuffer), "--------  FILE: %s    LINE: %d  --------\n\n", pszFile, nLine);
 		ErrorManagerLogWrite("", sgszReportBuffer, TRUE);
 	}
 	if (pszFormat)
@@ -730,13 +730,13 @@ void __cdecl ErrorManagerReport(int nLevel, const char *pszFile, int nLine, cons
 		va_end(pArgs);
 		sgszReportBuffer[sizeof(sgszReportBuffer) - 1] = 0;
 		if (pszFile)
-			StormSStrPrintf(sgszDisplayText, sizeof(sgszDisplayText), "%s\nLocation : %s, line #%d\nExpression : %s", sgpszErrorLevels[nLevel], pszFile, nLine, sgszReportBuffer);
+			SStrPrintf(sgszDisplayText, sizeof(sgszDisplayText), "%s\nLocation : %s, line #%d\nExpression : %s", sgpszErrorLevels[nLevel], pszFile, nLine, sgszReportBuffer);
 		else
 			strcpy(sgszDisplayText, sgszReportBuffer);
 	}
 	else
-		StormSStrPrintf(sgszDisplayText, sizeof(sgszDisplayText), "%s\nLocation : %s, line #%d", sgpszErrorLevels[nLevel], pszFile, nLine);
-	StormSStrPrintf(szTitle, sizeof(szTitle), "%s Error", sgszAppName);
+		SStrPrintf(sgszDisplayText, sizeof(sgszDisplayText), "%s\nLocation : %s, line #%d", sgpszErrorLevels[nLevel], pszFile, nLine);
+	SStrPrintf(szTitle, sizeof(szTitle), "%s Error", sgszAppName);
 	strcpy(szBox, sgszDisplayText);
 	strcat(sgszDisplayText, "\n");
 	ErrorManagerLogWrite("", sgszDisplayText, FALSE);
@@ -773,7 +773,7 @@ void __cdecl ErrorManagerLog(const char *pszFormat, ...)
 	va_start(pArgs, pszFormat);
 	ErrorManagerFormat(szText, sizeof(szText), pszFormat, pArgs);
 	va_end(pArgs);
-	StormSStrPrintf(szLine, sizeof(szLine), "%s\n", szText);
+	SStrPrintf(szLine, sizeof(szLine), "%s\n", szText);
 	ErrorManagerLogWrite("", szLine, TRUE);
 }
 
@@ -788,7 +788,7 @@ void __cdecl ErrorManagerLogTo(const char *pszLog, const char *pszFormat, ...)
 	va_start(pArgs, pszFormat);
 	ErrorManagerFormat(szText, sizeof(szText), pszFormat, pArgs);
 	va_end(pArgs);
-	StormSStrPrintf(szLine, sizeof(szLine), "%s\n", szText);
+	SStrPrintf(szLine, sizeof(szLine), "%s\n", szText);
 	ErrorManagerLogWrite(pszLog, szLine, TRUE);
 }
 
@@ -857,7 +857,7 @@ void __fastcall ErrorManagerRotateLogs(void)
 	{
 		sgdwLogRotateTick = GetTickCount();
 		ErrorManagerCreateLogDir(szDir);
-		StormSStrPrintf(szPath, MAX_PATH, "%sforklogs", szDir);
+		SStrPrintf(szPath, MAX_PATH, "%sforklogs", szDir);
 		if (GetFileAttributesA(szPath) != (DWORD)-1)
 		{
 			fFork = TRUE;
@@ -878,17 +878,17 @@ void __fastcall ErrorManagerRotateLogs(void)
 	if (fFork)
 	{
 		GetLocalTime(&tTime);
-		StormSStrPrintf(szPath, MAX_PATH, "%ss%02d%02d%02d-%02d%02d", szDir, tTime.wYear % 100, tTime.wMonth, tTime.wDay, tTime.wHour, tTime.wMinute);
+		SStrPrintf(szPath, MAX_PATH, "%ss%02d%02d%02d-%02d%02d", szDir, tTime.wYear % 100, tTime.wMonth, tTime.wDay, tTime.wHour, tTime.wMinute);
 		if (CreateDirectoryA(szPath, NULL))
 		{
-			StormSStrPrintf(szMask, MAX_PATH, "%sd2*.txt", szDir);
+			SStrPrintf(szMask, MAX_PATH, "%sd2*.txt", szDir);
 			hFind = FindFirstFileA(szMask, &tFind);
 			if (hFind != INVALID_HANDLE_VALUE)
 			{
 				do
 				{
-					StormSStrPrintf(szFrom, MAX_PATH, "%s%s", szDir, tFind.cFileName);
-					StormSStrPrintf(szTo, MAX_PATH, "%s\\%s", szPath, tFind.cFileName);
+					SStrPrintf(szFrom, MAX_PATH, "%s%s", szDir, tFind.cFileName);
+					SStrPrintf(szTo, MAX_PATH, "%s\\%s", szPath, tFind.cFileName);
 					MoveFileA(szFrom, szTo);
 				} while (FindNextFileA(hFind, &tFind));
 				FindClose(hFind);
@@ -939,7 +939,7 @@ static FILE * __fastcall ErrorManagerOpenLog(const char *pszLog, int *pnSlot)
 		}
 		strcpy(sgszLogNames[i], pszLog);
 		GetLocalTime(&tTime);
-		StormSStrPrintf(szPath, MAX_PATH, "%s%s%02d%02d%02d.txt", sgszLogFile, pszLog, tTime.wYear % 100, tTime.wMonth, tTime.wDay);
+		SStrPrintf(szPath, MAX_PATH, "%s%s%02d%02d%02d.txt", sgszLogFile, pszLog, tTime.wYear % 100, tTime.wMonth, tTime.wDay);
 		pFile = fopen(szPath, "a");
 		sgpLogFile[i] = pFile;
 		sgdwLogCreateTick[i] = dwNow;
@@ -998,8 +998,8 @@ void __cdecl ErrorManagerLogHex(const char *pszLog, const char *pszPrefix, const
 		return;
 	}
 	GetLocalTime(&tTime);
-	StormSStrPrintf(szTime, sizeof(szTime), "%02d:%02d:%02d.%03d  ", tTime.wHour, tTime.wMinute, tTime.wSecond, tTime.wMilliseconds);
-	StormSStrCopy(szBlank, "              ", sizeof(szBlank));
+	SStrPrintf(szTime, sizeof(szTime), "%02d:%02d:%02d.%03d  ", tTime.wHour, tTime.wMinute, tTime.wSecond, tTime.wMilliseconds);
+	SStrCopy(szBlank, "              ", sizeof(szBlank));
 	fFirst = TRUE;
 	pbData = (const BYTE *)pData;
 	while (nBytes > 0)
@@ -1009,16 +1009,16 @@ void __cdecl ErrorManagerLogHex(const char *pszLog, const char *pszPrefix, const
 		nLine = (int)nBytes < 16 ? nBytes : 16;
 		szLine[0] = 0;
 		if (IsBadReadPtr(pbData, nLine))
-			StormSStrCopy(szLine, "<unreadable>", 2147483647);
+			SStrCopy(szLine, "<unreadable>", 2147483647);
 		else
 		{
 			for (i = 0; i < nLine; i++)
 			{
 				nLength = strlen(szLine);
-				StormSStrPrintf(szLine + nLength, sizeof(szLine) - nLength, (i & 3) ? "%02X" : " %02X", pbData[i]);
+				SStrPrintf(szLine + nLength, sizeof(szLine) - nLength, (i & 3) ? "%02X" : " %02X", pbData[i]);
 			}
 			for (j = (16 - nLine) * 9 / 4 + 2; j; j--)
-				StormSStrAppend(szLine, " ", sizeof(szLine));
+				SStrAppend(szLine, " ", sizeof(szLine));
 			nLength = strlen(szLine);
 			for (i = 0; i < nLine; i++)
 			{

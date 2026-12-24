@@ -1,6 +1,6 @@
 #define D2_THIS_FILE "C:\\D2\\Source\\D2Cmp\\SRC\\SubTile.cpp"
 #include "D2Cmp.h"
-#include "D2Macros.h"
+#include "Macros.h"
 
 static void __fastcall SubTileEncodeDiamond(D2TILECOMP *ptComp, const BYTE *pbPixels);
 static void __fastcall SubTileSquish(D2TILECOMP *ptComp, const BYTE *pbPixels);
@@ -112,7 +112,6 @@ void __fastcall SubTileConvertComp(D2TILECOMP *ptComp8, const D2TILECOMP *ptComp
 	nSize = ptComp24->wCompLength / 3;
 #line 142
 	D2ASSERT(nSize);
-	D2_OPAQUE(nSize);
 #line 143
 	D2ASSERT(nSize < 0x00010000);
 #line 144

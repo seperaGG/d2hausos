@@ -87,18 +87,18 @@ extern "C"
 	__declspec(dllimport) DWORD __stdcall BinkWait(DWORD);
 }
 
-#define StormSFileOpenFileEx(hArchive, pszName, dwFlags, phFile) \
+#define SFileOpenFileEx(hArchive, pszName, dwFlags, phFile) \
 	((BOOL)StormOrdinal268((DWORD)(hArchive), (DWORD)(pszName), (DWORD)(dwFlags), (DWORD)(phFile)))
 
-#define StormSRegLoadData(pszKey, pszValue, dwFlags, pData, dwBufferSize, pdwDataSize)           \
+#define SRegLoadData(pszKey, pszValue, dwFlags, pData, dwBufferSize, pdwDataSize)           \
 	((BOOL)StormOrdinal421((DWORD)(pszKey), (DWORD)(pszValue), (DWORD)(dwFlags), (DWORD)(pData), \
 		(DWORD)(dwBufferSize), (DWORD)(pdwDataSize)))
 
-#define StormSRegLoadString(pszKey, pszValue, dwFlags, pszBuffer, dwBufferChars)                     \
+#define SRegLoadString(pszKey, pszValue, dwFlags, pszBuffer, dwBufferChars)                     \
 	((BOOL)StormOrdinal422((DWORD)(pszKey), (DWORD)(pszValue), (DWORD)(dwFlags), (DWORD)(pszBuffer), \
 		(DWORD)(dwBufferChars)))
 
-#define FogSafesockGetFileOption() \
+#define SafesockGetFileOption() \
 	FogOrdinal10150()
 
 #define D2SoundSmpSetMasterVolume(nVolume) \

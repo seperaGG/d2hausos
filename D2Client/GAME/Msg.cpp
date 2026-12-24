@@ -187,7 +187,7 @@ void __fastcall MsgSendCreateGame(const char *pszGameName, DWORD dwArg)
 	CMSG_00 tMsg;
 
 	tMsg.bCmd = 96;
-	StormSStrCopy(tMsg.szGameName, pszGameName, 2147483647);
+	SStrCopy(tMsg.szGameName, pszGameName, 2147483647);
 	switch (gnGameType)
 	{
 	case 0:
@@ -215,7 +215,7 @@ void __fastcall MsgSendCreateGame(const char *pszGameName, DWORD dwArg)
 	tMsg.field_2b = sgptInitParams->field_1ea[1];
 	tMsg.field_2c = sgptInitParams->field_1ea[2];
 	tMsg.bDifficulty = sgptInitParams->bDifficulty;
-	StormSStrCopy(tMsg.szPlrName, gszPlrName, 2147483647);
+	SStrCopy(tMsg.szPlrName, gszPlrName, 2147483647);
 	D2NetSendToServer(0, (const BYTE *)&tMsg, sizeof(CMSG_00));
 	sgdwMsgBytes += sizeof(CMSG_00);
 	sgdwMsgCount++;
@@ -284,7 +284,7 @@ void __fastcall MsgSendJoinGame(WORD wGameId, DWORD dwToken)
 		tMsg.bClass = (BYTE)EnvGetClass();
 	else
 		tMsg.bClass = gbPlayerType;
-	StormSStrCopy(tMsg.szPlrName, gszPlrName, 2147483647);
+	SStrCopy(tMsg.szPlrName, gszPlrName, 2147483647);
 	D2NetSendToServer(0, (const BYTE *)&tMsg, sizeof(CMSG_01));
 	sgdwMsgBytes += sizeof(CMSG_01);
 	sgdwMsgCount++;
@@ -346,7 +346,7 @@ void __fastcall MsgSendSavedCharacter(BOOL fShow)
 
 #line 386
 	D2ASSERT(gszPlrName[0] != '\0');
-	FogSafesockGetSavePath(szPath, 1024);
+	SafesockGetSavePath(szPath, 1024);
 	sprintf(szFile, "%s%s.d2s", szPath, gszPlrName);
 	pFile = fopen(szFile, "rb");
 	if (pFile)
@@ -556,7 +556,7 @@ void __fastcall MsgSendGuildText(const char *pszText)
 	CMSG_57 tMsg;
 
 	tMsg.bCmd = 87;
-	tMsg.bLanguage = (BYTE)D2LangStrGetUseLanguage();
+	tMsg.bLanguage = (BYTE)StrGetUseLanguage();
 	strncpy(tMsg.szText, pszText, 256);
 	tMsg.szText[255] = '\0';
 	MsgSend(&tMsg, strlen(tMsg.szText) + 3);
@@ -608,9 +608,9 @@ void __fastcall MsgSendChat(const CMSG_NAMED *ptRecord)
 	pbMsg[1] = ptRecord->bKind;
 	pbMsg[2] = ptRecord->field_02;
 	pbPos = pbMsg + 3;
-	pbPos += StormSStrCopy(pbPos, ptRecord->abText, 256) + 1;
+	pbPos += SStrCopy(pbPos, ptRecord->abText, 256) + 1;
 	if (ptRecord->szName)
-		pbPos += StormSStrCopy(pbPos, ptRecord->szName, 16) + 1;
+		pbPos += SStrCopy(pbPos, ptRecord->szName, 16) + 1;
 	else
 		*pbPos++ = '\0';
 	*pbPos = '\0';

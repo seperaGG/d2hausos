@@ -4,25 +4,11 @@
 #include "D2Macros.h"
 
 static BOOL sgfInTown;
-static struct
-{
-	PLAYERHEADER tHeader101458e0;
-	PLAYERHEADER tHeader10145968;
-	DWORD dwFrame101459f0;
-	BOOL f101459f4;
-	DWORD dw101459f8;
-} sgtPlayerBlock;
-typedef PLAYERHEADER T_sgtHeader101458e0;
-#define sgtHeader101458e0 (*(T_sgtHeader101458e0 *)((BYTE *)&sgtPlayerBlock + 0))
-typedef PLAYERHEADER T_sgtHeader10145968;
-#define sgtHeader10145968 (*(T_sgtHeader10145968 *)((BYTE *)&sgtPlayerBlock + 136))
-typedef DWORD T_sgdwFrame101459f0;
-#define sgdwFrame101459f0 (*(T_sgdwFrame101459f0 *)((BYTE *)&sgtPlayerBlock + 272))
-typedef BOOL T_sgfPlayerButtonDown;
-#define sgfPlayerButtonDown (*(T_sgfPlayerButtonDown *)((BYTE *)&sgtPlayerBlock + 276))
-typedef DWORD T_sgdwButtonDownKind;
-#define sgdwButtonDownKind (*(T_sgdwButtonDownKind *)((BYTE *)&sgtPlayerBlock + 280))
-
+static PLAYERHEADER sgtHeader101458e0 = { 0 };
+static PLAYERHEADER sgtHeader10145968 = { 0 };
+static DWORD sgdwFrame101459f0 = 0;
+static BOOL sgfPlayerButtonDown = 0;
+static DWORD sgdwButtonDownKind = 0;
 static BOOL __fastcall PlayerValidateSkill(UNIT *hUnit, DWORD *phSkill);
 static void __fastcall PlayerOnLeftButtonUp(PLAYERMOUSE *ptMouse);
 static void __fastcall PlayerUseMouseSkill(PLAYERMOUSE *ptMouse);
@@ -99,7 +85,7 @@ static inline void PlayerTellNear(void)
 	{
 		for (ptOther = pptNear[i]->ptUnitFirst; ptOther; ptOther = ptOther->ptRoomNext)
 		{
-			if (ptOther->eType == UNIT_MONSTER && D2CommonStatsGetState(ptOther, 63))
+			if (ptOther->eType == UNIT_MONSTER && StatsGetState(ptOther, 63))
 				GfxUnitLoadSet(ptOther, 0);
 		}
 	}
@@ -116,9 +102,9 @@ static inline void PlayerTellRoom(UNIT *ptUnit)
 		return;
 	dwX = D2CommonUnitGetX(ptUnit);
 	dwY = D2CommonUnitGetY(ptUnit);
-	hRoom = D2CommonUnitGetPathRoom(ptUnit);
-	dwValue = D2CommonUnitGetRoomChanged(ptUnit);
-	D2CommonDungeonRoomUpdateDoors(hRoom, dwX, dwY, dwValue);
+	hRoom = UnitGetPathRoom(ptUnit);
+	dwValue = UnitGetRoomChanged(ptUnit);
+	DungeonRoomUpdateDoors(hRoom, dwX, dwY, dwValue);
 }
 
 void __fastcall PlayerCreate(UNIT *ptUnit, DWORD hRoom, int nX, int nY)
@@ -128,20 +114,20 @@ void __fastcall PlayerCreate(UNIT *ptUnit, DWORD hRoom, int nX, int nY)
 	PATH *hPath;
 
 	CritterAddPlayer(ptUnit);
-	D2CommonPathCreate(0, hRoom, nX, nY, ptUnit, 1);
+	PathCreate(0, hRoom, nX, nY, ptUnit, 1);
 	if (!ptUnit->ptInventory)
-		ptUnit->ptInventory = D2CommonINVENTORYCreate(0, ptUnit->dwId, ptUnit->eType, ptUnit->dwClassId, 0);
-	ptUnit->field_c8 = (SKILLHEAD *)D2CommonSkillsAllocNode(0);
-	D2CommonSkillsRebuildCaches(ptUnit);
-	D2CommonStatsUnitAllocStats(ptUnit, 0);
-	D2CommonStatsUnitSetValue(ptUnit, 68, 100);
-	D2CommonStatsUnitSetValue(ptUnit, 67, 500);
-	D2CommonStatsUnitSetValue(ptUnit, 69, 100);
-	sgfInTown = D2CommonDungeonRoomIsTown(hRoom);
-	D2CommonUnitSetMode(ptUnit, 5);
+		ptUnit->ptInventory = INVENTORYCreate(0, ptUnit->dwId, ptUnit->eType, ptUnit->dwClassId, 0);
+	ptUnit->field_c8 = (SKILLHEAD *)SkillsAllocNode(0);
+	SkillsRebuildCaches(ptUnit);
+	StatsUnitAllocStats(ptUnit, 0);
+	StatsUnitSetValue(ptUnit, 68, 100);
+	StatsUnitSetValue(ptUnit, 67, 500);
+	StatsUnitSetValue(ptUnit, 69, 100);
+	sgfInTown = DungeonRoomIsTown(hRoom);
+	UnitSetMode(ptUnit, 5);
 	ptUnit->dwFlags0 = (ptUnit->dwFlags0 & ~CUNITFLAG_20) | 14;
 	ptPlayer = UnitGetPlayer();
-	if (!D2CommonDungeonRoomIsNone(hRoom))
+	if (!DungeonRoomIsNone(hRoom))
 	{
 		if (ptPlayer && ptUnit != ptPlayer)
 			dwLight = (DWORD)DLightMapCreateLight(ptUnit, 1, 13, 255, 255, 255, 255);
@@ -150,14 +136,14 @@ void __fastcall PlayerCreate(UNIT *ptUnit, DWORD hRoom, int nX, int nY)
 		ptUnit->field_84 = dwLight;
 		UnitSetLightRadius(ptUnit, DLightMapGetRadius((LIGHT *)dwLight));
 	}
-	D2CommonUnitCreatePlrInfo(ptUnit);
+	UnitCreatePlrInfo(ptUnit);
 	if (ptUnit != ptPlayer)
 	{
 		BYTE bDir;
 
 		hPath = ptUnit->ptPath;
-		bDir = (BYTE)D2CommonSeedRand(&ptUnit->tSeed, 64);
-		D2CommonPathSetFacingImmediate(hPath, bDir);
+		bDir = (BYTE)SeedRand(&ptUnit->tSeed, 64);
+		PathSetFacingImmediate(hPath, bDir);
 	}
 	PlayerTellNear();
 }
@@ -168,19 +154,19 @@ void __fastcall PlayerDestroy(UNIT *ptUnit)
 	GfxDestroyUnitInfo(ptUnit);
 	if (ghAct)
 	{
-		D2CommonPathClearIfExists(ptUnit);
-		D2CommonUnitRoomRemoveUnit(ptUnit);
+		PathClearIfExists(ptUnit);
+		UnitRoomRemoveUnit(ptUnit);
 	}
-	D2CommonPathFreePool(0, ptUnit->ptPath);
+	PathFreePool(0, ptUnit->ptPath);
 	UnitDestroyInventoryItems(ptUnit, 0);
-	D2CommonINVENTORYDestroy(ptUnit->ptInventory);
+	INVENTORYDestroy(ptUnit->ptInventory);
 	ptUnit->ptInventory = 0;
-	D2CommonStatsUnitFreeStats(ptUnit);
-	D2CommonSkillsFreeList(ptUnit);
+	StatsUnitFreeStats(ptUnit);
+	SkillsFreeList(ptUnit);
 	UnitDestroyLight(ptUnit);
 	if (ptUnit == UnitGetPlayer())
 		UnitChangeControlUnit(NULL);
-	D2CommonUnitFreePlrInfo(0, ptUnit);
+	UnitFreePlrInfo(0, ptUnit);
 	PlayerTellNear();
 }
 
@@ -212,16 +198,16 @@ void __fastcall PlayerUpdate(UNIT *ptUnit)
 	}
 	if (sgtPlayerData.sgatPlrModeInfo[ptUnit->dwMode].dwMoveType == 2)
 	{
-		hSkill = D2CommonUnitGetSkillThirdCached(ptUnit);
+		hSkill = UnitGetSkillThirdCached(ptUnit);
 		if (hSkill)
 		{
-			dwFlags = D2CommonSkillsGetNodeFlags(hSkill);
+			dwFlags = SkillsGetNodeFlags(hSkill);
 			fMore = TRUE;
 			if (dwFlags & 1)
 			{
 				if (UnitModeUpdateWalkStep(ptUnit))
 				{
-					D2CommonSkillsSetNodeFlags(hSkill, dwFlags | 2);
+					SkillsSetNodeFlags(hSkill, dwFlags | 2);
 					SkillsOnSelectedSkillUse(ptUnit);
 					fMore = FALSE;
 				}
@@ -235,20 +221,20 @@ void __fastcall PlayerUpdate(UNIT *ptUnit)
 	switch (sgtPlayerData.sgatPlrModeInfo[ptUnit->dwMode].dwAnimType)
 	{
 	case 0:
-		D2CommonUnitStepAnimState(ptUnit);
+		UnitStepAnimState(ptUnit);
 		break;
 	case 1:
-		if (!D2CommonUnitTestAnimComplete(ptUnit))
-			D2CommonUnitStepAnimState(ptUnit);
+		if (!UnitTestAnimComplete(ptUnit))
+			UnitStepAnimState(ptUnit);
 		break;
 	case 2:
-		if (D2CommonUnitTestAnimComplete(ptUnit))
+		if (UnitTestAnimComplete(ptUnit))
 		{
 			ptUnit->nAnimPos = ptUnit->nAnimLength - 256;
 			ptUnit->nAnimRate = 0;
 		}
 		else
-			D2CommonUnitStepAnimState(ptUnit);
+			UnitStepAnimState(ptUnit);
 		break;
 	case 3:
 		ptUnit->nAnimPos = 256;
@@ -262,7 +248,7 @@ void __fastcall PlayerUpdate(UNIT *ptUnit)
 	if (nEnd != 1)
 	{
 		if (nEnd > 1 && nEnd <= 3)
-			dwEnd = D2CommonUnitTestAnimComplete(ptUnit);
+			dwEnd = UnitTestAnimComplete(ptUnit);
 	}
 	else
 		dwEnd = fDone;
@@ -273,8 +259,8 @@ void __fastcall PlayerUpdate(UNIT *ptUnit)
 			memset(&tArgs, 0, sizeof(tArgs));
 			tArgs.field_00 = D2CommonUnitGetX(ptUnit);
 			tArgs.field_04 = D2CommonUnitGetY(ptUnit);
-			D2CommonStepSnapToSquare(hPath);
-			D2CommonPathRestoreType(hPath);
+			StepSnapToSquare(hPath);
+			PathRestoreType(hPath);
 			PlayerOnMode(6, ptUnit, &tArgs, 1);
 		}
 		else if (!ptUnit->nKeptCmd)
@@ -282,34 +268,34 @@ void __fastcall PlayerUpdate(UNIT *ptUnit)
 		else
 			ptUnit->dwKeptCmdPending = 1;
 	}
-	if (D2CommonUnitGetRoomChanged(ptUnit))
+	if (UnitGetRoomChanged(ptUnit))
 	{
-		D2CommonUnitSetRoomChanged(ptUnit, 0);
+		UnitSetRoomChanged(ptUnit, 0);
 		if (ptUnit == UnitGetPlayer())
 		{
-			hRoom = D2CommonUnitGetPathRoom(ptUnit);
+			hRoom = UnitGetPathRoom(ptUnit);
 			if (hRoom)
 			{
 				dwLevel = D2CommonDungeonRoomGetLevelId(hRoom);
-				dwBits = D2CommonUnitGetPlayerLevelBits(ptUnit);
-				dwBits |= D2CommonDungeonGetPortalLevelBit(dwLevel);
-				D2CommonUnitSetPlayerLevelBits(ptUnit, dwBits);
-				D2CommonDungeonActSyncAnimFrames(ghAct, D2CommonPathGetPrevRoom(ptUnit->ptPath), D2CommonUnitGetPathRoom(ptUnit));
-				fTown = D2CommonDungeonRoomIsTown(hRoom) != 0;
+				dwBits = UnitGetPlayerLevelBits(ptUnit);
+				dwBits |= DungeonGetPortalLevelBit(dwLevel);
+				UnitSetPlayerLevelBits(ptUnit, dwBits);
+				DungeonActSyncAnimFrames(ghAct, PathGetPrevRoom(ptUnit->ptPath), UnitGetPathRoom(ptUnit));
+				fTown = DungeonRoomIsTown(hRoom) != 0;
 				if (sgfInTown != fTown && !fTown)
 					UINPCMenuOnLeaveTown(ptUnit);
 				sgfInTown = fTown;
-				EnvSetUnreadValue(D2CommonDungeonRoomGetKindFlag(hRoom));
+				EnvSetUnreadValue(DungeonRoomGetKindFlag(hRoom));
 			}
 		}
 	}
-	D2CommonPathStepFacing(hPath);
-	if (ptUnit->dwMode == 3 && ptUnit == UnitGetControlUnit() && !D2CommonStatsUnitGetValue(ptUnit, 10))
+	PathStepFacing(hPath);
+	if (ptUnit->dwMode == 3 && ptUnit == UnitGetControlUnit() && !StatsUnitGetValue(ptUnit, 10))
 	{
 		memset(&tArgs, 0, sizeof(tArgs));
 		hPath = ptUnit->ptPath;
 		ptTarget = UnitFindPathTarget(ptUnit);
-		if (D2CommonPathGetTarget(hPath))
+		if (PathGetTarget(hPath))
 		{
 			tArgs.field_00 = ptTarget->eType;
 			tArgs.field_04 = ptTarget->dwId;
@@ -317,12 +303,12 @@ void __fastcall PlayerUpdate(UNIT *ptUnit)
 		}
 		else
 		{
-			tArgs.field_00 = D2CommonPathGetTargetXRaw((DWORD)hPath);
-			tArgs.field_04 = D2CommonPathGetTargetYRaw((DWORD)hPath);
+			tArgs.field_00 = PathGetTargetXRaw((DWORD)hPath);
+			tArgs.field_04 = PathGetTargetYRaw((DWORD)hPath);
 			PlayerOnMode(1, ptUnit, &tArgs, 0);
 		}
 	}
-	if (D2CommonStatsUnitTestHasAction(ptUnit))
+	if (StatsUnitTestHasAction(ptUnit))
 		SkillsUpdateActiveStates(ptUnit);
 	switch (ptUnit->dwMode)
 	{
@@ -331,12 +317,12 @@ void __fastcall PlayerUpdate(UNIT *ptUnit)
 	{ GAMECOORD tPos;
 		tPos.dwX = D2CommonUnitGetX(ptUnit);
 		tPos.dwY = D2CommonUnitGetY(ptUnit);
-		hRoom = D2CommonUnitGetPathRoom(ptUnit);
+		hRoom = UnitGetPathRoom(ptUnit);
 		if (hRoom)
 		{
-			if (D2CommonCollisnTestPattern(hRoom, tPos.dwX, tPos.dwY, D2CommonPathGetCollisionPatternByUnit(ptUnit), 3073))
+			if (CollisnTestPattern(hRoom, tPos.dwX, tPos.dwY, PathGetCollisionPatternByUnit(ptUnit), 3073))
 			{
-				(void)D2CommonCollisnFindSpawnPointNear(hRoom, &tPos, D2CommonUnitGetSizeX(ptUnit), 3073, 1);
+				(void)CollisnFindSpawnPointNear(hRoom, &tPos, UnitGetSizeX(ptUnit), 3073, 1);
 				UnitWarpToPoint(ptUnit, (int)tPos.dwX, (int)tPos.dwY, 0);
 			}
 		}
@@ -369,7 +355,7 @@ DWORD __fastcall PlayerOnMode(DWORD dwMode, UNIT *ptUnit, UNITMODEARGS *ptArgs, 
 	DWORD dwStand;
 	BOOL fPath;
 
-	dwLight = D2CommonSkillsExchangeSelected(ptUnit, 0);
+	dwLight = SkillsExchangeSelected(ptUnit, 0);
 	if (dwLight)
 		DLightMapDestroyLight((LIGHT *)dwLight);
 	ptPlayer = UnitGetPlayer();
@@ -377,30 +363,30 @@ DWORD __fastcall PlayerOnMode(DWORD dwMode, UNIT *ptUnit, UNITMODEARGS *ptArgs, 
 	{
 		if (ptUnit != ptPlayer)
 		{
-			DWORD hThird = D2CommonUnitGetSkillThirdCached(ptUnit);
+			DWORD hThird = UnitGetSkillThirdCached(ptUnit);
 			if (hThird)
 			{
-				dwFlags = D2CommonSkillsGetNodeFlags(hThird);
+				dwFlags = SkillsGetNodeFlags(hThird);
 				if (dwFlags & 1)
 				{
-					D2CommonSkillsSetNodeFlags(hThird, dwFlags | 2);
+					SkillsSetNodeFlags(hThird, dwFlags | 2);
 					SkillsOnSelectedSkillUse(ptUnit);
 				}
 				else if (!(ptUnit->dwFlags0 & 64))
 					SkillsOnSelectedSkillUse(ptUnit);
 			}
 		}
-		D2CommonUnitSetSkillThirdCached(ptUnit, 0);
+		UnitSetSkillThirdCached(ptUnit, 0);
 	}
 	hPath = ptUnit->ptPath;
 	if (ptUnit->dwMode == 19)
 	{
 		if (!dwForce)
 			return 1;
-		D2CommonStepSnapToSquare(hPath);
+		StepSnapToSquare(hPath);
 	}
-	D2CommonPathRestoreType(hPath);
-	if (D2CommonDungeonRoomIsTown(D2CommonUnitGetPathRoom(ptUnit)))
+	PathRestoreType(hPath);
+	if (DungeonRoomIsTown(UnitGetPathRoom(ptUnit)))
 	{
 		dwStand = 5;
 		dwWalk = 6;
@@ -417,7 +403,7 @@ DWORD __fastcall PlayerOnMode(DWORD dwMode, UNIT *ptUnit, UNITMODEARGS *ptArgs, 
 	{
 		DWORD hSkill;
 
-		hSkill = D2CommonSkillsFindByKey(ptUnit, ptArgs->field_00);
+		hSkill = SkillsFindByKey(ptUnit, ptArgs->field_00);
 		if (hSkill)
 		{
 			if (!PlayerValidateSkill(ptUnit, &hSkill))
@@ -432,7 +418,7 @@ DWORD __fastcall PlayerOnMode(DWORD dwMode, UNIT *ptUnit, UNITMODEARGS *ptArgs, 
 	{
 		DWORD hSkill;
 
-		hSkill = D2CommonSkillsFindByKey(ptUnit, ptArgs->field_00);
+		hSkill = SkillsFindByKey(ptUnit, ptArgs->field_00);
 		if (hSkill)
 		{
 			if (!PlayerValidateSkill(ptUnit, &hSkill))
@@ -483,11 +469,11 @@ DWORD __fastcall PlayerOnMode(DWORD dwMode, UNIT *ptUnit, UNITMODEARGS *ptArgs, 
 		return 1;
 	case 20:
 		ptUnit->dwHitClass = ptArgs->field_08;
-		D2CommonStepSnapToSquare(hPath);
-		D2CommonPathSetType(hPath, 11);
-		D2CommonPathSetSquareCountdown(hPath, 5);
-		D2CommonPathSetTargetCoord(hPath, ptArgs->field_00, ptArgs->field_04);
-		D2CommonPathCompute(hPath, ptUnit);
+		StepSnapToSquare(hPath);
+		PathSetType(hPath, 11);
+		PathSetSquareCountdown(hPath, 5);
+		PathSetTargetCoord(hPath, ptArgs->field_00, ptArgs->field_04);
+		PathCompute(hPath, ptUnit);
 		UnitSndChangeMode(ptUnit, 19);
 		return 1;
 	case 18:
@@ -512,27 +498,27 @@ DWORD __fastcall PlayerOnMode(DWORD dwMode, UNIT *ptUnit, UNITMODEARGS *ptArgs, 
 		UnitModeApplyServerPosition(ptUnit, ptArgs->field_00, ptArgs->field_04, 0, 0, 0);
 		UnitSndChangeMode(ptUnit, 0);
 		ItemSetWeaponClassesNone();
-		D2CommonPathReplaceCollisionMask(ptUnit, 0);
+		PathReplaceCollisionMask(ptUnit, 0);
 		UnitSetDead(ptUnit);
 		ptUnit->dwFlags0 &= ~CUNITFLAG_04;
-		if (!D2CommonStatsGetState(ptUnit, 7))
+		if (!StatsGetState(ptUnit, 7))
 			ptUnit->dwFlags0 &= ~CUNITFLAG_02;
 		GfxUnitFreeCofNodesKeepDeath(ptUnit);
 		GfxUnitSetAllModesLoaded(ptUnit, 0);
-		D2CommonStatsUnitSetValue(ptUnit, 6, 0);
+		StatsUnitSetValue(ptUnit, 6, 0);
 		UnitSndClearKeptCommand(ptUnit);
 		return 1;
 	case 9:
 		UnitSndChangeMode(ptUnit, 17);
 		ItemSetWeaponClassesNone();
-		D2CommonPathReplaceCollisionMask(ptUnit, 0);
+		PathReplaceCollisionMask(ptUnit, 0);
 		UnitSetDead(ptUnit);
 		ptUnit->dwFlags0 &= ~CUNITFLAG_04;
-		if (!D2CommonStatsGetState(ptUnit, 7))
+		if (!StatsGetState(ptUnit, 7))
 			ptUnit->dwFlags0 &= ~CUNITFLAG_02;
 		GfxUnitFreeCofNodesKeepDeath(ptUnit);
 		GfxUnitSetAllModesLoaded(ptUnit, 0);
-		D2CommonStatsUnitSetValue(ptUnit, 6, 0);
+		StatsUnitSetValue(ptUnit, 6, 0);
 		return 1;
 	case 7:
 		UnitSetAlive(ptUnit);
@@ -581,12 +567,12 @@ static BOOL __fastcall PlayerValidateSkill(UNIT *hUnit, DWORD *phSkill)
 	D2ASSERT(phSkill);
 	if (hUnit != UnitGetPlayer())
 		return TRUE;
-	eStatus = D2CommonSkillsTestUsable(hUnit, *phSkill);
-	ptSkill = (SKILLSTXT *)D2CommonSkillsGetNodeTypeRecord(*phSkill);
+	eStatus = SkillsTestUsable(hUnit, *phSkill);
+	ptSkill = (SKILLSTXT *)SkillsGetNodeTypeRecord(*phSkill);
 	if (eStatus > 0 && eStatus <= 2 && ptSkill->AttackNoMana)
 	{
-		*phSkill = D2CommonSkillsFindByKey(hUnit, 0);
-		eStatus = D2CommonSkillsTestUsable(hUnit, *phSkill);
+		*phSkill = SkillsFindByKey(hUnit, 0);
+		eStatus = SkillsTestUsable(hUnit, *phSkill);
 	}
 	if (eStatus == 5 || eStatus == 0)
 		return TRUE;
@@ -601,7 +587,7 @@ void __fastcall PlayerSendCommandToUnit(UNIT *ptUnit)
 	UNIT *ptPlayer = UnitGetPlayer();
 	DWORD dwId = ptUnit->dwId;
 
-	if (D2CommonUnitCalcEdgeDistance(ptUnit, ptPlayer) <= 2 && !D2CommonUnitTestLineBlockedIgnoring(ptUnit, ptPlayer, 2052))
+	if (UnitCalcEdgeDistance(ptUnit, ptPlayer) <= 2 && !UnitTestLineBlockedIgnoring(ptUnit, ptPlayer, 2052))
 	{
 		UnitModeApplyCommand(19, ptPlayer, UNIT_PLAYER, dwId, 0);
 		return;
@@ -622,11 +608,11 @@ BOOL __fastcall PlayerTestSkillInReach(DWORD hSkill, UNIT *hTarget, DWORD *pdwAr
 	D2ASSERT(hTarget);
 	D2ASSERT(hSkill);
 	*pdwArg3 = 0;
-	dwLevel = D2CommonSkillsCalcNodeLevel(hUnit, hSkill, 1);
+	dwLevel = SkillsCalcNodeLevel(hUnit, hSkill, 1);
 
 #line 1036
-	*pdwArg3 = (DWORD)(D2CommonSkillsCalcParamOneByLevel(D2CommonSkillsGetNodeType(hSkill), dwLevel) / 4 - 2);
-	nDist = (int)D2CommonUnitGetProximityMetric(hUnit, hTarget);
+	*pdwArg3 = (DWORD)(SkillsCalcParamOneByLevel(D2CommonSkillsGetNodeType(hSkill), dwLevel) / 4 - 2);
+	nDist = (int)UnitGetProximityMetric(hUnit, hTarget);
 	*pdwArg4 = (DWORD)nDist;
 	return nDist <= (int)*pdwArg3;
 }
@@ -695,7 +681,7 @@ BOOL __fastcall PlayerOnMouseButton(DWORD dwButton, DWORD dwX, DWORD dwY, WORD w
 	}
 	if (wFlags & 8)
 	{
-		if (D2CommonStatsUnitGetValue(tMouse.hUnit, 10))
+		if (StatsUnitGetValue(tMouse.hUnit, 10))
 			tMouse.dwFlags |= 64;
 	}
 	if (wFlags & 4)
@@ -710,7 +696,7 @@ BOOL __fastcall PlayerOnMouseButton(DWORD dwButton, DWORD dwX, DWORD dwY, WORD w
 		tMouse.dwFlags |= 5;
 		if (!PlayerUpdateButtonKept(&tMouse))
 			return TRUE;
-		hSkill = D2CommonUnitGetLeftSkill(tMouse.hUnit);
+		hSkill = UnitGetLeftSkill(tMouse.hUnit);
 		tMouse.dwSkill = hSkill;
 		if (UnitTestPlayerModeForClick(tMouse.hUnit, hSkill))
 		{
@@ -718,7 +704,7 @@ BOOL __fastcall PlayerOnMouseButton(DWORD dwButton, DWORD dwX, DWORD dwY, WORD w
 			break;
 		}
 		PlayerCursorGiveUp();
-		ptItem = (UNIT *)D2CommonINVENTORYGetCursorItem(tMouse.hUnit->ptInventory);
+		ptItem = (UNIT *)INVENTORYGetCursorItem(tMouse.hUnit->ptInventory);
 		if (ptItem)
 		{
 			MsgSendCommandDword(23, ptItem->dwId);
@@ -730,15 +716,15 @@ BOOL __fastcall PlayerOnMouseButton(DWORD dwButton, DWORD dwX, DWORD dwY, WORD w
 		fChange = FALSE;
 		if (!PlayerUpdateButtonKept(&tMouse))
 			return TRUE;
-		hSkill = D2CommonUnitGetLeftSkill(tMouse.hUnit);
+		hSkill = UnitGetLeftSkill(tMouse.hUnit);
 		tMouse.dwSkill = hSkill;
 		if (!UnitTestPlayerModeForClick(tMouse.hUnit, hSkill))
 			return TRUE;
-		D2CommonUnitGetLookupBytes(tMouse.hUnit, tMouse.hUnit->dwClassId, &dwValue, &dwOther);
+		UnitGetLookupBytes(tMouse.hUnit, tMouse.hUnit->dwClassId, &dwValue, &dwOther);
 		dwValue <<= 8;
 		hPath = tMouse.hUnit->ptPath;
-		nSpeed = (int)((DWORD)D2CommonStatsUnitGetValue(tMouse.hUnit, 67) * dwValue) / 100;
-		if ((int)D2CommonPathGetVelocity(hPath) == nSpeed)
+		nSpeed = (int)((DWORD)StatsUnitGetValue(tMouse.hUnit, 67) * dwValue) / 100;
+		if ((int)PathGetVelocity(hPath) == nSpeed)
 		{
 			if (tMouse.dwFlags & 64)
 				fChange = TRUE;
@@ -749,7 +735,7 @@ BOOL __fastcall PlayerOnMouseButton(DWORD dwButton, DWORD dwX, DWORD dwY, WORD w
 		{
 			if (tMouse.hSelected == UnitFindPathTarget(tMouse.hUnit) && !fChange)
 				break;
-			D2CommonPathSetTarget(hPath, tMouse.hSelected);
+			PathSetTarget(hPath, tMouse.hSelected);
 			tMouse.dwFlags |= 128;
 		}
 		else if (!(tMouse.dwFlags & 32))
@@ -774,11 +760,11 @@ BOOL __fastcall PlayerOnMouseButton(DWORD dwButton, DWORD dwX, DWORD dwY, WORD w
 		tMouse.dwFlags |= 6;
 		if (!PlayerUpdateButtonKept(&tMouse))
 			return TRUE;
-		hSkill = D2CommonUnitGetRightSkill(tMouse.hUnit); tMouse.dwSkill = hSkill;
+		hSkill = UnitGetRightSkill(tMouse.hUnit); tMouse.dwSkill = hSkill;
 		if (UnitTestPlayerModeForClick(tMouse.hUnit, hSkill))
 		{
 #line 2172
-			nRange = ((SKILLSTXT *)D2CommonDataTblsGetSkill(D2CommonSkillsGetNodeType(tMouse.dwSkill)))->dwRangeType;
+			nRange = ((SKILLSTXT *)DataTblsGetSkill(D2CommonSkillsGetNodeType(tMouse.dwSkill)))->dwRangeType;
 			switch (nRange)
 			{
 			case 1: if (!(tMouse.dwFlags & 64)) tMouse.dwFlags |= 128; break;
@@ -791,11 +777,11 @@ BOOL __fastcall PlayerOnMouseButton(DWORD dwButton, DWORD dwX, DWORD dwY, WORD w
 		tMouse.dwFlags |= 10;
 		if (!PlayerUpdateButtonKept(&tMouse))
 			return TRUE;
-		hSkill = D2CommonUnitGetRightSkill(tMouse.hUnit); tMouse.dwSkill = hSkill;
+		hSkill = UnitGetRightSkill(tMouse.hUnit); tMouse.dwSkill = hSkill;
 		if (UnitTestPlayerModeForClick(tMouse.hUnit, hSkill))
 		{
 #line 2211
-			nRange = ((SKILLSTXT *)D2CommonDataTblsGetSkill(D2CommonSkillsGetNodeType(tMouse.dwSkill)))->dwRangeType;
+			nRange = ((SKILLSTXT *)DataTblsGetSkill(D2CommonSkillsGetNodeType(tMouse.dwSkill)))->dwRangeType;
 			switch (nRange)
 			{
 			case 1: if (!(tMouse.dwFlags & 64)) tMouse.dwFlags |= 128; break;
@@ -838,12 +824,12 @@ static void __fastcall PlayerOnLeftButtonUp(PLAYERMOUSE *ptMouse)
 		return;
 	}
 	hPath = hUnit->ptPath;
-	D2CommonPathSetTargetCoord(hPath, ptMouse->dwX, ptMouse->dwY);
-	if (D2CommonPathCompute(hPath, hUnit))
+	PathSetTargetCoord(hPath, ptMouse->dwX, ptMouse->dwY);
+	if (PathCompute(hPath, hUnit))
 	{
 		DWORD dwY;
-		dwX = D2CommonPathGetStepXRaw((DWORD)hPath);
-		dwY = D2CommonPathGetStepYRaw((DWORD)hPath);
+		dwX = PathGetStepXRaw((DWORD)hPath);
+		dwY = PathGetStepYRaw((DWORD)hPath);
 		UnitModeApplyCommand(dwCmd, hUnit, dwX, dwY, 0);
 	}
 }
@@ -853,11 +839,11 @@ static inline BOOL PlayerGoTo(DWORD dwCmd, UNIT *hUnit, DWORD dwX, DWORD dwY)
 	DWORD dwPathX;
 	DWORD dwPathY;
 
-	D2CommonPathSetTargetCoord(hPath, dwX, dwY);
-	if (!D2CommonPathCompute(hPath, hUnit))
+	PathSetTargetCoord(hPath, dwX, dwY);
+	if (!PathCompute(hPath, hUnit))
 		return FALSE;
-	dwPathX = D2CommonPathGetStepXRaw((DWORD)hPath);
-	dwPathY = D2CommonPathGetStepYRaw((DWORD)hPath);
+	dwPathX = PathGetStepXRaw((DWORD)hPath);
+	dwPathY = PathGetStepYRaw((DWORD)hPath);
 	UnitModeApplyCommand(dwCmd, hUnit, dwPathX, dwPathY, 0);
 	return TRUE;
 }
@@ -881,13 +867,13 @@ static inline void PlayerMouseObject(PLAYERMOUSE *ptMouse, DWORD dwFlags, DWORD 
 	hObject = UnitGetFromId(dwId, eTOU);
 #line 963
 	D2ASSERT(hObject);
-	ptObjectData = (OBJECTSTXT *)D2CommonObjTblsGetObject(hObject->dwClassId);
+	ptObjectData = (OBJECTSTXT *)ObjTblsGetObject(hObject->dwClassId);
 #line 965
 	D2ASSERT(ptObjectData);
 	fOperate = TRUE;
-	if (hObject->dwClassId == 59 && D2CommonStatsGetState(UnitGetPlayer(), 102))
+	if (hObject->dwClassId == 59 && StatsGetState(UnitGetPlayer(), 102))
 		fOperate = FALSE;
-	if (D2CommonUnitCalcEdgeDistance(ptMouse->hSelected, ptMouse->hUnit) <= ptObjectData->OperateRange && !D2CommonUnitTestLineBlockedIgnoring(ptMouse->hUnit, ptMouse->hUnit, 2052))
+	if (UnitCalcEdgeDistance(ptMouse->hSelected, ptMouse->hUnit) <= ptObjectData->OperateRange && !UnitTestLineBlockedIgnoring(ptMouse->hUnit, ptMouse->hUnit, 2052))
 	{
 		if (fOperate)
 			UnitModeApplyCommand(19, ptMouse->hUnit, UNIT_OBJECT, dwId, 0);
@@ -909,9 +895,9 @@ static inline BOOL PlayerMousePrepare(PLAYERMOUSE *ptMouse)
 
 	if (ptMouse->dwSkill && (ptMouse->dwFlags & 2))
 	{
-		ptSkill = (SKILLSTXT *)D2CommonSkillsGetNodeTypeRecord(ptMouse->dwSkill);
-		hRoom = D2CommonUnitGetPathRoom(ptMouse->hUnit);
-		if (!ptSkill->InTown && D2CommonDungeonRoomIsTown(hRoom))
+		ptSkill = (SKILLSTXT *)SkillsGetNodeTypeRecord(ptMouse->dwSkill);
+		hRoom = UnitGetPathRoom(ptMouse->hUnit);
+		if (!ptSkill->InTown && DungeonRoomIsTown(hRoom))
 		{
 			UnitSndPlayPlayerEvent(ptMouse->hUnit, 23);
 			return FALSE;
@@ -935,7 +921,7 @@ static inline BOOL PlayerMousePrepare(PLAYERMOUSE *ptMouse)
 		if (hUnit->nKeptCmd == 19)
 		{
 			ptKept = UnitGetFromId(hUnit->dwKeptTargetId, hUnit->dwKeptTargetType);
-			if (ptKept && (DWORD)D2CommonUnitUtilGetDistance(ptKept, ptMouse->dwX, ptMouse->dwY) > 3)
+			if (ptKept && (DWORD)UnitUtilGetDistance(ptKept, ptMouse->dwX, ptMouse->dwY) > 3)
 				UnitSndClearKeptCommand(ptMouse->hUnit);
 		}
 		else
@@ -1038,7 +1024,7 @@ static void __fastcall PlayerUseMouseSkill(PLAYERMOUSE *ptMouse)
 		goto ground;
 	if (!ptMouse->dwSkill)
 		goto unit;
-	ptSkill = (SKILLSTXT *)D2CommonSkillsGetNodeTypeRecord(ptMouse->dwSkill);
+	ptSkill = (SKILLSTXT *)SkillsGetNodeTypeRecord(ptMouse->dwSkill);
 #line 1607
 	D2ASSERT(ptSkill);
 	if (ptMouse->dwFlags & 2)
@@ -1073,12 +1059,12 @@ ground:
 		{
 			nX = (int)ptMouse->dwX;
 			nY = (int)ptMouse->dwY;
-			ptSkill = (SKILLSTXT *)D2CommonSkillsGetNodeTypeRecord(ptMouse->dwSkill);
+			ptSkill = (SKILLSTXT *)SkillsGetNodeTypeRecord(ptMouse->dwSkill);
 			if (ptSkill->dwRangeType == 4)
 			{
 				nDX = (int)D2CommonUnitGetX(hUnit) - nX;
 				nDY = (int)D2CommonUnitGetY(hUnit) - nY;
-				nDist = D2CommonUnitUtilGetDistance(hUnit, nX, nY);
+				nDist = UnitUtilGetDistance(hUnit, nX, nY);
 				nX += nDX * 4 / nDist;
 				nY += nDY * 4 / nDist;
 			}
@@ -1113,7 +1099,7 @@ unit:
 			break;
 		}
 	}
-	if (D2CommonSkillsGetNodeModeIfAny(hUnit, ptMouse->dwSkill))
+	if (SkillsGetNodeModeIfAny(hUnit, ptMouse->dwSkill))
 	{
 #line 1731
 		dwSkill = D2CommonSkillsGetNodeType(ptMouse->dwSkill);
@@ -1132,9 +1118,9 @@ unit:
 			}
 			if (eTOU == UNIT_PLAYER)
 			{
-				if (D2CommonDungeonRoomIsTown(D2CommonUnitGetPathRoom(hSelected)) && D2CommonDungeonRoomIsTown(D2CommonUnitGetPathRoom(hUnit)))
+				if (DungeonRoomIsTown(UnitGetPathRoom(hSelected)) && DungeonRoomIsTown(UnitGetPathRoom(hUnit)))
 				{
-					if (D2CommonUnitCalcEdgeDistance(ptMouse->hSelected, ptMouse->hUnit) <= 2 && !D2CommonUnitTestLineBlockedIgnoring(ptMouse->hSelected, ptMouse->hUnit, 2052))
+					if (UnitCalcEdgeDistance(ptMouse->hSelected, ptMouse->hUnit) <= 2 && !UnitTestLineBlockedIgnoring(ptMouse->hSelected, ptMouse->hUnit, 2052))
 					{
 						UnitModeApplyCommand(19, ptMouse->hUnit, UNIT_PLAYER, dwId, 0);
 						return;
@@ -1146,12 +1132,12 @@ unit:
 				PlayerUseMouseSkillOnUnit(ptMouse, UNIT_PLAYER, dwId);
 				return;
 			}
-			if (D2CommonDungeonRoomIsTown(D2CommonUnitGetPathRoom(hSelected)))
+			if (DungeonRoomIsTown(UnitGetPathRoom(hSelected)))
 			{
 				if (!ptMouse->dwSkill)
 					return;
 #line 1580
-				ptSkill = (SKILLSTXT *)D2CommonDataTblsGetSkill(D2CommonSkillsGetNodeType(ptMouse->dwSkill));
+				ptSkill = (SKILLSTXT *)DataTblsGetSkill(D2CommonSkillsGetNodeType(ptMouse->dwSkill));
 				if (!ptSkill->InTown)
 					return;
 				PlayerUseMouseSkillOnUnit(ptMouse, eTOU, dwId);
@@ -1176,7 +1162,7 @@ unit:
 	}
 	if (!(dwFlags & 4))
 		return;
-	ptMonStats = (MONSTATS *)D2CommonMonsterTblsGetStats(hSelected->dwClassId);
+	ptMonStats = (MONSTATS *)MonsterTblsGetStats(hSelected->dwClassId);
 	if (ptMonStats && ptMonStats->bInteract)
 	{
 		PlayerInteractWithSelected(ptMouse, UNIT_MONSTER, dwId);
@@ -1250,8 +1236,8 @@ static void __fastcall PlayerCalcStepTowardPlayer(UNIT *ptUnit, GAMECOORD *ptPos
 {
 	GAMECOORD tPlayer;
 
-	D2CommonUnitGetPosition(UnitGetPlayer(), &tPlayer);
-	D2CommonUnitGetPosition(ptUnit, ptPos);
+	UnitGetPosition(UnitGetPlayer(), &tPlayer);
+	UnitGetPosition(ptUnit, ptPos);
 	if (tPlayer.dwX > ptPos->dwX)
 		ptPos->dwX++;
 	else if (tPlayer.dwX < ptPos->dwX)
@@ -1277,9 +1263,9 @@ static void __fastcall PlayerUseMouseSkillOnUnit(PLAYERMOUSE *ptMouse, DWORD eTO
 
 	if (!PlayerMouseSkill(ptMouse))
 		return;
-	dwKind = D2CommonSkillsGetNodeRangeForUnit(ptMouse->hUnit, ptMouse->dwSkill);
-	dwValue = D2CommonUnitGetThreeIfInModeGroup(UnitGetFromId(dwId, eTOU));
-	if (D2CommonUnitTestPositionClear(ptMouse->hUnit, ptMouse->hSelected, dwValue))
+	dwKind = SkillsGetNodeRangeForUnit(ptMouse->hUnit, ptMouse->dwSkill);
+	dwValue = UnitGetThreeIfInModeGroup(UnitGetFromId(dwId, eTOU));
+	if (UnitTestPositionClear(ptMouse->hUnit, ptMouse->hSelected, dwValue))
 	{
 		PlayerSendSkillCommand(ptMouse, 1);
 		return;
@@ -1352,8 +1338,8 @@ static __inline void PlayerGoToObjectSpot(PLAYERMOUSE *ptMouse, OBJECTSTXT *ptOb
 		GAMECOORD tPlayer;
 
 		hSelected = ptMouse->hSelected;
-		D2CommonUnitGetPosition(UnitGetPlayer(), &tPlayer);
-		D2CommonUnitGetPosition(hSelected, &tPos);
+		UnitGetPosition(UnitGetPlayer(), &tPlayer);
+		UnitGetPosition(hSelected, &tPos);
 		if (tPlayer.dwX > tPos.dwX)
 			tPos.dwX++;
 		else if (tPlayer.dwX < tPos.dwX)
@@ -1383,12 +1369,12 @@ static void __fastcall PlayerInteractWithSelected(PLAYERMOUSE *ptMouse, DWORD eT
 	case UNIT_OBJECT:
 		if (ptMouse->dwFlags & 8)
 			return;
-		ptObjectData = (OBJECTSTXT *)D2CommonObjTblsGetObject(hSelected->dwClassId);
+		ptObjectData = (OBJECTSTXT *)ObjTblsGetObject(hSelected->dwClassId);
 		fOperate = TRUE;
 		nRange = ptObjectData->OperateRange;
-		if (ptMouse->hSelected->dwClassId == 59 && D2CommonStatsGetState(ptPlayer, 102))
+		if (ptMouse->hSelected->dwClassId == 59 && StatsGetState(ptPlayer, 102))
 			fOperate = FALSE;
-		if ((int)D2CommonUnitCalcEdgeDistance(ptMouse->hSelected, ptMouse->hUnit) > nRange || D2CommonUnitTestLineBlockedIgnoring(ptMouse->hUnit, ptMouse->hSelected, 2052))
+		if ((int)UnitCalcEdgeDistance(ptMouse->hSelected, ptMouse->hUnit) > nRange || UnitTestLineBlockedIgnoring(ptMouse->hUnit, ptMouse->hSelected, 2052))
 		{
 			ptPlayer = UnitGetPlayer();
 			if (UnitSndGetKeptCommand(ptPlayer) == 19 && ptPlayer->dwKeptTargetType == eTOU && ptPlayer->dwKeptTargetId == dwId)
@@ -1408,7 +1394,7 @@ static void __fastcall PlayerInteractWithSelected(PLAYERMOUSE *ptMouse, DWORD eT
 	case UNIT_ITEM:
 		if (ptMouse->dwFlags & 8)
 			return;
-		if ((int)D2CommonUnitCalcEdgeDistance(hSelected, ptMouse->hUnit) > 4 || D2CommonUnitTestLineBlockedIgnoring(ptMouse->hUnit, ptMouse->hSelected, 2052))
+		if ((int)UnitCalcEdgeDistance(hSelected, ptMouse->hUnit) > 4 || UnitTestLineBlockedIgnoring(ptMouse->hUnit, ptMouse->hSelected, 2052))
 		{
 			ptPlayer = UnitGetPlayer();
 			if (UnitSndGetKeptCommand(ptPlayer) == 19 && ptPlayer->dwKeptTargetType == eTOU && ptPlayer->dwKeptTargetId == dwId)
@@ -1422,7 +1408,7 @@ static void __fastcall PlayerInteractWithSelected(PLAYERMOUSE *ptMouse, DWORD eT
 		GameSetClickUsed();
 		return;
 	case UNIT_PLAYER:
-		if ((int)D2CommonUnitCalcEdgeDistance(hSelected, ptMouse->hUnit) <= 4 && !D2CommonUnitTestLineBlockedIgnoring(ptMouse->hUnit, ptMouse->hSelected, 2052))
+		if ((int)UnitCalcEdgeDistance(hSelected, ptMouse->hUnit) <= 4 && !UnitTestLineBlockedIgnoring(ptMouse->hUnit, ptMouse->hSelected, 2052))
 		{
 			UnitModeApplyCommand(19, ptMouse->hUnit, eTOU, dwId, 0);
 			return;
@@ -1434,7 +1420,7 @@ static void __fastcall PlayerInteractWithSelected(PLAYERMOUSE *ptMouse, DWORD eT
 		dwTime = GameGetTileClickWaitTick();
 		if (GameGetTickNow() < dwTime)
 			return;
-		if ((int)D2CommonUnitCalcEdgeDistance(ptMouse->hSelected, ptMouse->hUnit) > 4)
+		if ((int)UnitCalcEdgeDistance(ptMouse->hSelected, ptMouse->hUnit) > 4)
 		{
 			UnitModeApplyCommand(ptMouse->dwUnitCmd, ptMouse->hUnit, eTOU, dwId, 0);
 			UnitSndSetKeptCommand(19, ptMouse->hUnit, eTOU, dwId);
@@ -1444,7 +1430,7 @@ static void __fastcall PlayerInteractWithSelected(PLAYERMOUSE *ptMouse, DWORD eT
 		GameSetTileClickWaitTick(GameGetTickNow() + 500);
 		return;
 	case UNIT_MONSTER:
-		ptMonStats = (MONSTATS *)D2CommonMonsterTblsGetStats(hSelected->dwClassId);
+		ptMonStats = (MONSTATS *)MonsterTblsGetStats(hSelected->dwClassId);
 		if (ptMonStats && ptMonStats->bInteract)
 			nRange = 2;
 		else nRange = 5;
@@ -1455,17 +1441,17 @@ static void __fastcall PlayerInteractWithSelected(PLAYERMOUSE *ptMouse, DWORD eT
 	}
 	if (ptMouse->hSelected->eType == UNIT_MONSTER)
 	{
-		ptMonStats = (MONSTATS *)D2CommonMonsterTblsGetStats(ptMouse->hSelected->dwClassId);
+		ptMonStats = (MONSTATS *)MonsterTblsGetStats(ptMouse->hSelected->dwClassId);
 		if (ptMonStats && ptMonStats->bInteract && ptMonStats->bIsNPC)
 		{
 			if (ptMouse->hSelected->ptPath)
-				D2CommonPathClearSteps(ptMouse->hSelected->ptPath);
+				PathClearSteps(ptMouse->hSelected->ptPath);
 			MsgSendCommandFourDwords(89, ptMouse->hSelected->eType, ptMouse->hSelected->dwId, D2CommonUnitGetX(ptMouse->hSelected), D2CommonUnitGetY(ptMouse->hSelected));
 			MonsterSetDataFlag(CMonsterData(ptMouse->hSelected), 8, 1);
 			UnitSndChangeMode(ptMouse->hSelected, 1);
 		}
 	}
-	if ((int)D2CommonUnitCalcEdgeDistance(ptMouse->hSelected, ptMouse->hUnit) > nRange)
+	if ((int)UnitCalcEdgeDistance(ptMouse->hSelected, ptMouse->hUnit) > nRange)
 	{
 		UnitModeApplyCommand(ptMouse->dwUnitCmd, ptMouse->hUnit, eTOU, dwId, 0);
 		UnitSndSetKeptCommand(19, ptMouse->hUnit, eTOU, dwId);
@@ -1550,42 +1536,42 @@ void __fastcall PlayerRemoveBodyItems(SCMD_67 *ptCmd)
 #line 2392
 		D2ASSERT(hDeadBody);
 		hPath = hDeadBody->ptPath;
-		D2CommonPathSetCollisionTestMask(hPath, 0);
-		D2CommonPathSetCollisionPatternByUnit(hDeadBody, 3);
+		PathSetCollisionTestMask(hPath, 0);
+		PathSetCollisionPatternByUnit(hDeadBody, 3);
 		dwY = D2CommonUnitGetY(hUnit);
 
-		fRet = D2CommonStepTeleportUnit(hPath, hDeadBody, D2CommonUnitGetPathRoom(hUnit), D2CommonUnitGetX(hUnit), dwY);
+		fRet = StepTeleportUnit(hPath, hDeadBody, UnitGetPathRoom(hUnit), D2CommonUnitGetX(hUnit), dwY);
 #line 2399
 		D2ASSERT(fRet);
-		D2CommonPathSetFacingImmediate(hDeadBody->ptPath, D2CommonPathGetFacingRaw((DWORD)hUnit->ptPath));
+		PathSetFacingImmediate(hDeadBody->ptPath, PathGetFacingRaw((DWORD)hUnit->ptPath));
 	}
 	hInventory = hUnit->ptInventory;
-	for (hNode = (DWORD)D2CommonINVENTORYGetCategoryListHead(hInventory); hNode; hNode = hNext)
+	for (hNode = (DWORD)INVENTORYGetCategoryListHead(hInventory); hNode; hNode = hNext)
 	{
 		hNext = D2CommonINVENTORYNodeGetNext(hNode);
-		if (D2CommonINVENTORYNodeGetCategory(hNode) != 3)
+		if (INVENTORYNodeGetCategory(hNode) != 3)
 			continue;
 		hItem = (UNIT *)D2CommonINVENTORYNodeGetKeyA(hNode);
-		D2CommonINVENTORYOfferRemoveDelta(hInventory, hItem);
-		dwLoc = D2CommonITEMSGetCategoryRaw((DWORD)hItem) & 255;
+		INVENTORYOfferRemoveDelta(hInventory, hItem);
+		dwLoc = ITEMSGetCategoryRaw((DWORD)hItem) & 255;
 		bComp = 0;
 		if (dwLoc == 5 || dwLoc == 4)
 		{
 			hPlayerInv = hUnit->ptInventory;
-			hRight = D2CommonINVENTORYGetLocSlot(hPlayerInv, 4);
-			hLeft = D2CommonINVENTORYGetLocSlot(hPlayerInv, 5);
-			if (hRight && hLeft && !D2CommonITEMSGetTypeTwoHanded(hRight) && !D2CommonITEMSGetTypeTwoHanded(hLeft) && (DWORD)hItem != D2CommonINVENTORYFindEquippedMatch(hPlayerInv))
+			hRight = INVENTORYGetLocSlot(hPlayerInv, 4);
+			hLeft = INVENTORYGetLocSlot(hPlayerInv, 5);
+			if (hRight && hLeft && !D2CommonITEMSGetTypeTwoHanded(hRight) && !D2CommonITEMSGetTypeTwoHanded(hLeft) && (DWORD)hItem != INVENTORYFindEquippedMatch(hPlayerInv))
 				bComp = 6;
 		}
 		if (bComp != 6)
 			bComp = D2CommonITEMSGetTypeComponent(hItem);
 		GfxUnitSetTypeModesNotLoaded(hUnit, bComp);
-		hRemove = (UNIT *)D2CommonINVENTORYRemoveItem(hInventory, hItem);
+		hRemove = (UNIT *)INVENTORYRemoveItem(hInventory, hItem);
 #line 2413
 		D2ASSERT(hRemove);
 		D2ASSERT(hRemove == hItem);
 		ItemRemoveStatsFromUnit(hItem, hUnit, 0, 1);
-		D2CommonINVENTORYClearLocSlot(hInventory, D2CommonITEMSGetCategoryRaw((DWORD)hItem) & 255);
+		INVENTORYClearLocSlot(hInventory, ITEMSGetCategoryRaw((DWORD)hItem) & 255);
 		GfxUnitLoadSet(hUnit, 0);
 		UnitDestroyById(hItem->dwId, hItem->eType);
 	}
@@ -1601,7 +1587,7 @@ BYTE * __fastcall PlayerWriteHeaderItemsA(void)
 	ptPlayer = UnitGetPlayer();
 	if (!ptPlayer)
 		return NULL;
-	D2CommonINVENTORYWriteSaveHeaderItems(ptPlayer, &sgtHeader10145968);
+	INVENTORYWriteSaveHeaderItems(ptPlayer, &sgtHeader10145968);
 	return sgtHeader10145968.abComponentGfx;
 }
 
@@ -1615,7 +1601,7 @@ BYTE * __fastcall PlayerWriteHeaderItemsB(void)
 	ptPlayer = UnitGetPlayer();
 	if (!ptPlayer)
 		return NULL;
-	D2CommonINVENTORYWriteSaveHeaderItems(ptPlayer, &sgtHeader101458e0);
+	INVENTORYWriteSaveHeaderItems(ptPlayer, &sgtHeader101458e0);
 	return sgtHeader101458e0.abComponentColors;
 }
 
@@ -1636,7 +1622,7 @@ DWORD __fastcall PlayerTeleportToPoint(UNIT *ptUnit, DWORD hRoom, int nX, int nY
 		if (!ptTarget)
 			SkillsGetAimPosition(ptUnit, &dwArgA, &dwArgB);
 	}
-	dwResult = D2CommonStepTeleportUnitForceRecalc(hPath, ptUnit, hRoom, nX, nY);
+	dwResult = StepTeleportUnitForceRecalc(hPath, ptUnit, hRoom, nX, nY);
 	if (fGoOn)
 	{
 		UNITMODEARGS tArgs;

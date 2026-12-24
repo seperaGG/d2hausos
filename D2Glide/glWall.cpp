@@ -235,7 +235,7 @@ BOOL __fastcall GlideDrawWallLight(D2TILE *pTile, int nX, int nY, BYTE bLight, i
 	BOOL fDrawn;
 
 	fDrawn = FALSE;
-	if (!(!TileCacheLoadTile(pTile, 1, 0)))
+	if (!(!D2CMPTileCacheLoadTile(pTile, 1, 0)))
 	{
 		GlideSetColorCombine(1);
 		if (GlideGetDrawCtxFlag())
@@ -302,7 +302,7 @@ BOOL __fastcall GlideDrawWallLit(D2TILE *pTile, int nX, int nY, const DWORD *pdw
 	BOOL fDrawn;
 
 	fDrawn = FALSE;
-	if (TileCacheLoadTile(pTile, 1, 0))
+	if (D2CMPTileCacheLoadTile(pTile, 1, 0))
 	{
 		GlideSetColorCombine(1);
 		if (bAlpha == 255)
@@ -321,9 +321,8 @@ BOOL __fastcall GlideDrawWallLit(D2TILE *pTile, int nX, int nY, const DWORD *pdw
 	return fDrawn;
 }
 
-extern int PLACEHOLDER_SymbolCounterPad06; extern int PLACEHOLDER_SymbolCounterPad07; extern int PLACEHOLDER_SymbolCounterPad08; extern int PLACEHOLDER_SymbolCounterPad09; extern int PLACEHOLDER_SymbolCounterPad10; extern int PLACEHOLDER_SymbolCounterPad11;
-extern int PLACEHOLDER_SymbolCounterPad12; extern int PLACEHOLDER_SymbolCounterPad13; extern int PLACEHOLDER_SymbolCounterPad14; extern int PLACEHOLDER_SymbolCounterPad15; extern int PLACEHOLDER_SymbolCounterPad16; extern int PLACEHOLDER_SymbolCounterPad17;
-extern int PLACEHOLDER_SymbolCounterPad18; extern int PLACEHOLDER_SymbolCounterPad19; extern int PLACEHOLDER_SymbolCounterPad20; extern int PLACEHOLDER_SymbolCounterPad21; extern int PLACEHOLDER_SymbolCounterPad22; extern int PLACEHOLDER_SymbolCounterPad23;
+
+extern int PLACEHOLDER_WallCounterPad00; extern int PLACEHOLDER_WallCounterPad01; extern int PLACEHOLDER_WallCounterPad02; extern int PLACEHOLDER_WallCounterPad03; extern int PLACEHOLDER_WallCounterPad04; extern int PLACEHOLDER_WallCounterPad05; extern int PLACEHOLDER_WallCounterPad06; extern int PLACEHOLDER_WallCounterPad07; extern int PLACEHOLDER_WallCounterPad08; extern int PLACEHOLDER_WallCounterPad09; extern int PLACEHOLDER_WallCounterPad10; extern int PLACEHOLDER_WallCounterPad11; extern int PLACEHOLDER_WallCounterPad12; extern int PLACEHOLDER_WallCounterPad13; extern int PLACEHOLDER_WallCounterPad14; extern int PLACEHOLDER_WallCounterPad15;
 
 static BOOL __fastcall GlideWallDrawLitPerspective(D2TILE *pTile, int nX, int nY, const DWORD *pdwLight, int nBoundary)
 {
@@ -452,7 +451,7 @@ BOOL __fastcall GlideDrawWallOpaque(D2TILE *pTile, int nX, int nY, const DWORD *
 	BOOL fDrawn;
 
 	fDrawn = FALSE;
-	if (TileCacheLoadTile(pTile, 1, 0))
+	if (D2CMPTileCacheLoadTile(pTile, 1, 0))
 	{
 		GlideSetColorCombine(1);
 		GlideSetAlphaMode(1);

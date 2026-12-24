@@ -2,57 +2,22 @@
 
 static DWORD sgdwGuildEmblemColor2 = 10;
 #pragma pack(push, 1)
-static struct
-{
-	GUILDEMBLEMICON atGuildEmblemIcons[33];
-	BYTE field_35a[6];
-	GUILDEMBLEMSWATCH atGuildEmblemSwatches[20];
-	BYTE abGuildEmblemColors1[256];
-	BYTE abGuildEmblemColors2[256];
-	HCELFILE hGuildEmblemBckg;
-	HCELFILE hGuildEmblemHilite;
-	HCELFILE ahGuildEmblems[32];
-	BOOL fGuildEmblemSet;
-	DWORD dwGuildEmblemColor1;
-	DWORD dwGuildEmblemButton1;
-	DWORD dwGuildEmblemButton2;
-	DWORD dwGuildEmblem1013d6cc;
-	BOOL fGuildEmblemColors2;
-	BYTE bGuildEmblem1013d6d4;
-	BYTE bGuildEmblem1013d6d5;
-} sgtGuildEmblemBlock;
+static GUILDEMBLEMICON sgatGuildEmblemIcons[33] = { 0 };
+static GUILDEMBLEMSWATCH sgatGuildEmblemSwatches[20] = { 0 };
+static BYTE sgabGuildEmblemColors1[256] = { 0 };
+static BYTE sgabGuildEmblemColors2[256] = { 0 };
+static HCELFILE sghGuildEmblemBckg = NULL;
+static HCELFILE sghGuildEmblemHilite = NULL;
+static HCELFILE sgahGuildEmblems[32] = { 0 };
+static BOOL sgfGuildEmblemSet = 0;
+static DWORD sgdwGuildEmblemColor1 = 0;
+static DWORD sgdwGuildEmblemButton1 = 0;
+static DWORD sgdwGuildEmblemButton2 = 0;
+static DWORD sgdwGuildEmblem1013d6cc = 0;
+static BOOL sgfGuildEmblemColors2 = 0;
+static BYTE sgbGuildEmblem1013d6d4 = 0;
+static BYTE sgbGuildEmblem1013d6d5 = 0;
 #pragma pack(pop)
-typedef GUILDEMBLEMICON T_sgatGuildEmblemIcons[33];
-#define sgatGuildEmblemIcons (*(T_sgatGuildEmblemIcons *)((BYTE *)&sgtGuildEmblemBlock + 0))
-typedef GUILDEMBLEMSWATCH T_sgatGuildEmblemSwatches[20];
-#define sgatGuildEmblemSwatches (*(T_sgatGuildEmblemSwatches *)((BYTE *)&sgtGuildEmblemBlock + 864))
-typedef BYTE T_sgabGuildEmblemColors1[256];
-#define sgabGuildEmblemColors1 (*(T_sgabGuildEmblemColors1 *)((BYTE *)&sgtGuildEmblemBlock + 1284))
-typedef BYTE T_sgabGuildEmblemColors2[256];
-#define sgabGuildEmblemColors2 (*(T_sgabGuildEmblemColors2 *)((BYTE *)&sgtGuildEmblemBlock + 1540))
-typedef HCELFILE T_sghGuildEmblemBckg;
-#define sghGuildEmblemBckg (*(T_sghGuildEmblemBckg *)((BYTE *)&sgtGuildEmblemBlock + 1796))
-typedef HCELFILE T_sghGuildEmblemHilite;
-#define sghGuildEmblemHilite (*(T_sghGuildEmblemHilite *)((BYTE *)&sgtGuildEmblemBlock + 1800))
-typedef HCELFILE T_sgahGuildEmblems[32];
-#define sgahGuildEmblems (*(T_sgahGuildEmblems *)((BYTE *)&sgtGuildEmblemBlock + 1804))
-typedef BOOL T_sgfGuildEmblemSet;
-#define sgfGuildEmblemSet (*(T_sgfGuildEmblemSet *)((BYTE *)&sgtGuildEmblemBlock + 1932))
-typedef DWORD T_sgdwGuildEmblemColor1;
-#define sgdwGuildEmblemColor1 (*(T_sgdwGuildEmblemColor1 *)((BYTE *)&sgtGuildEmblemBlock + 1936))
-typedef DWORD T_sgdwGuildEmblemButton1;
-#define sgdwGuildEmblemButton1 (*(T_sgdwGuildEmblemButton1 *)((BYTE *)&sgtGuildEmblemBlock + 1940))
-typedef DWORD T_sgdwGuildEmblemButton2;
-#define sgdwGuildEmblemButton2 (*(T_sgdwGuildEmblemButton2 *)((BYTE *)&sgtGuildEmblemBlock + 1944))
-typedef DWORD T_sgdwGuildEmblem1013d6cc;
-#define sgdwGuildEmblem1013d6cc (*(T_sgdwGuildEmblem1013d6cc *)((BYTE *)&sgtGuildEmblemBlock + 1948))
-typedef BOOL T_sgfGuildEmblemColors2;
-#define sgfGuildEmblemColors2 (*(T_sgfGuildEmblemColors2 *)((BYTE *)&sgtGuildEmblemBlock + 1952))
-typedef BYTE T_sgbGuildEmblem1013d6d4;
-#define sgbGuildEmblem1013d6d4 (*(T_sgbGuildEmblem1013d6d4 *)((BYTE *)&sgtGuildEmblemBlock + 1956))
-typedef BYTE T_sgbGuildEmblem1013d6d5;
-#define sgbGuildEmblem1013d6d5 (*(T_sgbGuildEmblem1013d6d5 *)((BYTE *)&sgtGuildEmblemBlock + 1957))
-
 #define GUILDEMBLEM_LOAD(hCel, pszName) \
 	{ if (!(hCel)) (hCel) = UILoadCel(pszName); }
 
@@ -117,17 +82,17 @@ void __fastcall GuildEmblemDrawPicker(void)
 	tCelContext.hCelFile = sghGuildEmblemBckg;
 	tCelContext.dwDirection = 0;
 	tCelContext.dwFrame = 0;
-	D2gfxScaleDrawCel(&tCelContext, 0, 256, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 0, 256, -1, 5, 0);
 	tCelContext.dwFrame = 1;
-	D2gfxScaleDrawCel(&tCelContext, 256, 256, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 256, 256, -1, 5, 0);
 	tCelContext.dwFrame = 2;
-	D2gfxScaleDrawCel(&tCelContext, 512, 256, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 512, 256, -1, 5, 0);
 	tCelContext.dwFrame = 3;
-	D2gfxScaleDrawCel(&tCelContext, 0, 480, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 0, 480, -1, 5, 0);
 	tCelContext.dwFrame = 4;
-	D2gfxScaleDrawCel(&tCelContext, 256, 480, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 256, 480, -1, 5, 0);
 	tCelContext.dwFrame = 5;
-	D2gfxScaleDrawCel(&tCelContext, 512, 480, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 512, 480, -1, 5, 0);
 	if (!sgfGuildEmblemSet)
 	{
 		nX = 214;
@@ -221,7 +186,7 @@ void __fastcall GuildEmblemDrawPicker(void)
 	tCelContext.hCelFile = sghGuildEmblemHilite;
 	tCelContext.dwDirection = 0;
 	tCelContext.dwFrame = 0;
-	D2gfxScaleDrawCel(&tCelContext, sgatGuildEmblemSwatches[sgdwGuildEmblemColor1].nX, sgatGuildEmblemSwatches[sgdwGuildEmblemColor1].nY, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, sgatGuildEmblemSwatches[sgdwGuildEmblemColor1].nX, sgatGuildEmblemSwatches[sgdwGuildEmblemColor1].nY, -1, 5, 0);
 	GuildEmblemDrawHighlight((int)sgdwGuildEmblemColor2);
 	GuildEmblemDrawEmblems();
 	GuildEmblemDrawButtons();
@@ -236,9 +201,9 @@ static void __cdecl GuildEmblemDrawButtons(void)
 	tCelContext.hCelFile = UILoadBuySellFile();
 	tCelContext.dwDirection = 0;
 	tCelContext.dwFrame = (sgdwGuildEmblemButton1 != 0) + 10;
-	D2gfxScaleDrawCel(&tCelContext, 23, 375, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 23, 375, -1, 5, 0);
 	tCelContext.dwFrame = (sgdwGuildEmblemButton2 != 0) + 16;
-	D2gfxScaleDrawCel(&tCelContext, 580, 375, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 580, 375, -1, 5, 0);
 }
 
 static void __cdecl GuildEmblemSetHoverTexts(void)
@@ -261,7 +226,7 @@ static void __fastcall GuildEmblemDrawHighlight(int nSwatch)
 	tCelContext.hCelFile = sghGuildEmblemHilite;
 	tCelContext.dwDirection = 0;
 	tCelContext.dwFrame = 0;
-	D2gfxScaleDrawCel(&tCelContext, sgatGuildEmblemSwatches[nSwatch].nX, sgatGuildEmblemSwatches[nSwatch].nY, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, sgatGuildEmblemSwatches[nSwatch].nX, sgatGuildEmblemSwatches[nSwatch].nY, -1, 5, 0);
 }
 
 static void __fastcall GuildEmblemSetPlace(int nX, int nY, DWORD dwIcon, BYTE bColor1, BYTE bColor2, DWORD dwDrawn)
@@ -300,7 +265,7 @@ static void __cdecl GuildEmblemDrawEmblems(void)
 		pbColors = sgfGuildEmblemColors2 ? sgabGuildEmblemColors2 : sgabGuildEmblemColors1;
 		pbColors[1] = bColor1;
 		pbColors[2] = bColor2;
-		D2gfxScaleDrawCel(&tCelContext, nX, nY, -1, 1, pbColors);
+		D2GfxScaleDrawCel(&tCelContext, nX, nY, -1, 1, pbColors);
 	}
 }
 
@@ -379,7 +344,7 @@ void __stdcall GuildEmblemOnLButtonDown(_PARAMS *ptMsg)
 		sgdwGuildEmblemButton2 = 1;
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 static __inline int GuildEmblemFindPressed(int nRow)
@@ -498,7 +463,7 @@ void __stdcall GuildEmblemOnLButtonUp(_PARAMS *ptMsg)
 	}
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 void __stdcall GuildEmblemOnMouseMove(_PARAMS *ptMsg)
@@ -511,7 +476,7 @@ void __stdcall GuildEmblemOnKeyClose(_PARAMS *ptMsg)
 	UIChangeState(27, 0, 0);
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 void __stdcall GuildEmblemOnChar(_PARAMS *ptMsg)

@@ -1,6 +1,6 @@
 #define D2_THIS_FILE "C:\\D2\\Source\\D2Cmp\\SRC\\FindTiles.cpp"
 #include "D2Cmp.h"
-#include "D2Macros.h"
+#include "Macros.h"
 
 #define FIND_TILE_HASH_SIZE	128
 
@@ -26,7 +26,6 @@ BYTE __fastcall FindTilesHashKey(DWORD dwValue3, DWORD dwValue2, DWORD dwValue1)
 	BYTE tKey;
 
 	tKey = (BYTE)((BYTE)(2 * dwValue3 - dwValue1 + dwValue2) % FIND_TILE_HASH_SIZE);
-	D2_OPAQUE(tKey);
 #line 30
 	D2ASSERT(tKey < FIND_TILE_HASH_SIZE);
 	return tKey;

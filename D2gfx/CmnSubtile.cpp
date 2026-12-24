@@ -1,8 +1,8 @@
 #define D2_THIS_FILE "C:\\D2\\Source\\D2Gfx\\SRC\\CmnSubtile.cpp"
 #include <string.h>
 #include "D2gfx.h"
-#include "D2Macros.h"
-#include "StormImports.h"
+#include "Macros.h"
+#include "Storm.h"
 
 #define GOURAUD_SHIFT		24
 #define SUBTILE_ROWS		15

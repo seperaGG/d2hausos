@@ -3,11 +3,8 @@
 
 #include <winsock.h>
 #include <windows.h>
-#include "D2NetLinkNames.h"
 
 #define MAX_MSG_SIZE 516U
-
-DWORD __stdcall SStrLen(const char *pszString);
 
 struct D2NETMSG
 {

@@ -1,17 +1,17 @@
 LIBRARY Fog
 EXPORTS
-    FogOrdinal10026 @10026 NONAME
-    FogOrdinal10021 @10021 NONAME
-    @FogOrdinal10034@16 @10034 NONAME
-    @FogOrdinal10033@16 @10033 NONAME
-    @FogOrdinal10076@4 @10076 NONAME
-    @FogOrdinal10075@8 @10075 NONAME
-    FogOrdinal10024 @10024 NONAME
-    @FogOrdinal10078@8 @10078 NONAME
-    @FogOrdinal10079@16 @10079 NONAME
-    @FogOrdinal10077@28 @10077 NONAME
-    ?QServerNoteThread@@YIXKPAX@Z @10208 NONAME
-    ?QServerEndThread@@YIXK@Z @10209 NONAME
+    ErrorManagerLog @10026 NONAME
+    ErrorManagerAssert @10021 NONAME
+    @ErrorManagerFree@16 @10034 NONAME
+    @ErrorManagerAlloc@16 @10033 NONAME
+    @SafesockCloseStormFile@4 @10076 NONAME
+    @SafesockOpenStormFile@8 @10075 NONAME
+    ErrorManagerError @10024 NONAME
+    @SafesockGetStormFileSize@8 @10078 NONAME
+    @SafesockSetStormFilePointer@16 @10079 NONAME
+    @SafesockReadStormFile@28 @10077 NONAME
+    @QServerNoteThread@8 @10208 NONAME
+    @QServerEndThread@4 @10209 NONAME
     gcsCriticalSectionTimer DATA
     gfTimeCriticalSections DATA
     gqwCriticalSectionTimer DATA

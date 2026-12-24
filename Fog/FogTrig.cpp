@@ -1,5 +1,4 @@
 #include <windows.h>
-#include "FogLinkNames.h"
 
 static float sgfSine[512] =
 {

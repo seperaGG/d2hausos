@@ -1,6 +1,6 @@
 LIBRARY D2Gdi
 EXPORTS
-    GdiGetInterface_4h0 @10000 NONAME
+    GdiGetInterface @10000 NONAME
     GdiGetPalette @10001 NONAME
     GdiGetBackBuffer @10002 NONAME
     GdiGetBlitTable @10003 NONAME

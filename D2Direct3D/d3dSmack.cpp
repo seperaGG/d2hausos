@@ -10,9 +10,9 @@ extern "C"
 	DWORD __stdcall StormOrdinal321(DWORD, DWORD, DWORD, DWORD, DWORD, DWORD, DWORD, DWORD, DWORD);
 }
 
-#define StormSFileLoadFileFrom(hArchive, pszName, ppBuffer, pdwSize, dwExtra, dwFlags, ptOverlapped) \
+#define SFileLoadFileFrom(hArchive, pszName, ppBuffer, pdwSize, dwExtra, dwFlags, ptOverlapped) \
 	((BOOL)StormOrdinal281((DWORD)(hArchive), (DWORD)(pszName), (DWORD)(ppBuffer), (DWORD)(pdwSize), (DWORD)(dwExtra), (DWORD)(dwFlags), (DWORD)(ptOverlapped)))
-#define StormSBmpDecodeImage(dwType, pbData, dwSize, pPalette, pbDest, dwDestSize, pdwWidth, pdwHeight, pdwBitDepth) \
+#define SBmpDecodeImage(dwType, pbData, dwSize, pPalette, pbDest, dwDestSize, pdwWidth, pdwHeight, pdwBitDepth) \
 	((BOOL)StormOrdinal321((DWORD)(dwType), (DWORD)(pbData), (DWORD)(dwSize), (DWORD)(pPalette), (DWORD)(pbDest), (DWORD)(dwDestSize), (DWORD)(pdwWidth), (DWORD)(pdwHeight), (DWORD)(pdwBitDepth)))
 
 struct SMACK
@@ -164,11 +164,11 @@ void __fastcall D3DSmackOpen(const char *pszFileName, D3DSMACKVIDEO *ptVideo, BY
 	case 'p':
 		pData = NULL;
 		dwSize = 0;
-		if (StormSFileLoadFileFrom(NULL, pszFileName, &pData, &dwSize, 0, 3, NULL) && pData)
+		if (SFileLoadFileFrom(NULL, pszFileName, &pData, &dwSize, 0, 3, NULL) && pData)
 		{
-			fDecoded = StormSBmpDecodeImage(2, pData, dwSize, atPalette, abPicture, D3D_PICTURE_WIDTH * D3D_PICTURE_HEIGHT, &dwWidth, &dwHeight, &dwBitDepth);
+			fDecoded = SBmpDecodeImage(2, pData, dwSize, atPalette, abPicture, D3D_PICTURE_WIDTH * D3D_PICTURE_HEIGHT, &dwWidth, &dwHeight, &dwBitDepth);
 #line 213
-			StormSMemFree(pData, D2_THIS_FILE, __LINE__, 0);
+			SMemFree(pData, D2_THIS_FILE, __LINE__, 0);
 			if (fDecoded && dwWidth == D3D_PICTURE_WIDTH && dwHeight == D3D_PICTURE_HEIGHT && dwBitDepth == 8)
 			{
 				for (y = 0; y < D3D_PICTURE_HEIGHT; y++)

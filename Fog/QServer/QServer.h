@@ -3,6 +3,7 @@
 
 #include <windows.h>
 #include <winsock.h>
+int __fastcall SafesockCloseSocket(SOCKET hSocket);
 
 #define READ_BUFFER_SIZE 1460
 #define MAX_MSG_SIZE 1460
@@ -201,5 +202,4 @@ SOCKET __fastcall QServerNTAddPort(QSERVER *ptServer, u_short nPort);
 void __fastcall QServerNTStop(QSERVER *ptServer);
 BOOL __fastcall QServerNTSend(QSERVER *ptServer, QSCLIENT *ptClient, const BYTE *pbData, DWORD dwBytes);
 BOOL __fastcall QServerNTPump(QSERVER *ptServer, DWORD dwMilliseconds);
-int __fastcall SafesockCloseSocket(SOCKET hSocket);
 #endif

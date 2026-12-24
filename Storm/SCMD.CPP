@@ -584,19 +584,6 @@ BOOL __stdcall SCmdProcessCommandLine(PFNCMDEXTRA pfnExtra, PFNCMDERROR pfnError
 	return SCmdProcess(GetCommandLineA(), TRUE, pfnExtra, pfnError);
 }
 
-BOOL __fastcall SCmdMatchName(CMDDEF *ptDef, const char *pszName, CMDPARSE *ptParse)
-{
-	char chName;
-
-	chName = pszName[0];
-	if (chName >= 'a' && chName <= 'z')
-		chName -= 'a' - 'A';
-	if (ptDef->szName[0] != chName)
-		return FALSE;
-	ptParse->ptDef = ptDef;
-	return TRUE;
-}
-
 BOOL __stdcall SCmdRegisterArgument(DWORD dwFlags, DWORD dwId, const char *pszName, void *pVariable, DWORD dwVariableSize, DWORD dwBits, DWORD dwMask, PFNCMDCALLBACK pfnCallback);
 
 BOOL __stdcall SCmdRegisterArgList(const CMDARG *ptArgs, DWORD dwCount)

@@ -1,5 +1,4 @@
 #include <windows.h>
-#include "../FogLinkNames.h"
 
 typedef struct PERFORMANCERECORD PERFORMANCERECORD;
 

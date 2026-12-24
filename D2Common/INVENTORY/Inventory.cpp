@@ -79,9 +79,9 @@ int __fastcall ITEMSGetLastSkillStat(HUNIT hItem, int *pnFreeStat);
 void __stdcall INVENTORYCheckDebug(PTINVENTORY ptInventory, const char *pszFile, int nLine)
 {
 	if (ptInventory == NULL)
-		FogErrorManagerLog("INVENTORYCheckDebug: Null inventory.  File:%s  Line:%d", pszFile, nLine);
+		ErrorManagerLog("INVENTORYCheckDebug: Null inventory.  File:%s  Line:%d", pszFile, nLine);
 	if (ptInventory->ptLocInfo == NULL)
-		FogErrorManagerLog("INVENTORYCheckDebug: Null ptLocInfo.  File:%s  Line:%d", pszFile, nLine);
+		ErrorManagerLog("INVENTORYCheckDebug: Null ptLocInfo.  File:%s  Line:%d", pszFile, nLine);
 }
 
 PTINVENTORY __stdcall INVENTORYCreate(void *pPool, DWORD dwUnitId, DWORD dwUnitType, DWORD dwClassId, DWORD dwSkipLocInfo)
@@ -583,7 +583,7 @@ void __stdcall INVENTORYClearGridLocationSafe(PTINVENTORY ptInventory, HUNIT hUn
 	{
 		if (hItem == NULL)
 			return;
-		FogErrorManagerLog("Searching all grids for item...");
+		ErrorManagerLog("Searching all grids for item...");
 		for (bPage = 0; bPage <= 4; bPage++)
 		{
 			nRecord = UnitGetInvRecordIndex(hUnit, bPage);
@@ -594,7 +594,7 @@ void __stdcall INVENTORYClearGridLocationSafe(PTINVENTORY ptInventory, HUNIT hUn
 				{
 					if (ptInventory->ptLocInfo->ahGrid[bPage][y][x] == hItem)
 					{
-						FogErrorManagerLog("Found item on page:%d  row:%d  col:%d  TOU:%d", bPage, x, y, hUnit->eType);
+						ErrorManagerLog("Found item on page:%d  row:%d  col:%d  TOU:%d", bPage, x, y, hUnit->eType);
 #line 864
 						ITEMSGetTypeInvWidthHeight(hFound, &bWidth, &bHeight, D2_THIS_FILE, __LINE__);
 						INVENTORYClearItemRect(ptInventory, x, y, bWidth, bHeight, bPage, nRecord, dwClient);
@@ -603,7 +603,7 @@ void __stdcall INVENTORYClearGridLocationSafe(PTINVENTORY ptInventory, HUNIT hUn
 				}
 			}
 		}
-		FogErrorManagerLog("Unable to find item in grid, do nothing!");
+		ErrorManagerLog("Unable to find item in grid, do nothing!");
 		return;
 	}
 #line 876
@@ -1898,6 +1898,7 @@ void __stdcall INVENTORYWriteSaveHeaderItems(HUNIT hUnit, PTSAVEHEADER ptSaveHea
 	BYTE bCategory;
 	BYTE abArmTypes[6];
 	DWORD i;
+	int nArmType;
 	PTTOKENTXT ptArmType;
 	DWORD dwIndex;
 	BYTE *pbByte;
@@ -1923,7 +1924,8 @@ void __stdcall INVENTORYWriteSaveHeaderItems(HUNIT hUnit, PTSAVEHEADER ptSaveHea
 		{
 			if (!COMPOSITTestSlotMember((int)i))
 				continue;
-			ptArmType = TokTblsGetArmor(COMPOSITGetComponentByte(i, abArmTypes));
+			nArmType = COMPOSITGetComponentByte(i, abArmTypes);
+			ptArmType = TokTblsGetArmor(nArmType);
 			for (dwIndex = 1; ; dwIndex++)
 			{
 				if (dwIndex >= sgdwItemGfxCodeCount)

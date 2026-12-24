@@ -1,7 +1,7 @@
 LIBRARY D2gfx
 EXPORTS
     D2gfxOrdinal10033@12 @10033 NONAME
-    ?WindowShowAppBars@@YIXXZ @10039 NONAME
+    ?D2GfxWindowShowAppBars@@YIXXZ @10039 NONAME
     @D2gfxOrdinal10029@0 @10029 NONAME
     ?D2GfxTogglePerspective@@YIXXZ @10011 NONAME
     ?D2GfxToggleBlendShadow@@YIXXZ @10014 NONAME
@@ -10,13 +10,13 @@ EXPORTS
     ?D2GfxQueryRenderer@@YIHHH@Z @10041 NONAME
     ?D2GfxGetMemoryBudget@@YIKXZ @10023 NONAME
     @D2gfxOrdinal10003@0 @10003 NONAME
-    ?ScaleDrawText@@YAXHHPBDZZ @10073 NONAME
+    ?D2GfxScaleDrawText@@YAXHHPBDZZ @10073 NONAME
     D2gfxOrdinal10082@36 @10082 NONAME
     D2gfxOrdinal10070@20 @10070 NONAME
     @D2gfxOrdinal10018@0 @10018 NONAME
     @D2gfxOrdinal10012@0 @10012 NONAME
     D2gfxOrdinal10074@16 @10074 NONAME
-    ?ScaleFillSpanSelect@@YGKKKKKKK@Z @10060 NONAME
+    ?D2GfxScaleFillSpanSelect@@YGKKKKKKK@Z @10060 NONAME
     D2gfxOrdinal10083@20 @10083 NONAME
     D2gfxOrdinal10084@24 @10084 NONAME
     D2gfxOrdinal10085@20 @10085 NONAME
@@ -24,13 +24,13 @@ EXPORTS
     D2gfxOrdinal10059@24 @10059 NONAME
     D2gfxOrdinal10076@24 @10076 NONAME
     D2gfxOrdinal10069@8 @10069 NONAME
-    ?WindowTestFullScreen@@YIHXZ @10030 NONAME
+    ?D2GfxWindowTestFullScreen@@YIHXZ @10030 NONAME
     ?D2GfxRelease@@YIXXZ @10001 NONAME
-    ?WindowDestroy@@YIHXZ @10026 NONAME
+    ?D2GfxWindowDestroy@@YIHXZ @10026 NONAME
     @D2gfxOrdinal10049@0 @10049 NONAME
     D2gfxOrdinal10062@4 @10062 NONAME
     @D2gfxOrdinal10048@0 @10048 NONAME
-    ?ScaleSetVertexColor@@YGXKKK@Z @10054 NONAME
+    ?D2GfxScaleSetVertexColor@@YGXKKK@Z @10054 NONAME
     D2gfxOrdinal10028 @10028 NONAME
     ?D2GfxEnableVSync@@YIXXZ @10022 NONAME
     ?D2GfxSetBlitParam@@YIXK@Z @10024 NONAME
@@ -49,11 +49,11 @@ EXPORTS
     ?D2GfxHasGammaControl@@YIKXZ @10021 NONAME
     D2gfxOrdinal10010@4 @10010 NONAME
     ?D2GfxTestDisplayType3D@@YIHXZ @10008 NONAME
-    ?ScaleResetPerspectiveDepth@@YIKXZ @10072 NONAME
-    ?WindowHideCursor@@YGXH@Z @10031 NONAME
+    ?D2GfxScaleResetPerspectiveDepth@@YIKXZ @10072 NONAME
+    ?D2GfxWindowHideCursor@@YGXH@Z @10031 NONAME
     ?D2GfxTestDisplayTypeGlideOrUp@@YIHXZ @10051 NONAME
-    ?WindowGetScreenSize@@YGKPAH0@Z @10040 NONAME
-    ?ScaleDrawSpriteShadow@@YGXPAUD2CELCONTEXT@@HK@Z @10079 NONAME
+    ?D2GfxWindowGetScreenSize@@YGKPAH0@Z @10040 NONAME
+    ?D2GfxScaleDrawSpriteShadow@@YGXPAUD2CELCONTEXT@@HK@Z @10079 NONAME
     D2gfxOrdinal10080@16 @10080 NONAME
     D2gfxOrdinal10075@28 @10075 NONAME
     D2GfxCutsceneCloseWindow DATA

@@ -1,9 +1,9 @@
 #define D2_THIS_FILE "C:\\D2\\Source\\D2Cmp\\Src\\GfxHash.cpp"
 #include "D2Cmp.h"
 #include "D2Cmp.h"
-#include "StormImports.h"
-#include "D2Macros.h"
-#include "FogImports.h"
+#include "Storm.h"
+#include "Macros.h"
+#include "Fog.h"
 
 void __fastcall GfxHashInit(D2GFXHASH *ptHashTable)
 {
@@ -30,7 +30,7 @@ static DWORD __fastcall GfxHashKey(D2CELCONTEXT *ptCelContext, D2CELDATA *ptCelD
 	{
 #line 44
 		D2ASSERT(ptCelContext->tUnitInfo.pszFileName);
-		dwHash = StormSStrHash(ptCelContext->tUnitInfo.pszFileName, 1, 0) + *pdwDirBlock;
+		dwHash = SStrHash(ptCelContext->tUnitInfo.pszFileName, 1, 0) + *pdwDirBlock;
 	}
 	return ((((dwHash & 536805376) ^ (dwHash >> 8)) >> 8 ^ (dwHash & 2096896)) >> 8) ^ (dwHash & 8191);
 }
@@ -64,7 +64,7 @@ D2GFXELEMENT * __fastcall GfxHashFind(D2GFXHASH *ptHashTable, D2CELCONTEXT *ptCe
 	return NULL;
 }
 
-D2GFXELEMENT * __fastcall GfxHashAdd(void *pPool, D2GFXHASH *ptHashTable, D2GFXNODE *ptGfxNode, D2CELCONTEXT *ptCelContext, D2CELDATA *ptCelData)
+D2GFXELEMENT * __fastcall GfxHashAdd(D2POOLSYSTEM *pPool, D2GFXHASH *ptHashTable, D2GFXNODE *ptGfxNode, D2CELCONTEXT *ptCelContext, D2CELDATA *ptCelData)
 {
 	D2GFXELEMENT *ptElement;
 	DWORD dwBlockSize;
@@ -93,10 +93,10 @@ D2GFXELEMENT * __fastcall GfxHashAdd(void *pPool, D2GFXHASH *ptHashTable, D2GFXN
 	return ptElement;
 }
 
-static __inline void GfxHashFreeElement(void *pPool, D2GFXHASH *ptHashTable, D2GFXELEMENT *ptElement)
+static __inline void GfxHashFreeElement(D2POOLSYSTEM *pPool, D2GFXHASH *ptHashTable, D2GFXELEMENT *ptElement)
 {
 	D2GFXNODE *ptGfxNode;
-	void *hAsyncData;
+	ASYNCDATA *hAsyncData;
 	void (__fastcall *pfnFreeHardware)(D2CELSLOT *ptSlot);
 	BYTE *lpbData;
 	D2CELSLOT *lpParent;
@@ -114,8 +114,8 @@ static __inline void GfxHashFreeElement(void *pPool, D2GFXHASH *ptHashTable, D2G
 		D2ASSERTMSG(ptGfxNode->tGfxBlock.lpAsyncData, "hAsyncData");
 		if (ptGfxNode->tGfxBlock.fHardwareCelData)
 		{
-			pfnFreeHardware = (void (__fastcall *)(D2CELSLOT *))(INT_PTR)CelGetHardwareFree();
-			lpbData = FogAsyncDataGetBuffer(hAsyncData);
+			pfnFreeHardware = (void (__fastcall *)(D2CELSLOT *))(INT_PTR)D2CMPCelGetHardwareFree();
+			lpbData = AsyncDataGetBuffer(hAsyncData);
 #line 95
 			D2ASSERT(lpbData);
 			dwOffset = 0;
@@ -137,13 +137,13 @@ static __inline void GfxHashFreeElement(void *pPool, D2GFXHASH *ptHashTable, D2G
 				D2FREEPOOL(pPool, lpParent);
 			}
 		}
-		FogAsyncDataFree(hAsyncData);
+		AsyncDataFree(hAsyncData);
 	}
 #line 149
 	D2FREEPOOL(pPool, ptElement);
 }
 
-void __fastcall GfxHashRemove(void *pPool, D2GFXHASH *ptHashTable, D2GFXELEMENT *ptElement)
+void __fastcall GfxHashRemove(D2POOLSYSTEM *pPool, D2GFXHASH *ptHashTable, D2GFXELEMENT *ptElement)
 {
 #line 328
 	D2ASSERT(ptElement);
@@ -170,13 +170,13 @@ DWORD __fastcall GfxHashDirBlock(D2CELCONTEXT *ptCelContext, DWORD *pdwBlockSize
 		if (!ptCelContext->dwMode || ptCelContext->dwMode == 17 || (ptCelContext->dwFlags & 2))
 			*pdwBlockSize = 1;
 		if (!(ptCelData->bFlags & CELDATAFLAG_NOFILE))
-			dwDirection = CelGetGameDirection(ptCelContext->dwDirection, ptCelData->tHeader[CELHDR_DIRS]);
+			dwDirection = D2CMPCelGetGameDirection(ptCelContext->dwDirection, ptCelData->tHeader[CELHDR_DIRS]);
 		break;
 	case UNITGFX_MONSTER:
 		if (!(ptCelData->bFlags & CELDATAFLAG_NOFILE))
 		{
 			*pdwBlockSize = ptCelData->tHeader[CELHDR_DIRS] == 8 ? 4 : 1;
-			dwDirection = CelGetGameDirection(ptCelContext->dwDirection, ptCelData->tHeader[CELHDR_DIRS]);
+			dwDirection = D2CMPCelGetGameDirection(ptCelContext->dwDirection, ptCelData->tHeader[CELHDR_DIRS]);
 		}
 		break;
 	default:
@@ -188,7 +188,7 @@ DWORD __fastcall GfxHashDirBlock(D2CELCONTEXT *ptCelContext, DWORD *pdwBlockSize
 		if (ptCelContext->dwUnitType == UNITGFX_ITEM)
 			dwDirection = ptCelContext->dwDirection;
 		else if (!(ptCelData->bFlags & CELDATAFLAG_NOFILE))
-			dwDirection = CelGetGameDirection(ptCelContext->dwDirection, ptCelData->tHeader[CELHDR_DIRS]);
+			dwDirection = D2CMPCelGetGameDirection(ptCelContext->dwDirection, ptCelData->tHeader[CELHDR_DIRS]);
 		break;
 	}
 	if (!*pdwBlockSize)

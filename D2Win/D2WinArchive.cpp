@@ -57,12 +57,12 @@ void __fastcall D2WinArchiveFreeCel(HCELFILE hCelFile)
 
 BOOL __fastcall D2WinArchiveAskPlayDisc(void)
 {
-	return MessageBoxA(D2gfxWindowGetHandle(), "Insert Play Disc", "Diablo II", MB_OKCANCEL | MB_ICONEXCLAMATION) == IDOK;
+	return MessageBoxA(D2GfxWindowGetHandle(), "Insert Play Disc", "Diablo II", MB_OKCANCEL | MB_ICONEXCLAMATION) == IDOK;
 }
 
 BOOL __fastcall D2WinArchiveAskCinematicsDisc(void)
 {
-	return MessageBoxA(D2gfxWindowGetHandle(), "Insert Cinematics Disc", "Diablo II", MB_OKCANCEL | MB_ICONEXCLAMATION) == IDOK;
+	return MessageBoxA(D2GfxWindowGetHandle(), "Insert Cinematics Disc", "Diablo II", MB_OKCANCEL | MB_ICONEXCLAMATION) == IDOK;
 }
 
 BOOL __fastcall D2WinArchiveOpenInstalled(void)
@@ -73,7 +73,7 @@ BOOL __fastcall D2WinArchiveOpenInstalled(void)
 	sghArchiveDelta = ArchiveOpen(gpszD2WinDll, "d2delta.mpq", "D2DELTA", NULL, FALSE, NULL);
 	sghArchiveKoreanFixup = ArchiveOpen(gpszD2WinDll, "d2kfixup.mpq", "D2KOREANFIXUP", NULL, FALSE, NULL);
 	sghArchivePatch = ArchiveOpen(gpszD2WinDll, "patch_d2.mpq", "PATCH_D2", NULL, FALSE, NULL);
-	if (!FogSafesockGetFileOption() && (!sghArchiveData || !sghArchiveSfx || !sghArchiveSpeech))
+	if (!SafesockGetFileOption() && (!sghArchiveData || !sghArchiveSfx || !sghArchiveSpeech))
 		return FALSE;
 	return TRUE;
 }
@@ -136,19 +136,19 @@ BOOL __fastcall D2WinArchiveNeedPlayDisc(void)
 {
 	char szPath[MAX_PATH];
 
-	FogSafesockGetInstallPath(szPath, MAX_PATH);
-	StormSStrAppend(szPath, "d2char.mpq", MAX_PATH);
+	SafesockGetInstallPath(szPath, MAX_PATH);
+	SStrAppend(szPath, "d2char.mpq", MAX_PATH);
 	if (GetFileAttributesA(szPath) != (DWORD)-1)
 		return FALSE;
-	StormSStrCopy(szPath, "d2char.mpq", MAX_PATH);
+	SStrCopy(szPath, "d2char.mpq", MAX_PATH);
 	if (GetFileAttributesA(szPath) != (DWORD)-1)
 		return FALSE;
-	return !FogSafesockGetFileOption();
+	return !SafesockGetFileOption();
 }
 
 BOOL __fastcall D2WinArchiveOpenPlayDisc(BOOL (*pfnRetry)(void), BOOL fCdRom)
 {
-	if (FogSafesockGetFileOption())
+	if (SafesockGetFileOption())
 		pfnRetry = NULL;
 	sghArchiveChar = ArchiveOpen(gpszD2WinDll, "d2char.mpq", "D2CHAR", NULL, fCdRom, pfnRetry);
 	sghArchiveMusic = ArchiveOpen(gpszD2WinDll, "d2music.mpq", "D2MUSIC", NULL, fCdRom, pfnRetry);
@@ -162,7 +162,7 @@ BOOL __fastcall D2WinArchiveOpenPlayDisc(BOOL (*pfnRetry)(void), BOOL fCdRom)
 
 BOOL __fastcall D2WinArchiveOpenCinematicsDisc(BOOL (*pfnRetry)(void), BOOL fCdRom)
 {
-	if (FogSafesockGetFileOption())
+	if (SafesockGetFileOption())
 		pfnRetry = NULL;
 	sghArchiveVideo = ArchiveOpen(gpszD2WinDll, "d2video.mpq", "D2VIDEO", NULL, fCdRom, pfnRetry);
 	return sghArchiveVideo != NULL;
@@ -191,13 +191,13 @@ BOOL __fastcall D2WinArchiveCheckExpansion(void)
 {
 	char szPath[MAX_PATH];
 
-	FogSafesockGetInstallPath(szPath, MAX_PATH);
-	StormSStrAppend(szPath, "d2exp.mpq", MAX_PATH);
+	SafesockGetInstallPath(szPath, MAX_PATH);
+	SStrAppend(szPath, "d2exp.mpq", MAX_PATH);
 	if (GetFileAttributes(szPath) != (DWORD)-1)
 	{
-		StormSStrCopy(szPath, "d2exp.mpq", MAX_PATH);
+		SStrCopy(szPath, "d2exp.mpq", MAX_PATH);
 		if (GetFileAttributes(szPath) == (DWORD)-1)
 			return TRUE;
 	}
-	return !FogSafesockGetFileOption();
+	return !SafesockGetFileOption();
 }

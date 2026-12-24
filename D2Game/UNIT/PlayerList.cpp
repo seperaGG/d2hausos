@@ -10,13 +10,13 @@
 #define PARTY_NONE			65535
 #define UNITFLAG_7			7
 
-static inline PLAYERLIST *PlayerListGet(UNIT *hPlayer  , UNIT *hUnit)
+static inline PLAYERLIST *PlayerListGet(UNIT *hPlayer, UNIT *hUnit)
 {
 	PLRINFO *ptInfo;
 	PLAYERLIST *ptList;
 	DWORD dwId;
 
-	ptInfo = (PLRINFO *)D2CommonUnitGetPlrInfo(hPlayer);
+	ptInfo = (PLRINFO *)UnitGetPlrInfo(hPlayer);
 	dwId = hUnit->dwId;
 	if (hPlayer == hUnit)
 		return NULL;
@@ -26,13 +26,13 @@ static inline PLAYERLIST *PlayerListGet(UNIT *hPlayer  , UNIT *hUnit)
 	return NULL;
 }
 
-void __fastcall PlayerListFree(GAME *ptGame  , UNIT *hPlayer  )
+void __fastcall PlayerListFree(GAME *ptGame, UNIT *hPlayer  )
 {
 	PLRINFO *ptInfo;
 	PLAYERLIST *ptList;
 	PLAYERLIST *ptNext;
 
-	ptInfo = (PLRINFO *)D2CommonUnitGetPlrInfo(hPlayer);
+	ptInfo = (PLRINFO *)UnitGetPlrInfo(hPlayer);
 	SUnitForEachPlayer(ptGame, PlayerListRemoveUnit, hPlayer);
 	for (ptList = ptInfo->ptPlayerList; ptList; ptList = ptNext)
 	{
@@ -43,14 +43,14 @@ void __fastcall PlayerListFree(GAME *ptGame  , UNIT *hPlayer  )
 	ptInfo->ptPlayerList = NULL;
 }
 
-void __fastcall PlayerListRemoveUnit(GAME *ptGame  , UNIT *hPlayer , void *pArg)
+void __fastcall PlayerListRemoveUnit(GAME *ptGame, UNIT *hPlayer , void *pArg)
 {
 	PLRINFO *ptInfo;
 	PLAYERLIST *ptList;
 	PLAYERLIST *ptPrev;
 	DWORD dwUnitId;
 
-	ptInfo = (PLRINFO *)D2CommonUnitGetPlrInfo(hPlayer);
+	ptInfo = (PLRINFO *)UnitGetPlrInfo(hPlayer);
 	ptPrev = NULL;
 	dwUnitId = ((UNIT *)pArg)->dwId;
 	if (hPlayer == (UNIT *)pArg)
@@ -71,18 +71,18 @@ void __fastcall PlayerListRemoveUnit(GAME *ptGame  , UNIT *hPlayer , void *pArg)
 	}
 }
 
-void __fastcall PlayerListAdd(GAME *ptGame  , UNIT *hPlayer  , UNIT *hUnit)
+void __fastcall PlayerListAdd(GAME *ptGame, UNIT *hPlayer, UNIT *hUnit)
 {
 	PLRINFO *ptInfo;
 	PLAYERLIST *ptList;
 	int i;
 
-	ptInfo = (PLRINFO *)D2CommonUnitGetPlrInfo(hPlayer);
+	ptInfo = (PLRINFO *)UnitGetPlrInfo(hPlayer);
 	if (hPlayer == hUnit)
 		return;
-	if (D2CommonStatsGetState(hUnit, UNITFLAG_7))
+	if (StatsGetState(hUnit, UNITFLAG_7))
 		return;
-	if (D2CommonStatsGetState(hPlayer, UNITFLAG_7))
+	if (StatsGetState(hPlayer, UNITFLAG_7))
 		return;
 	if (PlayerListGet(hPlayer, hUnit))
 		return;
@@ -99,7 +99,7 @@ void __fastcall PlayerListAdd(GAME *ptGame  , UNIT *hPlayer  , UNIT *hUnit)
 	ptInfo->ptPlayerList = ptList;
 }
 
-void __fastcall PlayerListSetFlag(GAME *ptGame  , UNIT *hPlayer , UNIT *hUnit, DWORD dwFlag, BOOL bSet)
+void __fastcall PlayerListSetFlag(GAME *ptGame, UNIT *hPlayer , UNIT *hUnit, DWORD dwFlag, BOOL bSet)
 {
 	PLAYERLIST *ptList;
 
@@ -116,7 +116,7 @@ void __fastcall PlayerListSetFlag(GAME *ptGame  , UNIT *hPlayer , UNIT *hUnit, D
 	SCmdSendAllRelation(ptGame, hPlayer->dwId, hUnit->dwId, (WORD)ptList->dwFlags);
 }
 
-DWORD __fastcall PlayerListTestFlag(UNIT *hPlayer  , UNIT *hUnit, DWORD dwMask)
+DWORD __fastcall PlayerListTestFlag(UNIT *hPlayer, UNIT *hUnit, DWORD dwMask)
 {
 	PLAYERLIST *ptList;
 
@@ -126,7 +126,7 @@ DWORD __fastcall PlayerListTestFlag(UNIT *hPlayer  , UNIT *hUnit, DWORD dwMask)
 	return 0;
 }
 
-WORD __fastcall PlayerListGetFlags(UNIT *hPlayer  , UNIT *hUnit)
+WORD __fastcall PlayerListGetFlags(UNIT *hPlayer, UNIT *hUnit)
 {
 	PLAYERLIST *ptList;
 
@@ -136,7 +136,7 @@ WORD __fastcall PlayerListGetFlags(UNIT *hPlayer  , UNIT *hUnit)
 	return 0;
 }
 
-void __fastcall PlayerListSetState(UNIT *hPlayer  , UNIT *hUnit, DWORD dwState)
+void __fastcall PlayerListSetState(UNIT *hPlayer, UNIT *hUnit, DWORD dwState)
 {
 	PLAYERLIST *ptList;
 
@@ -145,7 +145,7 @@ void __fastcall PlayerListSetState(UNIT *hPlayer  , UNIT *hUnit, DWORD dwState)
 		ptList->dwState = dwState;
 }
 
-WORD __fastcall PlayerListGetState(UNIT *hPlayer  , UNIT *hUnit)
+WORD __fastcall PlayerListGetState(UNIT *hPlayer, UNIT *hUnit)
 {
 	PLAYERLIST *ptList;
 
@@ -157,7 +157,7 @@ WORD __fastcall PlayerListGetState(UNIT *hPlayer  , UNIT *hUnit)
 	return 0;
 }
 
-void __fastcall PlayerListSendState(UNIT *hPlayer  , UNIT *hUnit)
+void __fastcall PlayerListSendState(UNIT *hPlayer, UNIT *hUnit)
 {
 	PLAYERLIST *ptList;
 
@@ -169,7 +169,7 @@ void __fastcall PlayerListSendState(UNIT *hPlayer  , UNIT *hUnit)
 	SCmdSendRosterState(SUnitGetClient(hPlayer), hUnit->dwId, (BYTE)ptList->dwState);
 }
 
-void __fastcall PlayerListSendFlags(GAME *ptGame  , UNIT *hPlayer , UNIT *hUnit)
+void __fastcall PlayerListSendFlags(GAME *ptGame, UNIT *hPlayer , UNIT *hUnit)
 {
 	PLAYERLIST *ptList;
 
@@ -178,14 +178,14 @@ void __fastcall PlayerListSendFlags(GAME *ptGame  , UNIT *hPlayer , UNIT *hUnit)
 		SCmdSendAllRelation(ptGame, hPlayer->dwId, hUnit->dwId, (WORD)ptList->dwFlags);
 }
 
-void __fastcall PlayerListAddPlayer(GAME *ptGame  , UNIT *hPlayer )
+void __fastcall PlayerListAddPlayer(GAME *ptGame, UNIT *hPlayer )
 {
 #line 331
 	D2ASSERT(hPlayer);
 	SUnitForEachPlayer(ptGame, PlayerListJoin, hPlayer);
 }
 
-void __fastcall PlayerListJoin(GAME *ptGame  , UNIT *hUnit, void *pArg)
+void __fastcall PlayerListJoin(GAME *ptGame, UNIT *hUnit, void *pArg)
 {
 	UNIT *hPlayer;
 	PLAYERLIST *ptList;
@@ -203,16 +203,16 @@ void __fastcall PlayerListJoin(GAME *ptGame  , UNIT *hUnit, void *pArg)
 		PlayerListSetState(hPlayer, hUnit, 1);
 	PlayerListSendState(hPlayer, hUnit);
 	PlayerListSendState(hUnit, hPlayer);
-	for (ptList = ((PLRINFO *)D2CommonUnitGetPlrInfo(hPlayer))->ptPlayerList; ptList; ptList = ptList->pNext)
+	for (ptList = ((PLRINFO *)UnitGetPlrInfo(hPlayer))->ptPlayerList; ptList; ptList = ptList->pNext)
 		SCmdSendRelation(hPlayer, dwUnitId, ptList->dwUnitId, (WORD)ptList->dwFlags);
 }
 
-void __fastcall PlayerListRefresh(GAME *ptGame  , UNIT *hPlayer )
+void __fastcall PlayerListRefresh(GAME *ptGame, UNIT *hPlayer )
 {
 	PLAYERLIST *ptList;
 	UNIT *hUnit;
 
-	for (ptList = ((PLRINFO *)D2CommonUnitGetPlrInfo(hPlayer))->ptPlayerList; ptList; ptList = ptList->pNext)
+	for (ptList = ((PLRINFO *)UnitGetPlrInfo(hPlayer))->ptPlayerList; ptList; ptList = ptList->pNext)
 	{
 		if (ptList->dwState != 2)
 			continue;

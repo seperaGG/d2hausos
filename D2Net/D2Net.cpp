@@ -1,13 +1,14 @@
 #define D2_THIS_FILE "C:\\D2\\Source\\D2Net\\SRC\\D2Net.cpp"
 #include "D2Net.h"
-#include "FogImports.h"
-#include "D2Macros.h"
+#include "Fog.h"
+#include "Storm.h"
+#include "Macros.h"
 
 extern const char *const gpszD2NetDllName = "D2NET.DLL";
 
 int gnD2NetMode;
 QSERVER *gpD2NetServer;
-DWORD gdwD2NetLocalValue;
+DWORD gdwD2NetLocalResult;
 
 BOOL __cdecl D2NetIsLocal(void)
 {
@@ -32,7 +33,7 @@ int __fastcall D2NetDequeue(CRITICAL_SECTION *ptLock, D2NETMSG **pptQueue, BYTE 
 	int nSize;
 
 #line 51
-	FOG_ENTER_CRITICAL_SECTION(ptLock);
+	EnterCriticalSection(ptLock);
 	ptMsg = *pptQueue;
 	if (!ptMsg || (gnD2NetMode == 2 && GetTickCount() - ptMsg->dwQueuedTick < 500))
 	{
@@ -57,7 +58,7 @@ BOOL __fastcall D2NetFlush(CRITICAL_SECTION *ptLock, D2NETMSG **pptQueue)
 	D2NETMSG *ptMsg;
 
 #line 86
-	FOG_ENTER_CRITICAL_SECTION(ptLock);
+	EnterCriticalSection(ptLock);
 	while ((ptMsg = *pptQueue) != NULL)
 	{
 		*pptQueue = ptMsg->ptNext;
