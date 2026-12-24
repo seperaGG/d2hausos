@@ -10,7 +10,7 @@ void __fastcall MonsterRegionRefSetLevel(MONSTERREGIONREF *ptRef, DWORD dwLevelI
 void __fastcall MonsterInitUnit(GAME *ptGame, GAMEROOM *hRoom, UNIT *hUnit, DWORD dwUnitId);
 void __fastcall MonsterStartMode(GAME *ptGame, UNIT *hUnit, DWORD dwX, DWORD dwY, DWORD dwUnused);
 void __fastcall MonsterRemoveEvents(GAME *ptGame, UNIT *hUnit);
-void __fastcall MonsterGetScale(MONSTERSCALE *ptScale, GAME *ptGame, DWORD dwUnused1, DWORD dwUnused2);
+void __fastcall MonsterGetScale(MONSTERSCALE *ptScale, GAME *ptGame, GAMEROOM *hRoom, UNIT *hUnit);
 void __fastcall MonsterInitComponents(MONPOPSLOT *ptSlot, UNIT *hUnit);
 BOOL __fastcall MonsterHasComponents(UNIT *hUnit);
 BOOL __fastcall MonsterIsShieldEquipped(UNIT *hMonster);

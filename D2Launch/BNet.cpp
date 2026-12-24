@@ -42,7 +42,7 @@ void __fastcall FreeBattleNetProvider(void)
 #line 97
 	D2ASSERT(ghBnclientLib);
 	if (!FreeLibrary(ghBnclientLib))
-		((void (__cdecl *)(const char *))FogErrorManagerLog)("FreeBattleNetProvider: FreeLibrary failed");
+		((void (__cdecl *)(const char *))ErrorManagerLog)("FreeBattleNetProvider: FreeLibrary failed");
 	ghBnclientLib = NULL;
 	gptComInt = NULL;
 }
@@ -129,7 +129,7 @@ BOOL __fastcall BNetConnect(void)
 	gfHardcoreAvailable = FALSE;
 	MainMenusPatchReset();
 	OutputDebugStringA("------------------\nConnect to Battle.net\n------------------\n");
-	D2MCPClientD2MCPClose();
+	D2MCPClose();
 	if (!gptComInt->pfnDisconnect())
 	{
 		D2LAUNCHERRINFO tError;
@@ -172,8 +172,8 @@ BOOL __fastcall BNetConnect(void)
 			fSkipToOpen = FALSE;
 			if (geMode == LAUNCHMODE_OPENBATTLENET)
 				fSkipToOpen = TRUE;
-			StormSRegSaveValue("Diablo II", "UseCmdLine", 0, 1);
-			StormSRegSaveValue("Diablo II", "Skip To Open", 0, fSkipToOpen);
+			SRegSaveValue("Diablo II", "UseCmdLine", 0, 1);
+			SRegSaveValue("Diablo II", "Skip To Open", 0, fSkipToOpen);
 			D2WinCloseGraphics();
 			gptComInt->pfnDisconnect();
 			sgfConnecting = FALSE;
@@ -204,12 +204,12 @@ BOOL __fastcall BNetLogin(INIT_PARAMS *ptParams, BOOL fNewAccount, BOOL fChangeP
 
 	if (!gptComInt->pfnIsConnected())
 	{
-		MainMenusOkBox((const WORD *)D2LangStrGetStringByIndex(5347), MainMenusOpen);
+		MainMenusOkBox((const WORD *)StrGetStringByIndex(5347), MainMenusOpen);
 		return FALSE;
 	}
 	if (sgfLoggedIn)
 	{
-		((void (__cdecl *)(const char *))FogErrorManagerLog)("WARNING: Trying to log in when already logged in!.");
+		((void (__cdecl *)(const char *))ErrorManagerLog)("WARNING: Trying to log in when already logged in!.");
 		return TRUE;
 	}
 	MainMenusWaitBox();
@@ -316,12 +316,12 @@ BOOL __fastcall BNetLogin(INIT_PARAMS *ptParams, BOOL fNewAccount, BOOL fChangeP
 void __cdecl BNetDelete(void *pv)
 {
 	if (pv)
-		StormSMemFree(pv, "delete", -1, 0);
+		SMemFree(pv, "delete", -1, 0);
 }
 
 void * __cdecl BNetNew(DWORD dwSize)
 {
-	return StormSMemAlloc(dwSize, "new", -1, 0);
+	return SMemAlloc(dwSize, "new", -1, 0);
 }
 
 static BOOL __fastcall BNetError(D2LAUNCHERRINFO *errInfo)
@@ -378,9 +378,9 @@ static BOOL __fastcall BNetError(D2LAUNCHERRINFO *errInfo)
 #line 626
 		D2ASSERT(errInfo->parm != NULL);
 		Unicode::win2Unicode(awszParm, errInfo->parm, 512);
-		D2LangUnicodestrncpy(awszTitle, (const WORD *)D2LangStrGetStringByIndex(5247), 512);
-		D2LangUnicodestrncpy(awszText, (const WORD *)D2LangStrGetStringByIndex(5200), 512);
-		D2LangUnicodestrncpy(awszText2, (const WORD *)D2LangStrGetStringByIndex(5201), 512);
+		D2LangUnicodestrncpy(awszTitle, (const WORD *)StrGetStringByIndex(5247), 512);
+		D2LangUnicodestrncpy(awszText, (const WORD *)StrGetStringByIndex(5200), 512);
+		D2LangUnicodestrncpy(awszText2, (const WORD *)StrGetStringByIndex(5201), 512);
 		MainMenusParmBox((const WORD *)awszTitle, (const WORD *)awszText, (const WORD *)awszParm, (const WORD *)awszText2, MainMenusOpen);
 		return FALSE;
 	}
@@ -494,11 +494,11 @@ static BOOL __fastcall BNetError(D2LAUNCHERRINFO *errInfo)
 		nKind = 2;
 		break;
 	}
-	D2LangUnicodestrncpy(awszText, (const WORD *)D2LangStrGetStringByIndex(nText), 512);
+	D2LangUnicodestrncpy(awszText, (const WORD *)StrGetStringByIndex(nText), 512);
 	if (nText2 != -1)
-		D2LangUnicodestrncpy(awszText2, (const WORD *)D2LangStrGetStringByIndex(nText2), 512);
+		D2LangUnicodestrncpy(awszText2, (const WORD *)StrGetStringByIndex(nText2), 512);
 	if (nTitle != -1)
-		D2LangUnicodestrncpy(awszTitle, (const WORD *)D2LangStrGetStringByIndex(nTitle), 512);
+		D2LangUnicodestrncpy(awszTitle, (const WORD *)StrGetStringByIndex(nTitle), 512);
 	if (nKind == 0)
 		MainMenusOkBox((const WORD *)awszText, pfnAfter);
 	else if (nKind == 1)
@@ -507,7 +507,7 @@ static BOOL __fastcall BNetError(D2LAUNCHERRINFO *errInfo)
 		MainMenusTitleBoxLarge((const WORD *)awszTitle, (const WORD *)awszText, (const WORD *)awszText2, pfnAfter);
 	if (fLeave)
 	{
-		D2MCPClientD2MCPClose();
+		D2MCPClose();
 		gptComInt->pfnDisconnect();
 	}
 	return FALSE;
@@ -521,7 +521,7 @@ void __fastcall BNetLeave(void)
 		gptParams->abChannel[0] = 0;
 		gptParams->abFirstChannel[0] = 0;
 		OutputDebugStringA("Disconnect from BNET\n");
-		D2MCPClientD2MCPClose();
+		D2MCPClose();
 		gptComInt->pfnDisconnect();
 	}
 }

@@ -43,127 +43,71 @@ struct RESTARTMENUITEM
 
 typedef float RESTARTX87;
 
-static struct
+static RESTARTUIREC sgatRestartUiRecs[NUM_UI] =
 {
-	RESTARTUIREC at100ff698[NUM_UI];
-	BYTE field_1a4[4];
-} sgtRestartUiBlock =
-{
-	{
-		{ 0 },
-		{ 1 },
-		{ 1 },
-		{ 1 },
-		{ 1 },
-		{ 1 },
-		{ 1, 1 },
-		{ 1, 1 },
-		{ 1 },
-		{ 0 },
-		{ 1, 1 },
-		{ 1 },
-		{ 1 },
-		{ 1 },
-		{ 1 },
-		{ 1 },
-		{ 1 },
-		{ 1, 1 },
-		{ 1 },
-		{ 1 },
-		{ 1 },
-		{ 1, 1 },
-		{ 1 },
-		{ 1 },
-		{ 1 },
-		{ 1 },
-		{ 1 },
-		{ 1 },
-		{ 1 },
-		{ 1 },
-		{ 1 },
-		{ 1 },
-		{ 1 },
-		{ 1 },
-		{ 1 },
-	},
+	{ 0 },
+	{ 1 },
+	{ 1 },
+	{ 1 },
+	{ 1 },
+	{ 1 },
+	{ 1, 1 },
+	{ 1, 1 },
+	{ 1 },
+	{ 0 },
+	{ 1, 1 },
+	{ 1 },
+	{ 1 },
+	{ 1 },
+	{ 1 },
+	{ 1 },
+	{ 1 },
+	{ 1, 1 },
+	{ 1 },
+	{ 1 },
+	{ 1 },
+	{ 1, 1 },
+	{ 1 },
+	{ 1 },
+	{ 1 },
+	{ 1 },
+	{ 1 },
+	{ 1 },
+	{ 1 },
+	{ 1 },
+	{ 1 },
+	{ 1 },
+	{ 1 },
+	{ 1 },
+	{ 1 },
 };
-typedef RESTARTUIREC T_sgatRestartUiRecs[NUM_UI];
-#define sgatRestartUiRecs (*(T_sgatRestartUiRecs *)((BYTE *)&sgtRestartUiBlock + 0))
 static struct
 {
-	int an101400a0[8];
-	int an101400c0[8];
-	DWORD adw101400e0[8];
-	DWORD adw10140100[8];
-	DWORD adw10140120[8];
-	int nMenuSel10140140;
-	RESTARTMENUINFO *ptMenuInfo;
-	RESTARTMENUITEM *ptMenuItem;
-	int n1014014c;
-	DWORD dwMenuButtonDown;
-	DWORD dwSliderHeld;
-	HCELFILE h10140158;
-	HCELFILE h1014015c;
-	HCELFILE h10140160;
-	int nPentagramLeftX;
-	int nPentagramRightX;
-	int n1014016c;
-	int nMenuCursorY;
-	HCELFILE h10140174;
-	HCELFILE h10140178;
-	DWORD dw1014017c;
-	DWORD dwMiniPanelShiftRight;
-	DWORD dwMiniPanelCovered;
-	DWORD dw10140188;
-} sgtRestartBlock;
-typedef int T_sganMiniButtonX[8];
-#define sganMiniButtonX (*(T_sganMiniButtonX *)((BYTE *)&sgtRestartBlock + 0))
-typedef int T_sganMiniButtonY[8];
-#define sganMiniButtonY (*(T_sganMiniButtonY *)((BYTE *)&sgtRestartBlock + 32))
-typedef DWORD T_sgadwMiniButtonKinds[8];
-#define sgadwMiniButtonKinds (*(T_sgadwMiniButtonKinds *)((BYTE *)&sgtRestartBlock + 64))
-typedef DWORD T_sgadwMiniButtonsHeld[8];
-#define sgadwMiniButtonsHeld (*(T_sgadwMiniButtonsHeld *)((BYTE *)&sgtRestartBlock + 96))
-typedef DWORD T_sgadwMiniButtonFrames[8];
-#define sgadwMiniButtonFrames (*(T_sgadwMiniButtonFrames *)((BYTE *)&sgtRestartBlock + 128))
-typedef int T_sgnMenuSel10140140;
-#define sgnMenuSel10140140 (*(T_sgnMenuSel10140140 *)((BYTE *)&sgtRestartBlock + 160))
-typedef RESTARTMENUINFO *T_sgptMenuInfo;
-#define sgptMenuInfo (*(T_sgptMenuInfo *)((BYTE *)&sgtRestartBlock + 164))
-typedef RESTARTMENUITEM *T_sgptMenuItem;
-#define sgptMenuItem (*(T_sgptMenuItem *)((BYTE *)&sgtRestartBlock + 168))
-typedef int T_sgnPentagramFrame;
-#define sgnPentagramFrame (*(T_sgnPentagramFrame *)((BYTE *)&sgtRestartBlock + 172))
-typedef DWORD T_sgdwMenuButtonDown;
-#define sgdwMenuButtonDown (*(T_sgdwMenuButtonDown *)((BYTE *)&sgtRestartBlock + 176))
-typedef DWORD T_sgdwSliderHeld;
-#define sgdwSliderHeld (*(T_sgdwSliderHeld *)((BYTE *)&sgtRestartBlock + 180))
-typedef HCELFILE T_sghOptBar;
-#define sghOptBar (*(T_sghOptBar *)((BYTE *)&sgtRestartBlock + 184))
-typedef HCELFILE T_sghOptBarC;
-#define sghOptBarC (*(T_sghOptBarC *)((BYTE *)&sgtRestartBlock + 188))
-typedef HCELFILE T_sghOptSkull;
-#define sghOptSkull (*(T_sghOptSkull *)((BYTE *)&sgtRestartBlock + 192))
-typedef int T_sgnPentagramLeftX;
-#define sgnPentagramLeftX (*(T_sgnPentagramLeftX *)((BYTE *)&sgtRestartBlock + 196))
-typedef int T_sgnPentagramRightX;
-#define sgnPentagramRightX (*(T_sgnPentagramRightX *)((BYTE *)&sgtRestartBlock + 200))
-typedef int T_sgnMenuCursorX;
-#define sgnMenuCursorX (*(T_sgnMenuCursorX *)((BYTE *)&sgtRestartBlock + 204))
-typedef int T_sgnMenuCursorY;
-#define sgnMenuCursorY (*(T_sgnMenuCursorY *)((BYTE *)&sgtRestartBlock + 208))
-typedef HCELFILE T_sghMiniPanel;
-#define sghMiniPanel (*(T_sghMiniPanel *)((BYTE *)&sgtRestartBlock + 212))
-typedef HCELFILE T_sghMiniPanelBtn;
-#define sghMiniPanelBtn (*(T_sghMiniPanelBtn *)((BYTE *)&sgtRestartBlock + 216))
-typedef DWORD T_sgdwMiniPanelShiftLeft;
-#define sgdwMiniPanelShiftLeft (*(T_sgdwMiniPanelShiftLeft *)((BYTE *)&sgtRestartBlock + 220))
-typedef DWORD T_sgdwMiniPanelShiftRight;
-#define sgdwMiniPanelShiftRight (*(T_sgdwMiniPanelShiftRight *)((BYTE *)&sgtRestartBlock + 224))
-typedef DWORD T_sgdwMiniPanelCovered;
-#define sgdwMiniPanelCovered (*(T_sgdwMiniPanelCovered *)((BYTE *)&sgtRestartBlock + 228))
-typedef DWORD T_sgdw10140188;
-#define sgdw10140188 (*(T_sgdw10140188 *)((BYTE *)&sgtRestartBlock + 232))
+	int anX[8];
+	int anY[8];
+	DWORD adwKinds[8];
+	DWORD adwHeld[8];
+	DWORD adwFrames[8];
+} sgtMiniButtons = { 0 };
+static int sgnMenuSel10140140 = 0;
+static RESTARTMENUINFO *sgptMenuInfo = NULL;
+static RESTARTMENUITEM *sgptMenuItem = NULL;
+static int sgnPentagramFrame = 0;
+static DWORD sgdwMenuButtonDown = 0;
+static DWORD sgdwSliderHeld = 0;
+static HCELFILE sghOptBar = NULL;
+static HCELFILE sghOptBarC = NULL;
+static HCELFILE sghOptSkull = NULL;
+static int sgnPentagramLeftX = 0;
+static int sgnPentagramRightX = 0;
+static int sgnMenuCursorX = 0;
+static int sgnMenuCursorY = 0;
+static HCELFILE sghMiniPanel = NULL;
+static HCELFILE sghMiniPanelBtn = NULL;
+static DWORD sgdwMiniPanelShiftLeft = 0;
+static DWORD sgdwMiniPanelShiftRight = 0;
+static DWORD sgdwMiniPanelCovered = 0;
+static DWORD sgdw10140188 = 0;
 static DWORD sgdwMiniPanelSingle = 0;
 static DWORD sgdwMiniButtonDown = 0;
 
@@ -873,7 +817,7 @@ static void __fastcall UIRestartLoadNPCSpeech(RESTARTMENUITEM *ptItem, DWORD dwA
 
 static void __fastcall UIRestartOnLightQuality(RESTARTMENUITEM *ptItem, DWORD dwArg)
 {
-	StormSRegSaveValue("Diablo II", "Light Quality", 0, ptItem->nValue);
+	SRegSaveValue("Diablo II", "Light Quality", 0, ptItem->nValue);
 	switch (ptItem->nValue)
 	{
 	case 0:
@@ -893,7 +837,7 @@ static void __fastcall UIRestartOnLightQuality(RESTARTMENUITEM *ptItem, DWORD dw
 
 static void __fastcall UIRestartLoadLightQuality(RESTARTMENUITEM *ptItem, DWORD dwArg)
 {
-	StormSRegLoadValue("Diablo II", "Light Quality", 0, &ptItem->nValue);
+	SRegLoadValue("Diablo II", "Light Quality", 0, &ptItem->nValue);
 	switch (ptItem->nValue)
 	{
 	case 0:
@@ -913,13 +857,13 @@ static void __fastcall UIRestartLoadLightQuality(RESTARTMENUITEM *ptItem, DWORD 
 
 static void __fastcall UIRestartOnBlendShadow(RESTARTMENUITEM *ptItem, DWORD dwArg)
 {
-	StormSRegSaveValue("Diablo II", "Blended Shadows", 0, ptItem->nValue);
+	SRegSaveValue("Diablo II", "Blended Shadows", 0, ptItem->nValue);
 	D2GfxSetBlendShadow(ptItem->nValue);
 }
 
 static void __fastcall UIRestartLoadBlendShadow(RESTARTMENUITEM *ptItem, DWORD dwArg)
 {
-	StormSRegLoadValue("Diablo II", "Blended Shadows", 0, &ptItem->nValue);
+	SRegLoadValue("Diablo II", "Blended Shadows", 0, &ptItem->nValue);
 	D2GfxSetBlendShadow(ptItem->nValue);
 }
 
@@ -930,16 +874,16 @@ static BOOL __cdecl UIRestartCanPerspective(void)
 
 static void __fastcall UIRestartOnPerspective(RESTARTMENUITEM *ptItem, DWORD dwArg)
 {
-	StormSRegSaveValue("Diablo II", "Perspective", 0, ptItem->nValue);
+	SRegSaveValue("Diablo II", "Perspective", 0, ptItem->nValue);
 	D2GfxSetPerspective(ptItem->nValue);
 }
 
 static void __fastcall UIRestartLoadPerspective(RESTARTMENUITEM *ptItem, DWORD dwArg)
 {
-	StormSRegLoadValue("Diablo II", "Perspective", 0, &ptItem->nValue);
+	SRegLoadValue("Diablo II", "Perspective", 0, &ptItem->nValue);
 	if (D2GfxGetPerspectiveAllowed())
 	{
-		StormSRegSaveValue("Diablo II", "Perspective", 0, ptItem->nValue);
+		SRegSaveValue("Diablo II", "Perspective", 0, ptItem->nValue);
 		D2GfxSetPerspective(ptItem->nValue);
 		return;
 	}
@@ -956,7 +900,7 @@ static void __fastcall UIRestartOnGamma(RESTARTMENUITEM *ptItem, DWORD dwArg)
 	DWORD dwGamma;
 
 	dwGamma = (DWORD)(int)(__int64)(200.0f / (RESTARTX87)(__int64)(DWORD)(ptItem->dwCount - 1) * (DWORD)ptItem->nValue + 55.0f);
-	StormSRegSaveValue("Diablo II", "Gamma", 0, dwGamma);
+	SRegSaveValue("Diablo II", "Gamma", 0, dwGamma);
 	ClientDisplaySetGamma(dwGamma);
 }
 
@@ -966,7 +910,7 @@ static void __fastcall UIRestartLoadGamma(RESTARTMENUITEM *ptItem, DWORD dwArg)
 	RESTARTX87 flSteps;
 
 	dwGamma = 155;
-	StormSRegLoadValue("Diablo II", "Gamma", 0, &dwGamma);
+	SRegLoadValue("Diablo II", "Gamma", 0, &dwGamma);
 	flSteps = (RESTARTX87)(__int64)(DWORD)(ptItem->dwCount - 1);
 	ptItem->nValue = (int)(__int64)(flSteps * (DWORD)(dwGamma - 54) * 0.005f);
 	if (D2GfxHasGammaControl())
@@ -974,14 +918,14 @@ static void __fastcall UIRestartLoadGamma(RESTARTMENUITEM *ptItem, DWORD dwArg)
 		DWORD dwNewGamma;
 
 		dwNewGamma = (DWORD)(int)(__int64)(200.0f / (RESTARTX87)(__int64)(DWORD)(ptItem->dwCount - 1) * (DWORD)ptItem->nValue + 55.0f);
-		StormSRegSaveValue("Diablo II", "Gamma", 0, dwNewGamma);
+		SRegSaveValue("Diablo II", "Gamma", 0, dwNewGamma);
 		ClientDisplaySetGamma(dwNewGamma);
 	}
 }
 
 static void __fastcall UIRestartOnContrast(RESTARTMENUITEM *ptItem, DWORD dwArg)
 {
-	StormSRegSaveValue("Diablo II", "Contrast", 0, (DWORD)(int)(__int64)(100.0f / (RESTARTX87)(__int64)(DWORD)(ptItem->dwCount - 1) * (DWORD)ptItem->nValue));
+	SRegSaveValue("Diablo II", "Contrast", 0, (DWORD)(int)(__int64)(100.0f / (RESTARTX87)(__int64)(DWORD)(ptItem->dwCount - 1) * (DWORD)ptItem->nValue));
 	D2GfxQueryRenderer(11, ptItem->nValue);
 	D2GfxSetGamma(0);
 }
@@ -992,10 +936,10 @@ static void __fastcall UIRestartLoadContrast(RESTARTMENUITEM *ptItem, DWORD dwAr
 	RESTARTX87 flSteps;
 
 	dwContrast = D2GfxGetDisplayType() != 4 ? 100 : 0;
-	StormSRegLoadValue("Diablo II", "Contrast", 0, &dwContrast);
+	SRegLoadValue("Diablo II", "Contrast", 0, &dwContrast);
 	flSteps = (RESTARTX87)(__int64)(DWORD)(ptItem->dwCount - 1);
 	ptItem->nValue = (int)(__int64)(flSteps * (DWORD)(dwContrast + 1) * 0.01f);
-	StormSRegSaveValue("Diablo II", "Contrast", 0, (DWORD)(int)(__int64)(100.0f / flSteps * (DWORD)ptItem->nValue));
+	SRegSaveValue("Diablo II", "Contrast", 0, (DWORD)(int)(__int64)(100.0f / flSteps * (DWORD)ptItem->nValue));
 	D2GfxQueryRenderer(11, ptItem->nValue);
 	D2GfxSetGamma(0);
 }
@@ -1055,32 +999,42 @@ static void __fastcall UIRestartOnSPrevious(RESTARTMENUITEM *ptItem, DWORD dwArg
 	UIRestartOpenMenu(0, 1);
 }
 
-void __stdcall UIRestartMenuOnLButtonDown(_PARAMS *ptMsg)
+static __inline int UIRestartFindItemAt(int nY)
 {
-	RESTARTMENUITEM *ptItem;
 	int nHeight;
 	int nHalf;
 	int nTop;
-	int nX;
-	int nY;
 	int nIndex;
 
 	nHeight = sgptMenuInfo->nItemHeight;
 	nHalf = sgptMenuInfo->nNumItems * nHeight / 2;
-	nY = (int)(ptMsg->dwLParam >> 16);
-	nX = (int)(WORD)ptMsg->dwLParam;
 	nTop = 200 - nHalf;
 	if (nY > nTop && nY < nHalf + 200)
 	{
 		nIndex = (nY - nTop) / nHeight;
-		if (sgptMenuItem[nIndex].nType != -1 && (!sgptMenuItem[nIndex].pfnEnabled || sgptMenuItem[nIndex].pfnEnabled()) && nIndex != -1)
-			sgnMenuSel10140140 = nIndex;
+		if (sgptMenuItem[nIndex].nType != -1 && (!sgptMenuItem[nIndex].pfnEnabled || sgptMenuItem[nIndex].pfnEnabled()))
+			return nIndex;
 	}
+	return -1;
+}
+
+void __stdcall UIRestartMenuOnLButtonDown(_PARAMS *ptMsg)
+{
+	RESTARTMENUITEM *ptItem;
+	int nX;
+	int nY;
+	int nIndex;
+
+	nY = (int)(ptMsg->dwLParam >> 16);
+	nX = (int)(WORD)ptMsg->dwLParam;
+	nIndex = UIRestartFindItemAt(nY);
+	if (nIndex != -1)
+		sgnMenuSel10140140 = nIndex;
 	UIRestartSelectOrDragAt(nX, nY);
 	sgdwMenuButtonDown = 1;
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 static void __fastcall UIRestartSelectOrDragAt(int nX, int nY)
@@ -1176,7 +1130,7 @@ void __stdcall UIRestartMenuOnLButtonUp(_PARAMS *ptMsg)
 	sgdwSliderHeld = 0;
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 static void __fastcall UIRestartChooseSelected(_PARAMS *ptMsg)
@@ -1222,7 +1176,7 @@ void __stdcall UIRestartMenuOnDownKey(_PARAMS *ptMsg)
 	SoundInstCreateOrReuse(1, NULL, 0, 0, 0);
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 void __stdcall UIRestartMenuOnUpKey(_PARAMS *ptMsg)
@@ -1241,7 +1195,7 @@ void __stdcall UIRestartMenuOnUpKey(_PARAMS *ptMsg)
 	SoundInstCreateOrReuse(1, NULL, 0, 0, 0);
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 void __stdcall UIRestartMenuOnLeftKey(_PARAMS *ptMsg)
@@ -1273,7 +1227,7 @@ void __stdcall UIRestartMenuOnLeftKey(_PARAMS *ptMsg)
 	}
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 void __stdcall UIRestartMenuOnRightKey(_PARAMS *ptMsg)
@@ -1305,7 +1259,7 @@ void __stdcall UIRestartMenuOnRightKey(_PARAMS *ptMsg)
 	}
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 void __stdcall UIRestartMenuOnEnterKey(_PARAMS *ptMsg)
@@ -1313,7 +1267,7 @@ void __stdcall UIRestartMenuOnEnterKey(_PARAMS *ptMsg)
 	UIRestartChooseSelected(ptMsg);
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 void __fastcall UIRestartLoadMenu(RESTARTMENUINFO *ptMenuInfo, RESTARTMENUITEM *ptMenuItem)
@@ -1327,7 +1281,7 @@ void __fastcall UIRestartLoadMenu(RESTARTMENUINFO *ptMenuInfo, RESTARTMENUITEM *
 	D2ASSERT(ptMenuItem);
 	char szPath[MAX_PATH] = "";
 	char szLanguage[4] = "";
-	D2LangStrGetLanguageName(szLanguage, 0);
+	StrGetLanguageName(szLanguage, 0);
 	for (ii = 0; ii < ptMenuInfo->nNumItems; ii++)
 	{
 		if (ptMenuItem[ii].pcButtonFile[0])
@@ -1379,7 +1333,7 @@ void __fastcall UIRestartInitMenus(void)
 	nWidth = 0;
 	for (tCelContext.dwFrame = 0; tCelContext.dwFrame < dwFrames; tCelContext.dwFrame++)
 	{
-		nFrameWidth = (int)D2CMPCelGetWidth(CelContextGetCel(&tCelContext));
+		nFrameWidth = (int)D2CMPCelGetWidth(D2CMPCelContextGetCel(&tCelContext));
 		if (nWidth <= nFrameWidth)
 			nWidth = nFrameWidth;
 	}
@@ -1525,7 +1479,7 @@ static __inline void __fastcall UIRestartDrawSlider(RESTARTMENUITEM *ptItem, int
 	D2WinFontDrawCelFile(hBar, nBarX, nY, dwAlign, dwMode, -1);
 	memset(&tKnob, 0, sizeof(tKnob));
 	tKnob.hCelFile = sghOptSkull;
-	D2gfxScaleDrawCel(&tKnob, nKnob, nKnobY, -1, dwMode, 0);
+	D2GfxScaleDrawCel(&tKnob, nKnob, nKnobY, -1, dwMode, 0);
 }
 
 void __fastcall UIRestartDrawMenu(void)
@@ -1604,9 +1558,9 @@ void __fastcall UIRestartDrawMenu(void)
 	else
 		tCelContext.dwFrame = 0;
 	nSelY = sgptMenuInfo->nItemHeight * sgnMenuSel10140140 + sgptMenuInfo->nPentagramY + nTop;
-	D2gfxScaleDrawCel(&tCelContext, sgnPentagramLeftX, nSelY, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, sgnPentagramLeftX, nSelY, -1, 5, 0);
 	tCelContext.dwFrame = sgnPentagramFrame;
-	D2gfxScaleDrawCel(&tCelContext, sgnPentagramRightX, nSelY, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, sgnPentagramRightX, nSelY, -1, 5, 0);
 	if (UITestAnimTickDue())
 		sgnPentagramFrame = (sgnPentagramFrame + 1) % 8;
 }
@@ -1617,13 +1571,13 @@ void __fastcall UIRestartLoadAlwaysRun(void)
 	DWORD dwValue;
 
 	dwValue = 0;
-	StormSRegLoadValue("Diablo II", "Always Run", 0, &dwValue);
+	SRegLoadValue("Diablo II", "Always Run", 0, &dwValue);
 	GameSetAlwaysRun(dwValue);
 }
 
 void __fastcall UIRestartSaveAlwaysRun(void)
 {
-	StormSRegSaveValue("Diablo II", "Always Run", 0, GameGetAlwaysRun());
+	SRegSaveValue("Diablo II", "Always Run", 0, GameGetAlwaysRun());
 }
 
 void __fastcall UIRestartDrawMiniPanel(void)
@@ -1664,17 +1618,17 @@ void __fastcall UIRestartDrawMiniPanel(void)
 	{
 		memset(&tCelContext, 0, sizeof(tCelContext));
 		tCelContext.hCelFile = sghMiniPanel;
-		D2gfxScaleDrawCel(&tCelContext, sgdwMiniPanelSingle ? 374 : 353, 433, -1, 5, 0);
+		D2GfxScaleDrawCel(&tCelContext, sgdwMiniPanelSingle ? 374 : 353, 433, -1, 5, 0);
 		UIRestartSetMiniButtons(3);
 		nCount = 8;
 		if (sgdwMiniPanelSingle)
 			nCount = 7;
 		for (i = 0; i < nCount; i++)
 		{
-			if (sgadwMiniButtonsHeld[i] == 1)
-				UIRestartDrawMiniButton(sgadwMiniButtonFrames[i] + 1, sganMiniButtonX[i], sganMiniButtonY[i], 1);
+			if (sgtMiniButtons.adwHeld[i] == 1)
+				UIRestartDrawMiniButton(sgtMiniButtons.adwFrames[i] + 1, sgtMiniButtons.anX[i], sgtMiniButtons.anY[i], 1);
 			else
-				UIRestartDrawMiniButton(sgadwMiniButtonFrames[i], sganMiniButtonX[i], sganMiniButtonY[i], 1);
+				UIRestartDrawMiniButton(sgtMiniButtons.adwFrames[i], sgtMiniButtons.anX[i], sgtMiniButtons.anY[i], 1);
 		}
 		UIRestartDrawMiniHint(3);
 		sgdwMiniPanelCovered = 0;
@@ -1683,17 +1637,17 @@ void __fastcall UIRestartDrawMiniPanel(void)
 	{
 		memset(&tCelContext, 0, sizeof(tCelContext));
 		tCelContext.hCelFile = sghMiniPanel;
-		D2gfxScaleDrawCel(&tCelContext, sgdwMiniPanelSingle ? 243 : 233, 433, -1, 5, 0);
+		D2GfxScaleDrawCel(&tCelContext, sgdwMiniPanelSingle ? 243 : 233, 433, -1, 5, 0);
 		UIRestartSetMiniButtons(2);
 		nCount = 8;
 		if (sgdwMiniPanelSingle)
 			nCount = 7;
 		for (i = 0; i < nCount; i++)
 		{
-			if (sgadwMiniButtonsHeld[i] == 1)
-				UIRestartDrawMiniButton(sgadwMiniButtonFrames[i] + 1, sganMiniButtonX[i], sganMiniButtonY[i], 1);
+			if (sgtMiniButtons.adwHeld[i] == 1)
+				UIRestartDrawMiniButton(sgtMiniButtons.adwFrames[i] + 1, sgtMiniButtons.anX[i], sgtMiniButtons.anY[i], 1);
 			else
-				UIRestartDrawMiniButton(sgadwMiniButtonFrames[i], sganMiniButtonX[i], sganMiniButtonY[i], 1);
+				UIRestartDrawMiniButton(sgtMiniButtons.adwFrames[i], sgtMiniButtons.anX[i], sgtMiniButtons.anY[i], 1);
 		}
 		UIRestartDrawMiniHint(2);
 		sgdwMiniPanelCovered = 0;
@@ -1726,13 +1680,13 @@ static void __fastcall UIRestartDrawMiniPanelPic(DWORD dwState)
 	switch (dwState)
 	{
 	case 1:
-		D2gfxScaleDrawCel(&tCelContext, 115, 433, -1, 5, 0);
+		D2GfxScaleDrawCel(&tCelContext, 115, 433, -1, 5, 0);
 		break;
 	case 2:
-		D2gfxScaleDrawCel(&tCelContext, sgdwMiniPanelSingle ? 243 : 233, 433, -1, 5, 0);
+		D2GfxScaleDrawCel(&tCelContext, sgdwMiniPanelSingle ? 243 : 233, 433, -1, 5, 0);
 		break;
 	case 3:
-		D2gfxScaleDrawCel(&tCelContext, sgdwMiniPanelSingle ? 374 : 353, 433, -1, 5, 0);
+		D2GfxScaleDrawCel(&tCelContext, sgdwMiniPanelSingle ? 374 : 353, 433, -1, 5, 0);
 		break;
 	}
 }
@@ -1742,7 +1696,7 @@ static void __fastcall UIRestartDrawMiniButton(DWORD dwFrame, int nX, int nY, DW
 	memset(&tCelContext, 0, sizeof(tCelContext));
 	tCelContext.hCelFile = sghMiniPanelBtn;
 	tCelContext.dwFrame = dwFrame;
-	D2gfxScaleDrawCel(&tCelContext, nX, nY, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, nX, nY, -1, 5, 0);
 }
 
 static void __fastcall UIRestartSetMiniButtons(DWORD dwState)
@@ -1769,29 +1723,29 @@ static void __fastcall UIRestartSetMiniButtons(DWORD dwState)
 		nX = 118;
 	else if (dwState == 3)
 		nX = fSingle ? 377 : 355;
-	sganMiniButtonX[0] = nX;
-	sganMiniButtonY[0] = 430;
-	sgadwMiniButtonKinds[0] = 0;
-	sgadwMiniButtonFrames[0] = 0;
+	sgtMiniButtons.anX[0] = nX;
+	sgtMiniButtons.anY[0] = 430;
+	sgtMiniButtons.adwKinds[0] = 0;
+	sgtMiniButtons.adwFrames[0] = 0;
 	nX += 21;
 	for (i = 1; i < nCount; i++)
 	{
-		sganMiniButtonX[i] = nX;
-
+		sgtMiniButtons.anX[i] = nX;
+		sgtMiniButtons.anY[i] = 430;
 		if (fSingle)
 		{
-			sganMiniButtonY[i] = 430; if (i == 3)
+			if (i == 3)
 			{
 				nFrameSkip += 2;
 				nSkip++;
 			}
-			sgadwMiniButtonKinds[i] = nSkip + i;
-			sgadwMiniButtonFrames[i] = nFrameSkip + i * 2;
+			sgtMiniButtons.adwKinds[i] = nSkip + i;
+			sgtMiniButtons.adwFrames[i] = nFrameSkip + i * 2;
 		}
 		else
 		{
-			sganMiniButtonY[i] = 430; sgadwMiniButtonKinds[i] = i;
-			sgadwMiniButtonFrames[i] = i + i;
+			sgtMiniButtons.adwKinds[i] = i;
+			sgtMiniButtons.adwFrames[i] = i * 2;
 		}
 		nX += 21;
 	}
@@ -1811,19 +1765,19 @@ static void __fastcall UIRestartDrawMiniButtons(DWORD dwState)
 		nCount = 7;
 	for (i = 0; i < nCount; i++)
 	{
-		if (sgadwMiniButtonsHeld[i] == 1)
+		if (sgtMiniButtons.adwHeld[i] == 1)
 		{
 			memset(&tHeld, 0, sizeof(tHeld));
 			tHeld.hCelFile = sghMiniPanelBtn;
-			tHeld.dwFrame = sgadwMiniButtonFrames[i] + 1;
-			D2gfxScaleDrawCel(&tHeld, sganMiniButtonX[i], sganMiniButtonY[i], -1, 5, 0);
+			tHeld.dwFrame = sgtMiniButtons.adwFrames[i] + 1;
+			D2GfxScaleDrawCel(&tHeld, sgtMiniButtons.anX[i], sgtMiniButtons.anY[i], -1, 5, 0);
 		}
 		else
 		{
 			memset(&tCelContext, 0, sizeof(tCelContext));
 			tCelContext.hCelFile = sghMiniPanelBtn;
-			tCelContext.dwFrame = sgadwMiniButtonFrames[i];
-			D2gfxScaleDrawCel(&tCelContext, sganMiniButtonX[i], sganMiniButtonY[i], -1, 5, 0);
+			tCelContext.dwFrame = sgtMiniButtons.adwFrames[i];
+			D2GfxScaleDrawCel(&tCelContext, sgtMiniButtons.anX[i], sgtMiniButtons.anY[i], -1, 5, 0);
 		}
 	}
 }
@@ -1860,13 +1814,13 @@ static void __fastcall UIRestartDrawMiniHint(DWORD dwState)
 		return;
 	for (i = 0; i < nCount; i++)
 	{
-		if (nCursorX <= sganMiniButtonX[i] || nCursorX >= sganMiniButtonX[i] + 20)
+		if (nCursorX <= sgtMiniButtons.anX[i] || nCursorX >= sgtMiniButtons.anX[i] + 20)
 			continue;
-		nX = sganMiniButtonX[i];
-		nY = sganMiniButtonY[i];
+		nX = sgtMiniButtons.anX[i];
+		nY = sgtMiniButtons.anY[i];
 		fKeys = FALSE;
 		dwCommand = 45;
-		switch (sgadwMiniButtonKinds[i])
+		switch (sgtMiniButtons.adwKinds[i])
 		{
 		case 0: dwString = 4169; fKeys = TRUE; dwCommand = 0; break;
 		case 1: fKeys = TRUE; dwString = 4170; dwCommand = 1; break;
@@ -1927,7 +1881,7 @@ void __stdcall UIRestartMiniOnLButtonUp(_PARAMS *ptMsg)
 	if (!sgdwMiniButtonDown)
 		return;
 	sgdwMiniButtonDown = 0;
-	if (!ptPlayer || !ptPlayer->ptInventory || D2CommonINVENTORYGetCursorItem(ptPlayer->ptInventory))
+	if (!ptPlayer || !ptPlayer->ptInventory || INVENTORYGetCursorItem(ptPlayer->ptInventory))
 		return;
 	if (CursorGetState() != 7)
 		CursorSetHeldItem(NULL);
@@ -1941,7 +1895,7 @@ void __stdcall UIRestartMiniOnLButtonUp(_PARAMS *ptMsg)
 		nX = (int)(WORD)ptMsg->dwLParam;
 		nY = (int)(ptMsg->dwLParam >> 16);
 		for (i = 0; i < nCount; i++)
-			sgadwMiniButtonsHeld[i] = 0;
+			sgtMiniButtons.adwHeld[i] = 0;
 		if (UIPanelTestBeltHasUpperRows() && UIPanelGetBeltRowCount() > 1)
 			nShift = -108;
 		if (sgdwMiniPanelShiftLeft)
@@ -1952,18 +1906,18 @@ void __stdcall UIRestartMiniOnLButtonUp(_PARAMS *ptMsg)
 		{
 			for (i = 0; i < nCount; i++)
 			{
-				if (nX <= sganMiniButtonX[i] || nX >= sganMiniButtonX[i] + 20)
+				if (nX <= sgtMiniButtons.anX[i] || nX >= sgtMiniButtons.anX[i] + 20)
 					continue;
-				if (sgadwMiniButtonKinds[i] == 7)
-					UIRestartPressMiniButton(sgadwMiniButtonKinds[i], i);
+				if (sgtMiniButtons.adwKinds[i] == 7)
+					UIRestartPressMiniButton(sgtMiniButtons.adwKinds[i], i);
 				else if (ptPlayer->eType == 0 && ptPlayer->dwMode != 17)
-					UIRestartPressMiniButton(sgadwMiniButtonKinds[i], i);
+					UIRestartPressMiniButton(sgtMiniButtons.adwKinds[i], i);
 			}
 			GameButtonsRelease();
 			GameButtonsClear();
 			ptMsg->dwHandled = 1;
 			ptMsg->dwResult = 0;
-			StormSMsgBreakHandlerChain(ptMsg);
+			SMsgBreakHandlerChain(ptMsg);
 			return;
 		}
 		ptMsg->dwHandled = 0;
@@ -2042,7 +1996,7 @@ void __stdcall UIRestartMiniOnLButtonDown(_PARAMS *ptMsg)
 	if (sgdwMiniPanelSingle)
 		nCount = 7;
 	ptPlayer = UnitGetPlayer();
-	if (!ptPlayer || !ptPlayer->ptInventory || D2CommonINVENTORYGetCursorItem(ptPlayer->ptInventory) || sgdwMiniPanelCovered)
+	if (!ptPlayer || !ptPlayer->ptInventory || INVENTORYGetCursorItem(ptPlayer->ptInventory) || sgdwMiniPanelCovered)
 		return;
 	ptPlayer = UnitGetPlayer();
 	if (!ptPlayer)
@@ -2060,27 +2014,27 @@ void __stdcall UIRestartMiniOnLButtonDown(_PARAMS *ptMsg)
 		return;
 	for (i = 0; i < nCount; i++)
 	{
-		if (nX > sganMiniButtonX[i] && nX < sganMiniButtonX[i] + 20)
+		if (nX > sgtMiniButtons.anX[i] && nX < sgtMiniButtons.anX[i] + 20)
 		{
-			if (sgadwMiniButtonKinds[i] == 7)
-				sgadwMiniButtonsHeld[i] = 1;
+			if (sgtMiniButtons.adwKinds[i] == 7)
+				sgtMiniButtons.adwHeld[i] = 1;
 			else if (ptPlayer->eType == 0 && ptPlayer->dwMode != 17)
 			{
 				if (!UIGetState(9))
-					sgadwMiniButtonsHeld[i] = 1;
+					sgtMiniButtons.adwHeld[i] = 1;
 				else if (!GameGetGameType())
 				{
 					if (i >= 4)
-						sgadwMiniButtonsHeld[i] = 1;
+						sgtMiniButtons.adwHeld[i] = 1;
 				}
 				else if (i >= 5)
-					sgadwMiniButtonsHeld[i] = 1;
+					sgtMiniButtons.adwHeld[i] = 1;
 			}
 			SoundInstCreateOrReuse(4, NULL, 0, 0, 0);
 			sgdwMiniButtonDown = 1;
 			ptMsg->dwHandled = 1;
 			ptMsg->dwResult = 0;
-			StormSMsgBreakHandlerChain(ptMsg);
+			SMsgBreakHandlerChain(ptMsg);
 			return;
 		}
 	}
@@ -2106,7 +2060,7 @@ void __fastcall UIRestartInitMiniPanel(void)
 	if (sgdwMiniPanelSingle)
 		nCount = 7;
 	for (i = 0; i < nCount; i++)
-		sgadwMiniButtonsHeld[i] = 0;
+		sgtMiniButtons.adwHeld[i] = 0;
 }
 
 void __fastcall UIRestartShutdownMiniPanel(void)
@@ -2115,7 +2069,7 @@ void __fastcall UIRestartShutdownMiniPanel(void)
 
 	if (!sgatRestartUiRecs[21].dwWasOpen)
 		bClosed = TRUE;
-	StormSRegSaveValue("Diablo II", "Mini Panel", 1, bClosed);
+	SRegSaveValue("Diablo II", "Mini Panel", 1, bClosed);
 	if (sghMiniPanel)
 	{
 		ArchiveFreeCel(sghMiniPanel);

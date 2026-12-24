@@ -21,7 +21,7 @@ void __stdcall StatsUnitSetActiveStateBit(HUNIT hUnit, int nShift, BOOL fSet)
 	if (fSet)
 		(&ptStats->dwStates0)[nShift >> 5] |= FoggdwBitMasks[nShift & 31];
 	else
-		(&ptStats->dwStates0)[nShift >> 5] &= FoggdwInvBitMasks[nShift & 31];
+		(&ptStats->dwStates0)[nShift >> 5] &= QServerValidate[nShift & 31];
 
 	UnitRoomAddToChangedList(hUnit);
 }
@@ -63,7 +63,7 @@ void __stdcall StatsUnitSetActiveStateValue(HUNIT hUnit, int nShift, BOOL fSet)
 	if (fSet)
 	{ pdwActive = &ptStats->dwChangedStates0 + (nShift >> 5); *pdwActive |= FoggdwBitMasks[nShift & 31]; }
 	else
-	{ pdwActive = &ptStats->dwChangedStates0 + (nShift >> 5); *pdwActive &= FoggdwInvBitMasks[nShift & 31]; }
+	{ pdwActive = &ptStats->dwChangedStates0 + (nShift >> 5); *pdwActive &= QServerValidate[nShift & 31]; }
 
 	UnitRoomAddToChangedList(hUnit);
 }
@@ -214,7 +214,6 @@ static BOOL __fastcall StatsTestStateInSet(int nShift, DWORD dwFlagBlock0, DWORD
 
 	nFlagBlock = nShift / 32;
 	dwMask <<= nShift % 32;
-	D2_OPAQUE(nFlagBlock);
 #line 300
 	D2ASSERT(nFlagBlock < UNIT_STATE_BLOCKS);
 

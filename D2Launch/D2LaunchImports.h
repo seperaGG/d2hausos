@@ -400,34 +400,34 @@ extern "C" void __cdecl D2WinEditBoxSelectAll(void);
 	((void *)D2WinOrdinal10128((DWORD)(nX), (DWORD)(nY), (DWORD)(nWidth), (DWORD)(nHeight), \
 		(DWORD)(ptEntries), (DWORD)(ptFont)))
 
-#define D2WinD2CompFree(hCompositeUnit, fFreeUnit) \
+#define D2CompFree(hCompositeUnit, fFreeUnit) \
 	D2WinOrdinal10135((DWORD)(hCompositeUnit), (DWORD)(fFreeUnit))
 
-#define D2WinD2CompSetMode(hCompositeUnit, eMode) \
+#define D2CompSetMode(hCompositeUnit, eMode) \
 	((BOOL)D2WinOrdinal10136((DWORD)(hCompositeUnit), (DWORD)(eMode)))
 
-#define D2WinD2CompCreate(eClass, eMode, pbCodes, pbColors) \
+#define D2CompCreate(eClass, eMode, pbCodes, pbColors) \
 	((void *)D2WinOrdinal10137((DWORD)(eClass), (DWORD)(eMode), (DWORD)(pbCodes), (DWORD)(pbColors)))
 
-#define D2WinD2CompSetDirection(ptUnit, bDirection) \
+#define D2CompSetDirection(ptUnit, bDirection) \
 	D2WinOrdinal10142((DWORD)(ptUnit), (DWORD)(bDirection))
 
-#define D2WinD2CompSetFrame(ptUnit, nFrame) \
+#define D2CompSetFrame(ptUnit, nFrame) \
 	D2WinOrdinal10144((DWORD)(ptUnit), (DWORD)(nFrame))
 
-#define D2WinD2CompSetX(ptUnit, nX) \
+#define D2CompSetX(ptUnit, nX) \
 	D2WinOrdinal10145((DWORD)(ptUnit), (DWORD)(nX))
 
-#define D2WinD2CompSetY(ptUnit, nY) \
+#define D2CompSetY(ptUnit, nY) \
 	D2WinOrdinal10146((DWORD)(ptUnit), (DWORD)(nY))
 
-#define D2WinD2CompSetFlags(hCompositeUnit, dwFlags) \
+#define D2CompSetFlags(hCompositeUnit, dwFlags) \
 	D2WinOrdinal10149((DWORD)(hCompositeUnit), (DWORD)(dwFlags))
 
-#define D2WinD2CompSetEmblem(hCompositeUnit, bIcon, bColorA, bColorB) \
+#define D2CompSetEmblem(hCompositeUnit, bIcon, bColorA, bColorB) \
 	D2WinOrdinal10151((DWORD)(hCompositeUnit), (DWORD)(bIcon), (DWORD)(bColorA), (DWORD)(bColorB))
 
-#define D2WinD2CompGetTitleOf(eClass, nNumber, fHigher) \
+#define D2CompGetTitleOf(eClass, nNumber, fHigher) \
 	((const char *)D2WinOrdinal10154((DWORD)(eClass), (DWORD)(nNumber), (DWORD)(fHigher)))
 
 #define D2WinArchiveOpenPlayDisc(pfnRetry, fCdRom) \
@@ -457,25 +457,25 @@ extern "C" void __cdecl D2WinEditBoxSelectAll(void);
 #define D2WinSetQuitCallback(pfnQuit) \
 	D2WinSetQuitCallback((DWORD)(pfnQuit))
 
-#define D2WinD2CompGetTitleOfRaw D2WinOrdinal10154
+#define D2CompGetTitleOfRaw D2WinOrdinal10154
 
 #define D2WinArchiveOpenPlayDiscRaw D2WinOrdinal10164
 
 #define D2WinArchiveOpenCinematicsDiscRaw D2WinOrdinal10165
 
-#define D2LangStrNewTable() \
+#define StrNewTable() \
 	((BOOL)D2LangOrdinal10000())
 
-#define D2LangStrDeleteTable() \
+#define StrDeleteTable() \
 	D2LangOrdinal10001()
 
-#define D2LangStrGetUseLanguage() \
+#define StrGetUseLanguage() \
 	((int)D2LangOrdinal10007())
 
-#define D2LangStrGetStringByIndex(wStringId) \
+#define StrGetStringByIndex(wStringId) \
 	((void *)D2LangOrdinal10004((WORD)(wStringId)))
 
-#define D2LangStrGetLanguageName(pszDst, eField) \
+#define StrGetLanguageName(pszDst, eField) \
 	D2LangOrdinal10006((DWORD)(pszDst), (DWORD)(eField))
 
 #define D2LangUnicodeDefaultConstructorClosure(ptThis) \
@@ -517,24 +517,24 @@ extern "C" void __cdecl D2WinEditBoxSelectAll(void);
 #define D2LangUnicodewin2Unicode(pszDst, pszSrc, nCount) \
 	((void *)Unicode::win2Unicode((Unicode *)(DWORD)(pszDst), (const char *)(DWORD)(pszSrc), (int)(nCount)))
 
-#define D2LangStrNewTableRaw D2LangOrdinal10000
+#define StrNewTableRaw D2LangOrdinal10000
 
-#define D2gfxWindowGetHandle() \
+#define D2GfxWindowGetHandle() \
 	((HWND)D2gfxOrdinal10029())
 
-#define D2gfxWindowPlayCutscene(dwFileName, dwMode, dwTickProc) \
+#define D2GfxWindowPlayCutscene(dwFileName, dwMode, dwTickProc) \
 	D2gfxOrdinal10033((DWORD)(dwFileName), (DWORD)(dwMode), (DWORD)(dwTickProc))
 
-#define D2gfxWindowOpenSmack(dwFileName, dwVideo) \
+#define D2GfxWindowOpenSmack(dwFileName, dwVideo) \
 	D2gfxOrdinal10035((DWORD)(dwFileName), (DWORD)(dwVideo))
 
-#define D2gfxWindowDrawSmackFrame(dwArg) \
+#define D2GfxWindowDrawSmackFrame(dwArg) \
 	D2gfxOrdinal10036((DWORD)(dwArg))
 
-#define D2gfxWindowCloseSmack(dwArg) \
+#define D2GfxWindowCloseSmack(dwArg) \
 	D2gfxOrdinal10037((DWORD)(dwArg))
 
-#define D2gfxScaleDrawCel(dwCelContext, dwX, dwY, dwColor, dwMode, dwPreMap)                                \
+#define D2GfxScaleDrawCel(dwCelContext, dwX, dwY, dwColor, dwMode, dwPreMap)                                \
 	D2gfxOrdinal10076((DWORD)(dwCelContext), (DWORD)(dwX), (DWORD)(dwY), (DWORD)(dwColor), (DWORD)(dwMode), \
 		(DWORD)(dwPreMap))
 
@@ -570,58 +570,58 @@ extern "C" void __cdecl D2WinEditBoxSelectAll(void);
 
 #define D2SoundSmpFadeOutMasterRaw D2soundOrdinal10029
 
-#define D2MCPClientD2MCPConnect(ptConnect) \
+#define D2MCPConnect(ptConnect) \
 	((HANDLE)D2MCPClientOrdinal10000((DWORD)(ptConnect)))
 
-#define D2MCPClientD2MCPClose() \
+#define D2MCPClose() \
 	D2MCPClientOrdinal10001()
 
-#define D2MCPClientD2MCPIsConnected() \
+#define D2MCPIsConnected() \
 	((BOOL)D2MCPClientOrdinal10002())
 
-#define D2MCPClientD2MCPPoll() \
+#define D2MCPPoll() \
 	((BOOL)D2MCPClientOrdinal10003())
 
-#define D2MCPClientD2MCPGetThread() \
+#define D2MCPGetThread() \
 	((HANDLE)D2MCPClientOrdinal10055())
 
-#define D2MCPClientToMCPSendCharacterDataRequest() \
+#define ToMCPSendCharacterDataRequest() \
 	((BOOL)D2MCPClientOrdinal10056())
 
-#define D2MCPClientD2MCPGetLastCharacterData() \
+#define D2MCPGetLastCharacterData() \
 	((BYTE *)D2MCPClientOrdinal10057())
 
-#define D2MCPClientD2MCPSetLastCharacterData(pbMsg, dwLength) \
+#define D2MCPSetLastCharacterData(pbMsg, dwLength) \
 	D2MCPClientOrdinal10058((DWORD)(pbMsg), (DWORD)(dwLength))
 
-#define D2MCPClientToMCPCreateCharacter(pszName, dwClass, dwFlags) \
+#define ToMCPCreateCharacter(pszName, dwClass, dwFlags) \
 	((BOOL)D2MCPClientOrdinal10008((DWORD)(pszName), (DWORD)(dwClass), (WORD)(dwFlags)))
 
-#define D2MCPClientToMCPSelectCharacter(pszName) \
+#define ToMCPSelectCharacter(pszName) \
 	((BOOL)D2MCPClientOrdinal10009((DWORD)(pszName)))
 
-#define D2MCPClientToMCPSendDeleteCharacter(pszName, wToken) \
+#define ToMCPSendDeleteCharacter(pszName, wToken) \
 	((BOOL)D2MCPClientOrdinal10021((DWORD)(pszName), (WORD)(wToken)))
 
-#define D2MCPClientD2MCPSetCreateCharacterReply(f) \
+#define D2MCPSetCreateCharacterReply(f) \
 	D2MCPClientOrdinal10028((DWORD)(f))
 
-#define D2MCPClientD2MCPGetCreateCharacterReply() \
+#define D2MCPGetCreateCharacterReply() \
 	((BOOL)D2MCPClientOrdinal10029())
 
-#define D2MCPClientD2MCPSetSelectCharacterReply(f) \
+#define D2MCPSetSelectCharacterReply(f) \
 	D2MCPClientOrdinal10030((DWORD)(f))
 
-#define D2MCPClientD2MCPGetSelectCharacterReply() \
+#define D2MCPGetSelectCharacterReply() \
 	((BOOL)D2MCPClientOrdinal10031())
 
-#define D2MCPClientD2MCPSetDeleteCharacterReply(f) \
+#define D2MCPSetDeleteCharacterReply(f) \
 	D2MCPClientOrdinal10032((DWORD)(f))
 
-#define D2MCPClientD2MCPGetDeleteCharacterReply() \
+#define D2MCPGetDeleteCharacterReply() \
 	((BOOL)D2MCPClientOrdinal10033())
 
-#define D2MCPClientD2MCPGetStatus() \
+#define D2MCPGetStatus() \
 	D2MCPClientOrdinal10046()
 
 #define D2NetClientInit(nMode, pszHost) \
@@ -636,73 +636,73 @@ extern "C" void __cdecl D2WinEditBoxSelectAll(void);
 #define D2NetClientPollConnect() \
 	((int)D2NetOrdinal10025())
 
-#define FogSafesockGetLocalAddress() \
+#define SafesockGetLocalAddress() \
 	((const char *)FogOrdinal10012())
 
-#define FogD2QSSocketReadSevenBitPair(pbData) \
+#define D2QSSocketReadSevenBitPair(pbData) \
 	((int)FogOrdinal10063((DWORD)(pbData)))
 
-#define FogD2QSSocketWriteSevenBitPair(pbData, dwValue) \
+#define D2QSSocketWriteSevenBitPair(pbData, dwValue) \
 	FogOrdinal10064((DWORD)(pbData), (DWORD)(dwValue))
 
-#define FogSafesockCreateFile(pszFileName, dwDesiredAccess, dwShareMode, lpSecurityAttributes,        \
+#define SafesockCreateFile(pszFileName, dwDesiredAccess, dwShareMode, lpSecurityAttributes,        \
 	dwCreationDisposition, dwFlagsAndAttributes, hTemplateFile)                                       \
 	((HANDLE)FogOrdinal10080((DWORD)(pszFileName), (DWORD)(dwDesiredAccess), (DWORD)(dwShareMode),    \
 		(DWORD)(lpSecurityAttributes), (DWORD)(dwCreationDisposition), (DWORD)(dwFlagsAndAttributes), \
 		(DWORD)(hTemplateFile)))
 
-#define FogSafesockDeleteFile(pszFileName) \
+#define SafesockDeleteFile(pszFileName) \
 	((BOOL)FogOrdinal10081((DWORD)(pszFileName)))
 
-#define FogSafesockCloseHandle(hObject) \
+#define SafesockCloseHandle(hObject) \
 	((BOOL)FogOrdinal10082((DWORD)(hObject)))
 
-#define FogSafesockReadFile(hFile, lpBuffer, dwToRead, lpdwRead, lpOverlapped)                      \
+#define SafesockReadFile(hFile, lpBuffer, dwToRead, lpdwRead, lpOverlapped)                      \
 	((BOOL)FogOrdinal10083((DWORD)(hFile), (DWORD)(lpBuffer), (DWORD)(dwToRead), (DWORD)(lpdwRead), \
 		(DWORD)(lpOverlapped)))
 
-#define FogSafesockWriteFile(hFile, lpBuffer, dwToWrite, lpdwWritten, lpOverlapped)                     \
+#define SafesockWriteFile(hFile, lpBuffer, dwToWrite, lpdwWritten, lpOverlapped)                     \
 	((BOOL)FogOrdinal10084((DWORD)(hFile), (DWORD)(lpBuffer), (DWORD)(dwToWrite), (DWORD)(lpdwWritten), \
 		(DWORD)(lpOverlapped)))
 
-#define FogSafesockCreateDirectories(pszPath) \
+#define SafesockCreateDirectories(pszPath) \
 	((BOOL)FogOrdinal10145((DWORD)(pszPath)))
-#define FogSafesockGetSavePath(pszPath, dwSize) \
+#define SafesockGetSavePath(pszPath, dwSize) \
 	((BOOL)FogOrdinal10086((DWORD)(pszPath), (DWORD)(dwSize)))
 
-#define FogCpuIsSlow() \
+#define CpuIsSlow() \
 	((BOOL)((DWORD(__fastcall *)(void))FogOrdinal10136)())
 
-#define StormSMsgDispatchMessage(hWnd, uMsg, wParam, lParam, pfHandled, plResult)          \
+#define SMsgDispatchMessage(hWnd, uMsg, wParam, lParam, pfHandled, plResult)          \
 	((BOOL)StormOrdinal412((DWORD)(hWnd), (DWORD)(uMsg), (DWORD)(wParam), (DWORD)(lParam), \
 		(DWORD)(pfHandled), (DWORD)(plResult)))
 
-#define StormSRegLoadString(pszKey, pszValue, dwFlags, pszBuffer, dwBufferChars)                     \
+#define SRegLoadString(pszKey, pszValue, dwFlags, pszBuffer, dwBufferChars)                     \
 	((BOOL)StormOrdinal422((DWORD)(pszKey), (DWORD)(pszValue), (DWORD)(dwFlags), (DWORD)(pszBuffer), \
 		(DWORD)(dwBufferChars)))
 
-#define StormSFileCloseFile(hFile) \
+#define SFileCloseFile(hFile) \
 	((BOOL)StormOrdinal253((DWORD)(hFile)))
 
-#define StormSFileOpenFileEx(hArchive, pszName, dwFlags, phFile) \
+#define SFileOpenFileEx(hArchive, pszName, dwFlags, phFile) \
 	((BOOL)StormOrdinal268((DWORD)(hArchive), (DWORD)(pszName), (DWORD)(dwFlags), (DWORD)(phFile)))
 
-#define StormSStrCmpI(pszString1, pszString2, dwMaxLength) \
+#define SStrCmpI(pszString1, pszString2, dwMaxLength) \
 	StormOrdinal509((DWORD)(pszString1), (DWORD)(pszString2), (DWORD)(dwMaxLength))
 
-#define StormSRegSaveString(pszKey, pszValue, dwFlags, pszString) \
+#define SRegSaveString(pszKey, pszValue, dwFlags, pszString) \
 	((BOOL)StormOrdinal425((DWORD)(pszKey), (DWORD)(pszValue), (DWORD)(dwFlags), (DWORD)(pszString)))
 
-#define StormSRegSaveValue(pszKey, pszValue, dwFlags, dwValue) \
+#define SRegSaveValue(pszKey, pszValue, dwFlags, dwValue) \
 	((BOOL)StormOrdinal426((DWORD)(pszKey), (DWORD)(pszValue), (DWORD)(dwFlags), (DWORD)(dwValue)))
 
-#define StormSMemCopy(pDest, pSource, dwBytes) \
+#define SMemCopy(pDest, pSource, dwBytes) \
 	StormOrdinal491((DWORD)(pDest), (DWORD)(pSource), (DWORD)(dwBytes))
 
-#define StormSStrCmp(pszString1, pszString2, dwMaxLength) \
+#define SStrCmp(pszString1, pszString2, dwMaxLength) \
 	((int)StormOrdinal508((const char *)(pszString1), (const char *)(pszString2), (DWORD)(dwMaxLength)))
 
-#define StormSStrPrintf \
+#define SStrPrintf \
 	StormOrdinal578
 
 #endif

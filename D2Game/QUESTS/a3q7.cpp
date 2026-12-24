@@ -45,13 +45,13 @@ void __fastcall A3Q7ObjectsDone(GAME *ptGame, UNIT *hObject)
 	{
 		hFound = SUnitFind(ptGame, 2, pQuestRecord->dwHellgateId);
 		if (hFound)
-			D2CommonUnitSetMode(hFound, 1);
+			UnitSetMode(hFound, 1);
 	}
 	if (!pQuestRecord->bBridgePresent)
 		return;
 	hFound = SUnitFind(ptGame, 2, pQuestRecord->dwBridgeId);
 	if (hFound)
-		D2CommonUnitSetMode(hFound, 2);
+		UnitSetMode(hFound, 2);
 }
 
 BOOL __fastcall A3Q7GetSpot(GAME *ptGame, UNIT *hUnit, GAMECOORD *ptCoord)
@@ -72,26 +72,26 @@ BOOL __fastcall A3Q7GetSpot(GAME *ptGame, UNIT *hUnit, GAMECOORD *ptCoord)
 		{
 			ptCoord->dwY -= 20;
 			pQuestRecord->bSpotMoved = 1;
-			bBlocked = D2CommonUnitTestLineBlockedToPoint(hUnit, ptCoord->dwX, ptCoord->dwY, 7169);
+			bBlocked = UnitTestLineBlockedToPoint(hUnit, ptCoord->dwX, ptCoord->dwY, 7169);
 			if (!bBlocked)
 				*(GAMECOORD *)&pQuestRecord->dwSpotX = *ptCoord;
 			else
 			{
 				ptCoord->dwY += 9;
-				bBlocked = D2CommonUnitTestLineBlockedToPoint(hUnit, ptCoord->dwX, ptCoord->dwY, 7169);
+				bBlocked = UnitTestLineBlockedToPoint(hUnit, ptCoord->dwX, ptCoord->dwY, 7169);
 				if (!bBlocked)
 					*(GAMECOORD *)&pQuestRecord->dwSpotX = *ptCoord;
 				else
 				{
 					ptCoord->dwX += 2;
-					bBlocked = D2CommonUnitTestLineBlockedToPoint(hUnit, ptCoord->dwX, ptCoord->dwY, 7169);
+					bBlocked = UnitTestLineBlockedToPoint(hUnit, ptCoord->dwX, ptCoord->dwY, 7169);
 					if (!bBlocked)
 					{
 						*(GAMECOORD *)&pQuestRecord->dwSpotX = *ptCoord;
 						return TRUE;
 					}
 					ptCoord->dwX -= 4;
-					bBlocked = D2CommonUnitTestLineBlockedToPoint(hUnit, ptCoord->dwX, ptCoord->dwY, 7169);
+					bBlocked = UnitTestLineBlockedToPoint(hUnit, ptCoord->dwX, ptCoord->dwY, 7169);
 					if (!bBlocked)
 					{
 						*(GAMECOORD *)&pQuestRecord->dwSpotX = *ptCoord;
@@ -99,7 +99,7 @@ BOOL __fastcall A3Q7GetSpot(GAME *ptGame, UNIT *hUnit, GAMECOORD *ptCoord)
 					}
 					*ptCoord = *(GAMECOORD *)&pQuestRecord->dwSpotX;
 					ptCoord->dwY -= 8;
-					bBlocked = D2CommonUnitTestLineBlockedToPoint(hUnit, ptCoord->dwX, ptCoord->dwY, 7169);
+					bBlocked = UnitTestLineBlockedToPoint(hUnit, ptCoord->dwX, ptCoord->dwY, 7169);
 					if (!bBlocked)
 						*(GAMECOORD *)&pQuestRecord->dwSpotX = *ptCoord;
 				}
@@ -128,7 +128,7 @@ void __fastcall A3Q7InitDarkWandererStart(OBJINIT *ptInit)
 	{
 		pQuestRecord->dwSpotX = ptInit->nX + 7;
 		pQuestRecord->dwSpotY = ptInit->nY;
-		hRoom = (GAMEROOM *)D2CommonDungeonFindRoomGame(ptInit->hRoom, pQuestRecord->dwSpotX, pQuestRecord->dwSpotY);
+		hRoom = (GAMEROOM *)DungeonFindRoomGame(ptInit->hRoom, pQuestRecord->dwSpotX, pQuestRecord->dwSpotY);
 		if (MonsterSpawn(ptInit->ptGame, hRoom, (int)pQuestRecord->dwSpotX, (int)pQuestRecord->dwSpotY, A3Q7_MONSTER, 1, -1, 0))
 			pQuestRecord->bDarkWandererPending = 0;
 	}
@@ -148,7 +148,7 @@ void __fastcall A3Q7Init(QUEST *pQuest)
 	pQuest->bCallbacksEnabled = 1;
 #line 185
 	pQuestRecord = (A3Q7RECORD *)D2ALLOCPOOL(pQuest->ptGame->pMemPool, sizeof(A3Q7RECORD));
-	pQuest->pQuestRecord = pQuestRecord;
+	pQuest->pQuestRecord = (QUESTBITARRAY *)pQuestRecord;
 	for (i = 0; i < (int)(sizeof(A3Q7RECORD) / sizeof(DWORD)); i++)
 		((DWORD *)pQuestRecord)[i] = 0;
 	pQuest->eFilter = 16;
@@ -159,15 +159,15 @@ void __fastcall A3Q7Init(QUEST *pQuest)
 
 void __fastcall A3Q7PlayerStarted(QUEST *pQuest, QUESTPARAM *pqParam)
 {
-	void *pRecordX;
+	QUESTBITARRAY *pRecordX;
 	GAME *ptGame;
 	DWORD dwDone;
 	UNIT *hPlayer;
 
 	hPlayer = pqParam->hPlayer;
 	ptGame = pqParam->ptGame;
-	pRecordX = ((PLRINFO *)D2CommonUnitGetPlrInfo(hPlayer))->apQuestRecords[ptGame->bDifficultyLevel];
-	dwDone = D2CommonStepTestGridBit(pRecordX, 32, 0);
+	pRecordX = ((PLRINFO *)UnitGetPlrInfo(hPlayer))->apQuestRecords[ptGame->bDifficultyLevel];
+	dwDone = StepTestGridBit(pRecordX, 32, 0);
 	if (dwDone != 1)
 		return;
 	QuestsSetRecordBit(pQuest->ptGame, 32, 13);
@@ -213,9 +213,9 @@ BYTE __fastcall A3Q7Timer(GAME *ptGame, QUEST *pQuest)
 		if (hUnit)
 		{
 			ptSeed = QuestsGetSeed(ptGame);
-			dwRow = D2CommonSeedRand(ptSeed, 2);
-			hRoom = (GAMEROOM *)D2CommonUnitGetPathRoom(hUnit);
-			D2CommonUnitGetPosition(hUnit, &tCoord);
+			dwRow = SeedRand(ptSeed, 2);
+			hRoom = (GAMEROOM *)UnitGetPathRoom(hUnit);
+			UnitGetPosition(hUnit, &tCoord);
 			for (; dwRow < 8; dwRow++)
 			{
 				tSpot = tCoord;
@@ -232,19 +232,19 @@ BYTE __fastcall A3Q7Timer(GAME *ptGame, QUEST *pQuest)
 
 BOOL __fastcall A3Q7FlagInAct(GAME *ptGame, UNIT *hUnit, void *pArg)
 {
-	void *pRecord;
+	QUESTBITARRAY *pRecord;
 	DWORD dwLevelId;
 
-	pRecord = ((PLRINFO *)D2CommonUnitGetPlrInfo(hUnit))->apQuestRecords[ptGame->bDifficultyLevel];
-	if (D2CommonStepTestGridBit(pRecord, 32, 0))
+	pRecord = ((PLRINFO *)UnitGetPlrInfo(hUnit))->apQuestRecords[ptGame->bDifficultyLevel];
+	if (StepTestGridBit(pRecord, 32, 0))
 		return FALSE;
-	if (!D2CommonUnitGetPathRoom(hUnit))
+	if (!UnitGetPathRoom(hUnit))
 		return FALSE;
-	dwLevelId = D2CommonDungeonRoomGetLevelId(D2CommonUnitGetPathRoom(hUnit));
+	dwLevelId = DungeonRoomGetLevelId((GAMEROOM *)UnitGetPathRoom(hUnit));
 	if (!dwLevelId)
 		return FALSE;
-	if (D2CommonGetActNum(dwLevelId) != 2)
+	if (DrlgGetActNum(dwLevelId) != 2)
 		return FALSE;
-	D2CommonQuestRecordSetBit(pRecord, 32, 0);
+	QuestRecordSetBit(pRecord, 32, 0);
 	return FALSE;
 }

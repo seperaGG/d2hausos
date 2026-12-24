@@ -3,12 +3,12 @@
 later file dropped) and give the entries of a named resource type an ordinal type instead.
 
 rc 5.00 takes raw data for a user-defined type (`101 MYTYPE "file.bin"`), but reads a numeric type 5 as the DIALOG
-keyword (RC2108), so a dialog template already compiled (a translation taken from the assets as raw bytes,
-tools/prop/extract.py) cannot be written as `101 5 "file.bin"`. The .rc names it with a stand-in type name
+keyword (RC2108), so a dialog template already compiled (a translation taken from the assets as raw
+bytes) cannot be written as `101 5 "file.bin"`. The .rc names it with a stand-in type name
 (`101 DIALOGBIN "1034/DIALOG-101.bin"`) and this step, between rc and cvtres, turns that type name into the ordinal
 (DIALOGBIN=5 -> RT_DIALOG). Everything else (order, names, language, memory flags, data) is copied unchanged; the
 input of cvtres, not the linked image, is rewritten. The join: cvtres 5.00 given two .res files keeps only the
-last one. Used by match_v104b/D2VidTst/build.sh."""
+last one. Used by build.sh (D2VidTst)."""
 import struct
 import sys
 

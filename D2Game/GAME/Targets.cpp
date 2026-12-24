@@ -36,7 +36,6 @@ void __fastcall TargetsNewList(GAME *ptGame, UNIT *hUnit, DWORD dwField04)
 #line 37
 	ptTarget = (TARGET *)D2ALLOCPOOL(ptGame->pMemPool, sizeof(TARGET));
 	memset(ptTarget, 0, sizeof(TARGET));
-	D2_OPAQUE(ptTarget);
 #line 41
 	D2ASSERT(ptTarget);
 	ptTarget->hUnit = hUnit;
@@ -68,7 +67,6 @@ void __fastcall TargetsAddToList(GAME *ptGame, UNIT *hUnit, DWORD dwField04, int
 #line 74
 	ptTargetNew = (TARGET *)D2ALLOCPOOL(ptGame->pMemPool, sizeof(TARGET));
 	memset(ptTargetNew, 0, sizeof(TARGET));
-	D2_OPAQUE(ptTargetNew);
 #line 78
 	D2ASSERT(ptTargetNew);
 	ptTargetNew->hUnit = hUnit;
@@ -98,7 +96,6 @@ void __fastcall TargetsAddToFurtherList(GAME *ptGame, UNIT *hUnit, DWORD dwField
 #line 111
 	ptTargetNew = (TARGET *)D2ALLOCPOOL(ptGame->pMemPool, sizeof(TARGET));
 	memset(ptTargetNew, 0, sizeof(TARGET));
-	D2_OPAQUE(ptTargetNew);
 #line 115
 	D2ASSERT(ptTargetNew);
 	ptTargetNew->hUnit = hUnit;

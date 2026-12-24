@@ -393,8 +393,8 @@ void __fastcall MemCopyRect(BYTE *pbDst, const BYTE *pbSrc, int nDstPitch, int n
 BOOL __fastcall MemCompare(const BYTE *pbFirst, const BYTE *pbSecond, DWORD dwSize);
 
 DWORD WINAPI CelGetGameDirection(DWORD nGameDirection, DWORD nLevelOfRotation);
-D2CEL * WINAPI CelContextGetCel(D2CELCONTEXT *pCelContext);
-int WINAPI CelConvertDirection(DWORD nDirection, DWORD nStartDirs, int nEndDirs, BOOL fAlternate);
+D2CEL * WINAPI D2CMPCelContextGetCel(D2CELCONTEXT *pCelContext);
+int WINAPI D2CMPCelConvertDirection(DWORD nDirection, DWORD nStartDirs, int nEndDirs, BOOL fAlternate);
 int WINAPI CelGetDirectionConversion(int nFrom, int nTo);
 BOOL WINAPI CelFileFreeHardware(D2CELFILE *ptFile);
 PFNFREEHARDWARE __cdecl CelGetHardwareFree(void);

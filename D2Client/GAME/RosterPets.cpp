@@ -168,7 +168,7 @@ BOOL __fastcall RosterPetsTestHostile(UNIT *ptUnit, UNIT *ptOther)
 	dwId = ptUnit->dwId;
 	if (!ptPet)
 	{
-		if (ptUnit->eType != UNIT_MONSTER || ptOther->eType != UNIT_MONSTER || !D2CommonStatsUnitsTestSameAlignment(ptUnit, ptOther))
+		if (ptUnit->eType != UNIT_MONSTER || ptOther->eType != UNIT_MONSTER || !StatsUnitsTestSameAlignment(ptUnit, ptOther))
 			return TRUE;
 		return FALSE;
 	}
@@ -202,7 +202,7 @@ DWORD __fastcall RosterPetsCalcKindCount(UNIT *ptUnit, DWORD dwKind)
 	default:
 		return (DWORD)nCount;
 	}
-	nLevel = (int)D2CommonSkillsCalcNodeLevel(ptUnit, D2CommonSkillsFindByKey(ptUnit, dwSkill), 1);
+	nLevel = (int)SkillsCalcNodeLevel(ptUnit, SkillsFindByKey(ptUnit, dwSkill), 1);
 	if (nLevel && nCount > nLevel)
 		nCount = nLevel;
 	return (DWORD)nCount;

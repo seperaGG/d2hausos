@@ -2,7 +2,7 @@
 #include <math.h>
 #include <stdlib.h>
 #include "D2Sound.h"
-#include "D2Macros.h"
+#include "Macros.h"
 #include "D2soundImports.h"
 
 struct D2MUSICTRACK

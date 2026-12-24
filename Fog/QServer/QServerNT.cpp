@@ -2,6 +2,7 @@
 #include "FogLocal.h"
 #include <winsock.h>
 #include "QServer.h"
+#include "Storm.h"
 #include "D2Macros.h"
 
 static DWORD __stdcall QServerNTAcceptThread(void *pContext);

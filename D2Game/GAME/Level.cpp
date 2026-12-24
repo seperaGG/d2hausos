@@ -21,7 +21,7 @@
 #include "../UNIT/SUnitMsg.h"
 #include "../UNIT/sunitproxy.h"
 #include "../GUILDS/Guilds.h"
-#include "D2NetImports.h"
+#include "D2Net.imports.h"
 
 #define NUM_LEVEL_IDS		109
 #define UNIT_MONSTER		1
@@ -44,7 +44,6 @@ __inline void LevelSendChangedUnit(GAME *ptGame, UNIT *hUnit, CLIENT *ptClient)
 	DWORD eType;
 	BOOL fSent;
 
-	D2_OPAQUE(hUnit);
 #line 21
 	D2ASSERT(hUnit);
 	eType = hUnit->eType;
@@ -86,7 +85,7 @@ void __fastcall LevelSendNearUnits(GAME *ptGame, GAMEROOM *hRoomCenter, CLIENT *
 		return;
 #line 87
 	D2ASSERTMSG(hRoomCenter, "hRoom");
-	D2CommonDungeonRoomGetNear(hRoomCenter, &pptNear, &dwNumNear);
+	DungeonRoomGetNear(hRoomCenter, &pptNear, &dwNumNear);
 	for (i = 0; i < dwNumNear; i++)
 	{
 		hRoom = pptNear[i];
@@ -112,7 +111,7 @@ void __fastcall LevelSendNearRemovals(GAMEROOM *hRoomCenter, CLIENT *ptClient)
 
 #line 132
 	D2ASSERTMSG(hRoomCenter, "hRoom");
-	D2CommonDungeonRoomGetNear(hRoomCenter, &pptNear, &dwNumNear);
+	DungeonRoomGetNear(hRoomCenter, &pptNear, &dwNumNear);
 	hUnit = ClientGetPlayerUnit(ptClient, FALSE);
 #line 136
 	D2ASSERT(hUnit);
@@ -120,7 +119,7 @@ void __fastcall LevelSendNearRemovals(GAMEROOM *hRoomCenter, CLIENT *ptClient)
 	dwUnitId = hUnit->dwId;
 	for (i = 0; i < dwNumNear; i++)
 	{
-		for (pNode = (DUNGEONROOMNODE *)D2CommonDungeonRoomGetNodes(pptNear[i]); pNode; pNode = pNode->pNext)
+		for (pNode = (DUNGEONROOMNODE *)DungeonRoomGetNodes(pptNear[i]); pNode; pNode = pNode->pNext)
 		{
 			if (pNode->dwType != dwType || pNode->dwUnitId != dwUnitId)
 				SCmdSendUnitRemove(ptClient, S2C_UNIT_DESPAWN, (BYTE)pNode->dwType, pNode->dwUnitId);
@@ -141,8 +140,8 @@ void __fastcall LevelFreeRoomNodes(GAME *ptGame)
 		ptAct = *pptAct;
 		if (!ptAct || !ptAct->dwRoomNodesAdded)
 			continue;
-		for (hRoom = (GAMEROOM *)D2CommonDungeonActGetFirstRoom(ptAct); hRoom; hRoom = hRoom->ptActNext)
-			D2CommonDungeonRoomFreeNodes(hRoom);
+		for (hRoom = (GAMEROOM *)DungeonActGetFirstRoom(ptAct); hRoom; hRoom = hRoom->ptActNext)
+			DungeonRoomFreeNodes(hRoom);
 		ptAct->dwRoomNodesAdded = 0;
 	}
 }
@@ -155,9 +154,9 @@ void __fastcall LevelRoomEnterView(GAME *ptGame, GAMEROOM *hRoom, CLIENT *ptClie
 
 #line 207
 	D2ASSERT(hRoom);
-	D2CommonDungeonRoomCopyRects(hRoom, atRect);
-	SCmdSendRoom(ptClient, D2CommonDungeonRoomGetLevelId(hRoom), (WORD)atRect[1].nX, (WORD)atRect[1].nY);
-	D2CommonDungeonRoomAddClient(hRoom, ptClient);
+	DungeonRoomCopyRects(hRoom, atRect);
+	SCmdSendRoom(ptClient, DungeonRoomGetLevelId(hRoom), (WORD)atRect[1].nX, (WORD)atRect[1].nY);
+	DungeonRoomAddClient(hRoom, (GAMEROOM *)ptClient);
 	if (hRoom->nNumClients <= 1)
 	{
 		for (hUnit = hRoom->ptUnitFirst; hUnit; hUnit = hUnit->ptRoomNext)
@@ -180,15 +179,15 @@ void __fastcall LevelRoomLeaveView(GAME *ptGame, GAMEROOM *hRoom, CLIENT *ptClie
 	D2ASSERT(hRoom);
 	for (hUnit = hRoom->ptUnitFirst; hUnit; hUnit = hUnit->ptRoomNext)
 		SUnitMsgSendRemove(hUnit, ptClient);
-	D2CommonDungeonRoomRemoveClient(hRoom, ptClient);
+	DungeonRoomRemoveClient(hRoom, (GAMEROOM *)ptClient);
 	if (!hRoom->nNumClients)
 	{
 		for (hUnit = hRoom->ptUnitFirst; hUnit; hUnit = hUnit->ptRoomNext)
 			switch (hUnit->eType) { case UNIT_MONSTER:
 				MonsterRemoveEvents(ptGame, hUnit); break; }
 	}
-	D2CommonDungeonRoomCopyRects(hRoom, atRect);
-	SCmdSendRoomLeave(ptClient, D2CommonDungeonRoomGetLevelId(hRoom), (WORD)atRect[1].nX, (WORD)atRect[1].nY);
+	DungeonRoomCopyRects(hRoom, atRect);
+	SCmdSendRoomLeave(ptClient, DungeonRoomGetLevelId(hRoom), (WORD)atRect[1].nX, (WORD)atRect[1].nY);
 }
 
 void __fastcall LevelUnitNotifyNear(GAME *ptGame, GAMEROOM *hRoomCenter, UNIT *hUnit)
@@ -201,7 +200,7 @@ void __fastcall LevelUnitNotifyNear(GAME *ptGame, GAMEROOM *hRoomCenter, UNIT *h
 
 #line 321
 	D2ASSERTMSG(hRoomCenter, "hRoom");
-	D2CommonDungeonRoomGetNear(hRoomCenter, &pptNear, &dwNumNear);
+	DungeonRoomGetNear(hRoomCenter, &pptNear, &dwNumNear);
 	for (i = 0; i < dwNumNear; i++)
 	{
 		hRoom = pptNear[i];
@@ -230,9 +229,9 @@ void __fastcall LevelRemoveClientNear(GAMEROOM *hRoomCenter, CLIENT *ptClient)
 
 #line 334
 	D2ASSERTMSG(hRoomCenter, "hRoom");
-	D2CommonDungeonRoomGetNear(hRoomCenter, &pptNear, &dwNumNear);
+	DungeonRoomGetNear(hRoomCenter, &pptNear, &dwNumNear);
 	for (i = 0; i < dwNumNear; i++)
-		D2CommonDungeonRoomRemoveClient(pptNear[i], ptClient);
+		DungeonRoomRemoveClient(pptNear[i], (GAMEROOM *)ptClient);
 }
 
 void __fastcall LevelSendActInit(GAME *ptGame, CLIENT *ptClient)
@@ -247,9 +246,9 @@ void __fastcall LevelSendActInit(GAME *ptGame, CLIENT *ptClient)
 
 	bAct = ClientGetAct(ptClient);
 	pptAct = &ptGame->ptAct[bAct];
-	dwLevelId = D2CommonDungeonActGetInitialLevelId(*pptAct);
+	dwLevelId = DungeonActGetInitialLevelId(*pptAct);
 	SCmdSendLoadAct(ptClient, S2C_LEVEL_LOAD, bAct, ptGame->dwSeed, ptGame->dwObjRegionSeed, (WORD)dwLevelId);
-	D2CommonEnvGetState(*pptAct, &nCycle, &nAngle, &fAlt);
+	EnvGetState(*pptAct, &nCycle, &nAngle, &fAlt);
 	tPacket.bCmd = S2C_ROOM_OP;
 	tPacket.dwCycle = nCycle;
 	tPacket.dwAngle = nAngle;
@@ -270,7 +269,7 @@ void __fastcall LevelChangeAct(GAME *ptGame, CLIENT *ptClient, DWORD dwLevelId, 
 
 	if (ArenaTestNoActChange(ptGame))
 		return;
-	bNewAct = D2CommonDrlgGetActNum(0, dwLevelId);
+	bNewAct = DrlgGetActNum(dwLevelId);
 #line 415
 	D2ASSERT(bNewAct != ptClient->bAct);
 	LevelLoadAct(ptGame, bNewAct);
@@ -280,16 +279,16 @@ void __fastcall LevelChangeAct(GAME *ptGame, CLIENT *ptClient, DWORD dwLevelId, 
 	D2ASSERT(hUnit);
 	if (hUnit->eType == UNIT_PLAYER)
 		PlayerPetsClearAll(ptGame, hUnit);
-	hRoom = (GAMEROOM *)D2CommonDungeonGetActStartRoom(ptGame->ptAct[bNewAct], dwLevelId, dwArg, &nX, &nY, D2CommonUnitGetSizeX(hUnit));
+	hRoom = (GAMEROOM *)DungeonGetActStartRoom(ptGame->ptAct[bNewAct], dwLevelId, dwArg, &nX, &nY, UnitGetSizeX(hUnit));
 	if (!hRoom)
 		return;
 	ptPath = hUnit->ptPath;
-	hOldRoom = (GAMEROOM *)D2CommonUnitGetPathRoom(hUnit);
-	fRet = D2CommonStepTeleportUnit(ptPath, hUnit, 0, 0, 0);
+	hOldRoom = (GAMEROOM *)UnitGetPathRoom(hUnit);
+	fRet = StepTeleportUnit(ptPath, hUnit, 0, 0, 0);
 #line 449
 	D2ASSERT(fRet);
 	SUnitUpdateClients(ptGame, hUnit, hOldRoom);
-	fRet = D2CommonStepTeleportUnit(ptPath, hUnit, hRoom, nX, nY);
+	fRet = StepTeleportUnit(ptPath, hUnit, hRoom, nX, nY);
 #line 454
 	D2ASSERT(fRet);
 	ClientSetRoom(ptClient, NULL);
@@ -298,10 +297,10 @@ void __fastcall LevelChangeAct(GAME *ptGame, CLIENT *ptClient, DWORD dwLevelId, 
 	hUnit->bAct = bNewAct;
 	LevelSendActInit(ptGame, ptClient);
 	ClientSetRoom(ptClient, hRoom);
-	D2CommonUnitRoomAddToChangedList(hUnit);
+	UnitRoomAddToChangedList(hUnit);
 	hUnit->dwFlags |= UNITFLAG_TELEPORTED;
 	SUnitUpdateClients(ptGame, hUnit, NULL);
-	D2CommonUnitRoomAddToChangedList(hUnit);
+	UnitRoomAddToChangedList(hUnit);
 }
 
 void __fastcall LevelWarpUnit(GAME *ptGame, UNIT *hUnit, DWORD dwLevelId, DWORD dwArg)
@@ -313,21 +312,21 @@ void __fastcall LevelWarpUnit(GAME *ptGame, UNIT *hUnit, DWORD dwLevelId, DWORD 
 	int nX;
 	int nY;
 
-	bAct = D2CommonDrlgGetActNum(0, dwLevelId);
+	bAct = DrlgGetActNum(dwLevelId);
 	hClient = SUnitGetClient(hUnit);
 #line 491
 	D2ASSERT(hClient);
 	dwOldLevelId = 0;
-	hRoom = (GAMEROOM *)D2CommonUnitGetPathRoom(hUnit);
+	hRoom = (GAMEROOM *)UnitGetPathRoom(hUnit);
 	if (hRoom)
-		dwOldLevelId = D2CommonDungeonRoomGetLevelId(hRoom);
+		dwOldLevelId = DungeonRoomGetLevelId(hRoom);
 	if (bAct != ClientGetAct(hClient))
 	{
 		SUnitProxyChangeLevel(ptGame, hUnit, dwOldLevelId, dwLevelId);
 		LevelChangeAct(ptGame, hClient, dwLevelId, dwArg);
 		return;
 	}
-	hRoom = (GAMEROOM *)D2CommonDungeonGetActStartRoom(ptGame->ptAct[bAct], dwLevelId, dwArg, &nX, &nY, D2CommonUnitGetSizeX(hUnit));
+	hRoom = (GAMEROOM *)DungeonGetActStartRoom(ptGame->ptAct[bAct], dwLevelId, dwArg, &nX, &nY, UnitGetSizeX(hUnit));
 	if (hRoom)
 		SUnitMoveToRoom(ptGame, hUnit, hRoom, nX, nY, 0, 0);
 }
@@ -338,12 +337,12 @@ __inline void LevelInitActI(GAME *ptGame, char bAct)
 	int eLevelId;
 
 	if (ArenaHasGuild(ptGame))
-		eLevelId = D2CommonGuildsGetRankLevelId(ptGame->pGuildData);
+		eLevelId = GuildsGetRankLevelId(ptGame->pGuildData);
 	else
-		eLevelId = D2CommonDungeonActGetTownLevelId(bAct);
+		eLevelId = DungeonActGetTownLevelId(bAct);
 #line 393
 	D2ASSERT(eLevelId < NUM_LEVEL_IDS);
-	ptGame->ptAct[(BYTE)bAct] = (ACT *)((DWORD (__stdcall *)(BYTE, DWORD, DWORD, GAME *, void *, int, DWORD, DWORD))D2CommonOrdinal10037)(bAct, ptGame->dwSeed, 0, ptGame, ptGame->pMemPool, eLevelId, 0, 0);
+	ptGame->ptAct[(BYTE)bAct] = (ACT *)DungeonNewAct(bAct, ptGame->dwSeed, 0, ptGame, ptGame->pMemPool, eLevelId, 0, 0);
 	A2Q3ActLoaded(ptGame, bAct);
 }
 
@@ -375,11 +374,11 @@ void __fastcall LevelUpdateChangedUnits(GAME *ptGame)
 	{
 		if (!*pptAct || !((ACT *)*pptAct)->dwUnitsChanged)
 			continue;
-		for (hRoom = (GAMEROOM *)D2CommonDungeonActGetFirstRoom(*pptAct); hRoom; hRoom = hRoom->ptActNext)
+		for (hRoom = (GAMEROOM *)DungeonActGetFirstRoom(*pptAct); hRoom; hRoom = hRoom->ptActNext)
 		{
 			for (hUnit = hRoom->ptUnitChanged; hUnit; hUnit = hUnit->ptChangedNext)
 				SUnitReset(ptGame, hUnit);
-			D2CommonUnitRoomClearChangedList(hRoom);
+			UnitRoomClearChangedList((DUNGEONROOM *)hRoom);
 		}
 		((ACT *)*pptAct)->dwUnitsChanged = 0;
 	}
@@ -404,6 +403,6 @@ DWORD __fastcall LevelSendSysPlayer(DWORD dwClientId, WORD wGameId, WORD wNumPla
 	tPacket.wGameId = wGameId;
 	tPacket.bCmd = 154;
 	tPacket.wNumPlayers = wNumPlayers;
-	StormSStrCopy(tPacket.szName, szName, 16);
-	return D2NetServerSend(0, dwClientId, &tPacket, sizeof(tPacket));
+	SStrCopy(tPacket.szName, szName, 16);
+	return D2NetServerSend(0, dwClientId, (const BYTE *)&tPacket, sizeof(tPacket));
 }

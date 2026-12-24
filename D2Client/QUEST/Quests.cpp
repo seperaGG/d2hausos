@@ -35,7 +35,7 @@ void __fastcall QuestsOnMessageByKind(SCMD_49 *ptCmd)
 		GameSetLeave();
 		break;
 	default:
-		FogErrorManagerLog("Invalid %d Quest data\n", ptCmd->wKind);
+		ErrorManagerLog("Invalid %d Quest data\n", ptCmd->wKind);
 		break;
 	}
 }

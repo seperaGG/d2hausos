@@ -14,7 +14,6 @@ D2SEED *__fastcall QuestsGetSeed(GAME *ptGame);
 void __fastcall QuestsUnitKilled(GAME *ptGame, UNIT *hUnit, UNIT *hKiller);
 void __fastcall QuestsUnitCallback(QUESTPARAM *pqParam, BYTE fForce);
 void __fastcall QuestsLevelChange(GAME *ptGame, DWORD dwLevelOld, DWORD dwLevelNew, UNIT *hUnit);
-void __fastcall QuestsCallback(QUESTPARAM *pqParam, BYTE fForce, BYTE fSameAct);
 void __fastcall QuestsPlayerDropped(GAME *ptGame, UNIT *hUnit);
 void __fastcall QuestsNpcMessage(CLIENT *ptClient, UNIT *hUnit, UNIT *hNpc, DWORD dwMessage);
 void __fastcall QuestsNpcActivate(GAME *ptGame, UNIT *hUnit, UNIT *hNpc);
@@ -22,7 +21,7 @@ void __fastcall QuestsItemAcquired(GAME *ptGame, UNIT *hUnit, UNIT *hItem);
 void __fastcall QuestsItemDropped(GAME *ptGame, UNIT *hUnit, UNIT *hItem);
 void __fastcall QuestsUpdateTimers(GAME *ptGame);
 void __fastcall QuestsAddTimer(QUEST *pQuest, PFNQUESTTIMER pfnTimer, DWORD dwInterval);
-void __fastcall QuestsGetStatus(QUEST *pQuest, BYTE *pbStatus, void *pRecord);
+void __fastcall QuestsGetStatus(QUEST *pQuest, BYTE *pbStatus, QUESTBITARRAY *pRecord);
 void __fastcall QuestsSendAllStatus(GAME *ptGame, UNIT *hPlayer);
 void __fastcall QuestsDebugMessage(GAME *ptGame, const char *szText, const char *szFile, int nLine);
 void __fastcall QuestsRemoveItem(GAME *ptGame, UNIT *hUnit, DWORD dwType);
@@ -78,4 +77,5 @@ void __fastcall QuestsIntroTalk(QUEST *pQuest, QUESTPARAM *pqParam);
 BYTE __fastcall QuestsIntroActive(QUEST *pQuest, int nNpcClass, UNIT *hPlayer, void *pPlayerRecord);
 void __fastcall QuestsInitWarriv(QUEST *pQuest);
 
+void __fastcall QuestsCallback(QUESTPARAM *pqParam, BYTE fForce, BYTE fSameAct);
 #endif

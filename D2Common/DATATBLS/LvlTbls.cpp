@@ -205,9 +205,9 @@ void __fastcall LvlTblsLoadLevels(HD2ARCHIVE hArchive)
 			((DWORD *)ptLevel->wszLevelName)[j] = 0;
 		for (j = 0; j < 20; j++)
 			((DWORD *)ptLevel->wszLevelWarp)[j] = 0;
-		(void)D2LangUnicodestrncpy(ptLevel->wszLevelName, D2LangStrGetStringByKey(ptLevel->LevelName), 40);
+		(void)D2LangUnicodestrncpy(ptLevel->wszLevelName, StrGetStringByKey(ptLevel->LevelName), 40);
 		ptLevel->wszLevelName[39] = 0;
-		(void)D2LangUnicodestrncpy(ptLevel->wszLevelWarp, D2LangStrGetStringByKey(ptLevel->LevelWarp), 40);
+		(void)D2LangUnicodestrncpy(ptLevel->wszLevelWarp, StrGetStringByKey(ptLevel->LevelWarp), 40);
 		ptLevel->wszLevelWarp[39] = 0;
 	}
 }

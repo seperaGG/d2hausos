@@ -4,7 +4,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "StormImports.h"
+#include "Storm.h"
 #include "FogLocalSafesock.h"
 #include "Safesock.h"
 #include "D2Macros.h"
@@ -57,9 +57,9 @@ SAFESOCK *__fastcall SafesockConnectWithFlags(const char *pszHost, u_short nPort
 	for (i = 0; i < (int)(sizeof(SAFESOCK) / sizeof(DWORD)); i++)
 		((DWORD *)ptSock)[i] = 0;
 	if (pszName)
-		StormSStrCopy(ptSock->szName, pszName, sizeof(ptSock->szName));
+		SStrCopy(ptSock->szName, pszName, sizeof(ptSock->szName));
 	else
-		StormSStrCopy(ptSock->szName, "UNKNOWN", sizeof(ptSock->szName));
+		SStrCopy(ptSock->szName, "UNKNOWN", sizeof(ptSock->szName));
 	InitializeCriticalSection(&ptSock->tLock);
 	dwError = WSAStartup(257, &tWsaData);
 	if (dwError)

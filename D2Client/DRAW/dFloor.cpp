@@ -59,7 +59,7 @@ void __fastcall DFloorDrawRooms(DWORD dwView)
 
 	fFlat = D2GfxGetFlatLighting();
 	fPerspective = D2GfxGetPerspective();
-	dwFrame = GameGetFrame();
+	dwFrame = GameGetFrameNumber();
 	fSplash = FALSE;
 	fBubble = FALSE;
 	nRain = (int)(EnvGetRainStrength() * 1000.0f);
@@ -124,7 +124,7 @@ void __fastcall DFloorDrawRooms(DWORD dwView)
 					}
 					else
 						DFloorSetCornerLight(sgatFloorVertex8, nTileX, nTileY, 0);
-					D2gfxScaleDrawTile(ptTile->pTile, sgatFloorVertex8, nX, nY, nTileX, nTileY, 255, nSplit, dwPass);
+					D2GfxScaleDrawTile(ptTile->pTile, sgatFloorVertex8, nX, nY, nTileX, nTileY, 255, nSplit, dwPass);
 				}
 				else
 				{
@@ -148,7 +148,7 @@ void __fastcall DFloorDrawRooms(DWORD dwView)
 								{
 									if ((!fFlat || (i == 0 && j == 0) || (i == 5 && j == 0) || (i == 5 && j == 5) || (i == 0 && j == 5)))
 									{
-										D2gfxScaleProjectPoint((i + nTileX) << 16, nRowY << 16, 0, &ptVertex->nScreenX, &ptVertex->nScreenY);
+										D2GfxScaleProjectPoint((i + nTileX) << 16, nRowY << 16, 0, &ptVertex->nScreenX, &ptVertex->nScreenY);
 										ptVertex->nLight = 255;
 										ptVertex->bRed = 255;
 										ptVertex->bBlue = 255;
@@ -194,13 +194,13 @@ void __fastcall DFloorDrawRooms(DWORD dwView)
 						else
 							DFloorSetCorners(sgatFloorVertex6, nX, nY, nTileX, nTileY, 0, nSplit, fFlat);
 					}
-					D2gfxScaleDrawTile(ptTile->pTile, sgatFloorVertex6, nX, nY, nTileX, nTileY, 255, nSplit, dwPass);
+					D2GfxScaleDrawTile(ptTile->pTile, sgatFloorVertex6, nX, nY, nTileX, nTileY, 255, nSplit, dwPass);
 				}
 				if (ptLibTile->wFlags & 2)
 				{
 					int nPosX, nPosY;
 
-					nDraw = (int)D2CommonSeedRand(ptSeed, 1000);
+					nDraw = (int)SeedRand(ptSeed, 1000);
 					nPosX = nTileX << 16;
 					nPosY = nTileY << 16;
 					if (fSplash && nDraw < nRain)
@@ -283,7 +283,7 @@ void __fastcall DFloorDrawTilesAbove(DWORD dwView)
 				if (ClientDisplayGetType() < 4)
 				{
 					DFloorSetCornerLight(sgatFloorVertex8, nTileX, nTileY, ptLibTile->wYOffset);
-					D2gfxScaleDrawTile(ptTile->pTile, sgatFloorVertex8, nX, nY, nTileX, nTileY, ptTile->bAlpha, nSplit, 1);
+					D2GfxScaleDrawTile(ptTile->pTile, sgatFloorVertex8, nX, nY, nTileX, nTileY, ptTile->bAlpha, nSplit, 1);
 				}
 				else
 				{
@@ -291,7 +291,7 @@ void __fastcall DFloorDrawTilesAbove(DWORD dwView)
 						DFloorSetCornersPerspective(sgatFloorVertex6, nTileX, nTileY, ptLibTile->wYOffset, nSplit, fFlat);
 					else
 						DFloorSetCorners(sgatFloorVertex6, nX, nY, nTileX, nTileY, ptLibTile->wYOffset, nSplit, fFlat);
-					D2gfxScaleDrawTile(ptTile->pTile, sgatFloorVertex6, nX, nY, nTileX, nTileY, ptTile->bAlpha, nSplit, 1);
+					D2GfxScaleDrawTile(ptTile->pTile, sgatFloorVertex6, nX, nY, nTileX, nTileY, ptTile->bAlpha, nSplit, 1);
 				}
 				ptTile->dwFlags |= 131072;
 			}
@@ -308,8 +308,8 @@ static void __fastcall DFloorSetCornerLight(TILEVERTEX *ptVertex, int nTileX, in
 		BYTE bLight;
 		BYTE bRed, bGreen, bBlue;
 
-		bLight = (BYTE)D2CommonEnvGetIntensity(ghAct);
-		D2CommonEnvGetColor(ghAct, &bRed, &bGreen, &bBlue);
+		bLight = (BYTE)EnvGetIntensity(ghAct);
+		EnvGetColor(ghAct, &bRed, &bGreen, &bBlue);
 		for (j = 8; j; j--)
 		{
 			for (i = 8; i; i--)
@@ -350,12 +350,12 @@ static void __fastcall DFloorSetCorners(TILEVERTEX *ptVertex, int nX, int nY, in
 	int i, j;
 
 	ptTemp = ptVertex;
-	bAct = (BYTE)D2CommonEnvGetIntensity(ghAct);
+	bAct = (BYTE)EnvGetIntensity(ghAct);
 	if (nSplit == -160)
 		nX -= 160;
 	else if (nSplit == 160)
 		nX += 160;
-	D2CommonEnvGetColor(ghAct, &bRed, &bGreen, &bBlue);
+	EnvGetColor(ghAct, &bRed, &bGreen, &bBlue);
 	for (j = 0; j < 6; j++)
 	{
 		for (i = 0; i < 6; i++)
@@ -397,13 +397,13 @@ static void __fastcall DFloorSetCornersPerspective(TILEVERTEX *ptVertex, int nTi
 	int i, j;
 
 	ptTemp = ptVertex;
-	bAct = (BYTE)D2CommonEnvGetIntensity(ghAct);
+	bAct = (BYTE)EnvGetIntensity(ghAct);
 	nAdd = 0;
 	if (nSplit == -160)
 		nAdd = nSplit;
 	else if (nSplit == 160)
 		nAdd = nSplit;
-	D2CommonEnvGetColor(ghAct, &bRed, &bGreen, &bBlue);
+	EnvGetColor(ghAct, &bRed, &bGreen, &bBlue);
 	for (j = 0; j < 6; j++)
 	{
 		nSubY = j + nTileY;
@@ -412,7 +412,7 @@ static void __fastcall DFloorSetCornersPerspective(TILEVERTEX *ptVertex, int nTi
 			if (!fFlat || (i == 0 && j == 0) || (i == 5 && j == 0) || (i == 5 && j == 5) || (i == 0 && j == 5))
 			{
 				nSubX = i + nTileX;
-				D2gfxScaleProjectPoint(nSubX << 16, nSubY << 16, dwHeight, &ptTemp->nScreenX, &ptTemp->nScreenY);
+				D2GfxScaleProjectPoint(nSubX << 16, nSubY << 16, dwHeight, &ptTemp->nScreenX, &ptTemp->nScreenY);
 				ptTemp->nScreenX += nAdd;
 				if (dwHeight)
 				{

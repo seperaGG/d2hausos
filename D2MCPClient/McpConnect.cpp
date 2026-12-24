@@ -1,6 +1,6 @@
 #define D2_THIS_FILE "C:\\Projects\\D2106\\Source\\D2MCPClient\\Src\\McpConnect.cpp"
 #include "D2MCPClient.h"
-#include "D2Macros.h"
+#include "Macros.h"
 
 D2MCPGLOBALS gtMCP;
 

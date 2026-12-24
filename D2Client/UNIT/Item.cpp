@@ -19,11 +19,11 @@ static void __fastcall ItemOnStatListCallback(DWORD dwUnit, DWORD dwState);
 #define ITEMMODTYPE_ANY		0
 
 #define ITEMSDataGetModType(hItem)   \
-	D2CommonITEMSDataGetModTypeRaw((DWORD)(hItem))
+	ITEMSDataGetModTypeRaw((DWORD)(hItem))
 #define ITEMSIsWeapon(hItem)	D2CommonITEMSIsWeapon(hItem)
 #define UnitGetType(hUnit)	((hUnit)->eType)
 
-#define ITEM_RANDOM(ptSeed, dwMax)	((dwMax) ? D2CommonSeedRand(ptSeed, dwMax) : 0)
+#define ITEM_RANDOM(ptSeed, dwMax)	((dwMax) ? SeedRand(ptSeed, dwMax) : 0)
 
 struct MAGICITEMMODSDATATBLDESC
 {
@@ -168,7 +168,7 @@ static void __fastcall ItemSetLightColor(UNIT *ptUnit)
 
 	if (!dwLight)
 		return;
-	nColor = D2CommonStatsGetTotalValue(ptUnit, 90);
+	nColor = StatsGetTotalValue(ptUnit, 90);
 	if (nColor)
 	{
 		bRed = (BYTE)(nColor >> 16);
@@ -189,7 +189,7 @@ static void __fastcall ItemSetLightRadius(UNIT *ptUnit)
 	DWORD dwLight = ptUnit->field_84;
 	int nRadius;
 
-	nRadius = D2CommonStatsGetTotalValue(ptUnit, 89) + 13;
+	nRadius = StatsGetTotalValue(ptUnit, 89) + 13;
 	if (dwLight)
 		DLightMapSetRadiusNow((LIGHT *)dwLight, nRadius);
 }
@@ -202,9 +202,9 @@ DWORD __fastcall ItemSetStatLights(UNIT *ptUnit, DWORD dwItem)
 	for (i = 0; i < sgtItemData.sgnStatFns[0]; i++)
 	{
 		if (dwItem)
-			nValue = D2CommonStatsGetTotalValue(dwItem, sgtItemData.sgatStatFn[i].nStat);
+			nValue = StatsGetTotalValue(dwItem, sgtItemData.sgatStatFn[i].nStat);
 		else
-			nValue = D2CommonStatsGetTotalValue(ptUnit, sgtItemData.sgatStatFn[i].nStat);
+			nValue = StatsGetTotalValue(ptUnit, sgtItemData.sgatStatFn[i].nStat);
 		if (nValue && sgtItemData.sgatStatFn[i].pfn04)
 			sgtItemData.sgatStatFn[i].pfn04(ptUnit);
 	}
@@ -221,26 +221,26 @@ void __fastcall ItemSetListStatLights(UNIT *ptUnit, DWORD dwItem, DWORD dwClearL
 	for (i = 0; i < sgtItemData.sgnStatFns[0]; i++)
 	{
 		if (dwItem)
-			nValue = D2CommonStatsGetTotalValue(dwItem, sgtItemData.sgatStatFn[i].nStat);
+			nValue = StatsGetTotalValue(dwItem, sgtItemData.sgatStatFn[i].nStat);
 		else
 		{
-			hList = D2CommonStatsFindListByMask(ptUnit, 4096);
+			hList = StatsFindListByMask(ptUnit, 4096);
 #line 201
 			D2ASSERT(hList);
-			nValue = D2CommonStatsListGetValueA(hList, sgtItemData.sgatStatFn[i].nStat);
+			nValue = StatsListGetValueA(hList, sgtItemData.sgatStatFn[i].nStat);
 		}
 		if (nValue && sgtItemData.sgatStatFn[i].pfn08)
 		{
 			if (dwClearList)
 			{
-				hOwnList = D2CommonStatsFindListByMask(ptUnit, 4096);
+				hOwnList = StatsFindListByMask(ptUnit, 4096);
 				if (hOwnList)
 				{
 					for (j = 0; j < sgtItemData.sgnStatFns[0]; j++)
 					{
-						nOld = D2CommonStatsListGetValueA(hOwnList, sgtItemData.sgatStatFn[j].nStat);
+						nOld = StatsListGetValueA(hOwnList, sgtItemData.sgatStatFn[j].nStat);
 						if (nOld)
-							D2CommonStatsListAddValue(hOwnList, sgtItemData.sgatStatFn[j].nStat, -nOld);
+							StatsListAddValue(hOwnList, sgtItemData.sgatStatFn[j].nStat, -nOld);
 					}
 				}
 			}
@@ -256,13 +256,13 @@ void __fastcall ItemRemoveStatsFromUnit(UNIT *hItem, UNIT *hUnit, DWORD dwArg3, 
 	if (hUnit->eType != UNIT_MONSTER)
 	{
 		if (hUnit->eType == UNIT_PLAYER)
-			D2CommonINVENTORYFindEquippedMatch(hUnit->ptInventory);
+			INVENTORYFindEquippedMatch(hUnit->ptInventory);
 #line 312
-		if (!D2CommonITEMSDataTestFlags(hItem, 256) || dwArg3)
-			D2CommonStatsUnitRemoveDye(hUnit, hItem);
+		if (!ITEMSDataTestFlagsDebug(hItem, 256) || dwArg3)
+			StatsUnitRemoveDye(hUnit, hItem);
 	}
 	if (dwClampToMax)
-		D2CommonStatsUnitClampToMax(hUnit);
+		StatsUnitClampToMax(hUnit);
 	ItemSetListStatLights(hUnit, (DWORD)hItem, 0);
 }
 
@@ -275,16 +275,16 @@ void __fastcall ItemChangeMode(UNIT *ptUnit, DWORD hRoom, int nX, int nY, int nM
 #line 976
 	D2ASSERT(nMode < NUM_ITEMMODES);
 	ptUnit->dwMode = nMode;
-	D2CommonUnitRoomLeave(ptUnit);
+	UnitRoomLeave(ptUnit);
 	switch (ptUnit->dwMode)
 	{
 	case 5:
-		D2CommonUnitInitPosition(0, ptUnit, hRoom, nX, nY);
-		D2CommonUnitSetCollision(ptUnit, hRoom, nX, nY);
-		D2CommonAddUnitToRoom(ptUnit, hRoom);
+		UnitInitPosition(0, ptUnit, hRoom, nX, nY);
+		UnitSetCollision(ptUnit, hRoom, nX, nY);
+		AddUnitToRoom(ptUnit, hRoom);
 		ptUnit->dwFlags0 &= ~CUNITFLAG_02;
-		D2CommonUnitInitModeAnim(ptUnit);
-		ptItemStats = (ITEMSTXT *)D2CommonItemTblsGetItemStats(ptUnit->dwClassId);
+		UnitInitModeAnim(ptUnit);
+		ptItemStats = (ITEMSTXT *)ItemTblsGetItemStats(ptUnit->dwClassId);
 		if (ptItemStats)
 		{
 			dwArg = sgtItemData.sgatItemSound[ptItemStats->sound].dwDelay;
@@ -294,11 +294,11 @@ void __fastcall ItemChangeMode(UNIT *ptUnit, DWORD hRoom, int nX, int nY, int nM
 		}
 		break;
 	case 3:
-		D2CommonUnitInitPosition(0, ptUnit, hRoom, nX, nY);
-		D2CommonUnitSetCollision(ptUnit, hRoom, nX, nY);
-		D2CommonAddUnitToRoom(ptUnit, hRoom);
+		UnitInitPosition(0, ptUnit, hRoom, nX, nY);
+		UnitSetCollision(ptUnit, hRoom, nX, nY);
+		AddUnitToRoom(ptUnit, hRoom);
 		ptUnit->dwFlags0 |= CUNITFLAG_02;
-		D2CommonUnitInitModeAnim(ptUnit);
+		UnitInitModeAnim(ptUnit);
 		break;
 	case 4:
 		SoundInstCreateOrReuse(224, NULL, 0, 0, 0);
@@ -317,11 +317,11 @@ void __fastcall ItemChangeMode(UNIT *ptUnit, DWORD hRoom, int nX, int nY, int nM
 	ptUnit->dwFlags0 = (ptUnit->dwFlags0 & ~12) | CUNITFLAG_20;
 	if (fNewItem)
 	{
-		D2CommonITEMSDataSetFlags(ptUnit, 16, 1);
-		D2CommonStatsUnitAllocStats(ptUnit, 0);
-		D2CommonStatsUnitLinkList(ptUnit, D2CommonStatsAllocList(0, 64, 0, 4, ptUnit->dwId));
-		if (D2CommonITEMSGetTypeHasInv(ptUnit) && !ptUnit->ptInventory)
-			ptUnit->ptInventory = D2CommonINVENTORYCreate(0, ptUnit->dwId, ptUnit->eType, ptUnit->dwClassId, 1);
+		ITEMSDataSetFlags(ptUnit, 16, 1);
+		StatsUnitAllocStats(ptUnit, 0);
+		StatsUnitLinkList(ptUnit, StatsAllocList(0, 64, 0, 4, ptUnit->dwId));
+		if (ITEMSGetTypeHasInv(ptUnit) && !ptUnit->ptInventory)
+			ptUnit->ptInventory = INVENTORYCreate(0, ptUnit->dwId, ptUnit->eType, ptUnit->dwClassId, 1);
 	}
 }
 
@@ -330,19 +330,19 @@ void __fastcall ItemDestroy(UNIT *ptUnit)
 	DWORD hRoom;
 
 	GfxDestroyUnitInfo(ptUnit);
-	if (D2CommonITEMSGetTypeHasInv(ptUnit))
+	if (ITEMSGetTypeHasInv(ptUnit))
 	{
 		UnitDestroyInventoryItems(ptUnit, FALSE);
-		D2CommonINVENTORYDestroy(ptUnit->ptInventory);
+		INVENTORYDestroy(ptUnit->ptInventory);
 		ptUnit->ptInventory = 0;
 	}
-	D2CommonStatsUnitFreeStats(ptUnit);
+	StatsUnitFreeStats(ptUnit);
 	if (ghAct)
 	{
-		D2CommonUnitClearCollision(ptUnit);
-		hRoom = D2CommonUnitGetPathRoom(ptUnit);
-		if (D2CommonUnitRoomTestUnitInRoom(hRoom, ptUnit))
-			D2CommonUnitRoomRemoveUnit(ptUnit);
+		UnitClearCollision(ptUnit);
+		hRoom = UnitGetPathRoom(ptUnit);
+		if (UnitRoomTestUnitInRoom(hRoom, ptUnit))
+			UnitRoomRemoveUnit(ptUnit);
 	}
 }
 
@@ -353,13 +353,13 @@ void __fastcall ItemUpdate(UNIT *ptUnit)
 	switch (ptUnit->dwMode)
 	{
 	case 5:
-		if (D2CommonUnitTestAnimComplete(ptUnit))
+		if (UnitTestAnimComplete(ptUnit))
 		{
 			ptUnit->dwMode = 3;
 			GfxUnitAddOverlay(ptUnit, 70, 6, 8, 0, 0, 8, 0);
 		}
 		else
-			D2CommonUnitStepAnimPos(ptUnit);
+			UnitStepAnimPos(ptUnit);
 		break;
 	case 3:
 		ptUnit->dwFlags0 |= CUNITFLAG_02;
@@ -384,7 +384,7 @@ void __fastcall ItemOnMode(DWORD dwMode, UNIT *ptUnit, DWORD dwArg3, DWORD dwNew
 	switch (dwMode)
 	{
 	case 2:
-		D2CommonUnitSetMode(ptUnit, dwNewMode);
+		UnitSetMode(ptUnit, dwNewMode);
 		if (dwArg3)
 			ptUnit->dwFlags0 |= CUNITFLAG_02;
 		else
@@ -410,7 +410,7 @@ static inline void ItemInitArmorClass(UNIT *hItem)
 	DWORD nACValue, nMaxAC;
 	int nMinAC;
 
-	ptItemStats = (ITEMSTXT *)D2CommonItemTblsGetItemStats(hItem->dwClassId);
+	ptItemStats = (ITEMSTXT *)ItemTblsGetItemStats(hItem->dwClassId);
 #line 385
 	D2ASSERT(ptItemStats);
 	nMinAC = ptItemStats->minac;
@@ -418,7 +418,7 @@ static inline void ItemInitArmorClass(UNIT *hItem)
 	nACValue = ITEM_RANDOM(&hItem->tSeed, nMaxAC - nMinAC) + nMinAC;
 #line 390
 	D2ASSERT(nACValue <= nMaxAC);
-	D2CommonStatsUnitSetValue(hItem, 31, nACValue);
+	StatsUnitSetValue(hItem, 31, nACValue);
 }
 
 static inline void ItemInitWeaponDamage(UNIT *hItem)
@@ -426,16 +426,16 @@ static inline void ItemInitWeaponDamage(UNIT *hItem)
 	ITEMSTXT *ptItemStats;
 	DWORD hList;
 
-	ptItemStats = (ITEMSTXT *)D2CommonItemTblsGetItemStats(hItem->dwClassId);
+	ptItemStats = (ITEMSTXT *)ItemTblsGetItemStats(hItem->dwClassId);
 #line 403
 	D2ASSERT(ptItemStats);
-	D2CommonStatsUnitSetValue(hItem, 22, ptItemStats->maxdam);
-	D2CommonStatsUnitSetValue(hItem, 21, ptItemStats->mindam);
+	StatsUnitSetValue(hItem, 22, ptItemStats->maxdam);
+	StatsUnitSetValue(hItem, 21, ptItemStats->mindam);
 	if (ptItemStats->maxmisdam)
 	{
-		hList = D2CommonStatsFindListByMask(hItem, 64);
-		D2CommonStatsListSetValueA(hList, 159, ptItemStats->minmisdam);
-		D2CommonStatsListSetValueA(hList, 160, ptItemStats->maxmisdam);
+		hList = StatsFindListByMask(hItem, 64);
+		StatsListSetValueA(hList, 159, ptItemStats->minmisdam);
+		StatsListSetValueA(hList, 160, ptItemStats->maxmisdam);
 	}
 }
 
@@ -452,7 +452,7 @@ static void __fastcall ItemChangeModeAndPage(UNIT *ptItem, WORD wX, WORD wY, int
 		D2ASSERT(hRoom);
 	}
 	ItemChangeMode(ptItem, hRoom, wX, wY, nMode, FALSE);
-	D2CommonITEMSDataSetPage(ptItem, bPage);
+	ITEMSDataSetPage(ptItem, bPage);
 }
 
 static inline void ItemInitStats(UNIT *hItem, SCMD_ITEM *ptCmd)
@@ -460,61 +460,61 @@ static inline void ItemInitStats(UNIT *hItem, SCMD_ITEM *ptCmd)
 	ITEMSTXT *ptItemStats;
 
 #line 712
-	if (D2CommonITEMSGetType(hItem) == 4)
+	if (ITEMSGetTypeDebug(hItem) == 4)
 	{
-		D2CommonSeedRand(&hItem->tSeed, 100);
-		D2CommonStatsUnitSetValue(hItem, 14, ptCmd->dwQuantity);
+		SeedRand(&hItem->tSeed, 100);
+		StatsUnitSetValue(hItem, 14, ptCmd->dwQuantity);
 	}
 	else if (D2CommonITEMSGetQuiver(hItem))
 	{
-		D2CommonSeedRand(&hItem->tSeed, 100);
-		D2CommonStatsUnitSetValue(hItem, 70, ptCmd->dwQuantity);
+		SeedRand(&hItem->tSeed, 100);
+		StatsUnitSetValue(hItem, 70, ptCmd->dwQuantity);
 	}
 	else
 	{
-		ptItemStats = (ITEMSTXT *)D2CommonItemTblsGetItemStats(hItem->dwClassId);
+		ptItemStats = (ITEMSTXT *)ItemTblsGetItemStats(hItem->dwClassId);
 		if (D2CommonITEMSIsArmor(hItem))
 		{
-			D2CommonStatsUnitSetValue(hItem, 20, ptItemStats->block);
-			D2CommonStatsUnitSetValue(hItem, 67, -ptItemStats->speed);
-			D2CommonSeedRand(&hItem->tSeed, 100);
-			D2CommonStatsUnitSetValue(hItem, 72, ptCmd->wDurability);
-			D2CommonStatsUnitSetValue(hItem, 73, ptCmd->wMaxDurability);
+			StatsUnitSetValue(hItem, 20, ptItemStats->block);
+			StatsUnitSetValue(hItem, 67, -ptItemStats->speed);
+			SeedRand(&hItem->tSeed, 100);
+			StatsUnitSetValue(hItem, 72, ptCmd->wDurability);
+			StatsUnitSetValue(hItem, 73, ptCmd->wMaxDurability);
 			ItemInitArmorClass(hItem);
 		}
 		else if (D2CommonITEMSIsWeapon(hItem))
 		{
-			if (D2CommonITEMSGetTypeStackable(hItem))
+			if (ITEMSGetTypeStackable(hItem))
 			{
-				D2CommonSeedRand(&hItem->tSeed, 100);
-				D2CommonStatsUnitSetValue(hItem, 70, ptCmd->dwQuantity);
+				SeedRand(&hItem->tSeed, 100);
+				StatsUnitSetValue(hItem, 70, ptCmd->dwQuantity);
 			}
-			D2CommonSeedRand(&hItem->tSeed, 100);
-			D2CommonStatsUnitSetValue(hItem, 72, ptCmd->wDurability);
-			D2CommonStatsUnitSetValue(hItem, 73, ptCmd->wMaxDurability);
+			SeedRand(&hItem->tSeed, 100);
+			StatsUnitSetValue(hItem, 72, ptCmd->wDurability);
+			StatsUnitSetValue(hItem, 73, ptCmd->wMaxDurability);
 			ItemInitWeaponDamage(hItem);
-			D2CommonStatsUnitSetValue(hItem, 68, -ptItemStats->speed);
+			StatsUnitSetValue(hItem, 68, -ptItemStats->speed);
 		}
 		else
 		{
-			if (D2CommonITEMSGetTypeStackable(hItem))
+			if (ITEMSGetTypeStackable(hItem))
 			{
-				D2CommonSeedRand(&hItem->tSeed, 100);
-				D2CommonStatsUnitSetValue(hItem, 70, ptCmd->dwQuantity);
+				SeedRand(&hItem->tSeed, 100);
+				StatsUnitSetValue(hItem, 70, ptCmd->dwQuantity);
 			}
 			else
-				D2CommonStatsUnitSetValue(hItem, 70, ptCmd->dwQuantity);
+				StatsUnitSetValue(hItem, 70, ptCmd->dwQuantity);
 #line 759
-			if (D2CommonITEMSGetType(hItem) == 11)
-				D2CommonITEMSRollElixirKind(hItem);
+			if (ITEMSGetTypeDebug(hItem) == 11)
+				ITEMSRollElixirKind(hItem);
 		}
 	}
-	D2CommonITEMSDataSetPage(hItem, ptCmd->bPage);
-	D2CommonITEMSDataSetModType(hItem, ptCmd->bModType);
+	ITEMSDataSetPage(hItem, ptCmd->bPage);
+	ITEMSDataSetModType(hItem, ptCmd->bModType);
 	if (D2CommonITEMSGetVarInvGfx(hItem))
 	{
 		int nVarInvGfx = D2CommonITEMSGetVarInvGfx(hItem);
-		D2CommonITEMSDataSetGfxIndex(hItem, ITEM_RANDOM(&hItem->tSeed, nVarInvGfx));
+		ITEMSDataSetGfxIndex(hItem, ITEM_RANDOM(&hItem->tSeed, nVarInvGfx));
 	}
 	ItemRollQualityMods(hItem, ptCmd);
 }
@@ -532,44 +532,44 @@ static UNIT *__fastcall ItemCreateFromMessage(DWORD dwItemId, WORD wClass, WORD 
 		D2ASSERTMSG(hItem, "Item already exists on the client AND it could not be recreated!");
 		return hItem;
 	}
-	D2CommonITEMSDataSetVersion(hItem, ptCmd->wVersion);
+	ITEMSDataSetVersion(hItem, ptCmd->wVersion);
 	dwSeed = ptCmd->dwInitSeed;
 	hItem->dwInitSeed = dwSeed;
-	D2CommonSeedSet(&hItem->tSeed, dwSeed);
-	D2CommonITEMSDataSetFlags(hItem, 4096, D2CommonITEMSMaskFlags(ptCmd->dwFlags, 4096));
-	D2CommonITEMSDataSetFlags(hItem, 256, D2CommonITEMSMaskFlags(ptCmd->dwFlags, 256));
-	D2CommonITEMSDataSetFlags(hItem, 16384, D2CommonITEMSMaskFlags(ptCmd->dwFlags, 16384));
-	D2CommonITEMSDataSetFlags(hItem, 131072, D2CommonITEMSMaskFlags(ptCmd->dwFlags, 131072));
-	if (!D2CommonITEMSMaskFlags(ptCmd->dwFlags, 16))
-		D2CommonITEMSDataSetFlags(hItem, 16, 0);
+	SeedSet(&hItem->tSeed, dwSeed);
+	ITEMSDataSetFlags(hItem, 4096, ITEMSMaskFlags(ptCmd->dwFlags, 4096));
+	ITEMSDataSetFlags(hItem, 256, ITEMSMaskFlags(ptCmd->dwFlags, 256));
+	ITEMSDataSetFlags(hItem, 16384, ITEMSMaskFlags(ptCmd->dwFlags, 16384));
+	ITEMSDataSetFlags(hItem, 131072, ITEMSMaskFlags(ptCmd->dwFlags, 131072));
+	if (!ITEMSMaskFlags(ptCmd->dwFlags, 16))
+		ITEMSDataSetFlags(hItem, 16, 0);
 	else
 	{
-		D2CommonITEMSDataSetFlags(hItem, 16, 1);
-		D2CommonITEMSSetItemSeedValue(hItem, ptCmd->dwSeedValue);
-		dwSeed = D2CommonITEMSGetItemSeedValue(hItem);
-		D2CommonSeedSet(D2CommonITEMSGetItemSeed(hItem), dwSeed);
-		D2CommonITEMSDataSetFlags(hItem, 2048, D2CommonITEMSMaskFlags(ptCmd->dwFlags, 2048));
+		ITEMSDataSetFlags(hItem, 16, 1);
+		ITEMSSetItemSeedValue(hItem, ptCmd->dwSeedValue);
+		dwSeed = ITEMSGetItemSeedValue(hItem);
+		SeedSet(ITEMSGetItemSeed(hItem), dwSeed);
+		ITEMSDataSetFlags(hItem, 2048, ITEMSMaskFlags(ptCmd->dwFlags, 2048));
 #line 837
 		D2ASSERT(ptCmd->wLevelId != 0);
-		D2CommonITEMSSetLevelId(hItem, ptCmd->wLevelId);
+		ITEMSSetLevelId(hItem, ptCmd->wLevelId);
 	}
 #line 841
-	if (D2CommonITEMSGetType(hItem) == 7)
+	if (ITEMSGetTypeDebug(hItem) == 7)
 	{
-		D2CommonITEMSDataSetUniqueOrSetRow(hItem, ptCmd->wUniqueOrSetRow);
-		D2CommonITEMSSetNameBuffer(hItem, ptCmd->field_32);
-		D2CommonITEMSDataSetEarLevel(hItem, ptCmd->field_07);
-		D2CommonITEMSDataSetFlags(hItem, 32768, D2CommonITEMSMaskFlags(ptCmd->dwFlags, 32768));
+		ITEMSDataSetUniqueOrSetRow(hItem, ptCmd->wUniqueOrSetRow);
+		ITEMSSetNameBuffer(hItem, ptCmd->field_32);
+		ITEMSDataSetEarLevel(hItem, ptCmd->field_07);
+		ITEMSDataSetFlags(hItem, 32768, ITEMSMaskFlags(ptCmd->dwFlags, 32768));
 	}
-	if (D2CommonITEMSMaskFlags(ptCmd->dwFlags, 2))
+	if (ITEMSMaskFlags(ptCmd->dwFlags, 2))
 	{
-		D2CommonITEMSDataSetFlags(hItem, 2, 0);
+		ITEMSDataSetFlags(hItem, 2, 0);
 #line 853
-		if (fOwn && !D2CommonITEMSDataTestFlags(hItem, 16))
+		if (fOwn && !ITEMSDataTestFlagsDebug(hItem, 16))
 			MsgSendCommandDword(55, dwItemId);
 	}
-	D2CommonITEMSDataSetMagicPrefix(hItem, ptCmd->wMagicPrefix);
-	D2CommonITEMSDataSetMagicSuffix(hItem, ptCmd->wMagicSuffix);
+	ITEMSDataSetMagicPrefix(hItem, ptCmd->wMagicPrefix);
+	ITEMSDataSetMagicSuffix(hItem, ptCmd->wMagicSuffix);
 	ItemInitStats(hItem, ptCmd);
 	return hItem;
 }
@@ -581,7 +581,7 @@ static inline void ItemRollQuality(UNIT *hItem, SCMD_ITEM *ptCmd)
 	int nChance;
 	DWORD i;
 
-	ptRatio = (ITEMRATIOTXT *)D2CommonItemTblsGetItemRatio(hItem->dwClassId, GameGetDifficulty());
+	ptRatio = (ITEMRATIOTXT *)ItemTblsGetItemRatio(hItem->dwClassId, GameGetDifficulty());
 #line 560
 	D2ASSERT(ptRatio);
 	nChance = 0;
@@ -610,7 +610,7 @@ static inline void ItemRollQuality(UNIT *hItem, SCMD_ITEM *ptCmd)
 		}
 		if (nChance <= 0)
 			nChance = 1;
-		hSeed = (DWORD)D2CommonITEMSGetItemSeed(hItem);
+		hSeed = (DWORD)ITEMSGetItemSeed(hItem);
 		if (!ITEM_RANDOM(hSeed, nChance))
 			break;
 	}
@@ -620,11 +620,11 @@ static inline void ItemMakeUnique(UNIT *hItem, SCMD_ITEM *ptCmd)
 {
 	DWORD dwUnique;
 
-	D2CommonITEMSDataSetUniqueOrSetRow(hItem, -1);
-	D2CommonITEMSDataSetUniqueOrSetRow(hItem, ptCmd->wUniqueOrSetRow);
-	dwUnique = D2CommonItemTblsGetUniqueItem(D2CommonITEMSDataGetUniqueOrSetRow(hItem));
+	ITEMSDataSetUniqueOrSetRow(hItem, -1);
+	ITEMSDataSetUniqueOrSetRow(hItem, ptCmd->wUniqueOrSetRow);
+	dwUnique = ItemTblsGetUniqueItem(D2CommonITEMSDataGetUniqueOrSetRow(hItem));
 	if (dwUnique)
-		D2CommonITEMSModsApply(3, hItem, dwUnique, 0, 0);
+		ITEMSModsApply(3, hItem, dwUnique, 0, 0);
 	else
 #line 459
 		D2FATAL("This is bad! Very bad! Server determines modtype!");
@@ -632,24 +632,24 @@ static inline void ItemMakeUnique(UNIT *hItem, SCMD_ITEM *ptCmd)
 
 static void __fastcall ItemClearMagicAffixes(UNIT *hItem, DWORD i)
 {
-	D2CommonITEMSDataSetMagicPrefixAt(hItem, -1, i);
-	D2CommonITEMSDataSetMagicSuffixAt(hItem, -1, i);
+	ITEMSDataSetMagicPrefixAt(hItem, -1, i);
+	ITEMSDataSetMagicSuffixAt(hItem, -1, i);
 }
 
 static __inline void __fastcall ItemSetBookSpell(UNIT *hItem, BOOL fScroll)
 {
-	D2CommonITEMSDataSetMagicSuffixAt(hItem, D2CommonITEMSFindBook(hItem, fScroll), 0);
+	ITEMSDataSetMagicSuffixAt(hItem, ITEMSFindBook(hItem, fScroll), 0);
 }
 
 static __inline void __fastcall ItemClearRareAffixes(UNIT *hItem)
 {
-	D2CommonITEMSDataSetRarePrefix(hItem, -1);
-	D2CommonITEMSDataSetRareSuffix(hItem, -1);
+	ITEMSDataSetRarePrefix(hItem, -1);
+	ITEMSDataSetRareSuffix(hItem, -1);
 }
 
 static __inline void __fastcall ItemClearUniqueOrSetRow(UNIT *hItem)
 {
-	D2CommonITEMSDataSetUniqueOrSetRow(hItem, -1);
+	ITEMSDataSetUniqueOrSetRow(hItem, -1);
 }
 
 static void __fastcall ItemRollMagicMods(UNIT *hItem, int nLevel)
@@ -657,28 +657,28 @@ static void __fastcall ItemRollMagicMods(UNIT *hItem, int nLevel)
 	BOOL fNeedSuffix;
 
 	fNeedSuffix = FALSE;
-	if (D2CommonITEMSDataGetMagicPrefix(hItem) != (DWORD)-1)
-		D2CommonITEMSDataSetMagicPrefixAt(hItem, D2CommonITEMSChooseMagicAffix(hItem, TRUE, TRUE, TRUE), 0);
-	else if (D2CommonITEMSDataGetMagicSuffix(hItem) == (DWORD)-1)
+	if (ITEMSDataGetMagicPrefix(hItem) != (DWORD)-1)
+		ITEMSDataSetMagicPrefixAt(hItem, ITEMSChooseMagicAffix(hItem, TRUE, TRUE, TRUE), 0);
+	else if (ITEMSDataGetMagicSuffix(hItem) == (DWORD)-1)
 	{
-		D2CommonITEMSDataSetMagicPrefixAt(hItem, D2CommonITEMSChooseMagicAffix(hItem, FALSE, TRUE, TRUE), 0);
-		if (D2CommonITEMSDataGetMagicPrefixAt(hItem, 0) == (DWORD)-1)
+		ITEMSDataSetMagicPrefixAt(hItem, ITEMSChooseMagicAffix(hItem, FALSE, TRUE, TRUE), 0);
+		if (ITEMSDataGetMagicPrefixAt(hItem, 0) == (DWORD)-1)
 			fNeedSuffix = TRUE;
 	}
-	if (D2CommonITEMSDataGetMagicSuffix(hItem) != (DWORD)-1)
-		D2CommonITEMSDataSetMagicSuffixAt(hItem, D2CommonITEMSChooseMagicAffix(hItem, TRUE, TRUE, FALSE), 0);
-	else if (D2CommonITEMSDataGetMagicPrefix(hItem) == (DWORD)-1)
-		D2CommonITEMSDataSetMagicSuffixAt(hItem, D2CommonITEMSChooseMagicAffix(hItem, fNeedSuffix, TRUE, FALSE), 0);
-	if (D2CommonITEMSDataGetMagicSuffixAt(hItem, 0) == (DWORD)-1 && D2CommonITEMSDataGetMagicPrefixAt(hItem, 0) == (DWORD)-1)
+	if (ITEMSDataGetMagicSuffix(hItem) != (DWORD)-1)
+		ITEMSDataSetMagicSuffixAt(hItem, ITEMSChooseMagicAffix(hItem, TRUE, TRUE, FALSE), 0);
+	else if (ITEMSDataGetMagicPrefix(hItem) == (DWORD)-1)
+		ITEMSDataSetMagicSuffixAt(hItem, ITEMSChooseMagicAffix(hItem, fNeedSuffix, TRUE, FALSE), 0);
+	if (ITEMSDataGetMagicSuffixAt(hItem, 0) == (DWORD)-1 && ITEMSDataGetMagicPrefixAt(hItem, 0) == (DWORD)-1)
 #line 441
 		D2FATAL("This is bad! Very bad! Could not create magic item on client!");
-	D2CommonITEMSAddRandomSkillStatsByType(hItem, nLevel);
+	ITEMSAddRandomSkillStatsByType(hItem, nLevel);
 }
 
 static inline void __fastcall ItemMakeNormal(UNIT *hItem, int nLevel)
 {
 #line 507
-	switch (D2CommonITEMSGetType(hItem))
+	switch (ITEMSGetTypeDebug(hItem))
 	{
 	case 18:
 		ItemSetBookSpell(hItem, FALSE);
@@ -687,11 +687,11 @@ static inline void __fastcall ItemMakeNormal(UNIT *hItem, int nLevel)
 		ItemSetBookSpell(hItem, TRUE);
 		break;
 	default:
-		D2CommonITEMSAddRandomSkillStatsByType(hItem, nLevel);
-		if (D2CommonITEMSDataGetVersion(hItem) < 100 && D2CommonITEMSGetTypeHasInv(hItem) && !D2CommonITEMSGetTypeStackable(hItem) && D2CommonITEMSGetTypeGemSockets(hItem))
+		ITEMSAddRandomSkillStatsByType(hItem, nLevel);
+		if (ITEMSDataGetVersion(hItem) < 100 && ITEMSGetTypeHasInv(hItem) && !ITEMSGetTypeStackable(hItem) && ITEMSGetTypeGemSockets(hItem))
 		{
-			void *ptSeed = D2CommonITEMSGetItemSeed(hItem);
-			D2CommonSeedRand(ptSeed, 100);
+			void *ptSeed = ITEMSGetItemSeed(hItem);
+			SeedRand(ptSeed, 100);
 		}
 	}
 }
@@ -709,26 +709,26 @@ static void __fastcall ItemRollQualityMods(UNIT *hItem, SCMD_ITEM *ptCmd)
 	ItemRollQuality(hItem, ptCmd);
 	eModType = ITEMSDataGetModType(hItem);
 #line 623
-	if (!D2CommonITEMSDataTestFlags(hItem, 16))
+	if (!ITEMSDataTestFlagsDebug(hItem, 16))
 		return;
 	switch (eModType)
 	{
 	case 1:
-		D2CommonITEMSMakeLowQuality(hItem);
+		ITEMSMakeLowQuality(hItem);
 		break;
 	case 2:
 #line 633
-		if (D2CommonITEMSGetType(hItem) == 40)
-			D2CommonITEMSDataSetUniqueOrSetRow(hItem, ptCmd->wUniqueOrSetRow);
+		if (ITEMSGetTypeDebug(hItem) == 40)
+			ITEMSDataSetUniqueOrSetRow(hItem, ptCmd->wUniqueOrSetRow);
 		ItemMakeNormal(hItem, ptCmd->wLevelId);
 		break;
 	case 3:
 		ItemClearUniqueOrSetRow(hItem);
-		D2CommonITEMSMakeHiQuality(hItem, ptCmd->wLevelId);
+		ITEMSMakeHiQuality(hItem, ptCmd->wLevelId);
 		break;
 	case 6:
 		ItemClearRareAffixes(hItem);
-		D2CommonITEMSMakeRare(hItem, ptCmd->wLevelId);
+		ITEMSMakeRare(hItem, ptCmd->wLevelId);
 		break;
 	case 4:
 		ItemRollMagicMods(hItem, ptCmd->wLevelId);
@@ -738,7 +738,7 @@ static void __fastcall ItemRollQualityMods(UNIT *hItem, SCMD_ITEM *ptCmd)
 		break;
 	case 5:
 		ItemClearUniqueOrSetRow(hItem);
-		D2CommonITEMSMakeSet(hItem);
+		ITEMSMakeSet(hItem);
 		break;
 	default:
 #line 667
@@ -756,7 +756,6 @@ void __fastcall ItemOnSpawnOnCursor(SCMD_ITEM *ptCmd)
 	D2ASSERT(ptCmd);
 	hOwner = UnitGetFromId(ptCmd->dwOwnerId, ptCmd->bOwnerType);
 	hInventory = hOwner->ptInventory;
-	D2_OPAQUE(hInventory);
 	if (hOwner != UnitGetPlayer() || ptCmd->bMode != 4)
 		return;
 #line 1141
@@ -764,8 +763,8 @@ void __fastcall ItemOnSpawnOnCursor(SCMD_ITEM *ptCmd)
 	hGroundItem = ItemCreateFromMessage(ptCmd->dwItemId, ptCmd->wClass, ptCmd->wX, ptCmd->wY, 4, ptCmd, FALSE);
 #line 1144
 	D2ASSERT(hGroundItem);
-	D2CommonINVENTORYSetCursorItem(hInventory, hGroundItem);
-	CursorSetHeldItem((UNIT *)D2CommonINVENTORYGetCursorItem(hInventory));
+	INVENTORYSetCursorItem(hInventory, hGroundItem);
+	CursorSetHeldItem((UNIT *)INVENTORYGetCursorItem(hInventory));
 	ItemDestroyStatList(hGroundItem);
 }
 
@@ -786,13 +785,13 @@ void __fastcall ItemOnDrop(SCMD_ITEM *ptCmd)
 	if (hItem)
 	{
 		hInventory = hOwner->ptInventory;
-		hCursorItem = (UNIT *)D2CommonINVENTORYGetCursorItem(hInventory);
+		hCursorItem = (UNIT *)INVENTORYGetCursorItem(hInventory);
 		if (hCursorItem && hCursorItem == hItem)
 		{
-			D2CommonINVENTORYSetCursorItem(hInventory, 0);
-			CursorSetHeldItem((UNIT *)D2CommonINVENTORYGetCursorItem(hInventory));
+			INVENTORYSetCursorItem(hInventory, 0);
+			CursorSetHeldItem((UNIT *)INVENTORYGetCursorItem(hInventory));
 		}
-		if (D2CommonITEMSMaskFlags(ptCmd->dwFlags, 1))
+		if (ITEMSMaskFlags(ptCmd->dwFlags, 1))
 		{
 			UnitDestroyById(ptCmd->dwItemId, UNIT_ITEM);
 			hItem = ItemCreateFromMessage(ptCmd->dwItemId, ptCmd->wClass, ptCmd->wX, ptCmd->wY, 5, ptCmd, FALSE);
@@ -808,7 +807,7 @@ void __fastcall ItemOnDrop(SCMD_ITEM *ptCmd)
 			if (wX || wY)
 				hRoom = UnitFindRoom(wX, wY);
 			ItemChangeMode(hItem, hRoom, wX, wY, 5, FALSE);
-			D2CommonITEMSDataSetPage(hItem, bArg);
+			ITEMSDataSetPage(hItem, bArg);
 		}
 	}
 	else
@@ -844,16 +843,16 @@ void __fastcall ItemOnGround(SCMD_ITEM *ptCmd)
 			D2ASSERT(UnitGetType(hPlayer) == UNIT_PLAYER);
 			hInventory = hPlayer->ptInventory;
 			GfxPlayerRevive(hPlayer);
-			D2CommonINVENTORYOfferRemoveDelta(hInventory, hItem);
-			GfxUnitSetTypeModesNotLoaded(hPlayer, D2CommonUnitTestEquipSlotConflict(hPlayer, hItem));
+			INVENTORYOfferRemoveDelta(hInventory, hItem);
+			GfxUnitSetTypeModesNotLoaded(hPlayer, UnitTestEquipSlotConflict(hPlayer, hItem));
 			dwLoc = D2CommonITEMSGetCategory(hItem);
-			D2CommonINVENTORYGetEquipField(hPlayer, hInventory, &hItem, dwLoc);
-			hRemove = (UNIT *)D2CommonINVENTORYRemoveItem(hInventory, hItem);
+			INVENTORYGetEquipField(hPlayer, hInventory, &hItem, dwLoc);
+			hRemove = (UNIT *)INVENTORYRemoveItem(hInventory, hItem);
 			if (hRemove)
 			{
 #line 1220
 				D2ASSERT(hRemove == hItem);
-				D2CommonINVENTORYClearLocSlot(hInventory, dwLoc);
+				INVENTORYClearLocSlot(hInventory, dwLoc);
 				ItemRemoveStatsFromUnit(hRemove, hPlayer, FALSE, TRUE);
 			}
 			ItemRecountWornItems(hPlayer);
@@ -881,31 +880,31 @@ static void __fastcall ItemRecountWornItems(UNIT *hUnit)
 	nRight = -1;
 	if (hUnit->eType == UNIT_PLAYER)
 	{
-		hSkill = D2CommonUnitGetLeftSkill(hUnit);
+		hSkill = UnitGetLeftSkill(hUnit);
 		if (hSkill)
 #line 902
 			nLeft = D2CommonSkillsGetNodeType(hSkill);
-		hSkill = D2CommonUnitGetRightSkill(hUnit);
+		hSkill = UnitGetRightSkill(hUnit);
 		if (hSkill)
 #line 907
 			nRight = D2CommonSkillsGetNodeType(hSkill);
 	}
-	for (hNode = (DWORD)D2CommonINVENTORYGetCategoryListHead(hInventory); hNode; hNode = hNext)
+	for (hNode = (DWORD)INVENTORYGetCategoryListHead(hInventory); hNode; hNode = hNext)
 	{
 		hNext = D2CommonINVENTORYNodeGetNext(hNode);
 		hItem = (UNIT *)D2CommonINVENTORYNodeGetKeyA(hNode);
-		if (D2CommonINVENTORYNodeGetCategory(hNode) == 3 && D2CommonITEMSTestEffectsActive(hItem))
+		if (INVENTORYNodeGetCategory(hNode) == 3 && D2CommonITEMSTestEffectsActive(hItem))
 		{
 #line 924
 			D2ASSERT(hItem);
 			ItemRemoveStatsFromUnit(hItem, hUnit, FALSE, FALSE);
 		}
 	}
-	for (hNode = (DWORD)D2CommonINVENTORYGetCategoryListHead(hInventory); hNode; hNode = hNext)
+	for (hNode = (DWORD)INVENTORYGetCategoryListHead(hInventory); hNode; hNode = hNext)
 	{
 		hNext = D2CommonINVENTORYNodeGetNext(hNode);
 		hItem = (UNIT *)D2CommonINVENTORYNodeGetKeyA(hNode);
-		if (D2CommonINVENTORYNodeGetCategory(hNode) == 3 && D2CommonITEMSTestEffectsActive(hItem))
+		if (INVENTORYNodeGetCategory(hNode) == 3 && D2CommonITEMSTestEffectsActive(hItem))
 		{
 #line 943
 			D2ASSERT(hItem);
@@ -913,13 +912,13 @@ static void __fastcall ItemRecountWornItems(UNIT *hUnit)
 			ItemDestroyStatList(hItem);
 		}
 	}
-	D2CommonStatsUnitClampToMax(hUnit);
+	StatsUnitClampToMax(hUnit);
 	if (hUnit->eType == UNIT_PLAYER)
 	{
 		if (nLeft != -1)
-			D2CommonSkillsCacheLeftSkillRaw((DWORD)hUnit, nLeft);
+			SkillsCacheLeftSkillRaw((DWORD)hUnit, nLeft);
 		if (nRight != -1)
-			D2CommonSkillsCacheRightSkillRaw((DWORD)hUnit, nRight);
+			SkillsCacheRightSkillRaw((DWORD)hUnit, nRight);
 	}
 }
 
@@ -935,38 +934,38 @@ static void __fastcall ItemAddStatsToUnit(UNIT *hItem, UNIT *hUnit, DWORD dwUnus
 	if (!hUnit)
 		return;
 #line 221
-	if (D2CommonITEMSGetType(hItem) == 20)
+	if (ITEMSGetTypeDebug(hItem) == 20)
 	{
 #line 223
 		D2ASSERT(UnitGetType(hUnit) == UNIT_ITEM);
-		ptItemStats = (ITEMSTXT *)D2CommonItemTblsGetItemStats(hItem->dwClassId);
+		ptItemStats = (ITEMSTXT *)ItemTblsGetItemStats(hItem->dwClassId);
 #line 225
 		D2ASSERT(ptItemStats);
-		ptGemMods = D2CommonItemTblsGetGem(ptItemStats->gemoffset);
+		ptGemMods = ItemTblsGetGem(ptItemStats->gemoffset);
 #line 227
 		D2ASSERT(ptGemMods);
-		D2CommonITEMSModsApply(2, hItem, ptGemMods, D2CommonITEMSGemApplyType(hUnit), 0);
+		ITEMSModsApply(2, hItem, ptGemMods, D2CommonITEMSGemApplyType(hUnit), 0);
 	}
 	eUnitType = hUnit->eType;
 	if (eUnitType == UNIT_PLAYER)
 	{
 		hInventory = hUnit->ptInventory;
-		hWeapon = (UNIT *)D2CommonINVENTORYFindEquippedMatch(hInventory);
+		hWeapon = (UNIT *)INVENTORYFindEquippedMatch(hInventory);
 	}
 	if (eUnitType != UNIT_MONSTER)
 	{
-		if (eUnitType == UNIT_PLAYER && D2CommonUnitCanDualWield(hUnit))
+		if (eUnitType == UNIT_PLAYER && UnitIsBarbarian(hUnit))
 		{
 			fJoin = TRUE;
 			if (hWeapon && hItem != hWeapon && D2CommonITEMSIsWeapon(hItem))
 				fJoin = FALSE;
 #line 268
-			if (!D2CommonITEMSDataTestFlags(hItem, 256) || fForce)
-				D2CommonStatsUnitApplyDye(hUnit, hItem, fJoin);
+			if (!ITEMSDataTestFlagsDebug(hItem, 256) || fForce)
+				StatsUnitApplyDye(hUnit, hItem, fJoin);
 		}
 #line 279
-		else if (!D2CommonITEMSDataTestFlags(hItem, 256) || fForce)
-			D2CommonStatsUnitApplyDye(hUnit, hItem, 1);
+		else if (!ITEMSDataTestFlagsDebug(hItem, 256) || fForce)
+			StatsUnitApplyDye(hUnit, hItem, 1);
 	}
 	ItemSetStatLights(hUnit, (DWORD)hItem);
 }
@@ -984,7 +983,7 @@ void __fastcall ItemOnToGrid(SCMD_ITEM *ptCmd)
 	hHandItem = UnitGetFromId(ptCmd->dwItemId, UNIT_ITEM);
 	if (hHandItem)
 	{
-		if (D2CommonITEMSMaskFlags(ptCmd->dwFlags, 1))
+		if (ITEMSMaskFlags(ptCmd->dwFlags, 1))
 		{
 			UnitDestroyById(ptCmd->dwItemId, UNIT_ITEM);
 			hHandItem = ItemCreateFromMessage(ptCmd->dwItemId, ptCmd->wClass, 0, 0, ptCmd->bMode, ptCmd, FALSE);
@@ -1007,7 +1006,7 @@ void __fastcall ItemOnToGrid(SCMD_ITEM *ptCmd)
 	if (ptCmd->bPage == 255)
 	{
 #line 1327
-		FogErrorManagerLog(" Invalid page %d at line %d of file %s\n", 255, __LINE__, D2_THIS_FILE);
+		ErrorManagerLog(" Invalid page %d at line %d of file %s\n", 255, __LINE__, D2_THIS_FILE);
 		return;
 	}
 	ItemAddToInventoryGrid(ptCmd->wX, ptCmd->wY, ptCmd->bPage, hOwner, hHandItem);
@@ -1030,13 +1029,13 @@ static void __fastcall ItemAddToInventoryGrid(WORD wX, WORD wY, BYTE bPage, UNIT
 	hInventory = hOwner->ptInventory;
 #line 1255
 	D2ASSERT(hInventory);
-	if (!D2CommonINVENTORYAddItem(hInventory, hItem, 1))
+	if (!INVENTORYAddItem(hInventory, hItem, 1))
 		return;
 
-	if (!D2CommonINVENTORYPlaceItemAt(hInventory, hItem, D2CommonUnitGetX(hItem), D2CommonUnitGetY(hItem), D2CommonUnitGetInvRecordIndex(hOwner, bPage), 1, bPage))
+	if (!INVENTORYPlaceItemAt(hInventory, hItem, D2CommonUnitGetX(hItem), D2CommonUnitGetY(hItem), D2CommonUnitGetInvRecordIndex(hOwner, bPage), 1, bPage))
 	{
 #line 1258
-		FogErrorManagerLog("sUnitItemInsertItemInvGridBase failed at %d in %s\n", __LINE__, D2_THIS_FILE);
+		ErrorManagerLog("sUnitItemInsertItemInvGridBase failed at %d in %s\n", __LINE__, D2_THIS_FILE);
 		return;
 	}
 	if (hOwner == UnitGetPlayer())
@@ -1045,13 +1044,13 @@ static void __fastcall ItemAddToInventoryGrid(WORD wX, WORD wY, BYTE bPage, UNIT
 			SoundInstCreateOrReuse(ItemGetSound(hItem), NULL, 0, 0, 0);
 		else
 		{
-			D2CommonINVENTORYSetCursorItem(hInventory, 0);
-			CursorSetHeldItem((UNIT *)D2CommonINVENTORYGetCursorItem(hInventory));
+			INVENTORYSetCursorItem(hInventory, 0);
+			CursorSetHeldItem((UNIT *)INVENTORYGetCursorItem(hInventory));
 		}
 	}
 	if (hOwner == UnitGetPlayer() && bPage == 3)
 	{
-		ptRow = (ITEMSTXT *)D2CommonItemTblsGetItemStats(hItem->dwClassId);
+		ptRow = (ITEMSTXT *)ItemTblsGetItemStats(hItem->dwClassId);
 		if (ptRow->code == 544502632 || ptRow->code == 540173937)
 			UIInvStartCubeAnimation(ptRow->code);
 	}
@@ -1075,32 +1074,32 @@ void __fastcall ItemOnGridToCursor(SCMD_ITEM *ptCmd)
 		if (ptCmd->bPage == 1)
 			UnitGetPlayer();
 #line 1382
-		FogErrorManagerLog("UnitItemRemoveItemInvGrid failed at line %d in file %s\n", __LINE__,
+		ErrorManagerLog("UnitItemRemoveItemInvGrid failed at line %d in file %s\n", __LINE__,
 			D2_THIS_FILE);
 		return;
 	}
 	hInventory = hOwner->ptInventory;
 #line 1386
 	D2ASSERT(hInventory);
-	hRemove = (UNIT *)D2CommonINVENTORYRemoveItem(hInventory, hGridItem);
+	hRemove = (UNIT *)INVENTORYRemoveItem(hInventory, hGridItem);
 	if (!hRemove)
 	{
 		if (ptCmd->bPage == 2 && hOwner == UnitGetPlayer())
 			return;
 #line 1402
-		FogErrorManagerLog("UnitItemRemoveItemInvGrid failed at line %d in file %s for item %s\n", __LINE__,
-			D2_THIS_FILE, ((ITEMSTXT *)D2CommonItemTblsGetItemStats(hGridItem->dwClassId))->name);
+		ErrorManagerLog("UnitItemRemoveItemInvGrid failed at line %d in file %s for item %s\n", __LINE__,
+			D2_THIS_FILE, ((ITEMSTXT *)ItemTblsGetItemStats(hGridItem->dwClassId))->name);
 		return;
 	}
 #line 1405
 	D2ASSERT(hRemove == hGridItem);
 	bPage = D2CommonITEMSDataGetPage(hGridItem);
 	dwGrid = D2CommonUnitGetInvRecordIndex(hOwner, bPage);
-	D2CommonINVENTORYRemoveItemAt(hInventory, ptCmd->wX, ptCmd->wY, dwGrid, 1, bPage);
+	INVENTORYRemoveItemAt(hInventory, ptCmd->wX, ptCmd->wY, dwGrid, 1, bPage);
 	UIInvClearDescAndSelection();
-	if (!D2CommonITEMSMaskFlags(ptCmd->dwFlags, 32))
+	if (!ITEMSMaskFlags(ptCmd->dwFlags, 32))
 	{
-		if (D2CommonITEMSMaskFlags(ptCmd->dwFlags, 1))
+		if (ITEMSMaskFlags(ptCmd->dwFlags, 1))
 		{
 			UnitDestroyById(ptCmd->dwItemId, UNIT_ITEM);
 			hGridItem = ItemCreateFromMessage(ptCmd->dwItemId, ptCmd->wClass, 0, 0, ptCmd->bMode, ptCmd, FALSE);
@@ -1112,9 +1111,9 @@ void __fastcall ItemOnGridToCursor(SCMD_ITEM *ptCmd)
 			bArg = ptCmd->bPage;
 			ItemChangeModeAndPage(hGridItem, ptCmd->wX, ptCmd->wY, ptCmd->bMode, FALSE, bArg);
 		}
-		D2CommonITEMSDataSetPage(hGridItem, 255);
-		D2CommonINVENTORYSetCursorItem(hInventory, hGridItem);
-		CursorSetHeldItem((UNIT *)D2CommonINVENTORYGetCursorItem(hInventory));
+		ITEMSDataSetPage(hGridItem, 255);
+		INVENTORYSetCursorItem(hInventory, hGridItem);
+		CursorSetHeldItem((UNIT *)INVENTORYGetCursorItem(hInventory));
 		ItemDestroyStatList(hGridItem);
 	}
 	else
@@ -1174,16 +1173,16 @@ static void __fastcall ItemValidateWornItems(UNIT *hUnit, DWORD dwArg)
 	hInventory = hUnit->ptInventory;
 	if (!hInventory)
 		return;
-	nLife = D2CommonStatsUnitGetValue(hUnit, 6);
-	nMana = D2CommonStatsUnitGetValue(hUnit, 8);
-	nStamina = D2CommonStatsUnitGetValue(hUnit, 10);
-	hSkill = D2CommonUnitGetLeftSkill(hUnit);
+	nLife = StatsUnitGetValue(hUnit, 6);
+	nMana = StatsUnitGetValue(hUnit, 8);
+	nStamina = StatsUnitGetValue(hUnit, 10);
+	hSkill = UnitGetLeftSkill(hUnit);
 	if (hSkill)
 #line 1546
 		dwLeft = D2CommonSkillsGetNodeType(hSkill);
 	else
 		dwLeft = 0;
-	hSkill = D2CommonUnitGetRightSkill(hUnit);
+	hSkill = UnitGetRightSkill(hUnit);
 	if (hSkill)
 #line 1552
 		dwRight = D2CommonSkillsGetNodeType(hSkill);
@@ -1192,17 +1191,17 @@ static void __fastcall ItemValidateWornItems(UNIT *hUnit, DWORD dwArg)
 	for (i = 0; i < 11; i++)
 	{
 		afRemoved[i] = 0;
-		hItem = (UNIT *)D2CommonINVENTORYGetLocSlot(hInventory, i);
+		hItem = (UNIT *)INVENTORYGetLocSlot(hInventory, i);
 #line 1566
-		if (hItem && !D2CommonITEMSDataTestFlags(hItem, 256)
+		if (hItem && !ITEMSDataTestFlagsDebug(hItem, 256)
 #line 1568
-			&& !D2CommonITEMSDataTestFlags(hItem, 16384))
+			&& !ITEMSDataTestFlagsDebug(hItem, 16384))
 		{
-			D2CommonITEMSDataSetFlags(hItem, 16384, 1);
+			ITEMSDataSetFlags(hItem, 16384, 1);
 			afRemoved[i] = 1;
-			dwLoc = D2CommonUnitTestEquipSlotConflict(hUnit, hItem);
+			dwLoc = UnitTestEquipSlotConflict(hUnit, hItem);
 			dwMode = hItem->dwMode;
-			D2CommonINVENTORYOfferRemoveDelta(hUnit->ptInventory, hItem);
+			INVENTORYOfferRemoveDelta(hUnit->ptInventory, hItem);
 			if (dwMode == 1)
 				ItemRemoveStatsFromUnit(hItem, hUnit, TRUE, TRUE);
 			GfxUnitSetTypeModesNotLoaded(hUnit, dwLoc);
@@ -1213,25 +1212,25 @@ static void __fastcall ItemValidateWornItems(UNIT *hUnit, DWORD dwArg)
 		nChanged = 0;
 		for (j = 0; j < 11; j++)
 		{
-			hItem = (UNIT *)D2CommonINVENTORYGetLocSlot(hInventory, j);
+			hItem = (UNIT *)INVENTORYGetLocSlot(hInventory, j);
 #line 1591
-			if (hItem && !D2CommonITEMSDataTestFlags(hItem, 256)
+			if (hItem && !ITEMSDataTestFlagsDebug(hItem, 256)
 #line 1593
-				&& D2CommonITEMSDataTestFlags(hItem, 16384) && D2CommonITEMSTestFitsInventorySpace2(hItem, hUnit, dwArg, 0, 0, 0))
+				&& ITEMSDataTestFlagsDebug(hItem, 16384) && D2CommonITEMSTestFitsInventorySpace2(hItem, hUnit, dwArg, 0, 0, 0))
 			{
 				if (!afRemoved[j])
 					fChanged = TRUE;
 				else
 					afRemoved[j] = 0;
-				D2CommonITEMSDataSetFlags(hItem, 16384, 0);
-				dwLoc = D2CommonUnitTestEquipSlotConflict(hUnit, hItem);
+				ITEMSDataSetFlags(hItem, 16384, 0);
+				dwLoc = UnitTestEquipSlotConflict(hUnit, hItem);
 				hInv = hUnit->ptInventory;
 				dwMode = hItem->dwMode;
-				D2CommonINVENTORYOfferRemoveDelta(hInv, hItem);
+				INVENTORYOfferRemoveDelta(hInv, hItem);
 				GfxUnitSetTypeModesNotLoaded(hUnit, dwLoc);
-				if (dwMode == 1 && !D2CommonStatsTestModifying(hItem))
+				if (dwMode == 1 && !StatsTestModifying(hItem))
 					ItemAddStatsToUnit(hItem, hUnit, 0, TRUE);
-				D2CommonINVENTORYOfferAddDelta(hInv, hItem);
+				INVENTORYOfferAddDelta(hInv, hItem);
 				nChanged++;
 			}
 		}
@@ -1239,80 +1238,80 @@ static void __fastcall ItemValidateWornItems(UNIT *hUnit, DWORD dwArg)
 	while (nChanged);
 	if (dwLeft)
 	{
-		hSkill = D2CommonSkillsFindByKey(hUnit, dwLeft);
-		if (hSkill && hSkill != D2CommonUnitGetLeftSkill(hUnit))
+		hSkill = SkillsFindByKey(hUnit, dwLeft);
+		if (hSkill && hSkill != UnitGetLeftSkill(hUnit))
 		{
-			switch (D2CommonSkillsTestUsable(hUnit, hSkill))
+			switch (SkillsTestUsable(hUnit, hSkill))
 			{
 			case 2:
 			case 7:
 				break;
 			default:
-				D2CommonSkillsCacheLeftSkillRaw((DWORD)hUnit, dwLeft);
+				SkillsCacheLeftSkillRaw((DWORD)hUnit, dwLeft);
 			}
 		}
 	}
 	if (dwRight)
 	{
-		hSkill = D2CommonSkillsFindByKey(hUnit, dwRight);
-		if (hSkill && hSkill != D2CommonUnitGetRightSkill(hUnit))
+		hSkill = SkillsFindByKey(hUnit, dwRight);
+		if (hSkill && hSkill != UnitGetRightSkill(hUnit))
 		{
-			switch (D2CommonSkillsTestUsable(hUnit, hSkill))
+			switch (SkillsTestUsable(hUnit, hSkill))
 			{
 			case 2:
 			case 7:
 				break;
 			default:
-				D2CommonSkillsCacheRightSkillRaw((DWORD)hUnit, dwRight);
+				SkillsCacheRightSkillRaw((DWORD)hUnit, dwRight);
 			}
 		}
 	}
-	for (hNode = (DWORD)D2CommonINVENTORYGetCategoryListHead(hInventory); hNode; hNode = D2CommonINVENTORYNodeGetNext(hNode))
+	for (hNode = (DWORD)INVENTORYGetCategoryListHead(hInventory); hNode; hNode = D2CommonINVENTORYNodeGetNext(hNode))
 	{
 		hItem = (UNIT *)D2CommonINVENTORYNodeGetKeyA(hNode);
 #line 1643
-		if (D2CommonITEMSDataTestFlags(hItem, 256))
+		if (ITEMSDataTestFlagsDebug(hItem, 256))
 			continue;
 		if (D2CommonITEMSTestFitsInventorySpace2(hItem, hUnit, dwArg, 0, 0, 0))
 		{
 #line 1647
-			if (D2CommonITEMSDataTestFlags(hItem, 16384))
+			if (ITEMSDataTestFlagsDebug(hItem, 16384))
 			{
-				D2CommonITEMSDataSetFlags(hItem, 16384, 0);
-				dwLoc = D2CommonUnitTestEquipSlotConflict(hUnit, hItem);
+				ITEMSDataSetFlags(hItem, 16384, 0);
+				dwLoc = UnitTestEquipSlotConflict(hUnit, hItem);
 				dwMode = hItem->dwMode;
 				hInv = hUnit->ptInventory;
-				D2CommonINVENTORYOfferRemoveDelta(hInv, hItem);
+				INVENTORYOfferRemoveDelta(hInv, hItem);
 				GfxUnitSetTypeModesNotLoaded(hUnit, dwLoc);
-				if (dwMode == 1 && !D2CommonStatsTestModifying(hItem))
+				if (dwMode == 1 && !StatsTestModifying(hItem))
 					ItemAddStatsToUnit(hItem, hUnit, 0, TRUE);
-				D2CommonINVENTORYOfferAddDelta(hInv, hItem);
+				INVENTORYOfferAddDelta(hInv, hItem);
 			}
 		}
 #line 1656
-		else if (!D2CommonITEMSDataTestFlags(hItem, 16384))
+		else if (!ITEMSDataTestFlagsDebug(hItem, 16384))
 		{
-			D2CommonITEMSDataSetFlags(hItem, 16384, 1);
-			dwLoc = D2CommonUnitTestEquipSlotConflict(hUnit, hItem);
+			ITEMSDataSetFlags(hItem, 16384, 1);
+			dwLoc = UnitTestEquipSlotConflict(hUnit, hItem);
 			dwMode = hItem->dwMode;
-			D2CommonINVENTORYOfferRemoveDelta(hUnit->ptInventory, hItem);
+			INVENTORYOfferRemoveDelta(hUnit->ptInventory, hItem);
 			if (dwMode == 1)
 				ItemRemoveStatsFromUnit(hItem, hUnit, TRUE, TRUE);
 			GfxUnitSetTypeModesNotLoaded(hUnit, dwLoc);
 		}
 	}
-	nMax = D2CommonStatsUnitCalcMaxHp(hUnit);
+	nMax = StatsUnitCalcMaxHp(hUnit);
 	if (nLife >= nMax)
 		nLife = nMax;
-	nMax = D2CommonStatsUnitCalcMaxMana(hUnit);
+	nMax = StatsUnitCalcMaxMana(hUnit);
 	if (nMana >= nMax)
 		nMana = nMax;
-	nMax = D2CommonStatsUnitCalcMaxStamina(hUnit);
+	nMax = StatsUnitCalcMaxStamina(hUnit);
 	if (nStamina >= nMax)
 		nStamina = nMax;
-	D2CommonStatsUnitSetValue(hUnit, 6, nLife);
-	D2CommonStatsUnitSetValue(hUnit, 8, nMana);
-	D2CommonStatsUnitSetValue(hUnit, 10, nStamina);
+	StatsUnitSetValue(hUnit, 6, nLife);
+	StatsUnitSetValue(hUnit, 8, nMana);
+	StatsUnitSetValue(hUnit, 10, nStamina);
 	for (i = 0; i < 11; i++)
 	{
 		if (afRemoved[i])
@@ -1346,7 +1345,7 @@ void __fastcall ItemOnToBodyLoc(SCMD_ITEM *ptCmd)
 	hHandItem = UnitGetFromId(ptCmd->dwItemId, UNIT_ITEM);
 	if (hHandItem)
 	{
-		if (D2CommonITEMSMaskFlags(ptCmd->dwFlags, 1))
+		if (ITEMSMaskFlags(ptCmd->dwFlags, 1))
 		{
 			UnitDestroyById(ptCmd->dwItemId, UNIT_ITEM);
 			hHandItem = ItemCreateFromMessage(ptCmd->dwItemId, ptCmd->wClass, 0, 0, ptCmd->bMode, ptCmd, FALSE);
@@ -1366,23 +1365,23 @@ void __fastcall ItemOnToBodyLoc(SCMD_ITEM *ptCmd)
 			fOwn = TRUE;
 		hHandItem = ItemCreateFromMessage(ptCmd->dwItemId, ptCmd->wClass, 0, 0, ptCmd->bMode, ptCmd, fOwn);
 	}
-	D2CommonITEMSSetCategory(hHandItem, ptCmd->bBodyLoc);
+	ITEMSSetCategory(hHandItem, ptCmd->bBodyLoc);
 	hInventory = hOwner->ptInventory;
 #line 1758
 	D2ASSERT(hInventory);
-	if (!D2CommonINVENTORYAddItem(hInventory, hHandItem, 3))
+	if (!INVENTORYAddItem(hInventory, hHandItem, 3))
 	{
-		FogErrorManagerLog("[INVENTORY ERROR] Trying to add a NULL item!\n");
+		ErrorManagerLog("[INVENTORY ERROR] Trying to add a NULL item!\n");
 		return;
 	}
-	if (!D2CommonINVENTORYSetLocSlot(hInventory, hHandItem, ptCmd->bBodyLoc))
+	if (!INVENTORYSetLocSlot(hInventory, hHandItem, ptCmd->bBodyLoc))
 	{
 		wsprintfA(szText, "[INVENTORY ERROR] %s!\n", hHandItem ? "There's an item already on units body location" : "Trying to add a NULL item to body");
-		FogErrorManagerLog(szText);
+		ErrorManagerLog(szText);
 		return;
 	}
 	GfxPlayerRevive(hOwner);
-	D2CommonINVENTORYOfferAddDelta(hInventory, hHandItem);
+	INVENTORYOfferAddDelta(hInventory, hHandItem);
 	GfxUnitSetAllModesLoaded(hOwner, 0);
 	if ((int)hOwner->eType >= UNIT_PLAYER && (int)hOwner->eType <= UNIT_MONSTER)
 	{
@@ -1392,15 +1391,15 @@ void __fastcall ItemOnToBodyLoc(SCMD_ITEM *ptCmd)
 		if (hOwner == hPlayer)
 		{
 			bPlace = ptCmd->bBodyLoc;
-			wClass = D2CommonITEMSGetWClassIndex(hHandItem);
+			wClass = ITEMSGetWClassIndex(hHandItem);
 			if (bPlace == 4)
 				sgwRArmClass = wClass;
 			else if (bPlace == 5)
 				sgwLArmClass = wClass;
-			if (!D2CommonITEMSMaskFlags(ptCmd->dwFlags, 8))
+			if (!ITEMSMaskFlags(ptCmd->dwFlags, 8))
 			{
-				D2CommonINVENTORYSetCursorItem(hInventory, 0);
-				CursorSetHeldItem((UNIT *)D2CommonINVENTORYGetCursorItem(hInventory));
+				INVENTORYSetCursorItem(hInventory, 0);
+				CursorSetHeldItem((UNIT *)INVENTORYGetCursorItem(hInventory));
 			}
 		}
 		ItemAddStatsToUnit(hHandItem, hOwner, 0, FALSE);
@@ -1438,20 +1437,20 @@ void __fastcall ItemOnSwapHands(SCMD_ITEM *ptCmd)
 	hOwner = UnitGetFromId(ptCmd->dwOwnerId, ptCmd->bOwnerType);
 	bOpposite = ptCmd->bBodyLoc == 5 ? 4 : 5;
 	hInventory = hOwner->ptInventory;
-	hOpposite = (UNIT *)D2CommonINVENTORYGetLocSlot(hInventory, bOpposite);
+	hOpposite = (UNIT *)INVENTORYGetLocSlot(hInventory, bOpposite);
 #line 1829
 	D2ASSERT(hOpposite);
 	GfxPlayerRevive(hOwner);
-	D2CommonINVENTORYOfferRemoveDelta(hInventory, hOpposite);
-	GfxUnitSetTypeModesNotLoaded(hOwner, D2CommonUnitTestEquipSlotConflict(hOwner, hOpposite));
-	D2CommonINVENTORYGetEquipField(hOwner, hInventory, &hOpposite, bOpposite);
-	hRemove = (UNIT *)D2CommonINVENTORYRemoveItem(hInventory, hOpposite);
+	INVENTORYOfferRemoveDelta(hInventory, hOpposite);
+	GfxUnitSetTypeModesNotLoaded(hOwner, UnitTestEquipSlotConflict(hOwner, hOpposite));
+	INVENTORYGetEquipField(hOwner, hInventory, &hOpposite, bOpposite);
+	hRemove = (UNIT *)INVENTORYRemoveItem(hInventory, hOpposite);
 #line 1836
 	D2ASSERT(hRemove);
 #line 1837
 	D2ASSERT(hRemove == hOpposite);
 	ItemRemoveStatsFromUnit(hRemove, hOwner, 0, 1);
-	D2CommonINVENTORYClearLocSlot(hInventory, bOpposite);
+	INVENTORYClearLocSlot(hInventory, bOpposite);
 	GfxUnitLoadSet(hOwner, 0);
 	if (hOwner == hPlayer)
 	{
@@ -1462,16 +1461,16 @@ void __fastcall ItemOnSwapHands(SCMD_ITEM *ptCmd)
 			sgwLArmClass = 0;
 		bPage = ptCmd->bPage;
 		ItemChangeModeAndPage(hOpposite, 0, 0, 4, FALSE, bPage);
-		D2CommonITEMSSetCategory(hOpposite, 0);
-		D2CommonINVENTORYSetCursorItem(hInventory, hOpposite);
-		CursorSetHeldItem((UNIT *)D2CommonINVENTORYGetCursorItem(hInventory));
+		ITEMSSetCategory(hOpposite, 0);
+		INVENTORYSetCursorItem(hInventory, hOpposite);
+		CursorSetHeldItem((UNIT *)INVENTORYGetCursorItem(hInventory));
 	}
 	if (hOpposite)
 		ItemDestroyStatList(hOpposite);
 	hHandItem = UnitGetFromId(ptCmd->dwItemId, UNIT_ITEM);
 	if (hHandItem)
 	{
-		if (D2CommonITEMSMaskFlags(ptCmd->dwFlags, 1))
+		if (ITEMSMaskFlags(ptCmd->dwFlags, 1))
 		{
 			UnitDestroyById(ptCmd->dwItemId, UNIT_ITEM);
 			hHandItem = ItemCreateFromMessage(ptCmd->dwItemId, ptCmd->wClass, 0, 0, ptCmd->bMode, ptCmd, FALSE);
@@ -1488,20 +1487,20 @@ void __fastcall ItemOnSwapHands(SCMD_ITEM *ptCmd)
 	}
 	else
 		hHandItem = ItemCreateFromMessage(ptCmd->dwItemId, ptCmd->wClass, 0, 0, ptCmd->bMode, ptCmd, FALSE);
-	D2CommonITEMSSetCategory(hHandItem, ptCmd->bBodyLoc);
-	if (!D2CommonINVENTORYAddItem(hInventory, hHandItem, 3))
+	ITEMSSetCategory(hHandItem, ptCmd->bBodyLoc);
+	if (!INVENTORYAddItem(hInventory, hHandItem, 3))
 	{
-		FogErrorManagerLog("[INVENTORY ERROR] Trying to add a NULL item!\n");
+		ErrorManagerLog("[INVENTORY ERROR] Trying to add a NULL item!\n");
 		return;
 	}
-	if (!D2CommonINVENTORYSetLocSlot(hInventory, hHandItem, ptCmd->bBodyLoc))
+	if (!INVENTORYSetLocSlot(hInventory, hHandItem, ptCmd->bBodyLoc))
 	{
 		wsprintfA(szText, "[INVENTORY ERROR] %s!\n", hHandItem ? "There's an item already on units body location" : "Trying to add a NULL item to body");
-		FogErrorManagerLog(szText);
+		ErrorManagerLog(szText);
 		return;
 	}
 	GfxPlayerRevive(hOwner);
-	D2CommonINVENTORYOfferAddDelta(hInventory, hHandItem);
+	INVENTORYOfferAddDelta(hInventory, hHandItem);
 	GfxUnitSetAllModesLoaded(hOwner, 0);
 	if ((int)hOwner->eType >= UNIT_PLAYER && (int)hOwner->eType <= UNIT_MONSTER)
 	{
@@ -1509,7 +1508,7 @@ void __fastcall ItemOnSwapHands(SCMD_ITEM *ptCmd)
 			GfxUnitSetTypeModesNotLoaded(hOwner, ptCmd->field_01);
 		GfxUnitLoadSet(hOwner, 0);
 		bPlace = ptCmd->bBodyLoc;
-		wClass = D2CommonITEMSGetWClassIndex(hHandItem);
+		wClass = ITEMSGetWClassIndex(hHandItem);
 		if (bPlace == 4)
 			sgwRArmClass = wClass;
 		else if (bPlace == 5)
@@ -1531,9 +1530,9 @@ void __fastcall ItemOnSwapHands(SCMD_ITEM *ptCmd)
 static inline void ItemTakeOffBodyLoc(UNIT *hUnit, DWORD hInventory, UNIT **phItem, SCMD_ITEM *ptCmd)
 {
 	GfxPlayerRevive(hUnit);
-	D2CommonINVENTORYOfferRemoveDelta(hInventory, *phItem);
+	INVENTORYOfferRemoveDelta(hInventory, *phItem);
 	GfxUnitSetTypeModesNotLoaded(hUnit, ptCmd->field_01);
-	D2CommonINVENTORYGetEquipField(hUnit, hInventory, phItem, ptCmd->bBodyLoc);
+	INVENTORYGetEquipField(hUnit, hInventory, phItem, ptCmd->bBodyLoc);
 }
 
 void __fastcall ItemOnBodyLocToCursor(SCMD_ITEM *ptCmd)
@@ -1557,16 +1556,16 @@ void __fastcall ItemOnBodyLocToCursor(SCMD_ITEM *ptCmd)
 	hInventory = hUnit->ptInventory;
 #line 1937
 	D2ASSERT(hInventory);
-	hItem = (UNIT *)D2CommonINVENTORYGetLocSlot(hInventory, ptCmd->bBodyLoc);
+	hItem = (UNIT *)INVENTORYGetLocSlot(hInventory, ptCmd->bBodyLoc);
 	if (!hItem)
 		return;
 	ItemTakeOffBodyLoc(hUnit, hInventory, &hItem, ptCmd);
-	hRemove = (UNIT *)D2CommonINVENTORYRemoveItem(hInventory, hItem);
+	hRemove = (UNIT *)INVENTORYRemoveItem(hInventory, hItem);
 #line 1952
 	D2ASSERT(hRemove);
 #line 1953
 	D2ASSERT(hRemove == hItem);
-	D2CommonINVENTORYClearLocSlot(hInventory, ptCmd->bBodyLoc);
+	INVENTORYClearLocSlot(hInventory, ptCmd->bBodyLoc);
 	ItemRemoveStatsFromUnit(hRemove, hUnit, 0, 1);
 	ItemRecountWornItems(hUnit);
 	GfxUnitLoadSet(hUnit, 0);
@@ -1579,9 +1578,9 @@ void __fastcall ItemOnBodyLocToCursor(SCMD_ITEM *ptCmd)
 			sgwRArmClass = 0;
 		else if (ptCmd->bBodyLoc == 5)
 			sgwLArmClass = 0;
-		if (!D2CommonITEMSMaskFlags(ptCmd->dwFlags, 32))
+		if (!ITEMSMaskFlags(ptCmd->dwFlags, 32))
 		{
-			if (D2CommonITEMSMaskFlags(ptCmd->dwFlags, 1))
+			if (ITEMSMaskFlags(ptCmd->dwFlags, 1))
 			{
 				UnitDestroyById(ptCmd->dwItemId, UNIT_ITEM);
 				hItem = ItemCreateFromMessage(ptCmd->dwItemId, ptCmd->wClass, 0, 0, ptCmd->bMode, ptCmd, FALSE);
@@ -1594,9 +1593,9 @@ void __fastcall ItemOnBodyLocToCursor(SCMD_ITEM *ptCmd)
 				nMode = ptCmd->bMode;
 				ItemChangeModeAndPage(hItem, 0, 0, nMode, FALSE, bPage);
 			}
-			D2CommonITEMSSetCategory(hItem, 0);
-			D2CommonINVENTORYSetCursorItem(hInventory, hItem);
-			CursorSetHeldItem((UNIT *)D2CommonINVENTORYGetCursorItem(hInventory));
+			ITEMSSetCategory(hItem, 0);
+			INVENTORYSetCursorItem(hInventory, hItem);
+			CursorSetHeldItem((UNIT *)INVENTORYGetCursorItem(hInventory));
 			ItemValidateWornItems(hUnit, 1);
 			fCursor = TRUE;
 		}
@@ -1629,7 +1628,7 @@ static inline void ItemCmdBodyLocPutOn(SCMD_ITEM *ptCmd)
 #line 2014
 	D2ASSERT(UnitGetType(hUnit) == UNIT_PLAYER);
 	hHandItem = UnitGetFromId(ptCmd->dwItemId, UNIT_ITEM);
-	if (D2CommonITEMSMaskFlags(ptCmd->dwFlags, 1))
+	if (ITEMSMaskFlags(ptCmd->dwFlags, 1))
 	{
 		UnitDestroyById(ptCmd->dwItemId, UNIT_ITEM);
 		hHandItem = ItemCreateFromMessage(ptCmd->dwItemId, ptCmd->wClass, 0, 0, ptCmd->bMode, ptCmd, FALSE);
@@ -1642,29 +1641,29 @@ static inline void ItemCmdBodyLocPutOn(SCMD_ITEM *ptCmd)
 		nMode = ptCmd->bMode;
 		ItemChangeModeAndPage(hHandItem, 0, 0, nMode, FALSE, bPage);
 	}
-	D2CommonITEMSSetCategory(hHandItem, ptCmd->bBodyLoc);
+	ITEMSSetCategory(hHandItem, ptCmd->bBodyLoc);
 	hInventory = hUnit->ptInventory;
 #line 2028
 	D2ASSERT(hInventory);
-	if (!D2CommonINVENTORYAddItem(hInventory, hHandItem, 3))
+	if (!INVENTORYAddItem(hInventory, hHandItem, 3))
 	{
-		FogErrorManagerLog("[INVENTORY ERROR] Trying to add a NULL item!\n");
+		ErrorManagerLog("[INVENTORY ERROR] Trying to add a NULL item!\n");
 		return;
 	}
-	if (!D2CommonINVENTORYSetLocSlot(hInventory, hHandItem, ptCmd->bBodyLoc))
+	if (!INVENTORYSetLocSlot(hInventory, hHandItem, ptCmd->bBodyLoc))
 	{
 		wsprintfA(szText, "[INVENTORY ERROR] %s!\n", "There's an item already on units body location");
-		FogErrorManagerLog(szText);
+		ErrorManagerLog(szText);
 		return;
 	}
 	GfxPlayerRevive(hUnit);
-	D2CommonINVENTORYOfferAddDelta(hInventory, hHandItem);
+	INVENTORYOfferAddDelta(hInventory, hHandItem);
 	GfxUnitSetAllModesLoaded(hUnit, 0);
 	ItemAddStatsToUnit(hHandItem, hUnit, 0, FALSE);
 	ItemRecountWornItems(hUnit);
 	ItemValidateWornItems(hUnit, 0);
 	bPlace = ptCmd->bBodyLoc;
-	wClass = D2CommonITEMSGetWClassIndex(hHandItem);
+	wClass = ITEMSGetWClassIndex(hHandItem);
 	if (bPlace == 4)
 		sgwRArmClass = wClass;
 	else if (bPlace == 5)
@@ -1689,16 +1688,16 @@ static inline void ItemCmdBodyLocToCursor(SCMD_ITEM *ptCmd)
 	hInventory = hUnit->ptInventory;
 #line 2071
 	D2ASSERT(hInventory);
-	hItem = (UNIT *)D2CommonINVENTORYGetLocSlot(hInventory, ptCmd->bBodyLoc);
+	hItem = (UNIT *)INVENTORYGetLocSlot(hInventory, ptCmd->bBodyLoc);
 	ItemTakeOffBodyLoc(hUnit, hInventory, &hItem, ptCmd);
-	hRemove = (UNIT *)D2CommonINVENTORYRemoveItem(hInventory, hItem);
+	hRemove = (UNIT *)INVENTORYRemoveItem(hInventory, hItem);
 #line 2078
 	D2ASSERT(hRemove);
 #line 2079
 	D2ASSERT(hRemove == hItem);
 	ItemRemoveStatsFromUnit(hRemove, hUnit, 0, 1);
-	D2CommonINVENTORYClearLocSlot(hInventory, ptCmd->bBodyLoc);
-	if (D2CommonITEMSMaskFlags(ptCmd->dwFlags, 1))
+	INVENTORYClearLocSlot(hInventory, ptCmd->bBodyLoc);
+	if (ITEMSMaskFlags(ptCmd->dwFlags, 1))
 	{
 		UnitDestroyById(ptCmd->dwItemId, UNIT_ITEM);
 		if (hUnit == UnitGetPlayer())
@@ -1713,9 +1712,9 @@ static inline void ItemCmdBodyLocToCursor(SCMD_ITEM *ptCmd)
 	if (hUnit != UnitGetPlayer())
 		return;
 	UIInvClearDescAndSelection();
-	D2CommonITEMSSetCategory(hItem, 0);
-	D2CommonINVENTORYSetCursorItem(hInventory, hItem);
-	CursorSetHeldItem((UNIT *)D2CommonINVENTORYGetCursorItem(hInventory));
+	ITEMSSetCategory(hItem, 0);
+	INVENTORYSetCursorItem(hInventory, hItem);
+	CursorSetHeldItem((UNIT *)INVENTORYGetCursorItem(hInventory));
 	ItemDestroyStatList(hItem);
 }
 
@@ -1723,9 +1722,9 @@ void __fastcall ItemOnBodyLocCursor(SCMD_ITEM *ptCmd)
 {
 #line 2114
 	D2ASSERT(ptCmd);
-	if (D2CommonITEMSMaskFlags(ptCmd->dwFlags, 64))
+	if (ITEMSMaskFlags(ptCmd->dwFlags, 64))
 		ItemCmdBodyLocPutOn(ptCmd);
-	else if (D2CommonITEMSMaskFlags(ptCmd->dwFlags, 128))
+	else if (ITEMSMaskFlags(ptCmd->dwFlags, 128))
 		ItemCmdBodyLocToCursor(ptCmd);
 }
 
@@ -1741,17 +1740,17 @@ void __fastcall ItemOnStatEmptyCursor(SCMD_ITEM *ptCmd)
 	hItem = UnitGetFromId(ptCmd->dwItemId, UNIT_ITEM);
 #line 2253
 	D2ASSERT(hItem);
-	D2CommonStatsUnitSetValue(hItem, 70, ptCmd->dwQuantity);
+	StatsUnitSetValue(hItem, 70, ptCmd->dwQuantity);
 	hUnit = UnitGetFromId(ptCmd->dwOwnerId, ptCmd->bOwnerType);
 #line 2258
 	D2ASSERT(hUnit);
 	hInventory = hUnit->ptInventory;
-	if (!D2CommonITEMSMaskFlags(ptCmd->dwFlags, 8))
+	if (!ITEMSMaskFlags(ptCmd->dwFlags, 8))
 	{
-		D2CommonINVENTORYSetCursorItem(hInventory, 0);
-		CursorSetHeldItem((UNIT *)D2CommonINVENTORYGetCursorItem(hInventory));
+		INVENTORYSetCursorItem(hInventory, 0);
+		CursorSetHeldItem((UNIT *)INVENTORYGetCursorItem(hInventory));
 	}
-	hCursor = (UNIT *)D2CommonINVENTORYGetCursorItem(hInventory);
+	hCursor = (UNIT *)INVENTORYGetCursorItem(hInventory);
 	if (hCursor)
 		ItemDestroyStatList(hCursor);
 }
@@ -1771,7 +1770,7 @@ void __fastcall ItemOnTradeUnitItem(SCMD_TRADEITEM *ptCmd)
 	D2ASSERT(ptCmd);
 	if (ptCmd->bPage == 255)
 	{
-		FogErrorManagerLog("Invalid bpage in file %s\n", D2_THIS_FILE);
+		ErrorManagerLog("Invalid bpage in file %s\n", D2_THIS_FILE);
 		return;
 	}
 	if (!UINPCMenuGetActiveId(&dwNpc))
@@ -1788,7 +1787,7 @@ void __fastcall ItemOnTradeUnitItem(SCMD_TRADEITEM *ptCmd)
 	if (!hInventory)
 	{
 #line 2311
-		FogErrorManagerLog("NULL inventory Error at line %d of file %s\n", __LINE__, D2_THIS_FILE);
+		ErrorManagerLog("NULL inventory Error at line %d of file %s\n", __LINE__, D2_THIS_FILE);
 		return;
 	}
 	hItem = UnitGetFromId(ptCmd->dwItemId, UNIT_ITEM);
@@ -1801,13 +1800,13 @@ void __fastcall ItemOnTradeUnitItem(SCMD_TRADEITEM *ptCmd)
 		else
 		{
 #line 2328
-			FogErrorManagerLog("got delete while no menu active at line %d of file %s\n", __LINE__,
+			ErrorManagerLog("got delete while no menu active at line %d of file %s\n", __LINE__,
 				D2_THIS_FILE);
 		}
-		if (!D2CommonINVENTORYRemoveItem(hInventory, hItem))
+		if (!INVENTORYRemoveItem(hInventory, hItem))
 		{
 #line 2345
-			FogErrorManagerLog("NULL hRemove Error of item %x at line %d of file %s\n", hItem, __LINE__,
+			ErrorManagerLog("NULL hRemove Error of item %x at line %d of file %s\n", hItem, __LINE__,
 				D2_THIS_FILE);
 			return;
 		}
@@ -1815,11 +1814,11 @@ void __fastcall ItemOnTradeUnitItem(SCMD_TRADEITEM *ptCmd)
 		if (bPage == 255)
 		{
 #line 2352
-			FogErrorManagerLog(" Invalid page %d at line %d of file %s\n", 255, __LINE__, D2_THIS_FILE);
+			ErrorManagerLog(" Invalid page %d at line %d of file %s\n", 255, __LINE__, D2_THIS_FILE);
 			return;
 		}
 		dwGrid = D2CommonUnitGetInvRecordIndex(hUnit, bPage);
-		D2CommonINVENTORYRemoveItemAt(hInventory, ptCmd->wX, ptCmd->wY, dwGrid, 1, bPage);
+		INVENTORYRemoveItemAt(hInventory, ptCmd->wX, ptCmd->wY, dwGrid, 1, bPage);
 		UISendMouseMove();
 		UnitDestroyById(ptCmd->dwItemId, UNIT_ITEM);
 		UINPCMenuOnNpcItemRemoved(ptCmd->dwItemId);
@@ -1828,32 +1827,32 @@ void __fastcall ItemOnTradeUnitItem(SCMD_TRADEITEM *ptCmd)
 	if (ptCmd->bPage == 255)
 	{
 #line 2366
-		FogErrorManagerLog(" Invalid page %d at line %d of file %s\n", 255, __LINE__, D2_THIS_FILE);
+		ErrorManagerLog(" Invalid page %d at line %d of file %s\n", 255, __LINE__, D2_THIS_FILE);
 	}
 	else
 	{
 		if (!hItem)
 		{
 			hItem = ItemCreateFromMessage(ptCmd->dwItemId, ptCmd->wClass, 0, 0, 0, &tItem, FALSE);
-			D2CommonITEMSDataSetPage(hItem, ptCmd->bPage);
+			ITEMSDataSetPage(hItem, ptCmd->bPage);
 		}
 		else
 		{
-			dwOld = D2CommonINVENTORYTestHasItem(hInventory, hItem);
-			if (D2CommonITEMSMaskFlags(ptCmd->dwFlags, 1))
+			dwOld = INVENTORYTestHasItem(hInventory, hItem);
+			if (ITEMSMaskFlags(ptCmd->dwFlags, 1))
 			{
 				UnitDestroyById(ptCmd->dwItemId, UNIT_ITEM);
 				hItem = ItemCreateFromMessage(ptCmd->dwItemId, ptCmd->wClass, 0, 0, 0, &tItem, FALSE);
 				if (!hItem)
 				{
 #line 2386
-					FogErrorManagerLog("NULL Error %d at line %d of file %s\n", dwOld, __LINE__, D2_THIS_FILE);
+					ErrorManagerLog("NULL Error %d at line %d of file %s\n", dwOld, __LINE__, D2_THIS_FILE);
 					return;
 				}
 				if (ptCmd->bPage != D2CommonITEMSDataGetPage(hItem))
 				{
 #line 2391
-					FogErrorManagerLog(" Add Error page conflict %d:%d  %dat line %d of file %s\n", ptCmd->bPage, D2CommonITEMSDataGetPage(hItem), dwOld, __LINE__, D2_THIS_FILE);
+					ErrorManagerLog(" Add Error page conflict %d:%d  %dat line %d of file %s\n", ptCmd->bPage, D2CommonITEMSDataGetPage(hItem), dwOld, __LINE__, D2_THIS_FILE);
 					return;
 				}
 			}
@@ -1863,9 +1862,9 @@ void __fastcall ItemOnTradeUnitItem(SCMD_TRADEITEM *ptCmd)
 				ItemChangeModeAndPage(hItem, 0, 0, 0, FALSE, bPage);
 			}
 		}
-		D2CommonITEMSDataSetPage(hItem, ptCmd->bPage);
+		ITEMSDataSetPage(hItem, ptCmd->bPage);
 
-		if (!D2CommonINVENTORYTestPlaceAt(hInventory, hItem, ptCmd->wX, ptCmd->wY, D2CommonUnitGetInvRecordIndex(hUnit, ptCmd->bPage), &dwOut1, &dwOut2, ptCmd->bPage))
+		if (!INVENTORYTestPlaceAt(hInventory, hItem, ptCmd->wX, ptCmd->wY, D2CommonUnitGetInvRecordIndex(hUnit, ptCmd->bPage), &dwOut1, &dwOut2, ptCmd->bPage))
 			return;
 		ItemAddToInventoryGrid(ptCmd->wX, ptCmd->wY, ptCmd->bPage, hUnit, hItem);
 		UINPCMenuSetTradePageRefresh(hUnit);
@@ -1889,15 +1888,15 @@ static inline void ItemCmdGridToCursor(SCMD_ITEM *ptCmd)
 	hInventory = hOwner->ptInventory;
 #line 2485
 	D2ASSERT(hInventory);
-	hRemove = (UNIT *)D2CommonINVENTORYRemoveItem(hInventory, hItem);
+	hRemove = (UNIT *)INVENTORYRemoveItem(hInventory, hItem);
 #line 2487
 	D2ASSERT(hRemove);
 #line 2488
 	D2ASSERT(hRemove == hItem);
 
-	dwGrid = D2CommonUnitGetInvRecordIndex(hOwner, bPage); D2CommonINVENTORYRemoveItemAt(hInventory, ptCmd->wX, ptCmd->wY, dwGrid, 1, bPage);
+	dwGrid = D2CommonUnitGetInvRecordIndex(hOwner, bPage); INVENTORYRemoveItemAt(hInventory, ptCmd->wX, ptCmd->wY, dwGrid, 1, bPage);
 	UIInvClearDescAndSelection();
-	if (D2CommonITEMSMaskFlags(ptCmd->dwFlags, 1))
+	if (ITEMSMaskFlags(ptCmd->dwFlags, 1))
 	{
 		UnitDestroyById(ptCmd->dwItemId, UNIT_ITEM);
 		hItem = ItemCreateFromMessage(ptCmd->dwItemId, ptCmd->wClass, 0, 0, ptCmd->bMode, ptCmd, FALSE);
@@ -1910,8 +1909,8 @@ static inline void ItemCmdGridToCursor(SCMD_ITEM *ptCmd)
 		nMode = ptCmd->bMode;
 		ItemChangeModeAndPage(hItem, 0, 0, nMode, FALSE, bPage);
 	}
-	D2CommonINVENTORYSetCursorItem(hInventory, hItem);
-	CursorSetHeldItem((UNIT *)D2CommonINVENTORYGetCursorItem(hInventory));
+	INVENTORYSetCursorItem(hInventory, hItem);
+	CursorSetHeldItem((UNIT *)INVENTORYGetCursorItem(hInventory));
 	ItemDestroyStatList(hItem);
 }
 
@@ -1943,7 +1942,7 @@ static void __fastcall ItemOnGridCursorForPutInGrid(SCMD_ITEM *ptCmd)
 	hHandItem = UnitGetFromId(ptCmd->dwItemId, UNIT_ITEM);
 	if (hOwner != UnitGetPlayer())
 		return;
-	if (D2CommonITEMSMaskFlags(ptCmd->dwFlags, 1))
+	if (ITEMSMaskFlags(ptCmd->dwFlags, 1))
 	{
 		UnitDestroyById(ptCmd->dwItemId, UNIT_ITEM);
 		hHandItem = ItemCreateFromMessage(ptCmd->dwItemId, ptCmd->wClass, 0, 0, ptCmd->bMode, ptCmd, FALSE);
@@ -1961,20 +1960,20 @@ static void __fastcall ItemOnGridCursorForPutInGrid(SCMD_ITEM *ptCmd)
 	D2ASSERT(hInventory);
 	D2CommonUnitSetX(hHandItem, ptCmd->wX);
 	D2CommonUnitSetY(hHandItem, ptCmd->wY);
-	if (!D2CommonINVENTORYAddItem(hInventory, hHandItem, 1))
+	if (!INVENTORYAddItem(hInventory, hHandItem, 1))
 	{
-		FogErrorManagerLog("[INVENTORY ERROR] Trying to add a NULL item!\n");
+		ErrorManagerLog("[INVENTORY ERROR] Trying to add a NULL item!\n");
 		return;
 	}
 	bPage = D2CommonITEMSDataGetPage(hHandItem);
 	if (ptCmd->bPage == 255)
 	{
 #line 2460
-		FogErrorManagerLog(" Invalid page %d at line %d of file %s\n", 255, __LINE__, D2_THIS_FILE);
+		ErrorManagerLog(" Invalid page %d at line %d of file %s\n", 255, __LINE__, D2_THIS_FILE);
 		return;
 	}
 
-	if (!D2CommonINVENTORYPlaceItemAt(hInventory, hHandItem, D2CommonUnitGetX(hHandItem), D2CommonUnitGetY(hHandItem), D2CommonUnitGetInvRecordIndex(hOwner, bPage), 1, bPage))
+	if (!INVENTORYPlaceItemAt(hInventory, hHandItem, D2CommonUnitGetX(hHandItem), D2CommonUnitGetY(hHandItem), D2CommonUnitGetInvRecordIndex(hOwner, bPage), 1, bPage))
 	{
 #line 2464
 		D2ASSERT(0);
@@ -2016,11 +2015,11 @@ void __fastcall ItemOnToBelt(SCMD_ITEM *ptCmd)
 	hInventory = hOwner->ptInventory;
 #line 2557
 	D2ASSERT(hInventory);
-	if (D2CommonINVENTORYAddItem(hInventory, hItem, 2))
+	if (INVENTORYAddItem(hInventory, hItem, 2))
 	{
-		D2CommonINVENTORYPlaceBeltItem(hInventory, hItem, D2CommonUnitGetX(hItem));
-		D2CommonINVENTORYSetCursorItem(hInventory, 0);
-		CursorSetHeldItem((UNIT *)D2CommonINVENTORYGetCursorItem(hInventory));
+		INVENTORYPlaceBeltItem(hInventory, hItem, D2CommonUnitGetX(hItem));
+		INVENTORYSetCursorItem(hInventory, 0);
+		CursorSetHeldItem((UNIT *)INVENTORYGetCursorItem(hInventory));
 		UIPanelSetBeltBoxHasItem(D2CommonUnitGetX(hItem), 1);
 	}
 	UISendMouseMove();
@@ -2046,21 +2045,21 @@ void __fastcall ItemOnBeltToCursor(SCMD_ITEM *ptCmd)
 	hInventory = hOwner->ptInventory;
 #line 2596
 	D2ASSERT(hInventory);
-	hRemove = (UNIT *)D2CommonINVENTORYRemoveItem(hInventory, hBeltItem);
+	hRemove = (UNIT *)INVENTORYRemoveItem(hInventory, hBeltItem);
 	if (!hRemove)
 		return;
 #line 2604
 	D2ASSERT(hRemove == hBeltItem);
-	D2CommonINVENTORYClearBeltSlot(hInventory, ptCmd->wX);
+	INVENTORYClearBeltSlot(hInventory, ptCmd->wX);
 	UIPanelResetBeltHover();
 	UIPanelSetBeltBoxHasItem(ptCmd->wX, 0);
-	if (!D2CommonITEMSMaskFlags(ptCmd->dwFlags, 32))
+	if (!ITEMSMaskFlags(ptCmd->dwFlags, 32))
 	{
 		bPage = ptCmd->bPage;
 		nMode = ptCmd->bMode;
 		ItemChangeModeAndPage(hBeltItem, 0, 0, nMode, FALSE, bPage);
-		D2CommonINVENTORYSetCursorItem(hInventory, hBeltItem);
-		CursorSetHeldItem((UNIT *)D2CommonINVENTORYGetCursorItem(hInventory));
+		INVENTORYSetCursorItem(hInventory, hBeltItem);
+		CursorSetHeldItem((UNIT *)INVENTORYGetCursorItem(hInventory));
 		ItemDestroyStatList(hBeltItem);
 		return;
 	}
@@ -2088,9 +2087,9 @@ static inline void ItemCmdCursorToBelt(SCMD_ITEM *ptCmd)
 	D2ASSERT(hInventory);
 	D2CommonUnitSetX(hItem, ptCmd->wX);
 	D2CommonUnitSetY(hItem, ptCmd->wY);
-	if (D2CommonINVENTORYAddItem(hInventory, hItem, 2))
+	if (INVENTORYAddItem(hInventory, hItem, 2))
 	{
-		if (!D2CommonINVENTORYPlaceBeltItem(hInventory, hItem, D2CommonUnitGetX(hItem)))
+		if (!INVENTORYPlaceBeltItem(hInventory, hItem, D2CommonUnitGetX(hItem)))
 		{
 #line 2654
 			D2ASSERT(0);
@@ -2114,17 +2113,17 @@ static inline void ItemCmdBeltToCursor(SCMD_ITEM *ptCmd)
 	hInventory = hOwner->ptInventory;
 #line 2675
 	D2ASSERT(hInventory);
-	hRemove = (UNIT *)D2CommonINVENTORYRemoveItem(hInventory, hItem);
+	hRemove = (UNIT *)INVENTORYRemoveItem(hInventory, hItem);
 #line 2677
 	D2ASSERT(hRemove);
 #line 2678
 	D2ASSERT(hRemove == hItem);
-	D2CommonINVENTORYClearBeltSlot(hInventory, ptCmd->wX);
+	INVENTORYClearBeltSlot(hInventory, ptCmd->wX);
 	bPage = ptCmd->bPage;
 	nMode = ptCmd->bMode;
 	ItemChangeModeAndPage(hItem, 0, 0, nMode, FALSE, bPage);
-	D2CommonINVENTORYSetCursorItem(hInventory, hItem);
-	CursorSetHeldItem((UNIT *)D2CommonINVENTORYGetCursorItem(hInventory));
+	INVENTORYSetCursorItem(hInventory, hItem);
+	CursorSetHeldItem((UNIT *)INVENTORYGetCursorItem(hInventory));
 	ItemDestroyStatList(hItem);
 }
 
@@ -2147,7 +2146,7 @@ DWORD __fastcall ItemGetSound(UNIT *hItem)
 {
 	ITEMSTXT *ptItemStats;
 
-	ptItemStats = (ITEMSTXT *)D2CommonItemTblsGetItemStats(hItem->dwClassId);
+	ptItemStats = (ITEMSTXT *)ItemTblsGetItemStats(hItem->dwClassId);
 #line 2719
 	D2ASSERT(ptItemStats);
 	if (!((WORD)ptItemStats->sound >= sgtItemData.sgawNumItemSounds[0])) {
@@ -2160,7 +2159,7 @@ DWORD __fastcall ItemGetSoundRemapped(UNIT *hItem)
 	ITEMSTXT *ptItemStats;
 	DWORD dwSound;
 
-	ptItemStats = (ITEMSTXT *)D2CommonItemTblsGetItemStats(hItem->dwClassId);
+	ptItemStats = (ITEMSTXT *)ItemTblsGetItemStats(hItem->dwClassId);
 #line 2733
 	D2ASSERT(ptItemStats);
 	if (!((WORD)ptItemStats->sound >= sgtItemData.sgawNumItemSounds[0])) {
@@ -2186,7 +2185,7 @@ void __fastcall ItemOnStat(SCMD_37 *ptCmd)
 	if (hItem)
 	{
 		if (ptCmd->bGate == 1)
-			D2CommonStatsUnitSetValue(hItem, ptCmd->bStat, ptCmd->dwValue);
+			StatsUnitSetValue(hItem, ptCmd->bStat, ptCmd->dwValue);
 		if (UnitGetPlayer())
 			ItemValidateWornItems(UnitGetPlayer(), 0);
 	}
@@ -2218,7 +2217,7 @@ void __fastcall ItemOnCursorFlag(SCMD_38 *ptCmd)
 		hItem = UnitGetFromId(ptCmd->dwItemId, UNIT_ITEM);
 		if (hItem)
 		{
-			D2CommonITEMSDataSetFlags(hItem, 4, 0);
+			ITEMSDataSetFlags(hItem, 4, 0);
 			ItemDestroyStatList(hItem);
 		}
 		CursorSetHeldItem(NULL);
@@ -2232,7 +2231,7 @@ void __fastcall ItemOnCursorFlag(SCMD_38 *ptCmd)
 	hItem = UnitGetFromId(ptCmd->dwItemId, UNIT_ITEM);
 #line 2964
 	D2ASSERT(hItem);
-	D2CommonITEMSDataSetFlags(hItem, 4, 1);
+	ITEMSDataSetFlags(hItem, 4, 1);
 	CursorSetBuySellItem(hItem, ptCmd->bSpellIcon);
 }
 
@@ -2243,7 +2242,7 @@ void __fastcall ItemOnFlag(SCMD_39 *ptCmd)
 	hItem = UnitGetFromId(ptCmd->dwItemId, UNIT_ITEM);
 #line 2977
 	D2ASSERT(hItem);
-	D2CommonITEMSDataSetFlags(hItem, ptCmd->dwMask, ptCmd->dwSet);
+	ITEMSDataSetFlags(hItem, ptCmd->dwMask, ptCmd->dwSet);
 }
 
 void __fastcall ItemOnBodyLocToGrid(SCMD_ITEM *ptCmd)
@@ -2261,18 +2260,18 @@ void __fastcall ItemOnBodyLocToGrid(SCMD_ITEM *ptCmd)
 	D2ASSERT(hUnit);
 	dwGrid = D2CommonUnitGetInvRecordIndex(hUnit, 0);
 	hInventory = hUnit->ptInventory;
-	hItem = (UNIT *)D2CommonINVENTORYGetLocSlot(hInventory, ptCmd->bBodyLoc);
+	hItem = (UNIT *)INVENTORYGetLocSlot(hInventory, ptCmd->bBodyLoc);
 	ItemTakeOffBodyLoc(hUnit, hInventory, &hItem, ptCmd);
-	hRemove = (UNIT *)D2CommonINVENTORYRemoveItem(hInventory, hItem);
+	hRemove = (UNIT *)INVENTORYRemoveItem(hInventory, hItem);
 #line 2998
 	D2ASSERT(hRemove);
 #line 2999
 	D2ASSERT(hRemove == hItem);
 	ItemRemoveStatsFromUnit(hRemove, hUnit, 0, 1);
 	ItemDestroyStatList(hRemove);
-	D2CommonINVENTORYClearLocSlot(hInventory, ptCmd->bBodyLoc);
+	INVENTORYClearLocSlot(hInventory, ptCmd->bBodyLoc);
 	GfxUnitLoadSet(hUnit, 0);
-	if (D2CommonITEMSMaskFlags(ptCmd->dwFlags, 1))
+	if (ITEMSMaskFlags(ptCmd->dwFlags, 1))
 	{
 		UnitDestroyById(ptCmd->dwItemId, UNIT_ITEM);
 		if (hUnit == UnitGetPlayer())
@@ -2295,19 +2294,19 @@ void __fastcall ItemOnBodyLocToGrid(SCMD_ITEM *ptCmd)
 		sgwRArmClass = 0;
 	else if (ptCmd->bBodyLoc == 5)
 		sgwLArmClass = 0;
-	if (D2CommonINVENTORYPlaceItemAt(hInventory, hItem, ptCmd->wX, ptCmd->wY, dwGrid, 1, 0))
+	if (INVENTORYPlaceItemAt(hInventory, hItem, ptCmd->wX, ptCmd->wY, dwGrid, 1, 0))
 	{
-		if (D2CommonINVENTORYAddItem(hInventory, hItem, 1))
+		if (INVENTORYAddItem(hInventory, hItem, 1))
 		{
-			D2CommonITEMSSetCategory(hItem, 0);
-			D2CommonINVENTORYSetCursorItem(hInventory, 0);
+			ITEMSSetCategory(hItem, 0);
+			INVENTORYSetCursorItem(hInventory, 0);
 			DWORD hCursorItem;
-			CursorSetHeldItem((UNIT *)D2CommonINVENTORYGetCursorItem(hInventory));
+			CursorSetHeldItem((UNIT *)INVENTORYGetCursorItem(hInventory));
 			ItemValidateWornItems(hUnit, 0);
 		}
 		else
 		{
-			FogErrorManagerLog("[INVENTORY ERROR] Trying to add a NULL item!\n");
+			ErrorManagerLog("[INVENTORY ERROR] Trying to add a NULL item!\n");
 			return;
 		}
 	}
@@ -2332,12 +2331,12 @@ void __fastcall ItemOnCursorItemFree(SCMD_3B *ptCmd)
 	if (hUnit != UnitGetPlayer())
 		return;
 	hInventory = hUnit->ptInventory;
-	hCursor = (UNIT *)D2CommonINVENTORYGetCursorItem(hInventory);
+	hCursor = (UNIT *)INVENTORYGetCursorItem(hInventory);
 	if (!hCursor)
 		return;
 	dwId = hCursor->dwId;
-	D2CommonINVENTORYSetCursorItem(hInventory, 0);
-	CursorSetHeldItem((UNIT *)D2CommonINVENTORYGetCursorItem(hInventory));
+	INVENTORYSetCursorItem(hInventory, 0);
+	CursorSetHeldItem((UNIT *)INVENTORYGetCursorItem(hInventory));
 	UnitDestroyById(dwId, hCursor->eType);
 	UINPCMenuOnCursorItemFreed(dwId);
 }
@@ -2355,8 +2354,8 @@ void __fastcall ItemOnToCursor(SCMD_ITEM *ptCmd)
 		UnitDestroyById(ptCmd->dwItemId, UNIT_ITEM);
 	hItem = ItemCreateFromMessage(ptCmd->dwItemId, ptCmd->wClass, 0, 0, ptCmd->bMode, ptCmd, FALSE);
 	hInventory = hUnit->ptInventory;
-	D2CommonINVENTORYSetCursorItem(hInventory, hItem);
-	CursorSetHeldItem((UNIT *)D2CommonINVENTORYGetCursorItem(hInventory));
+	INVENTORYSetCursorItem(hInventory, hItem);
+	CursorSetHeldItem((UNIT *)INVENTORYGetCursorItem(hInventory));
 }
 
 void __fastcall ItemOnToSocket(SCMD_ITEM *ptCmd)
@@ -2384,18 +2383,18 @@ void __fastcall ItemOnToSocket(SCMD_ITEM *ptCmd)
 	hInventory = hUnit->ptInventory;
 #line 3111
 	D2ASSERT(hInventory);
-	if (D2CommonINVENTORYAddItem(hInventory, hItem, 1))
+	if (INVENTORYAddItem(hInventory, hItem, 1))
 	{
-		if (!D2CommonITEMSMaskFlags(ptCmd->dwFlags, 8))
+		if (!ITEMSMaskFlags(ptCmd->dwFlags, 8))
 		{
 			hCtrlInventory = UnitGetPlayer()->ptInventory;
 #line 3117
 			D2ASSERT(hCtrlInventory);
-			D2CommonINVENTORYSetCursorItem(hCtrlInventory, 0);
-			CursorSetHeldItem((UNIT *)D2CommonINVENTORYGetCursorItem(hCtrlInventory));
+			INVENTORYSetCursorItem(hCtrlInventory, 0);
+			CursorSetHeldItem((UNIT *)INVENTORYGetCursorItem(hCtrlInventory));
 		}
 		ItemAddStatsToUnit(hItem, hUnit, 1, FALSE);
-		D2CommonStatsUnitRebuildExport(hUnit);
+		StatsUnitRebuildExport(hUnit);
 	}
 	if (hItem)
 		ItemDestroyStatList(hItem);
@@ -2424,17 +2423,17 @@ void __fastcall ItemOnGridToBodyLoc(SCMD_ITEM *ptCmd)
 		hGridItem = UnitGetFromId(ptCmd->dwItemId, UNIT_ITEM);
 #line 3174
 		D2ASSERT(hGridItem);
-		hRemove = (UNIT *)D2CommonINVENTORYRemoveItem(hInventory, hGridItem);
+		hRemove = (UNIT *)INVENTORYRemoveItem(hInventory, hGridItem);
 #line 3176
 		D2ASSERT(hRemove);
 #line 3177
 		D2ASSERT(hGridItem == hRemove);
 		dwGrid = D2CommonUnitGetInvRecordIndex(hOwner, 0);
-		D2CommonINVENTORYRemoveItemAt(hInventory, ptCmd->wX, ptCmd->wY, dwGrid, 1, 0);
+		INVENTORYRemoveItemAt(hInventory, ptCmd->wX, ptCmd->wY, dwGrid, 1, 0);
 		UIInvClearDescAndSelection();
 		UISendMouseMove();
 	}
-	if (D2CommonITEMSMaskFlags(ptCmd->dwFlags, 1))
+	if (ITEMSMaskFlags(ptCmd->dwFlags, 1))
 	{
 		UnitDestroyById(ptCmd->dwItemId, UNIT_ITEM);
 		hGridItem = ItemCreateFromMessage(ptCmd->dwItemId, ptCmd->wClass, 0, 0, ptCmd->bMode, ptCmd, FALSE);
@@ -2453,20 +2452,20 @@ void __fastcall ItemOnGridToBodyLoc(SCMD_ITEM *ptCmd)
 		nMode = ptCmd->bMode;
 		ItemChangeModeAndPage(hGridItem, 0, 0, nMode, FALSE, bPage);
 	}
-	D2CommonITEMSSetCategory(hGridItem, ptCmd->bBodyLoc);
-	if (!D2CommonINVENTORYAddItem(hInventory, hGridItem, 3))
+	ITEMSSetCategory(hGridItem, ptCmd->bBodyLoc);
+	if (!INVENTORYAddItem(hInventory, hGridItem, 3))
 	{
-		FogErrorManagerLog("[INVENTORY ERROR] Trying to add a NULL item!\n");
+		ErrorManagerLog("[INVENTORY ERROR] Trying to add a NULL item!\n");
 		return;
 	}
-	if (!D2CommonINVENTORYSetLocSlot(hInventory, hGridItem, ptCmd->bBodyLoc))
+	if (!INVENTORYSetLocSlot(hInventory, hGridItem, ptCmd->bBodyLoc))
 	{
 		wsprintfA(szText, "[INVENTORY ERROR] %s!\n", "There's an item already on units body location");
-		FogErrorManagerLog(szText);
+		ErrorManagerLog(szText);
 		return;
 	}
 	GfxPlayerRevive(hOwner);
-	D2CommonINVENTORYOfferAddDelta(hInventory, hGridItem);
+	INVENTORYOfferAddDelta(hInventory, hGridItem);
 	GfxUnitLoadSet(hOwner, 0);
 	ItemAddStatsToUnit(hGridItem, hOwner, 0, FALSE);
 	ItemRecountWornItems(hOwner);
@@ -2513,17 +2512,17 @@ UNIT *__fastcall ItemOnRemake(SCMD_ITEM *ptCmd)
 			hGridItem = UnitGetFromId(ptCmd->dwItemId, UNIT_ITEM);
 #line 3266
 			D2ASSERT(hGridItem);
-			hRemove = (UNIT *)D2CommonINVENTORYRemoveItem(hInventory, hGridItem);
+			hRemove = (UNIT *)INVENTORYRemoveItem(hInventory, hGridItem);
 #line 3268
 			D2ASSERT(hRemove);
 			dwGrid = D2CommonUnitGetInvRecordIndex(hOwner, ptCmd->bPage);
-			D2CommonINVENTORYRemoveItemAt(hInventory, ptCmd->wX, ptCmd->wY, dwGrid, 1, ptCmd->bPage);
+			INVENTORYRemoveItemAt(hInventory, ptCmd->wX, ptCmd->wY, dwGrid, 1, ptCmd->bPage);
 			UIInvClearDescAndSelection();
 			UnitDestroyById(hGridItem->dwId, hGridItem->eType);
 			if (ptCmd->bPage == 255)
 			{
 #line 3282
-				FogErrorManagerLog(" Invalid page %d at line %d of file %s\n", 255, __LINE__, D2_THIS_FILE);
+				ErrorManagerLog(" Invalid page %d at line %d of file %s\n", 255, __LINE__, D2_THIS_FILE);
 				return NULL;
 			}
 			hItem = ItemCreateFromMessage(ptCmd->dwItemId, ptCmd->wClass, 0, 0, ptCmd->bMode, ptCmd, FALSE);
@@ -2532,18 +2531,18 @@ UNIT *__fastcall ItemOnRemake(SCMD_ITEM *ptCmd)
 		}
 		else if (ptCmd->bMode == 1)
 		{
-			hWorn = (UNIT *)D2CommonINVENTORYGetLocSlot(hInventory, ptCmd->bBodyLoc);
+			hWorn = (UNIT *)INVENTORYGetLocSlot(hInventory, ptCmd->bBodyLoc);
 			if (!hWorn)
 			{
 				GfxPlayerRevive(hOwner);
 				return NULL;
 			}
 			ItemTakeOffBodyLoc(hOwner, hInventory, &hWorn, ptCmd);
-			hRemove = (UNIT *)D2CommonINVENTORYRemoveItem(hInventory, hWorn);
+			hRemove = (UNIT *)INVENTORYRemoveItem(hInventory, hWorn);
 #line 3312
 			D2ASSERT(hRemove);
 			ItemRemoveStatsFromUnit(hRemove, hOwner, 0, 1);
-			D2CommonINVENTORYClearLocSlot(hInventory, ptCmd->bBodyLoc);
+			INVENTORYClearLocSlot(hInventory, ptCmd->bBodyLoc);
 			GfxUnitLoadSet(hOwner, 0);
 			UnitDestroyById(hWorn->dwId, hWorn->eType);
 			hWorn = NULL;
@@ -2556,20 +2555,20 @@ UNIT *__fastcall ItemOnRemake(SCMD_ITEM *ptCmd)
 					sgwLArmClass = 0;
 			}
 			hItem = ItemCreateFromMessage(ptCmd->dwItemId, ptCmd->wClass, 0, 0, ptCmd->bMode, ptCmd, FALSE);
-			D2CommonITEMSSetCategory(hItem, ptCmd->bBodyLoc);
-			if (!D2CommonINVENTORYAddItem(hInventory, hItem, 3))
+			ITEMSSetCategory(hItem, ptCmd->bBodyLoc);
+			if (!INVENTORYAddItem(hInventory, hItem, 3))
 			{
-				FogErrorManagerLog("[INVENTORY ERROR] Trying to add a NULL item!\n");
+				ErrorManagerLog("[INVENTORY ERROR] Trying to add a NULL item!\n");
 				return NULL;
 			}
-			if (!D2CommonINVENTORYSetLocSlot(hInventory, hItem, ptCmd->bBodyLoc))
+			if (!INVENTORYSetLocSlot(hInventory, hItem, ptCmd->bBodyLoc))
 			{
 				wsprintfA(szText, "[INVENTORY ERROR] %s!\n", hItem ? "There's an item already on units body location" : "Trying to add a NULL item to body");
-				FogErrorManagerLog(szText);
+				ErrorManagerLog(szText);
 				return NULL;
 			}
 			GfxPlayerRevive(hOwner);
-			D2CommonINVENTORYOfferAddDelta(hInventory, hItem);
+			INVENTORYOfferAddDelta(hInventory, hItem);
 			GfxUnitSetAllModesLoaded(hOwner, 0);
 			if (ptCmd->field_01 == 0 || ptCmd->field_01 == 1)
 				GfxUnitSetTypeModesNotLoaded(hOwner, ptCmd->field_01);
@@ -2577,15 +2576,15 @@ UNIT *__fastcall ItemOnRemake(SCMD_ITEM *ptCmd)
 			if (hOwner == UnitGetPlayer())
 			{
 				bPlace = ptCmd->bBodyLoc;
-				wClass = D2CommonITEMSGetWClassIndex(hItem);
+				wClass = ITEMSGetWClassIndex(hItem);
 				if (bPlace == 4)
 					sgwRArmClass = wClass;
 				else if (bPlace == 5)
 					sgwLArmClass = wClass;
-				if (!D2CommonITEMSMaskFlags(ptCmd->dwFlags, 8))
+				if (!ITEMSMaskFlags(ptCmd->dwFlags, 8))
 				{
-					D2CommonINVENTORYSetCursorItem(hInventory, 0);
-					CursorSetHeldItem((UNIT *)D2CommonINVENTORYGetCursorItem(hInventory));
+					INVENTORYSetCursorItem(hInventory, 0);
+					CursorSetHeldItem((UNIT *)INVENTORYGetCursorItem(hInventory));
 				}
 			}
 			ItemAddStatsToUnit(hItem, hOwner, 0, FALSE);
@@ -2597,12 +2596,12 @@ UNIT *__fastcall ItemOnRemake(SCMD_ITEM *ptCmd)
 			hBeltItem = UnitGetFromId(ptCmd->dwItemId, UNIT_ITEM);
 #line 3369
 			D2ASSERT(hBeltItem);
-			hRemove = (UNIT *)D2CommonINVENTORYRemoveItem(hInventory, hBeltItem);
+			hRemove = (UNIT *)INVENTORYRemoveItem(hInventory, hBeltItem);
 #line 3371
 			D2ASSERT(hRemove);
 #line 3372
 			D2ASSERT(hRemove == hBeltItem);
-			D2CommonINVENTORYClearBeltSlot(hInventory, D2CommonUnitGetX(hBeltItem));
+			INVENTORYClearBeltSlot(hInventory, D2CommonUnitGetX(hBeltItem));
 			UIPanelResetBeltHover();
 			UIPanelSetBeltBoxHasItem(D2CommonUnitGetX(hBeltItem), 0);
 			UnitDestroyById(hBeltItem->dwId, hBeltItem->eType);
@@ -2613,18 +2612,18 @@ UNIT *__fastcall ItemOnRemake(SCMD_ITEM *ptCmd)
 #line 3387
 			D2ASSERT(ptCmd->wX < 16);
 			D2CommonUnitSetY(hItem, ptCmd->wY);
-			if (D2CommonINVENTORYAddItem(hInventory, hItem, 2))
+			if (INVENTORYAddItem(hInventory, hItem, 2))
 			{
-				if (!D2CommonINVENTORYPlaceBeltItem(hInventory, hItem, D2CommonUnitGetX(hItem)))
+				if (!INVENTORYPlaceBeltItem(hInventory, hItem, D2CommonUnitGetX(hItem)))
 				{
 #line 3391
 					D2ASSERT(0);
 				}
-				D2CommonINVENTORYSetCursorItem(hInventory, 0);
-				CursorSetHeldItem((UNIT *)D2CommonINVENTORYGetCursorItem(hInventory));
+				INVENTORYSetCursorItem(hInventory, 0);
+				CursorSetHeldItem((UNIT *)INVENTORYGetCursorItem(hInventory));
 				UIPanelSetBeltBoxHasItem(D2CommonUnitGetX(hItem), 1);
 				UISendMouseMove();
-				if (D2CommonITEMSMaskFlags(ptCmd->dwFlags, 1024))
+				if (ITEMSMaskFlags(ptCmd->dwFlags, 1024))
 					GfxUnitAddOverlay(hItem, 70, 2, 0, 0, 0, 0, 0);
 			}
 			else
@@ -2643,8 +2642,8 @@ UNIT *__fastcall ItemOnRemake(SCMD_ITEM *ptCmd)
 			hItem = ItemCreateFromMessage(ptCmd->dwItemId, ptCmd->wClass, 0, 0, ptCmd->bMode, ptCmd, FALSE);
 			D2CommonUnitSetX(hItem, ptCmd->wX);
 			D2CommonUnitSetY(hItem, ptCmd->wY);
-			D2CommonINVENTORYSetCursorItem(hInventory, hItem);
-			CursorSetHeldItem((UNIT *)D2CommonINVENTORYGetCursorItem(hInventory));
+			INVENTORYSetCursorItem(hInventory, hItem);
+			CursorSetHeldItem((UNIT *)INVENTORYGetCursorItem(hInventory));
 			UISendMouseMove();
 		}
 	}
@@ -2664,13 +2663,13 @@ void __fastcall ItemDestroyStatList(UNIT *hItem)
 
 #line 3451
 	D2ASSERT(hItem);
-	hList = D2CommonStatsFindListByState(hItem, 54);
+	hList = StatsFindListByState(hItem, 54);
 	if (hList)
 	{
 		D2CommonStatsUnitSetActiveStateBit(hItem, 54, 0);
-		D2CommonStatsUnitUnlinkList(hItem, hList);
-		D2CommonStatsListFree(hList);
-		D2CommonUnitUpdateAnimRate(hItem);
+		StatsUnitUnlinkList(hItem, hList);
+		StatsListFree(hList);
+		UnitUpdateAnimRate(hItem);
 	}
 }
 
@@ -2678,16 +2677,16 @@ void __fastcall ItemCreateStatList(UNIT *hItem)
 {
 	DWORD hList;
 
-	hList = D2CommonStatsFindListByState(hItem, 54);
+	hList = StatsFindListByState(hItem, 54);
 	if (!hList)
 	{
-		hList = D2CommonStatsAllocList(0, 2, 25, hItem->eType, hItem->dwId);
-		D2CommonStatsSetListState(hList, 54);
-		D2CommonStatsSetListRemoveCallback(hList, ItemOnStatListCallback);
-		D2CommonStatsUnitLinkList(hItem, hList);
+		hList = StatsAllocList(0, 2, 25, hItem->eType, hItem->dwId);
+		StatsSetListState(hList, 54);
+		StatsSetListRemoveCallback(hList, ItemOnStatListCallback);
+		StatsUnitLinkList(hItem, hList);
 		return;
 	}
-	D2CommonStatsSetListState(hList, 54);
+	StatsSetListState(hList, 54);
 }
 
 static void __fastcall ItemOnStatListCallback(DWORD dwUnit, DWORD dwState)
@@ -2699,10 +2698,10 @@ BOOL __fastcall ItemTestStatListOrPlayerState(UNIT *hUnit)
 {
 	UNIT *hPlayer;
 
-	if (D2CommonStatsFindListByMask(hUnit, 2))
+	if (StatsFindListByMask(hUnit, 2))
 		return TRUE;
 	hPlayer = UnitGetPlayer();
-	if (hPlayer && D2CommonStatsGetState(hPlayer, 54))
+	if (hPlayer && StatsGetState(hPlayer, 54))
 		return TRUE;
 	return FALSE;
 }
@@ -2721,13 +2720,13 @@ void __fastcall ItemOnUsable(SCMD_70 *ptCmd)
 	hUnit = UnitGetFromId(ptCmd->dwOwnerId, ptCmd->bOwnerType);
 #line 3514
 	D2ASSERT(hUnit);
-	dwLook = D2CommonUnitTestEquipSlotConflictRaw((DWORD)hUnit, (DWORD)hItem) & 255;
+	dwLook = UnitTestEquipSlotConflictRaw((DWORD)hUnit, (DWORD)hItem) & 255;
 	dwMode = hItem->dwMode;
 	if (ptCmd->dwAction == 256)
 	{
-		D2CommonITEMSDataSetFlags(hItem, 256, ptCmd->dwFlagValue);
+		ITEMSDataSetFlags(hItem, 256, ptCmd->dwFlagValue);
 		GfxPlayerRevive(hUnit);
-		D2CommonINVENTORYOfferRemoveDelta(hUnit->ptInventory, hItem);
+		INVENTORYOfferRemoveDelta(hUnit->ptInventory, hItem);
 		if (dwMode == 1)
 			ItemRemoveStatsFromUnit(hItem, hUnit, TRUE, TRUE);
 		GfxUnitSetTypeModesNotLoaded(hUnit, dwLook);
@@ -2736,13 +2735,13 @@ void __fastcall ItemOnUsable(SCMD_70 *ptCmd)
 	}
 	else if (ptCmd->dwAction == 512)
 	{
-		D2CommonITEMSDataSetFlags(hItem, 256, 0);
+		ITEMSDataSetFlags(hItem, 256, 0);
 		hInventory = hUnit->ptInventory;
-		D2CommonINVENTORYOfferRemoveDelta(hInventory, hItem);
+		INVENTORYOfferRemoveDelta(hInventory, hItem);
 		GfxUnitSetTypeModesNotLoaded(hUnit, dwLook);
-		if (dwMode == 1 && !D2CommonStatsTestModifying(hItem))
+		if (dwMode == 1 && !StatsTestModifying(hItem))
 			ItemAddStatsToUnit(hItem, hUnit, 0, TRUE);
-		D2CommonINVENTORYOfferAddDelta(hInventory, hItem);
+		INVENTORYOfferAddDelta(hInventory, hItem);
 		ItemValidateWornItems(hUnit, 1);
 	}
 }
@@ -2762,10 +2761,10 @@ void __fastcall ItemOnRemakeOnCursor(SCMD_ITEM *ptCmd)
 	hNewItem = ItemCreateFromMessage(ptCmd->dwItemId, ptCmd->wClass, 0, 0, 4, ptCmd, FALSE);
 #line 3546
 	D2ASSERT(hNewItem);
-	D2CommonStatsUnitSetValue(hNewItem, 70, 1);
+	StatsUnitSetValue(hNewItem, 70, 1);
 	hInventory = hUnit->ptInventory;
-	D2CommonINVENTORYSetCursorItem(hInventory, hNewItem);
-	CursorSetHeldItem((UNIT *)D2CommonINVENTORYGetCursorItem(hInventory));
+	INVENTORYSetCursorItem(hInventory, hNewItem);
+	CursorSetHeldItem((UNIT *)INVENTORYGetCursorItem(hInventory));
 }
 
 void __fastcall ItemRemoveWornItems(UNIT *ptUnit)
@@ -2781,26 +2780,26 @@ void __fastcall ItemRemoveWornItems(UNIT *ptUnit)
 	hInventory = ptUnit->ptInventory;
 	if (!hInventory)
 		return;
-	for (hNode = (DWORD)D2CommonINVENTORYGetCategoryListHead(hInventory); hNode; hNode = hNext)
+	for (hNode = (DWORD)INVENTORYGetCategoryListHead(hInventory); hNode; hNode = hNext)
 	{
 		hNext = D2CommonINVENTORYNodeGetNext(hNode);
-		if (D2CommonINVENTORYNodeGetCategory(hNode) != 3)
+		if (INVENTORYNodeGetCategory(hNode) != 3)
 			continue;
 		hInvItem = (UNIT *)D2CommonINVENTORYNodeGetKeyA(hNode);
 #line 3571
 		D2ASSERT(hInvItem);
 		GfxPlayerRevive(ptUnit);
-		D2CommonINVENTORYOfferRemoveDelta(hInventory, hInvItem);
-		hRemove = (UNIT *)D2CommonINVENTORYRemoveItem(hInventory, hInvItem);
+		INVENTORYOfferRemoveDelta(hInventory, hInvItem);
+		hRemove = (UNIT *)INVENTORYRemoveItem(hInventory, hInvItem);
 #line 3575
 		D2ASSERT(hRemove);
 #line 3576
 		D2ASSERT(hRemove == hInvItem);
-		DWORD dwSlot = D2CommonINVENTORYFindSlotIndex(hInventory, hInvItem);
-		D2CommonINVENTORYClearLocSlot(hInventory, dwSlot);
+		DWORD dwSlot = INVENTORYFindSlotIndex(hInventory, hInvItem);
+		INVENTORYClearLocSlot(hInventory, dwSlot);
 		ItemRemoveStatsFromUnit(hRemove, ptUnit, 0, 1);
 		ItemRecountWornItems(ptUnit);
 	}
-	D2CommonINVENTORYSoftReset(hInventory);
+	INVENTORYSoftReset(hInventory);
 }
 

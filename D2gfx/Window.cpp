@@ -2,9 +2,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include "D2gfx.h"
-#include "D2Macros.h"
+#include "Macros.h"
 #include "D2gfxMisc.h"
-#include "StormImports.h"
+#include "Storm.h"
 #include <shellapi.h>
 
 struct D2GFXAPPBAR
@@ -43,11 +43,11 @@ static inline void WindowGetResolutionRect(int nResolution, RECT *ptRect)
 		ptRect->right = 0;
 		ptRect->bottom = 0;
 #line 103
-		D2FATAL((const char *)(INT_PTR)FogDataArraysSprintf(sgszMessage, "Unknown resolution %d", nResolution));
+		D2FATAL((const char *)DataArraysSprintf(sgszMessage, "Unknown resolution %d", nResolution));
 	}
 }
 
-BOOL __stdcall WindowCreate(DWORD dwWindowed, int nResolution)
+BOOL __stdcall D2GfxWindowCreate(DWORD dwWindowed, int nResolution)
 {
 	RECT tRect;
 	RECT tDesktop;
@@ -149,7 +149,7 @@ BOOL __stdcall WindowCreate(DWORD dwWindowed, int nResolution)
 	return fResult;
 }
 
-BOOL __fastcall WindowDestroy(void)
+BOOL __fastcall D2GfxWindowDestroy(void)
 {
 	BOOL fResult;
 
@@ -173,12 +173,12 @@ BOOL __fastcall WindowDestroy(void)
 	return fResult;
 }
 
-void __stdcall WindowRequestMinimize(BOOL fMinimize)
+void __stdcall D2GfxWindowRequestMinimize(BOOL fMinimize)
 {
 	sgfMinimizeRequested = fMinimize;
 }
 
-BOOL __cdecl WindowUpdateMinimized(void)
+BOOL __cdecl D2GfxWindowUpdateMinimized(void)
 {
 	if (sgfMinimized != sgfMinimizeRequested && gtGfxSystem.hWnd)
 	{
@@ -190,20 +190,20 @@ BOOL __cdecl WindowUpdateMinimized(void)
 			if (sgfMinimized)
 			{
 				ShowWindow(gtGfxSystem.hWnd, SW_MINIMIZE);
-				WindowShowAppBars();
+				D2GfxWindowShowAppBars();
 				while (ShowCursor(TRUE) < 0)
 					;
 			}
 			else
 			{
-				WindowHideAppBars();
+				D2GfxWindowHideAppBars();
 				while (ShowCursor(FALSE) >= 0)
 					;
 			}
 			gpfnGraphics->field_14(gtGfxSystem.hWnd, gtGfxSystem.nResolution, sgfMinimized);
 			if (!sgfMinimized)
 			{
-				ScaleSetPalette(NULL);
+				D2GfxScaleSetPalette(NULL);
 				D2GfxLoadGammaContrast();
 			}
 		}
@@ -211,19 +211,19 @@ BOOL __cdecl WindowUpdateMinimized(void)
 	return sgfMinimized;
 }
 
-HWND __fastcall WindowGetHandle(void)
+HWND __fastcall D2GfxWindowGetHandle(void)
 {
 	return gtGfxSystem.hWnd;
 }
 
-DWORD __stdcall WindowGetScreenSize(DWORD dwWidth, DWORD dwHeight)
+DWORD __stdcall D2GfxWindowGetScreenSize(DWORD dwWidth, DWORD dwHeight)
 {
 #line 383
 	D2ASSERT(gpfnGraphics);
 	return gpfnGraphics->field_50(dwWidth, dwHeight);
 }
 
-void __stdcall WindowHideCursor(BOOL fHide)
+void __stdcall D2GfxWindowHideCursor(BOOL fHide)
 {
 	if (!gtGfxSystem.dwWindowed)
 		return;
@@ -246,14 +246,14 @@ void __stdcall WindowHideCursor(BOOL fHide)
 	}
 }
 
-BOOL __fastcall WindowTestFullScreen(void)
+BOOL __fastcall D2GfxWindowTestFullScreen(void)
 {
 	if (!gpfnGraphics)
 		return FALSE;
 	return gtGfxSystem.dwWindowed == 0;
 }
 
-DWORD __stdcall WindowSetFullScreen(BOOL fFullScreen)
+DWORD __stdcall D2GfxWindowSetFullScreen(BOOL fFullScreen)
 {
 #line 431
 	D2ASSERT(gpfnGraphics);
@@ -261,7 +261,7 @@ DWORD __stdcall WindowSetFullScreen(BOOL fFullScreen)
 	return gpfnGraphics->field_2c(fFullScreen, gtGfxSystem.dwWindowed);
 }
 
-DWORD __stdcall WindowSetResolution(int nResolution, BOOL fForce)
+DWORD __stdcall D2GfxWindowSetResolution(int nResolution, BOOL fForce)
 {
 	RECT tRect;
 	RECT tDesktop;
@@ -312,20 +312,20 @@ static BOOL WindowApplyMinimized(void)
 			if (sgfMinimized)
 			{
 				ShowWindow(gtGfxSystem.hWnd, SW_MINIMIZE);
-				WindowShowAppBars();
+				D2GfxWindowShowAppBars();
 				while (ShowCursor(TRUE) < 0)
 					;
 			}
 			else
 			{
-				WindowHideAppBars();
+				D2GfxWindowHideAppBars();
 				while (ShowCursor(FALSE) >= 0)
 					;
 			}
 			gpfnGraphics->field_14(gtGfxSystem.hWnd, gtGfxSystem.nResolution, sgfMinimized);
 			if (!sgfMinimized)
 			{
-				ScaleSetPalette(NULL);
+				D2GfxScaleSetPalette(NULL);
 				D2GfxLoadGammaContrast();
 			}
 		}
@@ -339,50 +339,50 @@ DWORD __stdcall D2GfxCutsceneCloseWindow(int nResolution)
 	D2ASSERT(gpfnGraphics);
 	if (WindowApplyMinimized())
 		gtGfxSystem.nResolution = nResolution;
-	else if (!WindowSetResolution(nResolution, TRUE))
+	else if (!D2GfxWindowSetResolution(nResolution, TRUE))
 	{
-		FogErrorManagerLog("Failed to resize window after cutscenes... this is fatal!");
+		ErrorManagerLog("Failed to resize window after cutscenes... this is fatal!");
 		exit(-1);
 	}
-	return ScaleSetPalette(NULL);
+	return D2GfxScaleSetPalette(NULL);
 }
 
-DWORD __stdcall WindowPlayCutscene(DWORD dwFileName, DWORD dwMode, DWORD dwTickProc)
+DWORD __stdcall D2GfxWindowPlayCutscene(DWORD dwFileName, DWORD dwMode, DWORD dwTickProc)
 {
 #line 609
 	D2ASSERT(gpfnGraphics);
 	return gpfnGraphics->field_38(dwFileName, dwMode, dwTickProc);
 }
 
-DWORD __fastcall WindowIsCutscenePlaying(void)
+DWORD __fastcall D2GfxWindowIsCutscenePlaying(void)
 {
 #line 635
 	D2ASSERT(gpfnGraphics);
 	return gpfnGraphics->field_3c();
 }
 
-DWORD __stdcall WindowOpenSmack(DWORD dwFileName, DWORD dwVideo, DWORD dwOption)
+DWORD __stdcall D2GfxWindowOpenSmack(DWORD dwFileName, DWORD dwVideo, DWORD dwOption)
 {
 #line 647
 	D2ASSERT(gpfnGraphics);
 	return gpfnGraphics->field_40(dwFileName, dwVideo, dwOption);
 }
 
-DWORD __stdcall WindowDrawSmackFrame(DWORD dwArg)
+DWORD __stdcall D2GfxWindowDrawSmackFrame(DWORD dwArg)
 {
 #line 659
 	D2ASSERT(gpfnGraphics);
 	return gpfnGraphics->field_44(dwArg);
 }
 
-DWORD __stdcall WindowCloseSmack(DWORD dwArg)
+DWORD __stdcall D2GfxWindowCloseSmack(DWORD dwArg)
 {
 #line 671
 	D2ASSERT(gpfnGraphics);
 	return gpfnGraphics->field_48(dwArg);
 }
 
-void __fastcall WindowHideAppBars(void)
+void __fastcall D2GfxWindowHideAppBars(void)
 {
 	APPBARDATA tData;
 	int i;
@@ -406,7 +406,7 @@ void __fastcall WindowHideAppBars(void)
 	}
 }
 
-void __fastcall WindowShowAppBars(void)
+void __fastcall D2GfxWindowShowAppBars(void)
 {
 	int i;
 

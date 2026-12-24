@@ -3,6 +3,7 @@
 #include "../FogLocalAsync.h"
 #include "../FogLocalSafesock.h"
 #include "D2Macros.h"
+#include <stddef.h>   /* FIT: only the number of names it declares counts; nothing of it is used */
 #define EXCELMAXCELLS 280
 #define SYM_TAB '\t'
 #define SYM_CR '\r'
@@ -38,9 +39,6 @@ void __stdcall SMemZero(void *pDest, DWORD dwBytes);
 int __stdcall SStrCmpI(const char *pszString1, const char *pszString2, DWORD dwMaxLength);
 int __stdcall SStrCmp(const char *pszString1, const char *pszString2, DWORD dwMaxLength);
 
-extern "C" DWORD __stdcall StormOrdinal502(DWORD, DWORD, DWORD);
-#define StormSStrHash(pszString, dwFlags, dwSeed) \
-	StormOrdinal502((DWORD)(pszString), (DWORD)(dwFlags), (DWORD)(dwSeed))
 static inline DWORD ExcelHashBucket(DWORD dwHash)
 {
 	return (((((dwHash & 16711680) ^ (dwHash >> 8)) >> 8) ^ (dwHash & 65280)) >> 8) ^ (dwHash & 255);
@@ -167,7 +165,7 @@ static int __stdcall ExcelMapColumns(WORD *pwColumns, EXCELFILE *file, EXCELFIEL
 		D2ASSERT(nameCount < EXCELMAXCELLS);
 		ptName = &atNames[nameCount++];
 		pszName = ptData->pszName;
-		dwHash = StormSStrHash(pszName, 0, 0);
+		dwHash = SStrHash(pszName, 0, 0);
 		ptName->dwHash = dwHash;
 		ptName->ptData = ptData;
 		dwBucket = ExcelHashBucket(dwHash);
@@ -177,7 +175,7 @@ static int __stdcall ExcelMapColumns(WORD *pwColumns, EXCELFILE *file, EXCELFIEL
 	data = file->pData;
 	for (i = 0; i < file->nCellCount; i++)
 	{
-		dwHash = StormSStrHash(data, 0, 0);
+		dwHash = SStrHash(data, 0, 0);
 		for (ptName = aptBuckets[ExcelHashBucket(dwHash)]; ptName; ptName = ptName->pNext)
 		{
 			if (ptName->dwHash == dwHash && !SStrCmpI(data, ptName->ptData->pszName, 2147483647))

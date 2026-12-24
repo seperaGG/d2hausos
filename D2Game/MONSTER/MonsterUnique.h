@@ -90,10 +90,6 @@ void __fastcall MonsterUniqueOnHit(GAME *ptGame, UNIT *hUnit);
 void __fastcall MonsterUniqueOnGetHit(GAME *ptGame, UNIT *hUnit);
 void __fastcall MonsterUniqueMissileMods(GAME *ptGame, UNIT *hSource, UNIT *hMissile);
 UNIT *__fastcall MonsterUniqueSpawnBoss(GAME *ptGame, GAMEROOM *hRoom, struct DRLGLOGICNODE *ptArea, int nClass, BOOL fChampion);
-UNIT *__fastcall MonsterUniqueSpawn(GAME *ptGame, GAMEROOM *hRoom, struct DRLGLOGICNODE *ptArea, int nX, int nY, int nGroup, int nClass, BOOL bAwayFromWarps);
-void __fastcall MonsterUniqueSpawnMinions(GAME *ptGame, GAMEROOM *hRoom, struct DRLGLOGICNODE *ptArea, UNIT *hBoss, BOOL fMinions, int nMin, int nMax);
-void __fastcall MonsterUniqueModInitCallback(UNIT *hUnit, int eMod, BOOL fCount);
-void __fastcall MonsterUniqueAddRandomMods(UNIT *hMonster, BOOL fChampion);
 UNIT *__fastcall MonsterUniqueSpawnSuper(GAME *ptGame, GAMEROOM *hRoom, int nX, int nY, int nKind, int nSuper);
 UNIT *__fastcall MonsterUniqueRecreate(GAME *ptGame, GAMEROOM *hRoom, int nX, int nY, int nClass, int nGroup, WORD nUniqueId, DWORD dwChampion, const int *peMods);
 UNIT *__fastcall MonsterUniqueSpawnWithMods(GAME *ptGame, GAMEROOM *hRoom, int nX, int nY, int nClass, int nGroup, const int *peMods);
@@ -103,4 +99,8 @@ void __fastcall MonsterUniqueMakeUnique(GAME *ptGame, UNIT *hMonster);
 UNIT *__fastcall MonsterUniqueCreateShrine(GAME *ptGame, GAMEROOM *hRoom, int nClass, int nX, int nY, DWORD dwArg);
 UNIT *__fastcall MonsterUniqueCreateActObject(GAME *ptGame, GAMEROOM *hRoom, int nClass, int nX, int nY, DWORD dwUnused);
 
+UNIT *__fastcall MonsterUniqueSpawn(GAME *ptGame, GAMEROOM *hRoom, struct DRLGLOGICNODE *ptArea, int nX, int nY, int nGroup, int nClass, BOOL bAwayFromWarps);
+void __fastcall MonsterUniqueSpawnMinions(GAME *ptGame, GAMEROOM *hRoom, struct DRLGLOGICNODE *ptArea, UNIT *hBoss, BOOL fMinions, int nMin, int nMax);
+void __fastcall MonsterUniqueModInitCallback(UNIT *hUnit, int eMod, BOOL fCount);
+void __fastcall MonsterUniqueAddRandomMods(UNIT *hMonster, BOOL fChampion);
 #endif

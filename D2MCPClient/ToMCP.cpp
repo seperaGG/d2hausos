@@ -2,8 +2,8 @@
 #include <limits.h>
 #define D2_THIS_FILE "C:\\Projects\\D2106\\Source\\D2MCPClient\\Src\\ToMCP.cpp"
 #include "D2MCPClient.h"
-#include "D2Macros.h"
-#include "StormImports.h"
+#include "Macros.h"
+#include "Storm.h"
 
 #pragma pack(push, 1)
 struct D2MCPMSG01
@@ -270,8 +270,8 @@ BOOL __fastcall ToMCPSendDeleteCharacter(const char *pszName, WORD wToken)
 	gtMCP.wToken = wToken;
 	tMsg.bId = 10;
 	tMsg.wToken = wToken;
-	StormSStrCopy(tMsg.szText, pszName, D2MCP_TEXT_MAX);
-	return D2QSSocketSend(gtMCP.ptSocket, (BYTE *)&tMsg, StormSStrLen(tMsg.szText) + 4);
+	SStrCopy(tMsg.szText, pszName, D2MCP_TEXT_MAX);
+	return D2QSSocketSend(gtMCP.ptSocket, (BYTE *)&tMsg, SStrLen(tMsg.szText) + 4);
 }
 
 BOOL __fastcall ToMCPSendTwoTexts(const char *pszText1, const char *pszText2)

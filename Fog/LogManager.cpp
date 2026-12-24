@@ -2,7 +2,7 @@
 #include "FogLocal.h"
 #include <stdio.h>
 #include <string.h>
-#include "StormImports.h"
+#include "Storm.h"
 #include "FogLocalSafesock.h"
 #include "FogStormTpl.h"
 #include "D2Macros.h"
@@ -78,7 +78,7 @@ static __inline void LogManagerCreateLogDir(char *pszDir)
 	pszDir[0] = 0;
 	if (ErrorManagerGetModuleDir(pszDir, MAX_PATH))
 	{
-		StormSStrAppend(pszDir, "\\", MAX_PATH);
+		SStrAppend(pszDir, "\\", MAX_PATH);
 		SafesockCreateDirectories(pszDir);
 	}
 }
@@ -212,28 +212,28 @@ void __cdecl ErrorManagerLogTextTo(const char *pszLog, const char *format, ...)
 
 void __cdecl ErrorManagerLogHex(const char *pszLog, const char *pszPrefix, const void *pData, UINT nBytes, BOOL fRelative, BOOL fContinue)
 {
-	Message *ptMessage;
+	Message *printMsg;
 	UINT nLength;
 
 	if (sgfStopThread || !s_Initialized)
 		return;
 	nLength = SStrLen(pszPrefix);
 	sgtQueueLock.Enter(TRUE);
-	ptMessage = sgtMessages.NewNode(0, nLength + 1, 0);
+	printMsg = sgtMessages.NewNode(0, nLength + 1, 0);
 	sgtQueueLock.Leave(TRUE);
-	StormSStrCopy(ptMessage->m_szText, pszPrefix, 2147483647);
-	ptMessage->m_nLength = nLength + 1;
-	StormSStrCopy(ptMessage->m_szLog, pszLog, sizeof(ptMessage->m_szLog));
-	GetLocalTime(&ptMessage->m_tTime);
-	ptMessage->m_fTimestamp = TRUE;
-	ptMessage->m_pbData = (const BYTE *)pData;
-	ptMessage->m_nBytes = nBytes;
-	ptMessage->m_fRelative = fRelative;
-	ptMessage->m_fContinue = fContinue;
+	SStrCopy(printMsg->m_szText, pszPrefix, 2147483647);
+	printMsg->m_nLength = nLength + 1;
+	SStrCopy(printMsg->m_szLog, pszLog, sizeof(printMsg->m_szLog));
+	GetLocalTime(&printMsg->m_tTime);
+	printMsg->m_fTimestamp = TRUE;
+	printMsg->m_pbData = (const BYTE *)pData;
+	printMsg->m_nBytes = nBytes;
+	printMsg->m_fRelative = fRelative;
+	printMsg->m_fContinue = fContinue;
 	sgtQueueLock.Enter(TRUE);
-	sgtMessages.LinkNode(ptMessage, LINK_BEFORE, NULL);
+	sgtMessages.LinkNode(printMsg, LINK_BEFORE, NULL);
 	sgnMessages++;
-	sgnMessageBytes += ptMessage->m_nLength;
+	sgnMessageBytes += printMsg->m_nLength;
 	sgtQueueLock.Leave(TRUE);
 }
 
@@ -271,7 +271,7 @@ void __fastcall ErrorManagerCloseLogs(void)
 void __fastcall LogManagerRotateLogs(void);
 void __fastcall LogManagerCleanLogs(void);
 static FILE *__fastcall ErrorManagerOpenLog(const char *pszLog, int *pnSlot);
-void __fastcall LogManagerWriteHex(Message *ptMessage);
+void __fastcall LogManagerWriteHex(Message *printMsg);
 
 void __fastcall ErrorManagerRotateLogs(void)
 {
@@ -284,7 +284,7 @@ static DWORD WINAPI LogManagerThread(LPVOID pParam)
 {
 	DWORD dwStopTick;
 	DWORD dwSleep;
-	Message *ptMessage;
+	Message *printMsg;
 	FILE *pFile;
 	int nSlot;
 
@@ -292,42 +292,42 @@ static DWORD WINAPI LogManagerThread(LPVOID pParam)
 	for (;;)
 	{
 		sgtQueueLock.Enter(TRUE);
-		ptMessage = sgtMessages.Head();
-		if (ptMessage)
+		printMsg = sgtMessages.Head();
+		if (printMsg)
 		{
-			sgtMessages.UnlinkNode(ptMessage);
+			sgtMessages.UnlinkNode(printMsg);
 			sgnMessages--;
-			sgnMessageBytes -= ptMessage->m_nLength;
+			sgnMessageBytes -= printMsg->m_nLength;
 		}
 		sgtQueueLock.Leave(TRUE);
 		if (sgfStopThread)
 		{
 			if (!dwStopTick)
 				dwStopTick = GetTickCount();
-			if (!ptMessage || GetTickCount() - dwStopTick >= 15000)
+			if (!printMsg || GetTickCount() - dwStopTick >= 15000)
 				break;
 		}
 		dwSleep = 0;
-		if (!ptMessage)
+		if (!printMsg)
 			dwSleep = 50;
 		else
 		{
 			sgtFileLock.Enter(TRUE);
-			if (!ptMessage->m_pbData)
+			if (!printMsg->m_pbData)
 			{
-				pFile = ErrorManagerOpenLog(ptMessage->m_szLog, &nSlot);
+				pFile = ErrorManagerOpenLog(printMsg->m_szLog, &nSlot);
 				if (pFile)
 				{
-					if (ptMessage->m_fTimestamp)
-						fprintf(pFile, "%02d:%02d:%02d.%03d  ", ptMessage->m_tTime.wHour, ptMessage->m_tTime.wMinute, ptMessage->m_tTime.wSecond, ptMessage->m_tTime.wMilliseconds);
-					fwrite(ptMessage->m_szText, SStrLen(ptMessage->m_szText), 1, pFile);
+					if (printMsg->m_fTimestamp)
+						fprintf(pFile, "%02d:%02d:%02d.%03d  ", printMsg->m_tTime.wHour, printMsg->m_tTime.wMinute, printMsg->m_tTime.wSecond, printMsg->m_tTime.wMilliseconds);
+					fwrite(printMsg->m_szText, SStrLen(printMsg->m_szText), 1, pFile);
 					sgdwLogUsed[nSlot] = GetTickCount();
 				}
 			}
 			else
-				LogManagerWriteHex(ptMessage);
+				LogManagerWriteHex(printMsg);
 			sgtFileLock.Leave(TRUE);
-			delete ptMessage;
+			delete printMsg;
 		}
 		if (!sgfStopThread)
 		{
@@ -344,7 +344,7 @@ static DWORD WINAPI LogManagerThread(LPVOID pParam)
 static void __fastcall LogManagerQueue(const char *pszLog, BOOL fTimestamp, BOOL fNewline, const char *pszFormat, va_list pArgs)
 {
 	char szText[4096];
-	Message *ptMessage;
+	Message *printMsg;
 	char *pszEnd;
 	UINT nLength;
 
@@ -354,21 +354,21 @@ static void __fastcall LogManagerQueue(const char *pszLog, BOOL fTimestamp, BOOL
 	szText[sizeof(szText) - 1] = 0;
 	nLength = SStrLen(szText);
 	sgtQueueLock.Enter(TRUE);
-	ptMessage = sgtMessages.NewNode(0, nLength + 1, 0);
+	printMsg = sgtMessages.NewNode(0, nLength + 1, 0);
 	sgtQueueLock.Leave(TRUE);
-	pszEnd = ptMessage->m_szText;
-	pszEnd += StormSStrCopy(pszEnd, szText, 2147483647);
+	pszEnd = printMsg->m_szText;
+	pszEnd += SStrCopy(pszEnd, szText, 2147483647);
 	if (fNewline == TRUE)
-		StormSStrCopy(pszEnd, "\n", 2147483647);
-	ptMessage->m_nLength = nLength + 1;
-	StormSStrCopy(ptMessage->m_szLog, pszLog, sizeof(ptMessage->m_szLog));
-	GetLocalTime(&ptMessage->m_tTime);
-	ptMessage->m_fTimestamp = fTimestamp == TRUE;
-	ptMessage->m_pbData = NULL;
+		SStrCopy(pszEnd, "\n", 2147483647);
+	printMsg->m_nLength = nLength + 1;
+	SStrCopy(printMsg->m_szLog, pszLog, sizeof(printMsg->m_szLog));
+	GetLocalTime(&printMsg->m_tTime);
+	printMsg->m_fTimestamp = fTimestamp == TRUE;
+	printMsg->m_pbData = NULL;
 	sgtQueueLock.Enter(TRUE);
-	sgtMessages.LinkNode(ptMessage, LINK_BEFORE, NULL);
+	sgtMessages.LinkNode(printMsg, LINK_BEFORE, NULL);
 	sgnMessages++;
-	sgnMessageBytes += ptMessage->m_nLength;
+	sgnMessageBytes += printMsg->m_nLength;
 	sgtQueueLock.Leave(TRUE);
 }
 
@@ -424,7 +424,7 @@ static FILE *__fastcall ErrorManagerOpenLog(const char *pszLog, int *pnSlot)
 	return pFile;
 }
 
-void __fastcall LogManagerWriteHex(Message *ptMessage)
+void __fastcall LogManagerWriteHex(Message *printMsg)
 {
 	SYSTEMTIME tTime;
 	char szTime[32];
@@ -441,25 +441,25 @@ void __fastcall LogManagerWriteHex(Message *ptMessage)
 	BYTE c;
 	int nSlot;
 
-	pFile = ErrorManagerOpenLog(ptMessage->m_szLog, &nSlot);
+	pFile = ErrorManagerOpenLog(printMsg->m_szLog, &nSlot);
 	if (!pFile)
 		return;
 	GetLocalTime(&tTime);
 	SStrPrintf(szTime, sizeof(szTime), "%02d:%02d:%02d.%03d  ", tTime.wHour, tTime.wMinute, tTime.wSecond, tTime.wMilliseconds);
-	StormSStrCopy(szBlank, "              ", sizeof(szBlank));
-	pbData = ptMessage->m_pbData;
-	nBytes = ptMessage->m_nBytes;
+	SStrCopy(szBlank, "              ", sizeof(szBlank));
+	pbData = printMsg->m_pbData;
+	nBytes = printMsg->m_nBytes;
 	fFirst = TRUE;
 	while (nBytes > 0)
 	{
-		fprintf(pFile, ptMessage->m_fRelative ? "%s%s%04X:" : "%s%s%08X:", fFirst ? szTime : szBlank, ptMessage->m_szText, ptMessage->m_fRelative ? pbData - ptMessage->m_pbData : (INT_PTR)pbData);
+		fprintf(pFile, printMsg->m_fRelative ? "%s%s%04X:" : "%s%s%08X:", fFirst ? szTime : szBlank, printMsg->m_szText, printMsg->m_fRelative ? pbData - printMsg->m_pbData : (INT_PTR)pbData);
 		fFirst = FALSE;
 		nLine = (int)nBytes < 16 ? nBytes : 16;
 		szLine[0] = 0;
 		if (IsBadReadPtr(pbData, nLine))
 		{
-			StormSStrCopy(szLine, "<unreadable>", 2147483647);
-			if (!ptMessage->m_fContinue)
+			SStrCopy(szLine, "<unreadable>", 2147483647);
+			if (!printMsg->m_fContinue)
 			{
 				fprintf(pFile, "%s\n", szLine);
 				break;
@@ -473,7 +473,7 @@ void __fastcall LogManagerWriteHex(Message *ptMessage)
 				SStrPrintf(szLine + nLength, sizeof(szLine) - nLength, (i & 3) ? "%02X" : " %02X", pbData[i]);
 			}
 			for (j = (16 - nLine) * 9 / 4 + 2; j; j--)
-				StormSStrAppend(szLine, " ", sizeof(szLine));
+				SStrAppend(szLine, " ", sizeof(szLine));
 			nLength = strlen(szLine);
 			for (i = 0; i < nLine; i++)
 			{

@@ -87,7 +87,7 @@ void __fastcall RecordWriteFile(void)
 	}
 	tHeader.nRecords = ptHolder->nRecords + tHeader.nHolders * RECORDS_PER_HOLDER - RECORDS_PER_HOLDER;
 	tHeader.nFrames = (int)GameGetFrame();
-	tHeader.dwSeed = D2CommonDungeonActGetMapSeed(ghAct);
+	tHeader.dwSeed = DungeonActGetMapSeed(ghAct);
 	dwSize = sizeof(tHeader);
 	WriteFile(hFile, &dwSize, sizeof(dwSize), &dwWritten, NULL);
 	WriteFile(hFile, &tHeader, sizeof(tHeader), &dwWritten, NULL);
@@ -120,7 +120,7 @@ void __fastcall RecordDispatchRecord(RECORD *ptRecord)
 	dwResult = 0;
 #line 298
 	D2ASSERT(ptRecord->nFrame == (int)GameGetFrame ());
-	StormSMsgDispatchMessage(D2gfxWindowGetHandle(), ptRecord->dwMsg, ptRecord->dwWParam, ptRecord->dwLParam, &dwUsed, &dwResult);
+	SMsgDispatchMessage(D2GfxWindowGetHandle(), ptRecord->dwMsg, ptRecord->dwWParam, ptRecord->dwLParam, &dwUsed, &dwResult);
 }
 
 void __fastcall RecordReadFileForReplay(void)

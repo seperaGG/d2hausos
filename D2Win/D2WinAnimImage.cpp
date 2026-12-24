@@ -215,13 +215,13 @@ BOOL __fastcall D2WinAnimImageDraw(D2WINANIMIMAGE *ptAnim)
 		{
 			tCelContext.dwFrame = ptAnim->nFrame;
 			tCelContext.hCelFile = hCelFile;
-			D2gfxScaleDrawCel(&tCelContext, nX, nY, -1, dwDrawMode, 0);
+			D2GfxScaleDrawCel(&tCelContext, nX, nY, -1, dwDrawMode, 0);
 		}
 		if (hCelFile2)
 		{
 			tCelContext.hCelFile = hCelFile2;
 			tCelContext.dwFrame = ptAnim->nFrame;
-			D2gfxScaleDrawCel(&tCelContext, nX, nY, -1, dwDrawMode2, 0);
+			D2GfxScaleDrawCel(&tCelContext, nX, nY, -1, dwDrawMode2, 0);
 		}
 		if (nSpeed && nFrames > 1 && ptAnim->fAnimate)
 		{

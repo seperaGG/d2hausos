@@ -8,7 +8,7 @@
 #include <stdlib.h>
 #include <math.h>
 #include <string.h>
-#include "StormImports.h"
+#include "Storm.h"
 #include "FogLocalSafesock.h"
 #include "Mem/mem.h"
 #include "ErrorManager.h"
@@ -175,7 +175,7 @@ static __inline void ErrorManagerCreateLogDir(char *pszDir)
 	pszDir[0] = 0;
 	if (ErrorManagerGetModuleDir(pszDir, MAX_PATH))
 	{
-		StormSStrAppend(pszDir, "\\", MAX_PATH);
+		SStrAppend(pszDir, "\\", MAX_PATH);
 		SafesockCreateDirectories(pszDir);
 	}
 }
@@ -327,9 +327,9 @@ void __fastcall ErrorManagerInit(const char *pszAppName, void (__cdecl *pfnCallb
 	int i;
 
 	dwTrace = 0;
-	StormSStrCopy(sgszAppName, pszAppName, MAX_PATH);
+	SStrCopy(sgszAppName, pszAppName, MAX_PATH);
 	if (pszVersion)
-		StormSStrCopy(sgszPatchVersion, pszVersion, MAX_PATH);
+		SStrCopy(sgszPatchVersion, pszVersion, MAX_PATH);
 	if (sgfInitialized)
 	{
 		if (fLogHeader)
@@ -341,7 +341,7 @@ void __fastcall ErrorManagerInit(const char *pszAppName, void (__cdecl *pfnCallb
 	InitializeCriticalSection(&sgtReportLock);
 	sgfInitialized = TRUE;
 	AsyncDataTimeInit();
-	StormSRegLoadValue("Diablo II", "TraceUnfreedMemory", 0, &dwTrace);
+	SRegLoadValue("Diablo II", "TraceUnfreedMemory", 0, &dwTrace);
 	gdwTraceUnfreedMemory = dwTrace;
 	MemPoolSystemInit(NULL, "Global Pool System", 262144, 32768);
 	SetUnhandledExceptionFilter(ErrorManagerExceptionFilter);
@@ -446,7 +446,7 @@ void __fastcall ErrorManagerLogCrashHeader(void *pContext, void (__fastcall *pfn
 	if (sgszPatchVersion[0])
 		SStrPrintf(szProgram, MAX_PATH, "%s %s", sgszAppName, sgszPatchVersion);
 	else
-		StormSStrCopy(szProgram, sgszAppName, MAX_PATH);
+		SStrCopy(szProgram, sgszAppName, MAX_PATH);
 	SStrPrintf(szLine, sizeof(szLine), "");
 	pfnWrite(pContext, szLine);
 	SStrPrintf(szLine, sizeof(szLine), "");
@@ -483,7 +483,7 @@ static __inline void ErrorManagerGetLogicalAddress(void *pAddress, char *pszModu
 	DWORD dwEnd;
 	UINT i;
 
-	StormSStrCopy(pszModule, sgszUnknownModule, dwSize);
+	SStrCopy(pszModule, sgszUnknownModule, dwSize);
 	*pdwSection = 0;
 	*pdwOffset = 0;
 	if (!VirtualQuery(pAddress, &tInfo, sizeof(tInfo)))
@@ -493,7 +493,7 @@ static __inline void ErrorManagerGetLogicalAddress(void *pAddress, char *pszModu
 		hModule = GetModuleHandleA(NULL);
 	if (!GetModuleFileNameA(hModule, pszModule, dwSize))
 	{
-		StormSStrCopy(pszModule, sgszUnknownModule, dwSize);
+		SStrCopy(pszModule, sgszUnknownModule, dwSize);
 		return;
 	}
 	if (!hModule || ((IMAGE_DOS_HEADER *)hModule)->e_magic != IMAGE_DOS_SIGNATURE || !((IMAGE_DOS_HEADER *)hModule)->e_lfanew)

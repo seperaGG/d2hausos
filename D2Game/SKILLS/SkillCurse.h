@@ -13,7 +13,7 @@ static __inline void *SkillsSetCurseState(UNIT *hSource, UNIT *hTarget, int nSki
 	tData.hTarget = hTarget;
 	tData.nSkill = nSkill;
 	tData.nLevel = nLevel;
-	tData.nDuration = D2CommonSkillsCalcParamThreeByLevel(nSkill, nLevel);
+	tData.nDuration = SkillsCalcParamThreeByLevel(nSkill, nLevel);
 	tData.dwStatId = dwStatId;
 	tData.nStatValue = nStatValue;
 	tData.dwState = dwState;

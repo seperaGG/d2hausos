@@ -1,6 +1,6 @@
 #define D2_THIS_FILE "C:\\Projects\\D2106\\Source\\D2Cmp\\Src\\Count.cpp"
 #include "D2Cmp.h"
-#include "D2Macros.h"
+#include "Macros.h"
 
 static __inline int CountSameBody(const BYTE *pSrc, const BYTE *pEnd, int nMax, int *pnAtEnd, int *pnRestSame)
 {

@@ -1,6 +1,6 @@
 #define D2_THIS_FILE "C:\\Projects\\D2106\\Source\\D2DDraw\\Src\\ddDebugFont.cpp"
 #include "ddCore.h"
-#include "D2Macros.h"
+#include "Macros.h"
 
 struct DDDEBUGFONT
 {

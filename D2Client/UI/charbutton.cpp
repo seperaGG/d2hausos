@@ -56,7 +56,7 @@ ButtonImplementation::ButtonImplementation(int nX, int nY, DWORD dwKind, PFNUIWI
 	tCelContext.hCelFile = UILoadBuySellFile();
 	tCelContext.dwDirection = 0;
 	tCelContext.dwFrame = wFrame;
-	hCel = CelContextGetCel(&tCelContext);
+	hCel = D2CMPCelContextGetCel(&tCelContext);
 	nButtonX = nX;
 	nButtonY = nY;
 	dwEnterKey = 0;
@@ -83,7 +83,7 @@ void ButtonImplementation::Draw(void)
 	tCelContext.hCelFile = UILoadBuySellFile();
 	tCelContext.dwFrame = (DWORD)wFrame + dwPressed;
 	tCelContext.dwDirection = 0;
-	D2gfxScaleDrawCel(&tCelContext, nButtonX, nButtonY, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, nButtonX, nButtonY, -1, 5, 0);
 	dwX = CursorGetX();
 	dwPos = ((DWORD)(WORD)CursorGetY() << 16) | (dwX & 65535);
 	nCursorX = (int)(dwPos & 65535);

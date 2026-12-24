@@ -460,12 +460,12 @@ static void D2CompAllocGfxInfo(D2COMPOSITEUNIT *ptUnit)
 void __cdecl operator delete(void *p)
 {
 	if (p)
-		StormSMemFree(p, "delete", -1, 0);
+		SMemFree(p, "delete", -1, 0);
 }
 
 void * __cdecl operator new(unsigned int nBytes)
 {
-	return StormSMemAlloc(nBytes, "new", -1, 0);
+	return SMemAlloc(nBytes, "new", -1, 0);
 }
 
 void __fastcall sGetCelContextInfo(D2COMPOSITEUNIT *hCompositeUnit, D2CELCONTEXT *ptCelContext)
@@ -576,9 +576,9 @@ static inline void D2CompGetCofPath(DWORD eClass, DWORD eMode, DWORD dwWClassTok
 	szMode[2] = pszToken[2] == ' ' ? 0 : pszToken[2];
 	szMode[3] = 0;
 	wsprintfA(pszPath, "%s\\%s\\COF\\%s%s%s.COF", eClass < 5 ? "DATA\\GLOBAL\\CHARS" : "DATA\\GLOBAL\\MONSTERS", szClass, szClass, szMode, szWClass);
-	if (FogSafesockOpenStormFile(pszPath, &hFile))
+	if (SafesockOpenStormFile(pszPath, &hFile))
 	{
-		FogSafesockCloseStormFile(hFile);
+		SafesockCloseStormFile(hFile);
 		return;
 	}
 	*pszPath = 0;
@@ -669,7 +669,7 @@ void __fastcall D2CompUnitDrawUnder(D2COMPOSITEUNIT *hCompositeUnit)
 		tCelContext.dwFrame = nFrame;
 		sGetCelContextInfo(hCompositeUnit, &tCelContext);
 		tCelContext.dwFlags |= 2;
-		D2gfxScaleDrawSpriteShadow(&tCelContext, nX, nY);
+		D2GfxScaleDrawSpriteShadow(&tCelContext, nX, nY);
 	}
 }
 
@@ -716,7 +716,7 @@ BOOL __fastcall D2CompUnitDraw(D2COMPOSITEUNIT *hCompositeUnit, DWORD dwColor)
 		tCelContext.hCelFile = sghSelectedCelFile;
 		tCelContext.dwFrame = sgnSelectedFrame;
 		tCelContext.dwDirection = 0;
-		D2gfxScaleDrawCel(&tCelContext, hCompositeUnit->nX + 5, hCompositeUnit->nY - 5, -1, 3, 0);
+		D2GfxScaleDrawCel(&tCelContext, hCompositeUnit->nX + 5, hCompositeUnit->nY - 5, -1, 3, 0);
 	}
 	if (hCompositeUnit->hEmblemCelFile)
 	{
@@ -727,7 +727,7 @@ BOOL __fastcall D2CompUnitDraw(D2COMPOSITEUNIT *hCompositeUnit, DWORD dwColor)
 		tCelContext.dwDirection = 0;
 		tCelContext.dwFrame = 0;
 		tCelContext.field_10 = 1;
-		D2gfxScaleDrawCel(&tCelContext, hCompositeUnit->nX - 20, hCompositeUnit->nY - 60, -1, 5, abEmblemShift);
+		D2GfxScaleDrawCel(&tCelContext, hCompositeUnit->nX - 20, hCompositeUnit->nY - 60, -1, 5, abEmblemShift);
 	}
 	ptGfxInfo = hCompositeUnit->ptGfxInfo;
 #line 1225
@@ -765,7 +765,7 @@ BOOL __fastcall D2CompUnitDraw(D2COMPOSITEUNIT *hCompositeUnit, DWORD dwColor)
 		pbShift = NULL;
 		if (nColor != 255)
 			pbShift = D2CompGetColorShift(nColor);
-		D2gfxScaleDrawCel(&tCelContext, hCompositeUnit->nX, hCompositeUnit->nY, dwColor, dwDrawMode, pbShift);
+		D2GfxScaleDrawCel(&tCelContext, hCompositeUnit->nX, hCompositeUnit->nY, dwColor, dwDrawMode, pbShift);
 	}
 	hCompositeUnit->nAnimPos += hCompositeUnit->nAnimRate;
 	if ((hCompositeUnit->nAnimPos >> 8) >= hCompositeUnit->nFrames - 1)
@@ -787,7 +787,7 @@ BOOL __fastcall D2CompUnitDraw(D2COMPOSITEUNIT *hCompositeUnit, DWORD dwColor)
 		tCelContext.hCelFile = sghSquelchCelFile;
 		tCelContext.dwFrame = sgnSquelchFrame;
 		tCelContext.dwDirection = 0;
-		D2gfxScaleDrawCel(&tCelContext, hCompositeUnit->nX, hCompositeUnit->nY + 10, -1, 3, 0);
+		D2GfxScaleDrawCel(&tCelContext, hCompositeUnit->nX, hCompositeUnit->nY + 10, -1, 3, 0);
 	}
 	return TRUE;
 }
@@ -993,10 +993,10 @@ BOOL __fastcall D2CompUnitDrawInfo(D2COMPOSITEUNIT *hCompositeUnit)
 	if (fDiablo2 && hCompositeUnit->nLevel > 0)
 	{
 		memset(wszText, 0, sizeof(wszText));
-		D2LangUnicodesprintf(256, wszText, (const Unicode *)D2LangStrGetStringByIndex(5017), hCompositeUnit->nLevel);
+		D2LangUnicodesprintf(256, wszText, (const Unicode *)StrGetStringByIndex(5017), hCompositeUnit->nLevel);
 		D2CompAddExtraString(atStrings, &nValidStrings, (const WORD *)wszText, &nMaxWidth, &nTotalHeight);
 		if (hCompositeUnit->dwFlags & gdwBitMasks[5])
-			D2CompAddExtraString(atStrings, &nValidStrings, (const WORD *)D2LangStrGetStringByIndex(5016), &nMaxWidth, &nTotalHeight);
+			D2CompAddExtraString(atStrings, &nValidStrings, (const WORD *)StrGetStringByIndex(5016), &nMaxWidth, &nTotalHeight);
 		(void)D2LangUnicodetoUnicode(wszText, "Realm: ", 256);
 		(void)D2LangUnicodestrcat(wszText, hCompositeUnit->wszRealmName);
 		D2CompAddExtraString(atStrings, &nValidStrings, (const WORD *)wszText, &nMaxWidth, &nTotalHeight);
@@ -1018,7 +1018,7 @@ BOOL __fastcall D2CompUnitDrawInfo(D2COMPOSITEUNIT *hCompositeUnit)
 		nLeft = 800 - nMaxWidth;
 	}
 	nTop = nBoxY - nTotalHeight;
-	D2gfxScaleFillSpan(nLeft, nTop, nLeft + nMaxWidth, nBoxY, 0, 2);
+	D2GfxScaleFillSpan(nLeft, nTop, nLeft + nMaxWidth, nBoxY, 0, 2);
 	nBoxX += nShift;
 	nTextY = nTop + 3;
 #line 1690

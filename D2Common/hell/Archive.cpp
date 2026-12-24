@@ -14,13 +14,13 @@ BOOL __fastcall ArchiveOpenFile(HD2ARCHIVE hArchive, const char *pszFileName, HA
 {
 	DWORD dwError;
 
-	if (FogSafesockOpenStormFileRaw((DWORD)pszFileName, (DWORD)phFile))
+	if (SafesockOpenStormFileRaw((DWORD)pszFileName, (DWORD)phFile))
 		return TRUE;
 	dwError = GetLastError();
 	if (fAllowMissing && dwError == ERROR_FILE_NOT_FOUND)
 		return FALSE;
 #line 59
-	FogErrorManagerError(3, pszFileName, D2_THIS_FILE, __LINE__);
+	ErrorManagerError(3, pszFileName, D2_THIS_FILE, __LINE__);
 	exit(-1);
 	return FALSE;
 }
@@ -28,7 +28,7 @@ DWORD __fastcall ArchiveCloseFile(HD2ARCHIVE hArchive, HANDLE hFile)
 {
 #line 73
 	D2ASSERT(hFile);
-	return FogSafesockCloseStormFileRaw((DWORD)hFile);
+	return SafesockCloseStormFileRaw((DWORD)hFile);
 }
 DWORD __fastcall ArchiveGetFileSize(HD2ARCHIVE hArchive, HANDLE hFile, DWORD *pdwFileSizeHigh)
 {
@@ -37,12 +37,12 @@ DWORD __fastcall ArchiveGetFileSize(HD2ARCHIVE hArchive, HANDLE hFile, DWORD *pd
 
 #line 89
 	D2ASSERT(hFile);
-	dwSize = FogSafesockGetStormFileSizeRaw((DWORD)hFile, (DWORD)pdwFileSizeHigh);
+	dwSize = SafesockGetStormFileSizeRaw((DWORD)hFile, (DWORD)pdwFileSizeHigh);
 	if (!dwSize)
 	{
-		StormSFileGetFileName(hFile, szFileName, MAX_PATH);
+		SFileGetFileName(hFile, szFileName, MAX_PATH);
 #line 95
-		FogErrorManagerError(3, szFileName, D2_THIS_FILE, __LINE__);
+		ErrorManagerError(3, szFileName, D2_THIS_FILE, __LINE__);
 		exit(-1);
 	}
 	return dwSize;
@@ -55,12 +55,12 @@ DWORD __fastcall ArchiveSeekFile(HD2ARCHIVE hArchive, HANDLE hFile, LONG lDistan
 
 #line 112
 	D2ASSERT(hFile);
-	dwPosition = FogSafesockSetStormFilePointerRaw((DWORD)hFile, (DWORD)lDistance, (DWORD)plDistanceHigh, dwMoveMethod);
+	dwPosition = SafesockSetStormFilePointerRaw((DWORD)hFile, (DWORD)lDistance, (DWORD)plDistanceHigh, dwMoveMethod);
 	if (dwPosition == (DWORD)-1)
 	{
-		StormSFileGetFileName(hFile, szFileName, MAX_PATH);
+		SFileGetFileName(hFile, szFileName, MAX_PATH);
 #line 121
-		FogErrorManagerError(3, szFileName, D2_THIS_FILE, __LINE__);
+		ErrorManagerError(3, szFileName, D2_THIS_FILE, __LINE__);
 		exit(-1);
 	}
 	return dwPosition;
@@ -72,11 +72,11 @@ void __fastcall ArchiveReadFile(HD2ARCHIVE hArchive, HANDLE hFile, void *pBuffer
 
 #line 135
 	D2ASSERT(hFile);
-	if (!FogSafesockReadStormFileRaw((DWORD)hFile, (DWORD)pBuffer, dwBytesToRead, (DWORD)&dwBytes, 0, 0, 0))
+	if (!SafesockReadStormFileRaw((DWORD)hFile, (DWORD)pBuffer, dwBytesToRead, (DWORD)&dwBytes, 0, 0, 0))
 	{
-		StormSFileGetFileName(hFile, szFileName, MAX_PATH);
+		SFileGetFileName(hFile, szFileName, MAX_PATH);
 #line 143
-		FogErrorManagerError(3, szFileName, D2_THIS_FILE, __LINE__);
+		ErrorManagerError(3, szFileName, D2_THIS_FILE, __LINE__);
 		exit(-1);
 	}
 #line 146
@@ -103,7 +103,7 @@ void *__fastcall ArchiveAllocBufferAndRead(HD2ARCHIVE hArchive, const char *pszF
 
 	ArchiveOpenFile(hArchive, pszFileName, &hFile, FALSE);
 	dwSize = ArchiveGetFileSize(hArchive, hFile, &dwSizeHigh);
-	pBuffer = FogErrorManagerAlloc(dwSize + 800, pszFile, nLine, 0);
+	pBuffer = ErrorManagerAlloc(dwSize + 800, pszFile, nLine, 0);
 	if (!pBuffer)
 		return NULL;
 	ArchiveReadFile(hArchive, hFile, pBuffer, dwSize);
@@ -145,15 +145,15 @@ static HANDLE __fastcall ArchiveOpenStorm(char *pszPath, const char *pszModule, 
 	if (fCdRom)
 		dwFlags = 3;
 	lstrcpyA(pszPath, pszArchive);
-	if (StormSFileOpenArchive(pszPath, dwPriority, dwFlags, &hArchive))
+	if (SFileOpenArchive(pszPath, dwPriority, dwFlags, &hArchive))
 		return hArchive;
 	if (!GetModuleFileNameA(NULL, pszPath, MAX_PATH))
 		*pszPath = '\0';
 	pszSlash = strrchr(pszPath, '\\');
 	if (pszSlash)
 		pszSlash[1] = '\0';
-	StormSStrAppend(pszPath, pszArchive, 2147483647);
-	if (StormSFileOpenArchive(pszPath, dwPriority, dwFlags, &hArchive))
+	SStrAppend(pszPath, pszArchive, 2147483647);
+	if (SFileOpenArchive(pszPath, dwPriority, dwFlags, &hArchive))
 		return hArchive;
 	if (ArchiveSearchCDs(pszPath, pszArchive, dwPriority, &hArchive))
 		return hArchive;
@@ -181,7 +181,7 @@ static BOOL __fastcall ArchiveSearchCDs(char *pszPath, const char *pszArchive, D
 		{
 			lstrcpyA(pszPath, pszDrive);
 			lstrcatA(pszPath, pszArchive);
-			if (StormSFileOpenArchive(pszPath, dwPriority, 2, phArchive))
+			if (SFileOpenArchive(pszPath, dwPriority, 2, phArchive))
 				return TRUE;
 		}
 	}
@@ -190,7 +190,7 @@ static BOOL __fastcall ArchiveSearchCDs(char *pszPath, const char *pszArchive, D
 void __fastcall ArchiveClose(HD2ARCHIVE hArchive)
 {
 	if (hArchive->hStormArchive)
-		StormSFileCloseArchiveRaw((DWORD)hArchive->hStormArchive);
+		SFileCloseArchiveRaw((DWORD)hArchive->hStormArchive);
 	hArchive->hStormArchive = NULL;
 #line 643
 	D2FREE2(hArchive);

@@ -401,7 +401,7 @@ static inline void TaskRunGameFrame(DWORD nQueue, TASK *ptTask)
 		return;
 	GameUpdate(ptGame);
 	GameSendAllClientUpdates(ptGame, 0);
-	dwNow = FogAsyncDataGetTime();
+	dwNow = AsyncDataGetTime();
 	if (dwNow - ptGame->dwMessageTick > TASK_MESSAGETIMEOUT)
 	{
 		for (ptClient = ptGame->ptClientList; ptClient; ptClient = ptNext)

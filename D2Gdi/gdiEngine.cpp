@@ -1,7 +1,7 @@
 #define D2_THIS_FILE "C:\\Projects\\D2106\\Source\\D2Gdi\\Src\\gdiEngine.cpp"
 #include "gdiCore.h"
 #include <stdarg.h>
-#include "D2Macros.h"
+#include "Macros.h"
 
 static HFONT sghFont = NULL;
 static DWORD sgdwTextColor = 16777215;

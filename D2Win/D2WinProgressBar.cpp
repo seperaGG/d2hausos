@@ -53,6 +53,6 @@ BOOL __fastcall D2WinProgressBarDraw(D2WINPROGRESSBAR *ptData)
 	if (!(gdwBitMasks[2] & ptData->dwFlags) || !(gdwBitMasks[0] & ptData->dwFlags))
 		return FALSE;
 	bColor = (BYTE)D2WinPaletteGetColor(255, 0, 0);
-	D2gfxScaleFillSpan(ptData->nX, ptData->nY, (int)(__int64)((float)ptData->nWidth * ptData->flFilledPart) + ptData->nX, ptData->nHeight + ptData->nY, bColor, 5);
+	D2GfxScaleFillSpan(ptData->nX, ptData->nY, (int)(__int64)((float)ptData->nWidth * ptData->flFilledPart) + ptData->nX, ptData->nHeight + ptData->nY, bColor, 5);
 	return TRUE;
 }

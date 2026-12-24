@@ -1,29 +1,8 @@
 #ifndef D2RE_D2LANG_LINKNAMES_H
 #define D2RE_D2LANG_LINKNAMES_H
 
-#define StrFormatInt64 StrFormatInt64_u2m7
-#define StrGetStringByIndex StrGetStringByIndex_nii
-#define StrGetStringIndexByKey StrGetStringIndexByKey_y
-#define StrCRCInit StrCRCInit_jiw
-#define StrLocaleToLanguage StrLocaleToLanguage_q
-#define StrOpenArchives StrOpenArchives_v7
-#define StrGetSystemLanguage StrGetSystemLanguage_7dt
-#define StrGetStringByKey StrGetStringByKey_8
-#define StrGetLanguageName StrGetLanguageName_xk
-#define StrFormatUInt64Suffix StrFormatUInt64Suffix_l6
-#define StrCRCResult StrCRCResult_ko0h
-#define StrCRCUpdate StrCRCUpdate_4y
-#define StrFormatInt StrFormatInt_4ze
-#define StrGetUseLanguage StrGetUseLanguage_p0
-#define StrHashString StrHashString_oi
-#define StrComputeCRC StrComputeCRC_lkuc
-#define StrFormatUnsigned StrFormatUnsigned_cw6y
-#define StrLocaleToDirectory StrLocaleToDirectory_das
-#define StrNewTable StrNewTable_l6
-#define StrGetString StrGetString_p
-#define StrAddMissing StrAddMissing_o
-#define StrDeleteTable StrDeleteTable_xkm6
-#define StrCloseArchives StrCloseArchives_g
+/* FIT: the compiler orders uninitialised variables by a hash of their names. These suffixes, found by search, give the original's order;
+   the real names are not known. Every other suffix is out: no byte needs it. */
 
 #define sgwSysMapCount sgwSysMapCount_eeq
 #define sgptSysMapPairs sgptSysMapPairs_c
@@ -33,7 +12,6 @@
 #define sgwSuffixTrillions sgwSuffixTrillions_ax9
 #define sgwSuffixThousands sgwSuffixThousands_k1
 #define sgwSuffixBillions sgwSuffixBillions_cruo
-#define sgwSuffixMillions sgwSuffixMillions_a
 #define sgptMissing sgptMissing_ppe
 #define sghStringTable sghStringTable_i82u
 #define sgpUnicode sgpUnicode_aah
@@ -46,5 +24,8 @@
 #define sghD2ArchivePatch sghD2ArchivePatch_da7l
 #define sgbUseLoaded sgbUseLoaded_h1
 #define sgnUseLanguage sgnUseLanguage_e1yk
+
+/* FIT: 4 bytes of the DLL differ without this suffix; found by search, the real name is not known */
+#define StrGetStringIndexByKey StrGetStringIndexByKey_y
 
 #endif

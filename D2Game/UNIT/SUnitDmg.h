@@ -7,8 +7,6 @@ BOOL __fastcall SUnitDmgSetFlag(DAMAGE *ptDamage, DWORD dwFlag);
 int __fastcall SUnitDmgRollDamage(UNIT *hUnit, int nMin, int nMax, int nPercent, int nAdd);
 void __fastcall SUnitDmgResist(UNIT *hAttacker, UNIT *hTarget, DAMAGE *ptDamage);
 void __fastcall SUnitDmgApply(GAME *ptGame, UNIT *hAttacker, UNIT *hTarget, BOOL bResist, DAMAGE *ptDamage);
-void __fastcall SUnitDmgPoison(UNIT *hAttacker, UNIT *hTarget, int nDamage, int nLength);
-void __fastcall SUnitDmgChill(UNIT *hAttacker, UNIT *hTarget, int nLength);
 void __fastcall SUnitDmgLeech(UNIT *hAttacker, UNIT *hTarget, int nLife, DAMAGE *ptDamage);
 void __fastcall SUnitDmgFreeHeld(GAME *ptGame, UNIT *hUnit);
 void __fastcall SUnitDmgFreeHold(GAME *ptGame, UNIT *hUnit, UNIT *hTarget);
@@ -30,4 +28,6 @@ DWORD __fastcall SUnitDmgEvade(UNIT *hAttacker, UNIT *hTarget, BOOL bMissile);
 typedef BOOL(__fastcall *PFNSPLASHTEST)(GAME *ptGame, UNIT *hSource, UNIT *hUnit);
 BOOL __fastcall SUnitDmgSplash(GAME *ptGame, UNIT *hSource, int nX, int nY, int nRadius, DAMAGE *ptDamage, BOOL bOwner, BOOL bOwnerOwner, PFNSPLASHTEST pfnCallBack, DWORD dwFlags);
 
+void __fastcall SUnitDmgPoison(UNIT *hAttacker, UNIT *hTarget, int nDamage, int nLength);
+void __fastcall SUnitDmgChill(UNIT *hAttacker, UNIT *hTarget, int nLength);
 #endif

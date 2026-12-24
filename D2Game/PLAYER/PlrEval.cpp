@@ -51,27 +51,27 @@ void __fastcall PlrEvalInit(GAME *ptGame, UNIT *hPlayer, BYTE bAct  )
 	int nLevel;
 
 	dwClass = hPlayer->dwClassId;
-	ptCharStats = (CHARSTATSTXT *)D2CommonDataTblsGetCharStats(dwClass);
-	D2CommonStatsUnitSetValue(hPlayer, STATS_STRENGTH, ptCharStats->str);
-	D2CommonStatsUnitSetValue(hPlayer, STATS_ENERGY, ptCharStats->Int);
-	D2CommonStatsUnitSetValue(hPlayer, STATS_DEXTERITY, ptCharStats->dex);
-	D2CommonStatsUnitSetValue(hPlayer, STATS_VITALITY, ptCharStats->vit);
-	D2CommonStatsUnitSetValue(hPlayer, STATS_TOHIT, 0);
-	D2CommonStatsUnitSetValue(hPlayer, STATS_TOBLOCK, 0);
+	ptCharStats = (CHARSTATSTXT *)DataTblsGetCharStats(dwClass);
+	StatsUnitSetValue(hPlayer, STATS_STRENGTH, ptCharStats->str);
+	StatsUnitSetValue(hPlayer, STATS_ENERGY, ptCharStats->Int);
+	StatsUnitSetValue(hPlayer, STATS_DEXTERITY, ptCharStats->dex);
+	StatsUnitSetValue(hPlayer, STATS_VITALITY, ptCharStats->vit);
+	StatsUnitSetValue(hPlayer, STATS_TOHIT, 0);
+	StatsUnitSetValue(hPlayer, STATS_TOBLOCK, 0);
 	nLife = (ptCharStats->hpadd + ptCharStats->vit) << 8;
-	D2CommonStatsUnitSetValue(hPlayer, STATS_HITPOINTS, nLife);
-	D2CommonStatsUnitSetValue(hPlayer, STATS_MAXHP, nLife);
+	StatsUnitSetValue(hPlayer, STATS_HITPOINTS, nLife);
+	StatsUnitSetValue(hPlayer, STATS_MAXHP, nLife);
 	nMana = ptCharStats->Int << 8;
-	D2CommonStatsUnitSetValue(hPlayer, STATS_MANA, nMana);
-	D2CommonStatsUnitSetValue(hPlayer, STATS_MAXMANA, nMana);
+	StatsUnitSetValue(hPlayer, STATS_MANA, nMana);
+	StatsUnitSetValue(hPlayer, STATS_MAXMANA, nMana);
 	nStamina = (((ptCharStats->vit + ptCharStats->str) >> 1) << 8) + (64 << 8);
-	D2CommonStatsUnitSetValue(hPlayer, STATS_STAMINA, nStamina);
-	D2CommonStatsUnitSetValue(hPlayer, STATS_MAXSTAMINA, nStamina);
-	D2CommonStatsUnitSetValue(hPlayer, STATS_LEVEL, 1);
-	D2CommonStatsUnitSetValue(hPlayer, STATS_NEXTEXP, D2CommonDataTblsGetExperience(dwClass, 1));
-	D2CommonStatsUnitSetValue(hPlayer, STATS_ATTACKRATE, 100);
-	D2CommonStatsUnitSetValue(hPlayer, STATS_VELOCITYPERCENT, 75);
-	D2CommonStatsUnitSetValue(hPlayer, STATS_OTHER_ANIMRATE, 100);
+	StatsUnitSetValue(hPlayer, STATS_STAMINA, nStamina);
+	StatsUnitSetValue(hPlayer, STATS_MAXSTAMINA, nStamina);
+	StatsUnitSetValue(hPlayer, STATS_LEVEL, 1);
+	StatsUnitSetValue(hPlayer, STATS_NEXTEXP, DataTblsGetExperience(dwClass, 1));
+	StatsUnitSetValue(hPlayer, STATS_ATTACKRATE, 100);
+	StatsUnitSetValue(hPlayer, STATS_VELOCITYPERCENT, 75);
+	StatsUnitSetValue(hPlayer, STATS_OTHER_ANIMRATE, 100);
 	if (bAct <= 0)
 		return;
 #line 88
@@ -82,19 +82,19 @@ void __fastcall PlrEvalInit(GAME *ptGame, UNIT *hPlayer, BYTE bAct  )
 	nLevels = nLevel - 1;
 	do
 	{
-		nExp = D2CommonStatsUnitGetBaseValue(hPlayer, STATS_NEXTEXP);
-		nExp -= D2CommonStatsUnitGetBaseValue(hPlayer, STATS_EXPERIENCE);
+		nExp = StatsUnitGetBaseValue(hPlayer, STATS_NEXTEXP);
+		nExp -= StatsUnitGetBaseValue(hPlayer, STATS_EXPERIENCE);
 
-		SUnitDmgAwardExp(ptGame, hPlayer, NULL, D2CommonStatsUnitGetBaseValue(hPlayer, STATS_LEVEL), nExp);
+		SUnitDmgAwardExp(ptGame, hPlayer, NULL, StatsUnitGetBaseValue(hPlayer, STATS_LEVEL), nExp);
 	} while (--nLevels);
 }
 
-extern BOOL __fastcall PlrEvalCanLearnSkill(UNIT *hPlayer, void *ptType, int nSkillId);
-__inline BOOL __fastcall PlrEvalCanLearnSkill(UNIT *hPlayer, void *ptType, int nSkillId)
+extern BOOL __fastcall PlrEvalCanLearnSkill(UNIT *hPlayer, SKILLTYPEINFO *ptType, int nSkillId);
+__inline BOOL __fastcall PlrEvalCanLearnSkill(UNIT *hPlayer, SKILLTYPEINFO *ptType, int nSkillId)
 {
-	if (!D2CommonSkillsTestPrerequisites(hPlayer, ptType, nSkillId))
+	if (!SkillsTestPrerequisites(hPlayer, ptType, nSkillId))
 		return FALSE;
-	return D2CommonSkillsTestStatRequirements(hPlayer, ptType, nSkillId);
+	return SkillsTestStatRequirements(hPlayer, (SKILLTYPEINFO *)ptType, nSkillId);
 }
 
 void __fastcall PlrEvalLevelUp(UNIT *hPlayer, GAME *ptGame)
@@ -114,35 +114,35 @@ void __fastcall PlrEvalLevelUp(UNIT *hPlayer, GAME *ptGame)
 	int nCurStamina;
 
 	dwClass = hPlayer->dwClassId;
-	nOldLevel = D2CommonStatsUnitGetBaseValue(hPlayer, STATS_LEVEL);
-	nNewLevel = D2CommonDataTblsGetLevelFromExperience(dwClass, D2CommonStatsUnitGetValue(hPlayer, STATS_EXPERIENCE));
-	D2CommonStatsUnitSetValue(hPlayer, STATS_LEVEL, nNewLevel);
-	D2CommonStatsUnitSetValue(hPlayer, STATS_NEXTEXP, D2CommonDataTblsGetExperience(dwClass, nNewLevel));
+	nOldLevel = StatsUnitGetBaseValue(hPlayer, STATS_LEVEL);
+	nNewLevel = DataTblsGetLevelFromExperience(dwClass, StatsUnitGetValue(hPlayer, STATS_EXPERIENCE));
+	StatsUnitSetValue(hPlayer, STATS_LEVEL, nNewLevel);
+	StatsUnitSetValue(hPlayer, STATS_NEXTEXP, DataTblsGetExperience(dwClass, nNewLevel));
 	nLevelDiff = nNewLevel - nOldLevel;
 #line 195
 	D2ASSERT(nLevelDiff > 0);
-	ptCharStats = (CHARSTATSTXT *)D2CommonDataTblsGetCharStats(dwClass);
-	nLife = D2CommonStatsUnitGetBaseValue(hPlayer, STATS_MAXHP) + (ptCharStats->LifePerLevel << 6);
-	nStamina = D2CommonStatsUnitGetBaseValue(hPlayer, STATS_MAXSTAMINA)
+	ptCharStats = (CHARSTATSTXT *)DataTblsGetCharStats(dwClass);
+	nLife = StatsUnitGetBaseValue(hPlayer, STATS_MAXHP) + (ptCharStats->LifePerLevel << 6);
+	nStamina = StatsUnitGetBaseValue(hPlayer, STATS_MAXSTAMINA)
 		+ (ptCharStats->StaminaPerLevel << 6);
-	nMana = D2CommonStatsUnitGetBaseValue(hPlayer, STATS_MAXMANA) + (ptCharStats->ManaPerLevel << 6);
-	D2CommonStatsUnitSetValue(hPlayer, STATS_MAXHP, nLife);
-	D2CommonStatsUnitSetValue(hPlayer, STATS_MAXSTAMINA, nStamina);
-	D2CommonStatsUnitSetValue(hPlayer, STATS_MAXMANA, nMana);
-	nHitpoints = D2CommonStatsUnitCalcMaxHp(hPlayer);
-	nCurMana = D2CommonStatsUnitCalcMaxMana(hPlayer);
-	nCurStamina = D2CommonStatsUnitCalcMaxStamina(hPlayer);
-	D2CommonStatsUnitSetValue(hPlayer, STATS_HITPOINTS, nHitpoints);
-	D2CommonStatsUnitSetValue(hPlayer, STATS_MANA, nCurMana);
-	D2CommonStatsUnitSetValue(hPlayer, STATS_STAMINA, nCurStamina);
-	D2CommonStatsUnitAddValue(hPlayer, STATS_STATPTS, nLevelDiff * 5);
-	D2CommonStatsUnitAddValue(hPlayer, STATS_NEWSKILLS, nLevelDiff);
+	nMana = StatsUnitGetBaseValue(hPlayer, STATS_MAXMANA) + (ptCharStats->ManaPerLevel << 6);
+	StatsUnitSetValue(hPlayer, STATS_MAXHP, nLife);
+	StatsUnitSetValue(hPlayer, STATS_MAXSTAMINA, nStamina);
+	StatsUnitSetValue(hPlayer, STATS_MAXMANA, nMana);
+	nHitpoints = StatsUnitCalcMaxHp(hPlayer);
+	nCurMana = StatsUnitCalcMaxMana(hPlayer);
+	nCurStamina = StatsUnitCalcMaxStamina(hPlayer);
+	StatsUnitSetValue(hPlayer, STATS_HITPOINTS, nHitpoints);
+	StatsUnitSetValue(hPlayer, STATS_MANA, nCurMana);
+	StatsUnitSetValue(hPlayer, STATS_STAMINA, nCurStamina);
+	StatsUnitAddValue(hPlayer, STATS_STATPTS, nLevelDiff * 5);
+	StatsUnitAddValue(hPlayer, STATS_NEWSKILLS, nLevelDiff);
 	SUnitProxyLevelUp(ptGame, hPlayer, nNewLevel);
 	MonsterAIPetLevelUp(ptGame, hPlayer);
 	SUnitSetEvent(hPlayer, 2, hPlayer);
 	SUnitForEachPlayer(ptGame, PlrEvalLevelUpEach, hPlayer);
 	if (ptEventCallbackTable && ptEventCallbackTable->pfnLevelUp)
-		((PFNEVENTLEVELUP)ptEventCallbackTable->pfnLevelUp)(ptGame->wGameId, (DWORD)D2CommonUnitGetPlayerName(hPlayer), (WORD)hPlayer->dwClassId, nNewLevel);
+		((PFNEVENTLEVELUP)ptEventCallbackTable->pfnLevelUp)(ptGame->wGameId, (DWORD)UnitGetPlayerName(hPlayer), (WORD)hPlayer->dwClassId, nNewLevel);
 }
 
 void __fastcall PlrEvalLevelUpEach(GAME *ptGame, UNIT *hUnit, void *pArg)
@@ -154,44 +154,44 @@ BOOL __fastcall PlrEvalAddStatPoint(UNIT *hPlayer, int nStat)
 {
 	CHARSTATSTXT *ptCharStats;
 
-	if (!D2CommonStatsUnitGetValue(hPlayer, STATS_STATPTS))
+	if (!StatsUnitGetValue(hPlayer, STATS_STATPTS))
 		return TRUE;
 	switch (nStat)
 	{
 	case STATS_STRENGTH:
-		if (D2CommonStatsUnitGetValue(hPlayer, STATS_STATPTS))
+		if (StatsUnitGetValue(hPlayer, STATS_STATPTS))
 		{
-			D2CommonStatsUnitAddValue(hPlayer, STATS_STATPTS, -1);
-			D2CommonStatsUnitAddValue(hPlayer, STATS_STRENGTH, 1);
+			StatsUnitAddValue(hPlayer, STATS_STATPTS, -1);
+			StatsUnitAddValue(hPlayer, STATS_STRENGTH, 1);
 		}
 		break;
 	case STATS_ENERGY:
-		if (D2CommonStatsUnitGetValue(hPlayer, STATS_STATPTS))
+		if (StatsUnitGetValue(hPlayer, STATS_STATPTS))
 		{
-			ptCharStats = (CHARSTATSTXT *)D2CommonDataTblsGetCharStats(hPlayer->dwClassId);
-			D2CommonStatsUnitAddValue(hPlayer, STATS_STATPTS, -1);
-			D2CommonStatsUnitAddValue(hPlayer, STATS_ENERGY, 1);
-			D2CommonStatsUnitAddValue(hPlayer, STATS_MANA, ptCharStats->ManaPerMagic << 6);
-			D2CommonStatsUnitAddValue(hPlayer, STATS_MAXMANA, ptCharStats->ManaPerMagic << 6);
+			ptCharStats = (CHARSTATSTXT *)DataTblsGetCharStats(hPlayer->dwClassId);
+			StatsUnitAddValue(hPlayer, STATS_STATPTS, -1);
+			StatsUnitAddValue(hPlayer, STATS_ENERGY, 1);
+			StatsUnitAddValue(hPlayer, STATS_MANA, ptCharStats->ManaPerMagic << 6);
+			StatsUnitAddValue(hPlayer, STATS_MAXMANA, ptCharStats->ManaPerMagic << 6);
 		}
 		break;
 	case STATS_DEXTERITY:
-		if (D2CommonStatsUnitGetValue(hPlayer, STATS_STATPTS))
+		if (StatsUnitGetValue(hPlayer, STATS_STATPTS))
 		{
-			D2CommonStatsUnitAddValue(hPlayer, STATS_STATPTS, -1);
-			D2CommonStatsUnitAddValue(hPlayer, STATS_DEXTERITY, 1);
+			StatsUnitAddValue(hPlayer, STATS_STATPTS, -1);
+			StatsUnitAddValue(hPlayer, STATS_DEXTERITY, 1);
 		}
 		break;
 	case STATS_VITALITY:
-		if (D2CommonStatsUnitGetValue(hPlayer, STATS_STATPTS))
+		if (StatsUnitGetValue(hPlayer, STATS_STATPTS))
 		{
-			ptCharStats = (CHARSTATSTXT *)D2CommonDataTblsGetCharStats(hPlayer->dwClassId);
-			D2CommonStatsUnitAddValue(hPlayer, STATS_STATPTS, -1);
-			D2CommonStatsUnitAddValue(hPlayer, STATS_VITALITY, 1);
-			D2CommonStatsUnitAddValue(hPlayer, STATS_MAXHP, ptCharStats->LifePerVitality << 6);
-			D2CommonStatsUnitAddValue(hPlayer, STATS_HITPOINTS, ptCharStats->LifePerVitality << 6);
-			D2CommonStatsUnitAddValue(hPlayer, STATS_MAXSTAMINA, ptCharStats->StaminaPerVitality << 6);
-			D2CommonStatsUnitAddValue(hPlayer, STATS_STAMINA, ptCharStats->StaminaPerVitality << 6);
+			ptCharStats = (CHARSTATSTXT *)DataTblsGetCharStats(hPlayer->dwClassId);
+			StatsUnitAddValue(hPlayer, STATS_STATPTS, -1);
+			StatsUnitAddValue(hPlayer, STATS_VITALITY, 1);
+			StatsUnitAddValue(hPlayer, STATS_MAXHP, ptCharStats->LifePerVitality << 6);
+			StatsUnitAddValue(hPlayer, STATS_HITPOINTS, ptCharStats->LifePerVitality << 6);
+			StatsUnitAddValue(hPlayer, STATS_MAXSTAMINA, ptCharStats->StaminaPerVitality << 6);
+			StatsUnitAddValue(hPlayer, STATS_STAMINA, ptCharStats->StaminaPerVitality << 6);
 		}
 		break;
 	default:

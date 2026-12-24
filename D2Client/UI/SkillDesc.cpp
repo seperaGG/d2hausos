@@ -483,7 +483,7 @@ static inline int UISkillDescCurseLength(int nLength)
 	BYTE bDifficulty;
 
 	bDifficulty = GameGetDifficulty();
-	ptDifficultyLevel = (const SKILLDESCDIFFICULTY *)D2CommonDataTblsGetDifficultyLevel(bDifficulty);
+	ptDifficultyLevel = (const SKILLDESCDIFFICULTY *)DataTblsGetDifficultyLevel(bDifficulty);
 #line 118
 	D2ASSERT(ptDifficultyLevel->nMonsterAICurseDivisor);
 	return nLength / ptDifficultyLevel->nMonsterAICurseDivisor;
@@ -605,8 +605,8 @@ static int __fastcall UISkillDescWriteManaCost(WORD *pwszText, int nSkill, const
 		return 0;
 	nLevelMana = ptSkillTxt->lvlmana << ptSkillTxt->manashift;
 	nMana = ((nLevel - 1) * ptSkillTxt->lvlmana + ptSkillTxt->mana) << ptSkillTxt->manashift;
-	if (nMana && D2CommonStatsGetState(ptPlayer, 72) && ptSkillTxt->skillpage == 2)
-		nMana += D2CommonSkillsCalcCurveParamOne(D2CommonSkillsCalcNodeLevel(ptPlayer, D2CommonSkillsFindByKey(ptPlayer, 63), 1), SKILL_LIGHTNING_MASTERY) * nMana / -100;
+	if (nMana && StatsGetState(ptPlayer, 72) && ptSkillTxt->skillpage == 2)
+		nMana += SkillsCalcCurveParamOne(SkillsCalcNodeLevel(ptPlayer, SkillsFindByKey(ptPlayer, 63), 1), SKILL_LIGHTNING_MASTERY) * nMana / -100;
 	if (nSkill != 6)
 	{
 		if (nMana < 256)
@@ -643,7 +643,7 @@ void __fastcall UISkillDescDrawTwoTexts(const WORD *pwszFirst, const WORD *pwszS
 	D2WinFontSet(6);
 	if (!sgbSkillDesc10142d04)
 	{
-		if (D2LangStrGetUseLanguage() >= 6 && D2LangStrGetUseLanguage() <= 9)
+		if (StrGetUseLanguage() >= 6 && StrGetUseLanguage() <= 9)
 			sgnSkillDesc10108a8c = -7;
 		else
 			sgnSkillDesc10108a8c = -6;
@@ -678,12 +678,12 @@ static void __fastcall UISkillDescDrawElementDamage(DWORD hSkill, const SKILLSTX
 	{
 		if (!hSkill)
 			goto draw;
-		ptRecord = (const SKILLSTXT *)D2CommonSkillsGetNodeTypeRecord(hSkill);
+		ptRecord = (const SKILLSTXT *)SkillsGetNodeTypeRecord(hSkill);
 		if (!ptRecord)
 			goto draw;
 		if (ptRecord->dwSkillId == 112)
 		{
-			nPercent = D2CommonStatsUnitGetValue(UnitGetPlayer(), 25);
+			nPercent = StatsUnitGetValue(UnitGetPlayer(), 25);
 			if (nPercent)
 				dwColor = 3;
 			nMin = nMin * (nPercent + 100) / 100;
@@ -724,9 +724,9 @@ static void __fastcall UISkillDescCalcElementDamage(const SKILLSTXT *ptSkillTxt,
 	if (ptSkillTxt->dwSkillId == 20 || ptSkillTxt->dwSkillId == 49 || ptSkillTxt->dwSkillId == 53)
 		*pnMin = 1;
 	ptPlayer = UnitGetPlayer();
-	if (ptPlayer->dwClassId == 1 && D2CommonStatsGetState(ptPlayer, 71) && (!ptSkillTxt || ptSkillTxt->skillpage == 1))
+	if (ptPlayer->dwClassId == 1 && StatsGetState(ptPlayer, 71) && (!ptSkillTxt || ptSkillTxt->skillpage == 1))
 	{
-		nPercent = D2CommonSkillsCalcCurveParamOne(D2CommonSkillsCalcNodeLevel(ptPlayer, D2CommonSkillsFindByKey(ptPlayer, 61), 1), SKILL_FIRE_MASTERY);
+		nPercent = SkillsCalcCurveParamOne(SkillsCalcNodeLevel(ptPlayer, SkillsFindByKey(ptPlayer, 61), 1), SKILL_FIRE_MASTERY);
 		*pnMin += *pnMin * nPercent / 100;
 		*pnMax += *pnMax * nPercent / 100;
 	}
@@ -745,12 +745,12 @@ static void __fastcall UISkillDescCalcWeaponDamage(int *pnMin, int *pnMax, DWORD
 	ptUnit = UnitGetControlUnit();
 	dwInventory = ptUnit->ptInventory;
 	if (!hWeap)
-		hWeap = (UNIT *)D2CommonINVENTORYFindEquippedMatch(dwInventory);
-	*pnMin = D2CommonStatsUnitCalcMinDamage(ptUnit);
-	*pnMax = D2CommonStatsUnitCalcMaxDamage(ptUnit);
-	if (D2CommonINVENTORYTestCanEquipSlot(ptUnit, dwInventory) == 2 && hWeap)
+		hWeap = (UNIT *)INVENTORYFindEquippedMatch(dwInventory);
+	*pnMin = StatsUnitCalcMinDamage(ptUnit);
+	*pnMax = StatsUnitCalcMaxDamage(ptUnit);
+	if (INVENTORYTestCanEquipSlot(ptUnit, dwInventory) == 2 && hWeap)
 	{
-		ptItemStats = (const ITEMSTXT *)D2CommonItemTblsGetItemStats(hWeap->dwClassId);
+		ptItemStats = (const ITEMSTXT *)ItemTblsGetItemStats(hWeap->dwClassId);
 #line 599
 		D2ASSERT(ptItemStats);
 		*pnMin += ptItemStats->bTwoHandMinDam - ptItemStats->mindam;
@@ -760,19 +760,19 @@ static void __fastcall UISkillDescCalcWeaponDamage(int *pnMin, int *pnMax, DWORD
 		*pnMin = 1;
 	if (*pnMax <= *pnMin)
 		*pnMax = *pnMin + 1;
-	nPercent += D2CommonStatsUnitGetValue(ptUnit, 25);
-	nPercent += D2CommonSkillsGetItemSkillValueAny(ptUnit, 0, hWeap, 0, hSkill, 0);
+	nPercent += StatsUnitGetValue(ptUnit, 25);
+	nPercent += SkillsGetItemSkillValueAny(ptUnit, 0, hWeap, 0, hSkill, 0);
 	if (hWeap)
 	{
-		if (D2CommonITEMSGetTypeStrBonus(hWeap))
-			nPercent += D2CommonStatsUnitGetValue(ptUnit, 0);
-		if (D2CommonITEMSGetTypeDexBonus(hWeap))
-			nPercent += D2CommonStatsUnitGetValue(ptUnit, 2);
-		nItem = (int)D2CommonStatsGetTotalValue(hWeap, 111);
+		if (ITEMSGetTypeStrBonus(hWeap))
+			nPercent += StatsUnitGetValue(ptUnit, 0);
+		if (ITEMSGetTypeDexBonus(hWeap))
+			nPercent += StatsUnitGetValue(ptUnit, 2);
+		nItem = (int)StatsGetTotalValue(hWeap, 111);
 	}
-	if (D2CommonStatsUnitTestDamageRaised(ptUnit))
+	if (StatsUnitTestDamageRaised(ptUnit))
 		*pdwColor = 3;
-	if (D2CommonStatsUnitTestDamageLowered(ptUnit))
+	if (StatsUnitTestDamageLowered(ptUnit))
 		*pdwColor = 1;
 	*pnMin = *pnMin * (nPercent + 100) / 100 + nItem + nBonus;
 	*pnMax = *pnMax * (nPercent + 100) / 100 + nItem + nBonus;
@@ -788,31 +788,31 @@ static void __fastcall UISkillDescCalcAddedDamage(int *pnMin, int *pnMax, DWORD 
 	ptUnit = UnitGetControlUnit();
 	for (i = 0; i < 4; i++)
 	{
-		nLow = D2CommonStatsUnitGetValue(ptUnit, sgaanSkillDescDamageStats[i][0]);
-		nHigh = D2CommonStatsUnitGetValue(ptUnit, sgaanSkillDescDamageStats[i][1]);
+		nLow = StatsUnitGetValue(ptUnit, sgaanSkillDescDamageStats[i][0]);
+		nHigh = StatsUnitGetValue(ptUnit, sgaanSkillDescDamageStats[i][1]);
 		if (nLow >= nHigh)
 			nLow = nHigh;
 		*pnMin += nLow;
 		*pnMax += nHigh;
 	}
-	nFirst = D2CommonStatsUnitGetValue(ptUnit, 57);
-	nSecond = D2CommonStatsUnitGetValue(ptUnit, 58);
+	nFirst = StatsUnitGetValue(ptUnit, 57);
+	nSecond = StatsUnitGetValue(ptUnit, 58);
 	if (nSecond)
 	{
-		nLength = D2CommonStatsUnitGetValue(ptUnit, 59);
+		nLength = StatsUnitGetValue(ptUnit, 59);
 		*pdwColor = 2;
 		*pnMin += (nLength * nFirst) >> 8;
 		*pnMax += (nLength * nSecond) >> 8;
 	}
-	if (D2CommonStatsGetState(ptUnit, 16))
+	if (StatsGetState(ptUnit, 16))
 	{
 		if (!hWeap)
-			hWeap = (UNIT *)D2CommonINVENTORYFindEquippedMatch(ptUnit->ptInventory);
-		D2CommonSkillsAddListRange(ptUnit, pnMin, pnMax, 0);
+			hWeap = (UNIT *)INVENTORYFindEquippedMatch(ptUnit->ptInventory);
+		SkillsAddListRange(ptUnit, pnMin, pnMax, 0);
 	}
-	if (D2CommonStatsUnitTestDamageRaised(ptUnit))
+	if (StatsUnitTestDamageRaised(ptUnit))
 		*pdwColor = 3;
-	if (D2CommonStatsUnitTestDamageLowered(ptUnit))
+	if (StatsUnitTestDamageLowered(ptUnit))
 		*pdwColor = 1;
 }
 
@@ -862,12 +862,12 @@ static void __fastcall UISkillDescDrawPlainDamage(DWORD hSkill, const SKILLSTXT 
 	{
 		if (!hSkill)
 			goto draw;
-		ptRecord = (const SKILLSTXT *)D2CommonSkillsGetNodeTypeRecord(hSkill);
+		ptRecord = (const SKILLSTXT *)SkillsGetNodeTypeRecord(hSkill);
 		if (!ptRecord)
 			goto draw;
 		if (ptRecord->dwSkillId == 112)
 		{
-			nPercent = D2CommonStatsUnitGetValue(UnitGetPlayer(), 25);
+			nPercent = StatsUnitGetValue(UnitGetPlayer(), 25);
 			if (nPercent)
 				dwColor = 3;
 			nMin = nMin * (nPercent + 100) / 100;
@@ -899,9 +899,9 @@ static void __fastcall UISkillDescDrawElementPlain(DWORD hSkill, const SKILLSTXT
 	nMin = (((ptSkillTxt->EMin + ptSkillTxt->MinDam + (nLevel - 1) * nPerLevel) << ptSkillTxt->HitShift) * 75) >> 8;
 	nMax = (((ptSkillTxt->EMax + ptSkillTxt->MaxDam + (nLevel - 1) * nPerLevel) << ptSkillTxt->HitShift) * 75) >> 8;
 	ptPlayer = UnitGetPlayer();
-	if (ptPlayer->dwClassId == 1 && D2CommonStatsGetState(ptPlayer, 71) && (!ptSkillTxt || ptSkillTxt->skillpage == 1))
+	if (ptPlayer->dwClassId == 1 && StatsGetState(ptPlayer, 71) && (!ptSkillTxt || ptSkillTxt->skillpage == 1))
 	{
-		nPercent = D2CommonSkillsCalcCurveParamOne(D2CommonSkillsCalcNodeLevel(ptPlayer, D2CommonSkillsFindByKey(ptPlayer, 61), 1), SKILL_FIRE_MASTERY);
+		nPercent = SkillsCalcCurveParamOne(SkillsCalcNodeLevel(ptPlayer, SkillsFindByKey(ptPlayer, 61), 1), SKILL_FIRE_MASTERY);
 		nMin += nPercent * nMin / 100;
 		nMax += nPercent * nMax / 100;
 	}
@@ -909,12 +909,12 @@ static void __fastcall UISkillDescDrawElementPlain(DWORD hSkill, const SKILLSTXT
 	{
 		if (!hSkill)
 			goto draw;
-		ptRecord = (const SKILLSTXT *)D2CommonSkillsGetNodeTypeRecord(hSkill);
+		ptRecord = (const SKILLSTXT *)SkillsGetNodeTypeRecord(hSkill);
 		if (!ptRecord)
 			goto draw;
 		if (ptRecord->dwSkillId == 112)
 		{
-			nPercent = D2CommonStatsUnitGetValue(UnitGetPlayer(), 25);
+			nPercent = StatsUnitGetValue(UnitGetPlayer(), 25);
 			if (nPercent)
 				dwColor = 3;
 			nMin = nMin * (nPercent + 100) / 100;
@@ -946,9 +946,9 @@ static void __fastcall UISkillDescDrawInferno(DWORD hSkill, const SKILLSTXT *ptS
 	nMin = (((ptSkillTxt->EMin + (nLevel - 1) * nELev) << ptSkillTxt->HitShift) * 25) >> 8;
 	nMax = (((ptSkillTxt->EMax + (nLevel - 1) * nELev) << ptSkillTxt->HitShift) * 25) >> 8;
 	ptPlayer = UnitGetPlayer();
-	if (ptPlayer->dwClassId == 1 && D2CommonStatsGetState(ptPlayer, 71) && (!ptSkillTxt || ptSkillTxt->skillpage == 1))
+	if (ptPlayer->dwClassId == 1 && StatsGetState(ptPlayer, 71) && (!ptSkillTxt || ptSkillTxt->skillpage == 1))
 	{
-		nPercent = D2CommonSkillsCalcCurveParamOne(D2CommonSkillsCalcNodeLevel(ptPlayer, D2CommonSkillsFindByKey(ptPlayer, 61), 1), SKILL_FIRE_MASTERY);
+		nPercent = SkillsCalcCurveParamOne(SkillsCalcNodeLevel(ptPlayer, SkillsFindByKey(ptPlayer, 61), 1), SKILL_FIRE_MASTERY);
 		nMin += nPercent * nMin / 100;
 		nMax += nPercent * nMax / 100;
 	}
@@ -961,7 +961,7 @@ static void __fastcall UISkillDescCalcRatingWeapon(DWORD hSkill, const SKILLSTXT
 {
 	UNIT *hWeap;
 
-	hWeap = (UNIT *)D2CommonINVENTORYFindEquippedMatch(UnitGetControlUnit()->ptInventory);
+	hWeap = (UNIT *)INVENTORYFindEquippedMatch(UnitGetControlUnit()->ptInventory);
 	*pnFirst = 0;
 	*pdwFirstColor = 0;
 	UISkillDescCalcAttackRating(pnFirst, pdwFirstColor, 0, 0, nLevel, hSkill, hWeap);
@@ -975,31 +975,31 @@ static void __fastcall UISkillDescCalcAttackRating(int *pnFirst, DWORD *pdwFirst
 	DWORD dwInventory;
 
 	ptUnit = UnitGetControlUnit();
-	*pnFirst = (int)D2CommonUnitGetAttackerIndexedValue(ptUnit);
+	*pnFirst = (int)UnitGetAttackerIndexedValue(ptUnit);
 #line 734
 	D2WARN(hSkill);
 	if (!hWeap)
 	{
 		dwInventory = ptUnit->ptInventory;
-		hWeap = (UNIT *)D2CommonINVENTORYFindEquippedMatch(dwInventory);
+		hWeap = (UNIT *)INVENTORYFindEquippedMatch(dwInventory);
 	}
 #line 741
-	if (hWeap && D2CommonITEMSGetType(hWeap) == 38)
+	if (hWeap && ITEMSGetTypeDebug(hWeap) == 38)
 	{
 		*pnFirst = 0;
 		*pdwFirstColor = 0;
 	}
-	nToHit = D2CommonSkillsGetItemSkillValueAny(ptUnit, 0, hWeap, 0, hSkill, 1);
-	nToHit += (int)D2CommonStatsGetTotalValue(ptUnit, 119);
-	ptSkillTxt = (const SKILLSTXT *)D2CommonSkillsGetNodeTypeRecord(hSkill);
-	if (D2CommonSkillsGetNodeRangeForUnit(ptUnit, hSkill) == 2 && D2CommonStatsGetState(ptUnit, 67))
-		nToHit += D2CommonSkillsCalcParamOneByLevel(SKILL_PENETRATE, D2CommonSkillsCalcNodeLevel(ptUnit, D2CommonSkillsFindByKey(ptUnit, 23), 1));
+	nToHit = SkillsGetItemSkillValueAny(ptUnit, 0, hWeap, 0, hSkill, 1);
+	nToHit += (int)StatsGetTotalValue(ptUnit, 119);
+	ptSkillTxt = (const SKILLSTXT *)SkillsGetNodeTypeRecord(hSkill);
+	if (SkillsGetNodeRangeForUnit(ptUnit, hSkill) == 2 && StatsGetState(ptUnit, 67))
+		nToHit += SkillsCalcParamOneByLevel(SKILL_PENETRATE, SkillsCalcNodeLevel(ptUnit, SkillsFindByKey(ptUnit, 23), 1));
 	*pnFirst = (ptSkillTxt->LevToHit * (nLevel - 1) + ptSkillTxt->ToHit + nToHit) * *pnFirst / 100
 		+ *pnFirst;
 	*pdwFirstColor = 0;
-	if (D2CommonStatsUnitTestToHitRaised(ptUnit))
+	if (StatsUnitTestToHitRaised(ptUnit))
 		*pdwFirstColor = 3;
-	if (D2CommonStatsUnitTestToHitLowered(ptUnit))
+	if (StatsUnitTestToHitLowered(ptUnit))
 		*pdwFirstColor = 1;
 }
 
@@ -1011,33 +1011,33 @@ static void __fastcall UISkillDescCalcThrownAttackRating(int *pnFirst, DWORD *pd
 	DWORD dwInventory;
 
 	ptUnit = UnitGetPlayer();
-	*pnFirst = (int)D2CommonUnitGetAttackerIndexedValue(ptUnit);
+	*pnFirst = (int)UnitGetAttackerIndexedValue(ptUnit);
 	nToHit = 0;
 #line 773
 	D2WARN(hSkill);
 	if (!hWeap)
 	{
 		dwInventory = ptUnit->ptInventory;
-		hWeap = (UNIT *)D2CommonINVENTORYFindEquippedMatch(dwInventory);
+		hWeap = (UNIT *)INVENTORYFindEquippedMatch(dwInventory);
 	}
 #line 780
-	if (hWeap && D2CommonITEMSGetType(hWeap) == 38)
+	if (hWeap && ITEMSGetTypeDebug(hWeap) == 38)
 	{
 		*pnFirst = 0;
 		*pdwFirstColor = 0;
 	}
-	if (D2CommonStatsGetState(ptUnit, 78))
-		nToHit = D2CommonSkillsGetItemSkillValueAny(ptUnit, 0, hWeap, 0, hSkill, 1);
-	nToHit += (int)D2CommonStatsGetTotalValue(ptUnit, 119);
-	ptSkillTxt = (const SKILLSTXT *)D2CommonSkillsGetNodeTypeRecord(hSkill);
-	if (D2CommonSkillsGetNodeRangeForUnit(ptUnit, hSkill) == 2 && D2CommonStatsGetState(ptUnit, 67))
-		nToHit += D2CommonSkillsCalcParamOneByLevel(SKILL_PENETRATE, D2CommonSkillsCalcNodeLevel(ptUnit, D2CommonSkillsFindByKey(ptUnit, 23), 1));
+	if (StatsGetState(ptUnit, 78))
+		nToHit = SkillsGetItemSkillValueAny(ptUnit, 0, hWeap, 0, hSkill, 1);
+	nToHit += (int)StatsGetTotalValue(ptUnit, 119);
+	ptSkillTxt = (const SKILLSTXT *)SkillsGetNodeTypeRecord(hSkill);
+	if (SkillsGetNodeRangeForUnit(ptUnit, hSkill) == 2 && StatsGetState(ptUnit, 67))
+		nToHit += SkillsCalcParamOneByLevel(SKILL_PENETRATE, SkillsCalcNodeLevel(ptUnit, SkillsFindByKey(ptUnit, 23), 1));
 	*pnFirst = (ptSkillTxt->LevToHit * (nLevel - 1) + ptSkillTxt->ToHit + nToHit) * *pnFirst / 100
 		+ *pnFirst;
 	*pdwFirstColor = 0;
-	if (D2CommonStatsUnitTestToHitRaised(ptUnit))
+	if (StatsUnitTestToHitRaised(ptUnit))
 		*pdwFirstColor = 3;
-	if (D2CommonStatsUnitTestToHitLowered(ptUnit))
+	if (StatsUnitTestToHitLowered(ptUnit))
 		*pdwFirstColor = 1;
 }
 
@@ -1049,7 +1049,7 @@ static void __fastcall UISkillDescCalcRatingThrown(DWORD hSkill, const SKILLSTXT
 
 	ptPlayer = UnitGetPlayer();
 	dwInventory = ptPlayer->ptInventory;
-	hWeap = (UNIT *)D2CommonINVENTORYFindEquippedMatch(dwInventory);
+	hWeap = (UNIT *)INVENTORYFindEquippedMatch(dwInventory);
 	*pnFirst = 0;
 	*pdwFirstColor = 0;
 	UISkillDescCalcThrownAttackRating(pnFirst, pdwFirstColor, 0, 0, nLevel, hSkill, hWeap);
@@ -1068,7 +1068,7 @@ static void __fastcall UISkillDescDrawElementDual(DWORD hSkill, const SKILLSTXT 
 	const SKILLSTXT *ptRecord;
 	int nPercent;
 
-	if (D2CommonUnitCanDualWield(UnitGetPlayer()))
+	if (UnitIsBarbarian(UnitGetControlUnit()))
 	{
 		UISkillDescDrawWeaponPair(hSkill, ptSkillTxt, nLevel, UISkillDescCalcWeaponTotal, 0, 0, nLeft, nY, nRight);
 		return;
@@ -1082,12 +1082,12 @@ static void __fastcall UISkillDescDrawElementDual(DWORD hSkill, const SKILLSTXT 
 	{
 		if (!hSkill)
 			goto draw;
-		ptRecord = (const SKILLSTXT *)D2CommonSkillsGetNodeTypeRecord(hSkill);
+		ptRecord = (const SKILLSTXT *)SkillsGetNodeTypeRecord(hSkill);
 		if (!ptRecord)
 			goto draw;
 		if (ptRecord->dwSkillId == 112)
 		{
-			nPercent = D2CommonStatsUnitGetValue(UnitGetPlayer(), 25);
+			nPercent = StatsUnitGetValue(UnitGetPlayer(), 25);
 			if (nPercent)
 				dwColor = 3;
 			nMin = nMin * (nPercent + 100) / 100;
@@ -1189,19 +1189,19 @@ static BOOL __fastcall UISkillDescCalcWeaponPair(int *pnMin, int *pnMax, DWORD *
 	UNIT *hWeap;
 
 	ptPlayer = UnitGetPlayer();
-	if (!D2CommonUnitCanDualWield(ptPlayer))
+	if (!UnitIsBarbarian(ptPlayer))
 		return FALSE;
 	dwInventory = ptPlayer->ptInventory;
-	ptFirst = (UNIT *)D2CommonINVENTORYGetLocSlot(dwInventory, 4);
+	ptFirst = (UNIT *)INVENTORYGetLocSlot(dwInventory, 4);
 	if (!D2CommonITEMSTestEffectsActive(ptFirst))
 		ptFirst = NULL;
-	ptSecond = (UNIT *)D2CommonINVENTORYGetLocSlot(dwInventory, 5);
+	ptSecond = (UNIT *)INVENTORYGetLocSlot(dwInventory, 5);
 	if (!D2CommonITEMSTestEffectsActive(ptSecond))
 		ptSecond = NULL;
 #line 916
-	if (ptFirst && ptSecond && D2CommonITEMSGetType(ptFirst) != 38)
+	if (ptFirst && ptSecond && ITEMSGetTypeDebug(ptFirst) != 38)
 	{
-		if (D2CommonITEMSGetType(ptSecond) == 38)
+		if (ITEMSGetTypeDebug(ptSecond) == 38)
 			ptSecond = NULL;
 		if (ptFirst && ptSecond)
 		{
@@ -1234,29 +1234,29 @@ static UNIT * __fastcall UISkillDescSelectOtherWeapon(UNIT *ptUnit)
 	UNIT *hWeap;
 	UNIT *hSecondary;
 
-	if (D2CommonUnitCanDualWield(ptUnit))
+	if (UnitIsBarbarian(ptUnit))
 	{
 		dwInventory = ptUnit->ptInventory;
-		hWeap = (UNIT *)D2CommonINVENTORYFindEquippedMatch(dwInventory);
+		hWeap = (UNIT *)INVENTORYFindEquippedMatch(dwInventory);
 		if (hWeap)
 		{
 			if (D2CommonITEMSGetCategory(hWeap) == 4)
-				hSecondary = (UNIT *)D2CommonINVENTORYGetLocSlot(dwInventory, 5);
+				hSecondary = (UNIT *)INVENTORYGetLocSlot(dwInventory, 5);
 			else
-				hSecondary = (UNIT *)D2CommonINVENTORYGetLocSlot(dwInventory, 4);
+				hSecondary = (UNIT *)INVENTORYGetLocSlot(dwInventory, 4);
 #line 823
 			D2ASSERT(hSecondary);
 			if (D2CommonITEMSIsWeapon(hSecondary))
 			{
 				if (D2CommonITEMSTestEffectsActive(hWeap))
 				{
-					D2CommonStatsUnitRemoveDye(ptUnit, hWeap);
-					D2CommonStatsUnitApplyDye(ptUnit, hWeap, 0);
+					StatsUnitRemoveDye(ptUnit, hWeap);
+					StatsUnitApplyDye(ptUnit, hWeap, 0);
 				}
 				if (D2CommonITEMSTestEffectsActive(hSecondary))
 				{
-					D2CommonStatsUnitRemoveDye(ptUnit, hSecondary);
-					D2CommonStatsUnitApplyDye(ptUnit, hSecondary, 1);
+					StatsUnitRemoveDye(ptUnit, hSecondary);
+					StatsUnitApplyDye(ptUnit, hSecondary, 1);
 					return hSecondary;
 				}
 			}
@@ -1271,29 +1271,29 @@ static UNIT * __fastcall UISkillDescRestoreWeapon(UNIT *ptUnit)
 	UNIT *hWeap;
 	UNIT *hSecondary;
 
-	if (D2CommonUnitCanDualWield(ptUnit))
+	if (UnitIsBarbarian(ptUnit))
 	{
 		dwInventory = ptUnit->ptInventory;
-		hWeap = (UNIT *)D2CommonINVENTORYFindEquippedMatch(dwInventory);
+		hWeap = (UNIT *)INVENTORYFindEquippedMatch(dwInventory);
 		if (hWeap)
 		{
 			if (D2CommonITEMSGetCategory(hWeap) == 4)
-				hSecondary = (UNIT *)D2CommonINVENTORYGetLocSlot(dwInventory, 5);
+				hSecondary = (UNIT *)INVENTORYGetLocSlot(dwInventory, 5);
 			else
-				hSecondary = (UNIT *)D2CommonINVENTORYGetLocSlot(dwInventory, 4);
+				hSecondary = (UNIT *)INVENTORYGetLocSlot(dwInventory, 4);
 #line 863
 			D2ASSERT(hSecondary);
 			if (D2CommonITEMSIsWeapon(hSecondary))
 			{
 				if (D2CommonITEMSTestEffectsActive(hSecondary))
 				{
-					D2CommonStatsUnitRemoveDye(ptUnit, hSecondary);
-					D2CommonStatsUnitApplyDye(ptUnit, hSecondary, 0);
+					StatsUnitRemoveDye(ptUnit, hSecondary);
+					StatsUnitApplyDye(ptUnit, hSecondary, 0);
 				}
 				if (!D2CommonITEMSTestEffectsActive(hWeap))
 					return NULL;
-				D2CommonStatsUnitRemoveDye(ptUnit, hWeap);
-				D2CommonStatsUnitApplyDye(ptUnit, hWeap, 1);
+				StatsUnitRemoveDye(ptUnit, hWeap);
+				StatsUnitApplyDye(ptUnit, hWeap, 1);
 			}
 		}
 		return hWeap;
@@ -1305,12 +1305,12 @@ static void __fastcall UISkillDescCalcRatingPair(DWORD hSkill, const SKILLSTXT *
 {
 	UNIT *hWeap;
 
-	if (D2CommonUnitCanDualWield(UnitGetPlayer()))
+	if (UnitIsBarbarian(UnitGetControlUnit()))
 	{
 		UISkillDescCalcWeaponPair(pnFirst, (int *)pdwFirstColor, NULL, pnSecond, (int *)pdwSecondColor, NULL, hSkill, (PFNSKILLDESCDAMAGE)UISkillDescCalcAttackRating, 0, nLevel);
 		return;
 	}
-	hWeap = (UNIT *)D2CommonINVENTORYFindEquippedMatch(UnitGetControlUnit()->ptInventory);
+	hWeap = (UNIT *)INVENTORYFindEquippedMatch(UnitGetControlUnit()->ptInventory);
 	*pnFirst = 0;
 	*pdwFirstColor = 0;
 	UISkillDescCalcAttackRating(pnFirst, pdwFirstColor, 0, 0, nLevel, hSkill, hWeap);
@@ -1323,7 +1323,7 @@ static void __fastcall UISkillDescDrawKick(DWORD hSkill, const SKILLSTXT *ptSkil
 
 	ptUnit = UnitGetControlUnit();
 	nDamage = ptSkillTxt->MinDam << (ptSkillTxt->HitShift - 8);
-	nDamage += (int)D2CommonStatsGetTotalValue(ptUnit, 137);
+	nDamage += (int)StatsGetTotalValue(ptUnit, 137);
 	UISkillDescDrawMinMax(nDamage, nDamage, 0, nLeft, nY, nRight);
 }
 
@@ -1362,15 +1362,15 @@ static void __fastcall UISkillDescCalcThrownDamage(int *pnMin, int *pnMax, DWORD
 	ptUnit = UnitGetControlUnit();
 	if (!hWeap)
 	{
-		hWeap = (UNIT *)D2CommonINVENTORYFindEquippedMatch(ptUnit->ptInventory);
+		hWeap = (UNIT *)INVENTORYFindEquippedMatch(ptUnit->ptInventory);
 #line 1263
 		D2WARN(hWeap);
 	}
-	if (!D2CommonITEMSGetTypeThrowable(hWeap))
+	if (!ITEMSGetTypeThrowable(hWeap))
 		return;
-	if (D2CommonITEMSGetType(hWeap) == 38)
+	if (ITEMSGetTypeDebug(hWeap) == 38)
 	{
-		ptMissile = (const MISSILESTXT *)D2CommonMissileTblsGetMissile(D2CommonITEMSGetTypeMissileType(hWeap));
+		ptMissile = (const MISSILESTXT *)MissileTblsGetMissile(ITEMSGetTypeMissileType(hWeap));
 		nMin = ptMissile->EMin;
 		nMax = ptMissile->EMax;
 		if (ptMissile->EType == 5)
@@ -1383,19 +1383,19 @@ static void __fastcall UISkillDescCalcThrownDamage(int *pnMin, int *pnMax, DWORD
 		*pnMax = (nMax << ptMissile->HitShift) >> 8;
 		return;
 	}
-	if (D2CommonITEMSGetTypeStrBonus(hWeap))
-		nRaise = D2CommonStatsUnitGetValue(ptUnit, 0);
-	if (D2CommonITEMSGetTypeDexBonus(hWeap))
-		nRaise += D2CommonStatsUnitGetValue(ptUnit, 2);
-	if (D2CommonStatsGetState(ptUnit, 78))
-		nRaise += D2CommonSkillsGetItemSkillValueAny(ptUnit, 0, hWeap, 0, hSkill, 0);
-	*pnMin = (int)D2CommonStatsGetTotalValue(hWeap, 159);
-	*pnMax = (int)D2CommonStatsGetTotalValue(hWeap, 160);
+	if (ITEMSGetTypeStrBonus(hWeap))
+		nRaise = StatsUnitGetValue(ptUnit, 0);
+	if (ITEMSGetTypeDexBonus(hWeap))
+		nRaise += StatsUnitGetValue(ptUnit, 2);
+	if (StatsGetState(ptUnit, 78))
+		nRaise += SkillsGetItemSkillValueAny(ptUnit, 0, hWeap, 0, hSkill, 0);
+	*pnMin = (int)StatsGetTotalValue(hWeap, 159);
+	*pnMax = (int)StatsGetTotalValue(hWeap, 160);
 	*pnMin = *pnMin * nRaise / 100 + *pnMin;
 	*pnMax = *pnMax * nRaise / 100 + *pnMax;
-	if (D2CommonStatsGetState(ptUnit, 16))
+	if (StatsGetState(ptUnit, 16))
 		*pdwColor = 3;
-	D2CommonSkillsAddListRange(ptUnit, pnMin, pnMax, 1);
+	SkillsAddListRange(ptUnit, pnMin, pnMax, 1);
 }
 
 static void __fastcall UISkillDescDrawLeftHandThrow(DWORD hSkill, const SKILLSTXT *ptSkillTxt, int nLevel, int nLeft, int nY, int nRight)
@@ -1441,7 +1441,7 @@ static void __fastcall UISkillDescDrawParamFirstPair(DWORD hSkill, const SKILLST
 
 	dwColor = 0;
 #line 1369
-	nPercent = D2CommonSkillsCalcParamOneByLevel(D2CommonSkillsGetNodeType(hSkill), nLevel);
+	nPercent = SkillsCalcParamOneByLevel(D2CommonSkillsGetNodeType(hSkill), nLevel);
 	UISkillDescCalcWeaponDamage(&nMin, &nMax, &dwColor, nPercent, 0, hSkill, NULL);
 	UISkillDescCalcAddedDamage(&nMin, &nMax, &dwColor, NULL);
 	UISkillDescDrawMinMax(nMin, nMax, dwColor, nLeft, nY, nRight);
@@ -1456,7 +1456,7 @@ static void __fastcall UISkillDescDrawParamSecondPair(DWORD hSkill, const SKILLS
 
 	dwColor = 0;
 #line 1380
-	nPercent = D2CommonSkillsCalcParamThreeByLevel(D2CommonSkillsGetNodeType(hSkill), nLevel);
+	nPercent = SkillsCalcParamThreeByLevel(D2CommonSkillsGetNodeType(hSkill), nLevel);
 	UISkillDescCalcWeaponDamage(&nMin, &nMax, &dwColor, nPercent, 0, hSkill, NULL);
 	UISkillDescCalcAddedDamage(&nMin, &nMax, &dwColor, NULL);
 	UISkillDescDrawMinMax(nMin, nMax, dwColor, nLeft, nY, nRight);
@@ -1472,9 +1472,9 @@ static void __fastcall UISkillDescDrawBash(DWORD hSkill, const SKILLSTXT *ptSkil
 
 	dwColor = 0;
 #line 1393
-	nBonus = D2CommonSkillsCalcParamThreeByLevel(D2CommonSkillsGetNodeType(hSkill), nLevel);
+	nBonus = SkillsCalcParamThreeByLevel(D2CommonSkillsGetNodeType(hSkill), nLevel);
 #line 1392
-	nPercent = D2CommonSkillsCalcParamOneByLevel(D2CommonSkillsGetNodeType(hSkill), nLevel);
+	nPercent = SkillsCalcParamOneByLevel(D2CommonSkillsGetNodeType(hSkill), nLevel);
 	UISkillDescCalcWeaponDamage(&nMin, &nMax, &dwColor, nPercent, nBonus, hSkill, NULL);
 	UISkillDescCalcAddedDamage(&nMin, &nMax, &dwColor, NULL);
 	UISkillDescDrawMinMax(nMin, nMax, dwColor, nLeft, nY, nRight);
@@ -1488,7 +1488,7 @@ static void __fastcall UISkillDescDrawBerserk(DWORD hSkill, const SKILLSTXT *ptS
 	int nPercent;
 
 	dwColor = 0;
-	nPercent = D2CommonSkillsGetDifficultyTableEntry(nLevel, 152, 0) << 1;
+	nPercent = SkillsGetDifficultyTableEntry(nLevel, 152, 0) << 1;
 	UISkillDescCalcWeaponDamage(&nMin, &nMax, &dwColor, nPercent, 0, hSkill, NULL);
 	UISkillDescCalcAddedDamage(&nMin, &nMax, &dwColor, NULL);
 	UISkillDescDrawMinMax(nMin, nMax, dwColor, nLeft, nY, nRight);
@@ -1500,7 +1500,7 @@ static void __fastcall UISkillDescCalcRatingBerserk(DWORD hSkill, const SKILLSTX
 
 	UISkillDescCalcAttackRating(pnFirst, pdwFirstColor, 0, 0, nLevel, hSkill, NULL);
 	nFirst = *pnFirst;
-	*pnFirst = ((D2CommonSkillsGetDifficultyTableEntry(nLevel, 152, 1) * nFirst) << 1) / 100 + nFirst;
+	*pnFirst = ((SkillsGetDifficultyTableEntry(nLevel, 152, 1) * nFirst) << 1) / 100 + nFirst;
 }
 
 static void __fastcall UISkillDescDrawSmite(DWORD hSkill, const SKILLSTXT *ptSkillTxt, int nLevel, int nLeft, int nY, int nRight)
@@ -1516,28 +1516,28 @@ static void __fastcall UISkillDescDrawSmite(DWORD hSkill, const SKILLSTXT *ptSki
 
 	ptUnit = UnitGetControlUnit();
 	ptItem = NULL;
-	if (!D2CommonINVENTORYFindShieldInHands(ptUnit->ptInventory, &ptItem))
+	if (!INVENTORYFindShieldInHands(ptUnit->ptInventory, &ptItem))
 		return;
-	ptItemTxt = (const ITEMSTXT *)D2CommonItemTblsGetItemStats(ptItem->dwClassId);
+	ptItemTxt = (const ITEMSTXT *)ItemTblsGetItemStats(ptItem->dwClassId);
 	nMax = ptItemTxt->maxdam;
 	nMin = ptItemTxt->mindam;
-	dwSkill = D2CommonSkillsFindByKey(ptUnit, 117);
-	if (dwSkill && D2CommonStatsGetState(ptUnit, 101))
+	dwSkill = SkillsFindByKey(ptUnit, 117);
+	if (dwSkill && StatsGetState(ptUnit, 101))
 	{
-		nSkillLevel = (int)D2CommonSkillsCalcNodeLevel(ptUnit, dwSkill, 1);
-		nMin += D2CommonSkillsCalcValueA(SKILL_HOLY_SHIELD, ptUnit, nSkillLevel);
-		nMax += D2CommonSkillsCalcValueB(SKILL_HOLY_SHIELD, ptUnit, nSkillLevel);
+		nSkillLevel = (int)SkillsCalcNodeLevel(ptUnit, dwSkill, 1);
+		nMin += SkillsCalcValueA(SKILL_HOLY_SHIELD, ptUnit, nSkillLevel);
+		nMax += SkillsCalcValueB(SKILL_HOLY_SHIELD, ptUnit, nSkillLevel);
 	}
 	dwColor = 0;
-	nPercent = D2CommonSkillsCalcParamThreeByLevel(SKILL_SMITE, nLevel);
-	if (D2CommonITEMSGetTypeStrBonus(ptItem))
-		nPercent += D2CommonStatsUnitGetValue(ptUnit, 0);
-	if (D2CommonITEMSGetTypeDexBonus(ptItem))
-		nPercent += D2CommonStatsUnitGetValue(ptUnit, 2);
-	nPercent += D2CommonStatsUnitGetValue(ptUnit, 25);
-	if (D2CommonStatsUnitTestDamageRaised(ptUnit))
+	nPercent = SkillsCalcParamThreeByLevel(SKILL_SMITE, nLevel);
+	if (ITEMSGetTypeStrBonus(ptItem))
+		nPercent += StatsUnitGetValue(ptUnit, 0);
+	if (ITEMSGetTypeDexBonus(ptItem))
+		nPercent += StatsUnitGetValue(ptUnit, 2);
+	nPercent += StatsUnitGetValue(ptUnit, 25);
+	if (StatsUnitTestDamageRaised(ptUnit))
 		dwColor = 3;
-	if (D2CommonStatsUnitTestDamageLowered(ptUnit))
+	if (StatsUnitTestDamageLowered(ptUnit))
 		dwColor = 1;
 	UISkillDescDrawMinMax(nPercent * nMin / 100 + nMin, nPercent * nMax / 100 + nMax, dwColor, nLeft, nY, nRight);
 }
@@ -1556,9 +1556,9 @@ static void __fastcall UISkillDescDrawVengeance(DWORD hSkill, const SKILLSTXT *p
 	dwColor = 0;
 	UISkillDescCalcWeaponDamage(&nMin, &nMax, &dwColor, 0, 0, hSkill, NULL);
 	ptUnit = UnitGetControlUnit();
-	nPercent = D2CommonSkillsCalcParamOneByLevel(SKILL_VENGEANCE, nLevel);
-	nStatMin = D2CommonStatsUnitGetValue(ptUnit, 21);
-	nStatMax = D2CommonStatsUnitGetValue(ptUnit, 22);
+	nPercent = SkillsCalcParamOneByLevel(SKILL_VENGEANCE, nLevel);
+	nStatMin = StatsUnitGetValue(ptUnit, 21);
+	nStatMax = StatsUnitGetValue(ptUnit, 22);
 	nMin += nStatMin * nPercent * 3 / 100;
 	nMax += nStatMax * nPercent * 3 / 100;
 	UISkillDescCalcAddedDamage(&nMin, &nMax, &dwColor, NULL);
@@ -1639,9 +1639,9 @@ static int __fastcall UISkillDescWriteElementLine(WORD *pwszText, int nSkill, co
 	if (nSkill == 20 || nSkill == 49 || nSkill == 53)
 		nMin = 1;
 	ptPlayer = UnitGetPlayer();
-	if (ptPlayer->dwClassId == 1 && D2CommonStatsGetState(ptPlayer, 71) && (!ptSkillTxt || ptSkillTxt->skillpage == 1))
+	if (ptPlayer->dwClassId == 1 && StatsGetState(ptPlayer, 71) && (!ptSkillTxt || ptSkillTxt->skillpage == 1))
 	{
-		nPercent = D2CommonSkillsCalcCurveParamOne(D2CommonSkillsCalcNodeLevel(ptPlayer, D2CommonSkillsFindByKey(ptPlayer, 61), 1), SKILL_FIRE_MASTERY);
+		nPercent = SkillsCalcCurveParamOne(SkillsCalcNodeLevel(ptPlayer, SkillsFindByKey(ptPlayer, 61), 1), SKILL_FIRE_MASTERY);
 		nMin += nPercent * nMin / 100;
 		nMax += nPercent * nMax / 100;
 	}
@@ -1736,10 +1736,10 @@ static int __fastcall UISkillDescWriteInnerSight(WORD *pwszText, int nSkill, con
 	int nLine;
 
 	UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	UISkillDescWriteYards(pwszText, 4270, D2CommonSkillsCalcParamFiveByLevel(nSkill, nLevel));
-	nValue = -D2CommonSkillsCalcCurveValue(nLevel, ptSkillTxt->Param[0], ptSkillTxt->Param[1]);
+	UISkillDescWriteYards(pwszText, 4270, SkillsCalcParamFiveByLevel(nSkill, nLevel));
+	nValue = -SkillsCalcCurveValue(nLevel, ptSkillTxt->Param[0], ptSkillTxt->Param[1]);
 	UISkillDescWriteLabelNumber(pwszText, 4277, nValue, FALSE);
-	UISkillDescWriteSeconds(pwszText, 4272, D2CommonSkillsCalcParamThreeByLevel(nSkill, nLevel));
+	UISkillDescWriteSeconds(pwszText, 4272, SkillsCalcParamThreeByLevel(nSkill, nLevel));
 	return 1;
 }
 
@@ -1778,10 +1778,10 @@ static int __fastcall UISkillDescWriteSlowMissiles(WORD *pwszText, int nSkill, c
 	int nLine;
 
 	UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	UISkillDescWriteYards(pwszText, 4270, D2CommonSkillsCalcParamFiveByLevel(nSkill, nLevel));
-	nValue = D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel);
+	UISkillDescWriteYards(pwszText, 4270, SkillsCalcParamFiveByLevel(nSkill, nLevel));
+	nValue = SkillsCalcParamOneByLevel(nSkill, nLevel);
 	UISkillDescWriteLabelNumberUnit(pwszText, 4321, nValue, 4275, FALSE);
-	UISkillDescWriteSeconds(pwszText, 4272, D2CommonSkillsCalcParamThreeByLevel(nSkill, nLevel));
+	UISkillDescWriteSeconds(pwszText, 4272, SkillsCalcParamThreeByLevel(nSkill, nLevel));
 	return 1;
 }
 
@@ -1791,7 +1791,7 @@ static int __fastcall UISkillDescWriteMultipleShot(WORD *pwszText, int nSkill, c
 	int nValue;
 
 	nCount = UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	nValue = D2CommonSkillsCalcParamOneByLevel(SKILL_MULTIPLE_SHOT, nLevel);
+	nValue = SkillsCalcParamOneByLevel(SKILL_MULTIPLE_SHOT, nLevel);
 	return UISkillDescWriteNumberLabel(pwszText, 4261, nValue, FALSE) + nCount;
 }
 
@@ -1799,7 +1799,7 @@ static int __fastcall UISkillDescWritePercentChance(WORD *pwszText, int nSkill, 
 {
 	int nValue;
 
-	nValue = D2CommonSkillsCalcCurveValue(nLevel, ptSkillTxt->Param[0], ptSkillTxt->Param[1]);
+	nValue = SkillsCalcCurveValue(nLevel, ptSkillTxt->Param[0], ptSkillTxt->Param[1]);
 	return UISkillDescWriteNumberLabel(pwszText, 4276, nValue, FALSE);
 }
 
@@ -1807,7 +1807,7 @@ static int __fastcall UISkillDescWritePenetrate(WORD *pwszText, int nSkill, cons
 {
 	int nValue;
 
-	nValue = D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel);
+	nValue = SkillsCalcParamOneByLevel(nSkill, nLevel);
 	return UISkillDescWriteLabelNumberUnit(pwszText, 4262, nValue, 4275, TRUE);
 }
 
@@ -1818,7 +1818,7 @@ static int __fastcall UISkillDescWriteChargedStrike(WORD *pwszText, int nSkill, 
 	UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
 	UISkillDescWriteElementLine(pwszText, nSkill, ptSkillTxt, nLevel, 0);
 	UISkillDescWriteDamageLine(pwszText, nSkill, ptSkillTxt, nLevel);
-	nValue = D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel);
+	nValue = SkillsCalcParamOneByLevel(nSkill, nLevel);
 	UISkillDescWriteLabelNumberUnit(pwszText, 4326, nValue, 4327, FALSE);
 	return 1;
 }
@@ -1863,9 +1863,9 @@ static int __fastcall UISkillDescWriteStrafe(WORD *pwszText, int nSkill, const S
 	int nValue;
 
 	nCount = UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	nValue = D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel);
+	nValue = SkillsCalcParamOneByLevel(nSkill, nLevel);
 	nCount += UISkillDescWriteLabelNumberUnit(pwszText, 4256, nValue, 4275, TRUE);
-	nValue = D2CommonSkillsCalcParamThreeByLevel(nSkill, nLevel) + nLevel;
+	nValue = SkillsCalcParamThreeByLevel(nSkill, nLevel) + nLevel;
 	return UISkillDescWriteLabelNumberUnit(pwszText, 4340, nValue, 4341, FALSE) + nCount;
 }
 
@@ -1879,14 +1879,14 @@ static int __fastcall UISkillDescWriteImmolationArrow(WORD *pwszText, int nSkill
 	int nMin, nMax;
 	int nPercent;
 
-	ptMissile = (const MISSILESTXT *)D2CommonMissileTblsGetMissile(MISSILE_IMMOLATIONFIRE);
+	ptMissile = (const MISSILESTXT *)MissileTblsGetMissile(MISSILE_IMMOLATIONFIRE);
 	nCount = UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
 	nMin = (((ptMissile->EMin + ptMissile->ELevel * (nLevel - 1)) << ptMissile->HitShift) * 75) >> 8;
 	nMax = (((ptMissile->EMax + ptMissile->ELevel * (nLevel - 1)) << ptMissile->HitShift) * 75) >> 8;
 	ptPlayer = UnitGetPlayer();
-	if (ptPlayer->dwClassId == 1 && D2CommonStatsGetState(ptPlayer, 71))
+	if (ptPlayer->dwClassId == 1 && StatsGetState(ptPlayer, 71))
 	{
-		nPercent = D2CommonSkillsCalcCurveParamOne(D2CommonSkillsCalcNodeLevel(ptPlayer, D2CommonSkillsFindByKey(ptPlayer, 61), 1), SKILL_FIRE_MASTERY);
+		nPercent = SkillsCalcCurveParamOne(SkillsCalcNodeLevel(ptPlayer, SkillsFindByKey(ptPlayer, 61), 1), SKILL_FIRE_MASTERY);
 		nMin += nPercent * nMin / 100;
 		nMax += nPercent * nMax / 100;
 	}
@@ -1909,7 +1909,7 @@ static int __fastcall UISkillDescWriteImmolationArrow(WORD *pwszText, int nSkill
 static int __fastcall UISkillDescWriteDopplezon(WORD *pwszText, int nSkill, const SKILLSTXT *ptSkillTxt, int nLevel)
 {
 	UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	UISkillDescWriteSeconds(pwszText, 4272, D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel));
+	UISkillDescWriteSeconds(pwszText, 4272, SkillsCalcParamOneByLevel(nSkill, nLevel));
 	return 1;
 }
 
@@ -1919,9 +1919,9 @@ static int __fastcall UISkillDescWriteFend(WORD *pwszText, int nSkill, const SKI
 	int nValue;
 
 	UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	nValue = D2CommonSkillsCalcParamThreeByLevel(nSkill, nLevel);
+	nValue = SkillsCalcParamThreeByLevel(nSkill, nLevel);
 	UISkillDescWriteLabelNumberUnit(pwszText, 4256, nValue, 4275, TRUE);
-	nValue = D2CommonSkillsCalcToHitByLevel(nSkill, nLevel);
+	nValue = SkillsCalcToHitByLevel(nSkill, nLevel);
 	UISkillDescWriteLabelNumberUnit(pwszText, 4282, nValue, 4275, TRUE);
 	return 1;
 }
@@ -1957,7 +1957,7 @@ static int __fastcall UISkillDescWriteValkyrie(WORD *pwszText, int nSkill, const
 		UISkillDescWriteLabelNumberUnit(pwszText, 4256, nValue, 4275, TRUE);
 		nLevel++;
 	}
-	ptMonStats = (const MONSTATS *)D2CommonMonsterTblsGetStats(357);
+	ptMonStats = (const MONSTATS *)MonsterTblsGetStats(357);
 	nValue = (ptMonStats->MaxHP[0] + ptMonStats->anMinHP[0]) / 2;
 	nValue += ptSkillTxt->Param[0] * nValue * nLevel / 100;
 	UISkillDescWriteLabelNumber(pwszText, 4294, nValue, FALSE);
@@ -1969,7 +1969,7 @@ static inline int UISkillDescWriteBoltDamage(WORD *pwszText, int nSkill, int nMi
 	const MISSILESTXT *ptMissile;
 	int nMin, nMax;
 
-	ptMissile = (const MISSILESTXT *)D2CommonMissileTblsGetMissile(nMissile);
+	ptMissile = (const MISSILESTXT *)MissileTblsGetMissile(nMissile);
 	nMin = ptMissile->EMin + (nLevel - 1) * ptMissile->ELevel;
 	nMax = ptMissile->EMax + (nLevel - 1) * ptMissile->ELevel;
 	if (!nMin && !nMax && !ptMissile->ELevel)
@@ -1989,7 +1989,7 @@ static int __fastcall UISkillDescWriteLightningStrike(WORD *pwszText, int nSkill
 
 	nCount = UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
 	nCount += UISkillDescWriteElementLine(pwszText, nSkill, ptSkillTxt, nLevel, 0);
-	nValue = D2CommonSkillsCalcParamThreeByLevel(nSkill, nLevel);
+	nValue = SkillsCalcParamThreeByLevel(nSkill, nLevel);
 	nCount += UISkillDescWriteNumberLabel(pwszText, 4263, nValue, FALSE);
 	return UISkillDescWriteBoltDamage(pwszText, nSkill, MISSILE_LIGHTNINGSTRIKE, nLevel) + nCount;
 }
@@ -2001,7 +2001,7 @@ static int __fastcall UISkillDescWriteLightningFury(WORD *pwszText, int nSkill, 
 
 	nCount = UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
 	nCount += UISkillDescWriteElementLine(pwszText, nSkill, ptSkillTxt, nLevel, 0);
-	nValue = D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel);
+	nValue = SkillsCalcParamOneByLevel(nSkill, nLevel);
 	nCount += UISkillDescWriteLabelNumberUnit(pwszText, 4326, nValue, 4279, FALSE);
 	return UISkillDescWriteBoltDamage(pwszText, nSkill, MISSILE_FURYLIGHTNING, nLevel) + nCount;
 }
@@ -2014,16 +2014,16 @@ static int __fastcall UISkillDescWriteImpale(WORD *pwszText, int nSkill, const S
 	int nChance;
 
 	nCount = UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	nLeast = (int)D2CommonSkillsGetTypeParamFive(SKILL_IMPALE);
-	nChance = D2CommonSkillsCalcParamThreeByLevel(SKILL_IMPALE, nLevel);
+	nLeast = (int)SkillsGetTypeParamFive(SKILL_IMPALE);
+	nChance = SkillsCalcParamThreeByLevel(SKILL_IMPALE, nLevel);
 	if (nChance > nLeast)
 		nValue = nChance;
 	else
 		nValue = nLeast;
 	nCount += UISkillDescWriteLabelNumberUnit(pwszText, 4319, nValue, 4275, FALSE);
-	nValue = D2CommonSkillsCalcToHitByLevel(SKILL_IMPALE, nLevel);
+	nValue = SkillsCalcToHitByLevel(SKILL_IMPALE, nLevel);
 	nCount += UISkillDescWriteLabelNumberUnit(pwszText, 4274, nValue, 4275, TRUE);
-	nValue = D2CommonSkillsCalcParamOneByLevel(SKILL_IMPALE, nLevel);
+	nValue = SkillsCalcParamOneByLevel(SKILL_IMPALE, nLevel);
 	return UISkillDescWriteLabelNumberUnit(pwszText, 4256, nValue, 4275, TRUE) + nCount;
 }
 
@@ -2044,7 +2044,7 @@ static int __fastcall UISkillDescWriteGuidedArrow(WORD *pwszText, int nSkill, co
 	int nValue;
 
 	nCount = UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	nValue = D2CommonSkillsCalcParamThreeByLevel(SKILL_GUIDED_ARROW, nLevel);
+	nValue = SkillsCalcParamThreeByLevel(SKILL_GUIDED_ARROW, nLevel);
 	return UISkillDescWriteLabelNumberUnit(pwszText, 4256, nValue, 4275, TRUE) + nCount;
 }
 
@@ -2054,9 +2054,9 @@ static int __fastcall UISkillDescWriteJab(WORD *pwszText, int nSkill, const SKIL
 	int nValue;
 
 	nCount = UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	nValue = D2CommonSkillsCalcParamThreeByLevel(SKILL_JAB, nLevel);
+	nValue = SkillsCalcParamThreeByLevel(SKILL_JAB, nLevel);
 	nCount += UISkillDescWriteLabelNumberPerTarget(pwszText, 4256, nValue);
-	nValue = D2CommonSkillsCalcToHitByLevel(SKILL_JAB, nLevel);
+	nValue = SkillsCalcToHitByLevel(SKILL_JAB, nLevel);
 	return UISkillDescWriteLabelNumberPerTarget(pwszText, 4274, nValue) + nCount;
 }
 
@@ -2071,7 +2071,7 @@ static int __fastcall UISkillDescWriteWarmth(WORD *pwszText, int nSkill, const S
 {
 	int nValue;
 
-	nValue = D2CommonSkillsCalcParamOneByLevel(SKILL_WARMTH, nLevel);
+	nValue = SkillsCalcParamOneByLevel(SKILL_WARMTH, nLevel);
 	return UISkillDescWriteNumberLabel(pwszText, 4275, nValue, FALSE);
 }
 
@@ -2082,7 +2082,7 @@ static int __fastcall UISkillDescWriteChargedBolt(WORD *pwszText, int nSkill, co
 	int nLine;
 
 	nCount = UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	nValue = D2CommonSkillsCalcParamOneByLevel(SKILL_CHARGED_BOLT, nLevel);
+	nValue = SkillsCalcParamOneByLevel(SKILL_CHARGED_BOLT, nLevel);
 	nLine = UISkillDescWriteNumberLabel(pwszText, 4279, nValue, FALSE);
 	return UISkillDescWriteElementLine(pwszText, nSkill, ptSkillTxt, nLevel, 0) + nLine + nCount;
 }
@@ -2093,9 +2093,9 @@ static int __fastcall UISkillDescWriteFrozenArmor(WORD *pwszText, int nSkill, co
 	int nValue;
 
 	UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	UISkillDescWriteSeconds(pwszText, 4316, D2CommonSkillsCalcParamFiveByLevel(SKILL_FROZEN_ARMOR, nLevel));
-	UISkillDescWriteSeconds(pwszText, 4272, D2CommonSkillsCalcParamThreeByLevel(SKILL_FROZEN_ARMOR, nLevel));
-	nValue = D2CommonSkillsCalcParamOneByLevel(SKILL_FROZEN_ARMOR, nLevel);
+	UISkillDescWriteSeconds(pwszText, 4316, SkillsCalcParamFiveByLevel(SKILL_FROZEN_ARMOR, nLevel));
+	UISkillDescWriteSeconds(pwszText, 4272, SkillsCalcParamThreeByLevel(SKILL_FROZEN_ARMOR, nLevel));
+	nValue = SkillsCalcParamOneByLevel(SKILL_FROZEN_ARMOR, nLevel);
 	UISkillDescWriteLabelNumberUnit(pwszText, 4283, nValue, 4275, FALSE);
 	return 1;
 }
@@ -2122,7 +2122,7 @@ static int __fastcall UISkillDescWriteInferno(WORD *pwszText, int nSkill, const 
 	Unicode wszRange[32];
 	nValue = (((ptSkillTxt->lvlmana * (nLevel - 1) + ptSkillTxt->mana) * 25 / 2) << ptSkillTxt->manashift) >> 8;
 	nLine = UISkillDescWriteLabelNumberUnit(pwszText, 4255, nValue, 4286, FALSE);
-	nRange = D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel) / 4;
+	nRange = SkillsCalcParamOneByLevel(nSkill, nLevel) / 4;
 	nCount = UISkillDescWriteYards(pwszText, 4310, nRange) + nLine;
 	nCount += UISkillDescWriteElementLength(pwszText, ptSkillTxt, nLevel);
 	switch (ptSkillTxt->EType)
@@ -2141,9 +2141,9 @@ static int __fastcall UISkillDescWriteInferno(WORD *pwszText, int nSkill, const 
 	nMax = (((ptSkillTxt->EMax + ptSkillTxt->ELev * (nLevel - 1)) << ptSkillTxt->HitShift) * 25)
 		>> 8;
 	ptPlayer = UnitGetPlayer();
-	if (ptPlayer->dwClassId == 1 && D2CommonStatsGetState(ptPlayer, 71) && (!ptSkillTxt || ptSkillTxt->skillpage == 1))
+	if (ptPlayer->dwClassId == 1 && StatsGetState(ptPlayer, 71) && (!ptSkillTxt || ptSkillTxt->skillpage == 1))
 	{
-		nPercent = D2CommonSkillsCalcCurveParamOne(D2CommonSkillsCalcNodeLevel(ptPlayer, D2CommonSkillsFindByKey(ptPlayer, 61), 1), SKILL_FIRE_MASTERY);
+		nPercent = SkillsCalcCurveParamOne(SkillsCalcNodeLevel(ptPlayer, SkillsFindByKey(ptPlayer, 61), 1), SKILL_FIRE_MASTERY);
 		nMin += nPercent * nMin / 100;
 		nMax += nPercent * nMax / 100;
 	}
@@ -2161,7 +2161,7 @@ static int __fastcall UISkillDescWriteStaticField(WORD *pwszText, int nSkill, co
 	int nCount;
 
 	nCount = UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	return UISkillDescWriteYards(pwszText, 4270, D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel))
+	return UISkillDescWriteYards(pwszText, 4270, SkillsCalcParamOneByLevel(nSkill, nLevel))
 		+ nCount;
 }
 
@@ -2214,7 +2214,7 @@ static int __fastcall UISkillDescWriteIceBlast(WORD *pwszText, int nSkill, const
 	int nCount;
 
 	nCount = UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	nCount += UISkillDescWriteSeconds(pwszText, 4316, D2CommonSkillsCalcParamOneByLevel(SKILL_ICE_BLAST, nLevel));
+	nCount += UISkillDescWriteSeconds(pwszText, 4316, SkillsCalcParamOneByLevel(SKILL_ICE_BLAST, nLevel));
 	return UISkillDescWriteElementLine(pwszText, nSkill, ptSkillTxt, nLevel, 0) + nCount;
 }
 
@@ -2229,7 +2229,7 @@ static int __fastcall UISkillDescWriteBlaze(WORD *pwszText, int nSkill, const SK
 	UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
 	ptStats = NULL;
 	if (nSkill == 46)
-		ptStats = (const MISSILESTXT *)D2CommonMissileTblsGetMissile(MISSILE_BLAZE);
+		ptStats = (const MISSILESTXT *)MissileTblsGetMissile(MISSILE_BLAZE);
 #line 2464
 	D2ASSERT(ptStats);
 	nMin = (((ptSkillTxt->EMin + ptSkillTxt->ELev * (nLevel - 1)) << ptSkillTxt->HitShift) * 75)
@@ -2237,9 +2237,9 @@ static int __fastcall UISkillDescWriteBlaze(WORD *pwszText, int nSkill, const SK
 	nMax = (((ptSkillTxt->EMax + ptSkillTxt->ELev * (nLevel - 1)) << ptSkillTxt->HitShift) * 75)
 		>> 8;
 	ptPlayer = UnitGetPlayer();
-	if (ptPlayer->dwClassId == 1 && D2CommonStatsGetState(ptPlayer, 71) && (!ptSkillTxt || ptSkillTxt->skillpage == 1))
+	if (ptPlayer->dwClassId == 1 && StatsGetState(ptPlayer, 71) && (!ptSkillTxt || ptSkillTxt->skillpage == 1))
 	{
-		nPercent = D2CommonSkillsCalcCurveParamOne(D2CommonSkillsCalcNodeLevel(ptPlayer, D2CommonSkillsFindByKey(ptPlayer, 61), 1), SKILL_FIRE_MASTERY);
+		nPercent = SkillsCalcCurveParamOne(SkillsCalcNodeLevel(ptPlayer, SkillsFindByKey(ptPlayer, 61), 1), SKILL_FIRE_MASTERY);
 		nMin += nPercent * nMin / 100;
 		nMax += nPercent * nMax / 100;
 	}
@@ -2268,7 +2268,7 @@ static int __fastcall UISkillDescWriteFireWall(WORD *pwszText, int nSkill, const
 	int nPercent;
 
 	UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	ptMissile = (const MISSILESTXT *)D2CommonMissileTblsGetMissile(MISSILE_FIREWALLMAKER);
+	ptMissile = (const MISSILESTXT *)MissileTblsGetMissile(MISSILE_FIREWALLMAKER);
 	nValue = (ptMissile->LevRange * (nLevel - 1) + ptMissile->Range) * 2 / 3;
 	{
 		Unicode wszNumber[32];
@@ -2285,9 +2285,9 @@ static int __fastcall UISkillDescWriteFireWall(WORD *pwszText, int nSkill, const
 		nMax = (((ptSkillTxt->EMax + ptSkillTxt->ELev * (nLevel - 1)) << ptSkillTxt->HitShift) * 75)
 			>> 8;
 		ptPlayer = UnitGetPlayer();
-		if (ptPlayer->dwClassId == 1 && D2CommonStatsGetState(ptPlayer, 71) && (!ptSkillTxt || ptSkillTxt->skillpage == 1))
+		if (ptPlayer->dwClassId == 1 && StatsGetState(ptPlayer, 71) && (!ptSkillTxt || ptSkillTxt->skillpage == 1))
 		{
-			nPercent = D2CommonSkillsCalcCurveParamOne(D2CommonSkillsCalcNodeLevel(ptPlayer, D2CommonSkillsFindByKey(ptPlayer, 61), 1), SKILL_FIRE_MASTERY);
+			nPercent = SkillsCalcCurveParamOne(SkillsCalcNodeLevel(ptPlayer, SkillsFindByKey(ptPlayer, 61), 1), SKILL_FIRE_MASTERY);
 			nMin += nPercent * nMin / 100;
 			nMax += nPercent * nMax / 100;
 		}
@@ -2304,7 +2304,7 @@ static int __fastcall UISkillDescWriteFireWall(WORD *pwszText, int nSkill, const
 		D2LangUnicodestrcat(pwszText, wszNumber);
 		D2LangUnicodestrcat(pwszText, (const WORD *)D2LangStrGetStringByIndex(4286));
 		D2LangUnicodestrcat(pwszText, (const WORD *)D2LangStrGetStringByIndex(3998));
-		ptMissile = (const MISSILESTXT *)D2CommonMissileTblsGetMissile(MISSILE_FIREWALL);
+		ptMissile = (const MISSILESTXT *)MissileTblsGetMissile(MISSILE_FIREWALL);
 		UISkillDescWriteSeconds(pwszText, 4336, ptMissile->LevRange * nLevel + ptMissile->Range);
 		return 1;
 	}
@@ -2316,7 +2316,7 @@ static int __fastcall UISkillDescWriteEnchant(WORD *pwszText, int nSkill, const 
 
 	nCount = UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
 	nCount += UISkillDescWriteElementLine(pwszText, nSkill, ptSkillTxt, nLevel, 0);
-	return UISkillDescWriteSeconds(pwszText, 4272, D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel))
+	return UISkillDescWriteSeconds(pwszText, 4272, SkillsCalcParamOneByLevel(nSkill, nLevel))
 		+ nCount;
 }
 
@@ -2326,14 +2326,14 @@ static int __fastcall UISkillDescWriteChainLightning(WORD *pwszText, int nSkill,
 
 	UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
 	UISkillDescWriteElementLine(pwszText, nSkill, ptSkillTxt, nLevel, 0);
-	nValue = (int)D2CommonSkillsGetTypeParamTwo(nSkill);
+	nValue = (int)SkillsGetTypeParamTwo(nSkill);
 	UISkillDescWriteNumberLabel(pwszText, 4263, nValue, FALSE);
 	return 1;
 }
 
 static int __fastcall UISkillDescWriteFireBallRadius(WORD *pwszText, int nSkill, const SKILLSTXT *ptSkillTxt, int nLevel)
 {
-	return UISkillDescWriteYards(pwszText, 4270, ((const MISSILESTXT *)D2CommonMissileTblsGetMissile(MISSILE_FIREBALL))->Param1);
+	return UISkillDescWriteYards(pwszText, 4270, ((const MISSILESTXT *)MissileTblsGetMissile(MISSILE_FIREBALL))->Param1);
 }
 
 static int __fastcall UISkillDescWriteShiverArmor(WORD *pwszText, int nSkill, const SKILLSTXT *ptSkillTxt, int nLevel)
@@ -2346,15 +2346,15 @@ static int __fastcall UISkillDescWriteShiverArmor(WORD *pwszText, int nSkill, co
 	nCount = UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
 	nLength = UISkillDescWriteElementLength(pwszText, ptSkillTxt, nLevel);
 	nCount += UISkillDescWriteElementLine(pwszText, nSkill, ptSkillTxt, nLevel, 0) + nLength;
-	nValue = D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel);
+	nValue = SkillsCalcParamOneByLevel(nSkill, nLevel);
 	nLine = UISkillDescWriteLabelNumberUnit(pwszText, 4283, nValue, 4275, FALSE);
-	return UISkillDescWriteSeconds(pwszText, 4272, D2CommonSkillsCalcParamThreeByLevel(nSkill, nLevel))
+	return UISkillDescWriteSeconds(pwszText, 4272, SkillsCalcParamThreeByLevel(nSkill, nLevel))
 		+ nLine + nCount;
 }
 
 static int __fastcall UISkillDescWriteGlacialRadius(WORD *pwszText, int nSkill, const SKILLSTXT *ptSkillTxt, int nLevel)
 {
-	return UISkillDescWriteYards(pwszText, 4270, D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel));
+	return UISkillDescWriteYards(pwszText, 4270, SkillsCalcParamOneByLevel(nSkill, nLevel));
 }
 
 static int __fastcall UISkillDescWriteGlacialSpike(WORD *pwszText, int nSkill, const SKILLSTXT *ptSkillTxt, int nLevel)
@@ -2362,7 +2362,7 @@ static int __fastcall UISkillDescWriteGlacialSpike(WORD *pwszText, int nSkill, c
 	int nCount;
 
 	nCount = UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	nCount += UISkillDescWriteSeconds(pwszText, 4316, D2CommonSkillsCalcParamThreeByLevel(SKILL_GLACIAL_SPIKE, nLevel));
+	nCount += UISkillDescWriteSeconds(pwszText, 4316, SkillsCalcParamThreeByLevel(SKILL_GLACIAL_SPIKE, nLevel));
 	return UISkillDescWriteElementLine(pwszText, nSkill, ptSkillTxt, nLevel, 0) + nCount;
 }
 static int __fastcall UISkillDescWriteMeteor(WORD *pwszText, int nSkill, const SKILLSTXT *ptSkillTxt, int nLevel)
@@ -2374,14 +2374,14 @@ static int __fastcall UISkillDescWriteMeteor(WORD *pwszText, int nSkill, const S
 	int nMin, nMax;
 	int nPercent;
 
-	ptMissile = (const MISSILESTXT *)D2CommonMissileTblsGetMissile(MISSILE_METEORFIRE);
+	ptMissile = (const MISSILESTXT *)MissileTblsGetMissile(MISSILE_METEORFIRE);
 	nCount = UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
 	nMin = (((ptMissile->EMin + ptMissile->ELevel * (nLevel - 1)) << ptMissile->HitShift) * 75) >> 8;
 	nMax = (((ptMissile->EMax + ptMissile->ELevel * (nLevel - 1)) << ptMissile->HitShift) * 75) >> 8;
 	ptPlayer = UnitGetPlayer();
-	if (ptPlayer->dwClassId == 1 && D2CommonStatsGetState(ptPlayer, 71))
+	if (ptPlayer->dwClassId == 1 && StatsGetState(ptPlayer, 71))
 	{
-		nPercent = D2CommonSkillsCalcCurveParamOne(D2CommonSkillsCalcNodeLevel(ptPlayer, D2CommonSkillsFindByKey(ptPlayer, 61), 1), SKILL_FIRE_MASTERY);
+		nPercent = SkillsCalcCurveParamOne(SkillsCalcNodeLevel(ptPlayer, SkillsFindByKey(ptPlayer, 61), 1), SKILL_FIRE_MASTERY);
 		nMin += nPercent * nMin / 100;
 		nMax += nPercent * nMax / 100;
 	}
@@ -2396,7 +2396,7 @@ static int __fastcall UISkillDescWriteMeteor(WORD *pwszText, int nSkill, const S
 	D2LangUnicodestrcat(pwszText, wszNumber);
 	D2LangUnicodestrcat(pwszText, (const WORD *)D2LangStrGetStringByIndex(4286));
 	D2LangUnicodestrcat(pwszText, (const WORD *)D2LangStrGetStringByIndex(3998));
-	nCount += UISkillDescWriteYards(pwszText, 4270, D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel))
+	nCount += UISkillDescWriteYards(pwszText, 4270, SkillsCalcParamOneByLevel(nSkill, nLevel))
 		+ 1;
 	return UISkillDescWriteElementLine(pwszText, nSkill, ptSkillTxt, nLevel, 0) + nCount;
 }
@@ -2407,7 +2407,7 @@ static int __fastcall UISkillDescWriteThunderStorm(WORD *pwszText, int nSkill, c
 
 	nCount = UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
 	nCount += UISkillDescWriteElementLine(pwszText, nSkill, ptSkillTxt, nLevel, 0);
-	return UISkillDescWriteSeconds(pwszText, 4272, D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel))
+	return UISkillDescWriteSeconds(pwszText, 4272, SkillsCalcParamOneByLevel(nSkill, nLevel))
 		+ nCount;
 }
 
@@ -2418,9 +2418,9 @@ static int __fastcall UISkillDescWriteEnergyShield(WORD *pwszText, int nSkill, c
 	int nLine;
 
 	nCount = UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	nValue = D2CommonSkillsCalcCurveValue(nLevel, ptSkillTxt->Param[2], ptSkillTxt->Param[3]);
+	nValue = SkillsCalcCurveValue(nLevel, ptSkillTxt->Param[2], ptSkillTxt->Param[3]);
 	nLine = UISkillDescWriteLabelNumberUnit(pwszText, 4292, nValue, 4275, FALSE);
-	return UISkillDescWriteSeconds(pwszText, 4272, D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel))
+	return UISkillDescWriteSeconds(pwszText, 4272, SkillsCalcParamOneByLevel(nSkill, nLevel))
 		+ nLine + nCount;
 }
 
@@ -2431,7 +2431,7 @@ static int __fastcall UISkillDescWriteBlizzard(WORD *pwszText, int nSkill, const
 	int nLength;
 
 	nCount = UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	ptStats = (const MISSILESTXT *)D2CommonMissileTblsGetMissile(MISSILE_BLIZZARDCENTER);
+	ptStats = (const MISSILESTXT *)MissileTblsGetMissile(MISSILE_BLIZZARDCENTER);
 #line 2694
 	D2ASSERT(ptStats);
 	nLength = ptStats->LevRange * nLevel + ptStats->Range;
@@ -2446,8 +2446,8 @@ static int __fastcall UISkillDescWriteChillingArmor(WORD *pwszText, int nSkill, 
 
 	nCount = UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
 	nCount += UISkillDescWriteElementLine(pwszText, nSkill, ptSkillTxt, nLevel, 0);
-	nCount += UISkillDescWriteSeconds(pwszText, 4272, D2CommonSkillsCalcParamThreeByLevel(nSkill, nLevel));
-	nValue = D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel);
+	nCount += UISkillDescWriteSeconds(pwszText, 4272, SkillsCalcParamThreeByLevel(nSkill, nLevel));
+	nValue = SkillsCalcParamOneByLevel(nSkill, nLevel);
 	return UISkillDescWriteLabelNumberUnit(pwszText, 4283, nValue, 4275, FALSE) + nCount;
 }
 
@@ -2455,7 +2455,7 @@ static int __fastcall UISkillDescWriteFireMastery(WORD *pwszText, int nSkill, co
 {
 	int nValue;
 
-	nValue = D2CommonSkillsCalcCurveValue(nLevel, ptSkillTxt->Param[0], ptSkillTxt->Param[1]);
+	nValue = SkillsCalcCurveValue(nLevel, ptSkillTxt->Param[0], ptSkillTxt->Param[1]);
 	return UISkillDescWriteLabelNumberUnit(pwszText, 4257, nValue, 4275, TRUE);
 }
 
@@ -2465,7 +2465,7 @@ static int __fastcall UISkillDescWriteHydra(WORD *pwszText, int nSkill, const SK
 
 	nCount = UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
 	nCount += UISkillDescWriteElementLine(pwszText, nSkill, ptSkillTxt, nLevel, 4366);
-	return UISkillDescWriteSeconds(pwszText, 4272, D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel))
+	return UISkillDescWriteSeconds(pwszText, 4272, SkillsCalcParamOneByLevel(nSkill, nLevel))
 		+ nCount;
 }
 
@@ -2473,7 +2473,7 @@ static int __fastcall UISkillDescWriteMasteryPercent(WORD *pwszText, int nSkill,
 {
 	int nValue;
 
-	nValue = D2CommonSkillsCalcCurveValue(nLevel, ptSkillTxt->Param[0], ptSkillTxt->Param[1]);
+	nValue = SkillsCalcCurveValue(nLevel, ptSkillTxt->Param[0], ptSkillTxt->Param[1]);
 	return UISkillDescWriteNumberLabel(pwszText, 4275, nValue, FALSE);
 }
 
@@ -2482,8 +2482,8 @@ static int __fastcall UISkillDescWriteCurse(WORD *pwszText, int nSkill, const SK
 	int nCount;
 
 	nCount = UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	nCount += UISkillDescWriteSeconds(pwszText, 4272, D2CommonSkillsCalcParamThreeByLevel(nSkill, nLevel));
-	return UISkillDescWriteYards(pwszText, 4270, D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel))
+	nCount += UISkillDescWriteSeconds(pwszText, 4272, SkillsCalcParamThreeByLevel(nSkill, nLevel));
+	return UISkillDescWriteYards(pwszText, 4270, SkillsCalcParamOneByLevel(nSkill, nLevel))
 		+ nCount;
 }
 
@@ -2492,8 +2492,8 @@ static int __fastcall UISkillDescWriteCurseDivided(WORD *pwszText, int nSkill, c
 	int nCount;
 
 	nCount = UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	nCount += UISkillDescWriteSeconds(pwszText, 4272, UISkillDescCurseLength(D2CommonSkillsCalcParamThreeByLevel(nSkill, nLevel)));
-	return UISkillDescWriteYards(pwszText, 4270, D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel))
+	nCount += UISkillDescWriteSeconds(pwszText, 4272, UISkillDescCurseLength(SkillsCalcParamThreeByLevel(nSkill, nLevel)));
+	return UISkillDescWriteYards(pwszText, 4270, SkillsCalcParamOneByLevel(nSkill, nLevel))
 		+ nCount;
 }
 
@@ -2504,11 +2504,11 @@ static int __fastcall UISkillDescWriteLowerResist(WORD *pwszText, int nSkill, co
 	int nLine;
 
 	nCount = UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	nValue = -D2CommonSkillsCalcCurveValue(nLevel, ptSkillTxt->Param[4], ptSkillTxt->Param[5]);
+	nValue = -SkillsCalcCurveValue(nLevel, ptSkillTxt->Param[4], ptSkillTxt->Param[5]);
 	nLine = UISkillDescWriteLabelNumberUnit(pwszText, 4308, nValue, 4275, FALSE);
-	nCount += UISkillDescWriteSeconds(pwszText, 4272, D2CommonSkillsCalcParamThreeByLevel(nSkill, nLevel))
+	nCount += UISkillDescWriteSeconds(pwszText, 4272, SkillsCalcParamThreeByLevel(nSkill, nLevel))
 		+ nLine;
-	return UISkillDescWriteYards(pwszText, 4270, D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel))
+	return UISkillDescWriteYards(pwszText, 4270, SkillsCalcParamOneByLevel(nSkill, nLevel))
 		+ nCount;
 }
 
@@ -2516,7 +2516,7 @@ static int __fastcall UISkillDescWriteDamageTaken(WORD *pwszText, int nSkill, co
 {
 	int nValue;
 
-	nValue = (int)D2CommonSkillsGetTypeParamFive(SKILL_NECROMANCER_START);
+	nValue = (int)SkillsGetTypeParamFive(SKILL_NECROMANCER_START);
 	return UISkillDescWriteLabelNumberUnit(pwszText, 4289, nValue, 4275, TRUE);
 }
 
@@ -2524,7 +2524,7 @@ static int __fastcall UISkillDescWriteTargetDamage(WORD *pwszText, int nSkill, c
 {
 	int nValue;
 
-	nValue = -(int)D2CommonSkillsGetTypeParamFive(SKILL_WEAKEN);
+	nValue = -(int)SkillsGetTypeParamFive(SKILL_WEAKEN);
 	return UISkillDescWriteLabelNumberUnit(pwszText, 4290, nValue, 4275, FALSE);
 }
 
@@ -2535,7 +2535,7 @@ static int __fastcall UISkillDescWriteTeeth(WORD *pwszText, int nSkill, const SK
 
 	nCount = UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
 	nCount += UISkillDescWriteElementLine(pwszText, nSkill, ptSkillTxt, nLevel, 0);
-	nValue = D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel);
+	nValue = SkillsCalcParamOneByLevel(nSkill, nLevel);
 	return UISkillDescWriteNumberLabel(pwszText, 4280, nValue, FALSE) + nCount;
 }
 
@@ -2545,7 +2545,7 @@ static int __fastcall UISkillDescWriteBoneArmor(WORD *pwszText, int nSkill, cons
 	int nValue;
 
 	UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	nValue = D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel);
+	nValue = SkillsCalcParamOneByLevel(nSkill, nLevel);
 	UISkillDescWriteLabelNumberUnit(pwszText, 4292, nValue, 4293, FALSE);
 	return 1;
 }
@@ -2587,22 +2587,22 @@ static int __fastcall UISkillDescWriteSkeletonStats(WORD *pwszText, int nSkill, 
 	int nMin, nMax;
 	int nValue;
 
-	ptMonStats = (const MONSTATS *)D2CommonMonsterTblsGetStats(363);
+	ptMonStats = (const MONSTATS *)MonsterTblsGetStats(363);
 	nSkillLevel = 0;
 	ptPlayer = UnitGetPlayer();
 	if (ptPlayer)
 	{
-		hSkill = D2CommonSkillsFindByKey(ptPlayer, 69);
+		hSkill = SkillsFindByKey(ptPlayer, 69);
 		if (hSkill)
-			nSkillLevel = (int)D2CommonSkillsCalcNodeLevel(ptPlayer, hSkill, 1);
+			nSkillLevel = (int)SkillsCalcNodeLevel(ptPlayer, hSkill, 1);
 	}
 	nMin = ptMonStats->pnAttack1MinDamage[0];
 	nMax = ptMonStats->pnAttack1MaxDamage[0];
-	nMin += (int)D2CommonSkillsGetTypeParamTwo(SKILL_SKELETON_MASTERY) * nSkillLevel;
-	nMax += (int)D2CommonSkillsGetTypeParamTwo(SKILL_SKELETON_MASTERY) * nSkillLevel;
+	nMin += (int)SkillsGetTypeParamTwo(SKILL_SKELETON_MASTERY) * nSkillLevel;
+	nMax += (int)SkillsGetTypeParamTwo(SKILL_SKELETON_MASTERY) * nSkillLevel;
 	UISkillDescWriteRangeLine(pwszText, nMin, nMax, 0, 4256);
 	nValue = (ptMonStats->MaxHP[0] + ptMonStats->anMinHP[0]) / 2;
-	nValue += (int)D2CommonSkillsGetTypeParamOne(SKILL_SKELETON_MASTERY) * nSkillLevel;
+	nValue += (int)SkillsGetTypeParamOne(SKILL_SKELETON_MASTERY) * nSkillLevel;
 	UISkillDescWriteLabelNumber(pwszText, 4294, nValue, FALSE);
 	return 1;
 }
@@ -2623,7 +2623,7 @@ static int __fastcall UISkillDescWritePoisonDagger(WORD *pwszText, int nSkill, c
 	int nMin, nMax;
 
 	UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	nValue = D2CommonSkillsCalcToHitByLevel(nSkill, nLevel);
+	nValue = SkillsCalcToHitByLevel(nSkill, nLevel);
 	UISkillDescWriteLabelNumberUnit(pwszText, 4274, nValue, 4275, TRUE);
 	nLength = ptSkillTxt->ELevLen * (nLevel - 1) + ptSkillTxt->ELen;
 	nMin = (((ptSkillTxt->EMin + ptSkillTxt->ELev * (nLevel - 1)) << ptSkillTxt->HitShift) * nLength) >> 8;
@@ -2642,7 +2642,7 @@ static int __fastcall UISkillDescWriteCorpseExplosion(WORD *pwszText, int nSkill
 	int nWhole;
 
 	UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	nRadius = (int)D2CommonSkillsCalcParamThreeByLevel(SKILL_CORPSE_EXPLOSION, nLevel);
+	nRadius = (int)SkillsCalcParamThreeByLevel(SKILL_CORPSE_EXPLOSION, nLevel);
 	Unicode wszNumber[32];
 	nTenths = nRadius * 10 / 3;
 	nTenth = nTenths % 10;
@@ -2687,7 +2687,7 @@ static int __fastcall UISkillDescWriteClayGolem(WORD *pwszText, int nSkill, cons
 	DWORD hSkill;
 	int nValue;
 
-	ptMonStats = (const MONSTATS *)D2CommonMonsterTblsGetStats(289);
+	ptMonStats = (const MONSTATS *)MonsterTblsGetStats(289);
 	UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
 	nMin = ptMonStats->pnAttack1MinDamage[0];
 	nMax = ptMonStats->pnAttack1MaxDamage[0];
@@ -2697,13 +2697,13 @@ static int __fastcall UISkillDescWriteClayGolem(WORD *pwszText, int nSkill, cons
 	ptPlayer = UnitGetPlayer();
 	if (ptPlayer)
 	{
-		hSkill = D2CommonSkillsFindByKey(ptPlayer, 79);
+		hSkill = SkillsFindByKey(ptPlayer, 79);
 		if (hSkill)
-			nSkillLevel = (int)D2CommonSkillsCalcNodeLevel(ptPlayer, hSkill, 1);
+			nSkillLevel = (int)SkillsCalcNodeLevel(ptPlayer, hSkill, 1);
 	}
 	nValue = (ptMonStats->MaxHP[0] + ptMonStats->anMinHP[0]) / 2;
 	nPercent = ptSkillTxt->Param[0] * (nLevel - 1);
-	nValue += ((int)D2CommonSkillsGetTypeParamOne(SKILL_GOLEM_MASTERY) * nSkillLevel + nPercent) * nValue / 100;
+	nValue += ((int)SkillsGetTypeParamOne(SKILL_GOLEM_MASTERY) * nSkillLevel + nPercent) * nValue / 100;
 	UISkillDescWriteLabelNumber(pwszText, 4294, nValue, FALSE);
 	return 1;
 }
@@ -2714,9 +2714,9 @@ static int __fastcall UISkillDescWriteIronMaiden(WORD *pwszText, int nSkill, con
 	int nValue;
 
 	nCount = UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	nCount += UISkillDescWriteYards(pwszText, 4270, D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel));
-	nCount += UISkillDescWriteSeconds(pwszText, 4272, D2CommonSkillsCalcParamThreeByLevel(nSkill, nLevel));
-	nValue = D2CommonSkillsCalcParamFiveByLevel(nSkill, nLevel);
+	nCount += UISkillDescWriteYards(pwszText, 4270, SkillsCalcParamOneByLevel(nSkill, nLevel));
+	nCount += UISkillDescWriteSeconds(pwszText, 4272, SkillsCalcParamThreeByLevel(nSkill, nLevel));
+	nValue = SkillsCalcParamFiveByLevel(nSkill, nLevel);
 	return UISkillDescWriteNumberLabel(pwszText, 4309, nValue, FALSE) + nCount;
 }
 
@@ -2727,7 +2727,7 @@ static int __fastcall UISkillDescWriteBoneWallPrison(WORD *pwszText, int nSkill,
 
 	UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
 	UISkillDescWriteSeconds(pwszText, 4272, ptSkillTxt->Param[1]);
-	ptMonStats = (const MONSTATS *)D2CommonMonsterTblsGetStats(344);
+	ptMonStats = (const MONSTATS *)MonsterTblsGetStats(344);
 	nValue = (ptMonStats->MaxHP[0] + ptMonStats->anMinHP[0]) / 2;
 	nValue += ptSkillTxt->Param[0] * (nLevel - 1) * nValue / 100;
 	UISkillDescWriteLabelNumber(pwszText, 4294, nValue, FALSE);
@@ -2739,7 +2739,7 @@ static int __fastcall UISkillDescWriteGolemMastery(WORD *pwszText, int nSkill, c
 	int nValue;
 
 	UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	nValue = D2CommonSkillsCalcCurveParamThree(nLevel, nSkill);
+	nValue = SkillsCalcCurveParamThree(nLevel, nSkill);
 	UISkillDescWriteLabelNumberUnit(pwszText, 4343, nValue, 4275, TRUE);
 	nValue = ptSkillTxt->Param[0] * nLevel;
 	UISkillDescWriteLabelNumberUnit(pwszText, 4294, nValue, 4275, TRUE);
@@ -2750,7 +2750,7 @@ static int __fastcall UISkillDescWriteSkeletalMageLife(WORD *pwszText, int nSkil
 {
 	int nValue;
 
-	nValue = ((const MONSTATS *)D2CommonMonsterTblsGetStats(364))->anMinHP[0];
+	nValue = ((const MONSTATS *)MonsterTblsGetStats(364))->anMinHP[0];
 	return UISkillDescWriteLabelNumber(pwszText, 4294, nValue, FALSE);
 }
 
@@ -2773,11 +2773,11 @@ static int __fastcall UISkillDescWriteLifeTap(WORD *pwszText, int nSkill, const 
 	int nLine;
 
 	nCount = UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	nValue = D2CommonSkillsCalcParamFiveByLevel(nSkill, nLevel);
+	nValue = SkillsCalcParamFiveByLevel(nSkill, nLevel);
 	nLine = UISkillDescWriteLabelNumberUnit(pwszText, 4304, nValue, 4333, FALSE);
-	nCount += UISkillDescWriteSeconds(pwszText, 4272, D2CommonSkillsCalcParamThreeByLevel(nSkill, nLevel))
+	nCount += UISkillDescWriteSeconds(pwszText, 4272, SkillsCalcParamThreeByLevel(nSkill, nLevel))
 		+ nLine;
-	return UISkillDescWriteYards(pwszText, 4270, D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel))
+	return UISkillDescWriteYards(pwszText, 4270, SkillsCalcParamOneByLevel(nSkill, nLevel))
 		+ nCount;
 }
 
@@ -2812,17 +2812,17 @@ static int __fastcall UISkillDescWriteFireGolemLife(WORD *pwszText, int nSkill, 
 	DWORD hSkill;
 	int nValue;
 
-	ptMonStats = (const MONSTATS *)D2CommonMonsterTblsGetStats(292);
+	ptMonStats = (const MONSTATS *)MonsterTblsGetStats(292);
 	nValue = (ptMonStats->MaxHP[0] + ptMonStats->anMinHP[0]) / 2;
 	nSkillLevel = 0;
 	ptPlayer = UnitGetPlayer();
 	if (ptPlayer)
 	{
-		hSkill = D2CommonSkillsFindByKey(ptPlayer, 79);
+		hSkill = SkillsFindByKey(ptPlayer, 79);
 		if (hSkill)
-			nSkillLevel = (int)D2CommonSkillsCalcNodeLevel(ptPlayer, hSkill, 1);
+			nSkillLevel = (int)SkillsCalcNodeLevel(ptPlayer, hSkill, 1);
 	}
-	nValue += (int)D2CommonSkillsGetTypeParamOne(SKILL_GOLEM_MASTERY) * nSkillLevel * nValue / 100;
+	nValue += (int)SkillsGetTypeParamOne(SKILL_GOLEM_MASTERY) * nSkillLevel * nValue / 100;
 	UISkillDescWriteLabelNumber(pwszText, 4294, nValue, FALSE);
 	return 1;
 }
@@ -2834,13 +2834,13 @@ static int __fastcall UISkillDescWriteFireGolem(WORD *pwszText, int nSkill, cons
 	int nValue;
 
 	UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	ptMonStats = (const MONSTATS *)D2CommonMonsterTblsGetStats(292);
+	ptMonStats = (const MONSTATS *)MonsterTblsGetStats(292);
 	nMin = ptMonStats->pnAttack1MinDamage[0];
 	nMax = ptMonStats->pnAttack1MaxDamage[0];
-	nMin += D2CommonSkillsCalcParamThreeByLevel(nSkill, nLevel) * nMin / 100;
-	nMax += D2CommonSkillsCalcParamThreeByLevel(nSkill, nLevel) * nMax / 100;
+	nMin += SkillsCalcParamThreeByLevel(nSkill, nLevel) * nMin / 100;
+	nMax += SkillsCalcParamThreeByLevel(nSkill, nLevel) * nMax / 100;
 	UISkillDescWriteRangeLine(pwszText, nMin, nMax, 1, 0);
-	nValue = D2CommonSkillsCalcCurveValue(nLevel, ptSkillTxt->Param[0], ptSkillTxt->Param[1]);
+	nValue = SkillsCalcCurveValue(nLevel, ptSkillTxt->Param[0], ptSkillTxt->Param[1]);
 	UISkillDescWriteLabelNumberUnit(pwszText, 4292, nValue, 4356, FALSE);
 	return 1;
 }
@@ -2856,22 +2856,22 @@ static int __fastcall UISkillDescWriteReviveDuration(WORD *pwszText, int nSkill,
 	nMastery = 0;
 	if (ptPlayer)
 	{
-		hMastery = D2CommonSkillsFindByKey(ptPlayer, SKILL_SKELETON_MASTERY);
+		hMastery = SkillsFindByKey(ptPlayer, SKILL_SKELETON_MASTERY);
 		if (hMastery)
 		{
-			nMastery = D2CommonSkillsCalcNodeLevel(ptPlayer, hMastery, TRUE);
+			nMastery = SkillsCalcNodeLevel(ptPlayer, hMastery, TRUE);
 			if (nMastery)
 			{
-				nValue = D2CommonSkillsGetTypeParamTwo(SKILL_SKELETON_MASTERY) * nMastery;
+				nValue = SkillsGetTypeParamTwo(SKILL_SKELETON_MASTERY) * nMastery;
 				UISkillDescWriteLabelNumberUnit(pwszText, 4256, nValue, 4275, TRUE);
 			}
 		}
 	}
-	nValue = D2CommonSkillsGetTypeParamOne(nSkill);
+	nValue = SkillsGetTypeParamOne(nSkill);
 	if (nMastery)
-		nValue += D2CommonSkillsGetTypeParamOne(SKILL_SKELETON_MASTERY) * nMastery;
+		nValue += SkillsGetTypeParamOne(SKILL_SKELETON_MASTERY) * nMastery;
 	UISkillDescWriteLabelNumberUnit(pwszText, 4294, nValue, 4275, TRUE);
-	UISkillDescWriteSeconds(pwszText, 4272, D2CommonSkillsCalcParamThreeByLevel(nSkill, nLevel));
+	UISkillDescWriteSeconds(pwszText, 4272, SkillsCalcParamThreeByLevel(nSkill, nLevel));
 	return 1;
 }
 
@@ -2893,17 +2893,17 @@ static int __fastcall UISkillDescWriteBloodGolemLife(WORD *pwszText, int nSkill,
 	DWORD hSkill;
 	int nValue;
 
-	ptMonStats = (const MONSTATS *)D2CommonMonsterTblsGetStats(290);
+	ptMonStats = (const MONSTATS *)MonsterTblsGetStats(290);
 	nValue = (ptMonStats->MaxHP[0] + ptMonStats->anMinHP[0]) / 2;
 	nSkillLevel = 0;
 	ptPlayer = UnitGetPlayer();
 	if (ptPlayer)
 	{
-		hSkill = D2CommonSkillsFindByKey(ptPlayer, 79);
+		hSkill = SkillsFindByKey(ptPlayer, 79);
 		if (hSkill)
-			nSkillLevel = (int)D2CommonSkillsCalcNodeLevel(ptPlayer, hSkill, 1);
+			nSkillLevel = (int)SkillsCalcNodeLevel(ptPlayer, hSkill, 1);
 	}
-	nValue += (int)D2CommonSkillsGetTypeParamOne(SKILL_GOLEM_MASTERY) * nSkillLevel * nValue / 100;
+	nValue += (int)SkillsGetTypeParamOne(SKILL_GOLEM_MASTERY) * nSkillLevel * nValue / 100;
 	UISkillDescWriteLabelNumber(pwszText, 4294, nValue, FALSE);
 	return 1;
 }
@@ -2916,12 +2916,12 @@ static int __fastcall UISkillDescWriteBloodGolem(WORD *pwszText, int nSkill, con
 	int nValue;
 
 	UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	ptMonStats = (const MONSTATS *)D2CommonMonsterTblsGetStats(290);
+	ptMonStats = (const MONSTATS *)MonsterTblsGetStats(290);
 	nMin = ptMonStats->pnAttack1MinDamage[0];
 	nMax = ptMonStats->pnAttack1MaxDamage[0];
 	nPercent = ptSkillTxt->Param[3] * (nLevel - 1);
 	UISkillDescWriteRangeLine(pwszText, nPercent * nMin / 100 + nMin, nPercent * nMax / 100 + nMax, 0, 4256);
-	nValue = D2CommonSkillsCalcCurveValue(nLevel, ptSkillTxt->Param[0], ptSkillTxt->Param[1]);
+	nValue = SkillsCalcCurveValue(nLevel, ptSkillTxt->Param[0], ptSkillTxt->Param[1]);
 	UISkillDescWriteLabelNumberUnit(pwszText, 4334, nValue, 4335, FALSE);
 	return 1;
 }
@@ -2930,7 +2930,7 @@ static int __fastcall UISkillDescWriteSummonResist(WORD *pwszText, int nSkill, c
 {
 	int nValue;
 
-	nValue = D2CommonSkillsCalcCurveValue(nLevel, ptSkillTxt->Param[0], ptSkillTxt->Param[1]);
+	nValue = SkillsCalcCurveValue(nLevel, ptSkillTxt->Param[0], ptSkillTxt->Param[1]);
 	return UISkillDescWriteLabelNumberUnit(pwszText, 4308, nValue, 4275, TRUE);
 }
 
@@ -2942,18 +2942,18 @@ static int __fastcall UISkillDescWriteIronGolemStats(WORD *pwszText, int nSkill,
 	DWORD hSkill;
 	int nValue;
 
-	ptMonStats = (const MONSTATS *)D2CommonMonsterTblsGetStats(291);
+	ptMonStats = (const MONSTATS *)MonsterTblsGetStats(291);
 	UISkillDescWriteRangeLine(pwszText, ptMonStats->pnAttack1MinDamage[0], ptMonStats->pnAttack1MaxDamage[0], 0, 4256);
 	nValue = (ptMonStats->MaxHP[0] + ptMonStats->anMinHP[0]) / 2;
 	nSkillLevel = 0;
 	ptPlayer = UnitGetPlayer();
 	if (ptPlayer)
 	{
-		hSkill = D2CommonSkillsFindByKey(ptPlayer, 79);
+		hSkill = SkillsFindByKey(ptPlayer, 79);
 		if (hSkill)
-			nSkillLevel = (int)D2CommonSkillsCalcNodeLevel(ptPlayer, hSkill, 1);
+			nSkillLevel = (int)SkillsCalcNodeLevel(ptPlayer, hSkill, 1);
 	}
-	nValue += (int)D2CommonSkillsGetTypeParamOne(SKILL_GOLEM_MASTERY) * nSkillLevel * nValue / 100;
+	nValue += (int)SkillsGetTypeParamOne(SKILL_GOLEM_MASTERY) * nSkillLevel * nValue / 100;
 	UISkillDescWriteLabelNumber(pwszText, 4294, nValue, FALSE);
 	return 1;
 }
@@ -2964,7 +2964,7 @@ static int __fastcall UISkillDescWriteIronGolem(WORD *pwszText, int nSkill, cons
 	UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
 	if (nLevel > 1)
 	{
-		nValue = D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel - 1);
+		nValue = SkillsCalcParamOneByLevel(nSkill, nLevel - 1);
 		UISkillDescWriteNumberLabel(pwszText, 4309, nValue, FALSE);
 		D2LangUnicodestrcat(pwszText, (const WORD *)D2LangStrGetStringByIndex(4365));
 		D2LangUnicodestrcat(pwszText, (const WORD *)D2LangStrGetStringByIndex(3998));
@@ -2979,10 +2979,10 @@ static int __fastcall UISkillDescWriteSacrifice(WORD *pwszText, int nSkill, cons
 	int nLine;
 
 	nCount = UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	nValue = D2CommonSkillsCalcParamOneByLevel(SKILL_PALADIN_START, nLevel);
+	nValue = SkillsCalcParamOneByLevel(SKILL_PALADIN_START, nLevel);
 	nLine = UISkillDescWriteLabelNumberUnit(pwszText, 4256, nValue, 4275, TRUE);
 	nCount += nLine;
-	nValue = D2CommonSkillsCalcToHitByLevel(SKILL_PALADIN_START, nLevel);
+	nValue = SkillsCalcToHitByLevel(SKILL_PALADIN_START, nLevel);
 	return UISkillDescWriteLabelNumberUnit(pwszText, 4262, nValue, 4275, TRUE) + nCount;
 }
 
@@ -2992,7 +2992,7 @@ static int __fastcall UISkillDescWriteSacrificeSelf(WORD *pwszText, int nSkill, 
 	int nValue;
 
 	Unicode wszNumber[32];
-	nValue = (int)D2CommonSkillsGetTypeParamThree(SKILL_PALADIN_START);
+	nValue = (int)SkillsGetTypeParamThree(SKILL_PALADIN_START);
 	wsprintfA(szNumber, "%d", nValue);
 	D2LangUnicodetoUnicode(wszNumber, szNumber, 32);
 	D2LangUnicodestrcat(pwszText, wszNumber);
@@ -3008,11 +3008,11 @@ static int __fastcall UISkillDescWriteSmite(WORD *pwszText, int nSkill, const SK
 	int nValue;
 
 	nCount = UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	nValue = D2CommonSkillsCalcParamOneByLevel(SKILL_SMITE, nLevel);
+	nValue = SkillsCalcParamOneByLevel(SKILL_SMITE, nLevel);
 	if (nValue > 250)
 		nValue = 250;
 	nCount += UISkillDescWriteSeconds(pwszText, 4302, nValue);
-	nValue = D2CommonSkillsCalcParamThreeByLevel(SKILL_SMITE, nLevel);
+	nValue = SkillsCalcParamThreeByLevel(SKILL_SMITE, nLevel);
 	return UISkillDescWriteLabelNumberUnit(pwszText, 4256, nValue, 4275, TRUE) + nCount;
 }
 
@@ -3021,9 +3021,9 @@ static int __fastcall UISkillDescWriteMight(WORD *pwszText, int nSkill, const SK
 	int nValue;
 	int nLine;
 
-	nValue = D2CommonSkillsCalcParamThreeByLevel(nSkill, nLevel);
+	nValue = SkillsCalcParamThreeByLevel(nSkill, nLevel);
 	nLine = UISkillDescWriteLabelNumberUnit(pwszText, 4256, nValue, 4275, TRUE);
-	return UISkillDescWriteYards(pwszText, 4270, D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel))
+	return UISkillDescWriteYards(pwszText, 4270, SkillsCalcParamOneByLevel(nSkill, nLevel))
 		+ nLine;
 }
 
@@ -3034,9 +3034,9 @@ static int __fastcall UISkillDescWritePrayer(WORD *pwszText, int nSkill, const S
 	int nLine;
 
 	nCount = UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	nValue = D2CommonSkillsCalcParamThreeByLevel(nSkill, nLevel);
+	nValue = SkillsCalcParamThreeByLevel(nSkill, nLevel);
 	nLine = UISkillDescWriteLabelNumber(pwszText, 4304, nValue, TRUE);
-	return UISkillDescWriteYards(pwszText, 4270, D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel))
+	return UISkillDescWriteYards(pwszText, 4270, SkillsCalcParamOneByLevel(nSkill, nLevel))
 		+ nLine + nCount;
 }
 
@@ -3064,7 +3064,7 @@ static int __fastcall UISkillDescWriteResistAura(WORD *pwszText, int nSkill, con
 	default:
 		return 0;
 	}
-	nValue = D2CommonSkillsCalcCurveValue(nLevel, ptSkillTxt->Param[2], ptSkillTxt->Param[3]);
+	nValue = SkillsCalcCurveValue(nLevel, ptSkillTxt->Param[2], ptSkillTxt->Param[3]);
 	Unicode wszNumber[32];
 	if (!nValue)
 		nLine = 0;
@@ -3081,7 +3081,7 @@ static int __fastcall UISkillDescWriteResistAura(WORD *pwszText, int nSkill, con
 		D2LangUnicodestrcat(pwszText, (const WORD *)D2LangStrGetStringByIndex(3998));
 		nLine = 1;
 	}
-	return UISkillDescWriteYards(pwszText, 4270, D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel))
+	return UISkillDescWriteYards(pwszText, 4270, SkillsCalcParamOneByLevel(nSkill, nLevel))
 		+ nLine;
 }
 
@@ -3093,8 +3093,8 @@ static int __fastcall UISkillDescWriteHolyBolt(WORD *pwszText, int nSkill, const
 
 	Unicode wszNumber[32];
 	nCount = UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	nMin = D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel);
-	nMax = D2CommonSkillsCalcParamThreeByLevel(nSkill, nLevel);
+	nMin = SkillsCalcParamOneByLevel(nSkill, nLevel);
+	nMax = SkillsCalcParamThreeByLevel(nSkill, nLevel);
 	wsprintfA(szNumber, "%d-%d", nMin, nMax);
 	D2LangUnicodetoUnicode(wszNumber, szNumber, 32);
 	D2LangUnicodestrcat(pwszText, (const WORD *)D2LangStrGetStringByIndex(4304));
@@ -3136,7 +3136,7 @@ static int __fastcall UISkillDescWriteHolyFire(WORD *pwszText, int nSkill, const
 		D2LangUnicodetoUnicode(wszNumber, szNumber, 32);
 		D2LangUnicodestrcat(pwszText, wszNumber);
 		D2LangUnicodestrcat(pwszText, (const WORD *)D2LangStrGetStringByIndex(3998));
-		return UISkillDescWriteYards(pwszText, 4270, D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel))
+		return UISkillDescWriteYards(pwszText, 4270, SkillsCalcParamOneByLevel(nSkill, nLevel))
 			+ nCount + 1;
 	}
 }
@@ -3146,9 +3146,9 @@ static int __fastcall UISkillDescWriteThorns(WORD *pwszText, int nSkill, const S
 	int nValue;
 	int nLine;
 
-	nValue = D2CommonSkillsCalcParamThreeByLevel(nSkill, nLevel);
+	nValue = SkillsCalcParamThreeByLevel(nSkill, nLevel);
 	UISkillDescWriteNumberLabel(pwszText, 4309, nValue, FALSE);
-	UISkillDescWriteYards(pwszText, 4270, D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel));
+	UISkillDescWriteYards(pwszText, 4270, SkillsCalcParamOneByLevel(nSkill, nLevel));
 	return 0;
 }
 
@@ -3157,9 +3157,9 @@ static int __fastcall UISkillDescWriteDefiance(WORD *pwszText, int nSkill, const
 	int nValue;
 	int nLine;
 
-	nValue = D2CommonSkillsCalcParamThreeByLevel(nSkill, nLevel);
+	nValue = SkillsCalcParamThreeByLevel(nSkill, nLevel);
 	nLine = UISkillDescWriteLabelNumberUnit(pwszText, 4283, nValue, 4275, TRUE);
-	return UISkillDescWriteYards(pwszText, 4270, D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel))
+	return UISkillDescWriteYards(pwszText, 4270, SkillsCalcParamOneByLevel(nSkill, nLevel))
 		+ nLine;
 }
 
@@ -3170,13 +3170,13 @@ static int __fastcall UISkillDescWriteZeal(WORD *pwszText, int nSkill, const SKI
 	int nLine;
 
 	nCount = UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	nValue = D2CommonSkillsCalcParamFiveByLevel(nSkill, nLevel);
+	nValue = SkillsCalcParamFiveByLevel(nSkill, nLevel);
 	nLine = UISkillDescWriteNumberLabel(pwszText, 4263, nValue, FALSE);
 	nCount += nLine;
-	nValue = D2CommonSkillsCalcParamThreeByLevel(nSkill, nLevel);
+	nValue = SkillsCalcParamThreeByLevel(nSkill, nLevel);
 	nLine = UISkillDescWriteLabelNumberUnit(pwszText, 4256, nValue, 4275, TRUE);
 	nCount += nLine;
-	nValue = D2CommonSkillsCalcToHitByLevel(nSkill, nLevel);
+	nValue = SkillsCalcToHitByLevel(nSkill, nLevel);
 	return UISkillDescWriteLabelNumberUnit(pwszText, 4282, nValue, 4275, TRUE) + nCount;
 }
 
@@ -3185,9 +3185,9 @@ static int __fastcall UISkillDescWriteCharge(WORD *pwszText, int nSkill, const S
 	int nValue;
 
 	UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	nValue = D2CommonSkillsCalcToHitByLevel(nSkill, nLevel);
+	nValue = SkillsCalcToHitByLevel(nSkill, nLevel);
 	UISkillDescWriteLabelNumberUnit(pwszText, 4274, nValue, 4275, TRUE);
-	nValue = D2CommonSkillsCalcParamThreeByLevel(nSkill, nLevel);
+	nValue = SkillsCalcParamThreeByLevel(nSkill, nLevel);
 	UISkillDescWriteLabelNumberUnit(pwszText, 4256, nValue, 4275, TRUE);
 	return 0;
 }
@@ -3197,9 +3197,9 @@ static int __fastcall UISkillDescWriteBlessedAim(WORD *pwszText, int nSkill, con
 	int nValue;
 	int nLine;
 
-	nValue = D2CommonSkillsCalcParamThreeByLevel(nSkill, nLevel);
+	nValue = SkillsCalcParamThreeByLevel(nSkill, nLevel);
 	nLine = UISkillDescWriteLabelNumberUnit(pwszText, 4274, nValue, 4275, TRUE);
-	return UISkillDescWriteYards(pwszText, 4270, D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel))
+	return UISkillDescWriteYards(pwszText, 4270, SkillsCalcParamOneByLevel(nSkill, nLevel))
 		+ nLine;
 }
 
@@ -3208,9 +3208,9 @@ static int __fastcall UISkillDescWriteCleansing(WORD *pwszText, int nSkill, cons
 	int nValue;
 	int nLine;
 
-	nValue = D2CommonSkillsCalcCurveValue(nLevel, ptSkillTxt->Param[2], ptSkillTxt->Param[3]);
+	nValue = SkillsCalcCurveValue(nLevel, ptSkillTxt->Param[2], ptSkillTxt->Param[3]);
 	nLine = UISkillDescWriteLabelNumberUnit(pwszText, 4328, nValue, 4275, FALSE);
-	return UISkillDescWriteYards(pwszText, 4270, D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel))
+	return UISkillDescWriteYards(pwszText, 4270, SkillsCalcParamOneByLevel(nSkill, nLevel))
 		+ nLine;
 }
 
@@ -3218,7 +3218,7 @@ static int __fastcall UISkillDescWriteVengeanceBonus(WORD *pwszText, int nSkill,
 {
 	int nValue;
 
-	nValue = D2CommonSkillsCalcToHitByLevel(nSkill, nLevel);
+	nValue = SkillsCalcToHitByLevel(nSkill, nLevel);
 	return UISkillDescWriteLabelNumberUnit(pwszText, 4282, nValue, 4275, TRUE);
 }
 
@@ -3229,7 +3229,7 @@ static int __fastcall UISkillDescWriteVengeance(WORD *pwszText, int nSkill, cons
 	int nLine;
 
 	nCount = UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	nValue = D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel);
+	nValue = SkillsCalcParamOneByLevel(nSkill, nLevel);
 	nLine = UISkillDescWriteLabelNumberUnit(pwszText, 4329, nValue, 4275, TRUE);
 	nCount += nLine;
 	return UISkillDescWriteElementLength(pwszText, ptSkillTxt, nLevel) + nCount;
@@ -3242,10 +3242,10 @@ static int __fastcall UISkillDescWriteConcentration(WORD *pwszText, int nSkill, 
 	int nLine;
 
 	nCount = UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	nValue = D2CommonSkillsCalcParamThreeByLevel(nSkill, nLevel);
+	nValue = SkillsCalcParamThreeByLevel(nSkill, nLevel);
 	nLine = UISkillDescWriteLabelNumberUnit(pwszText, 4256, nValue, 4275, TRUE);
 	nCount += nLine;
-	nValue = (int)D2CommonSkillsGetTypeParamFive(nSkill);
+	nValue = (int)SkillsGetTypeParamFive(nSkill);
 	return UISkillDescWriteLabelNumberUnit(pwszText, 4330, nValue, 4275, FALSE) + nCount;
 }
 
@@ -3254,9 +3254,9 @@ static int __fastcall UISkillDescWriteHolyFreeze(WORD *pwszText, int nSkill, con
 	int nValue;
 	int nLine;
 
-	nValue = D2CommonSkillsCalcCurveValue(nLevel, ptSkillTxt->Param[2], ptSkillTxt->Param[3]);
+	nValue = SkillsCalcCurveValue(nLevel, ptSkillTxt->Param[2], ptSkillTxt->Param[3]);
 	nLine = UISkillDescWriteLabelNumberUnit(pwszText, 4331, nValue, 4275, FALSE);
-	return UISkillDescWriteYards(pwszText, 4270, D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel))
+	return UISkillDescWriteYards(pwszText, 4270, SkillsCalcParamOneByLevel(nSkill, nLevel))
 		+ nLine;
 }
 
@@ -3267,14 +3267,14 @@ static int __fastcall UISkillDescWriteVigor(WORD *pwszText, int nSkill, const SK
 	int nValue;
 	int nLine;
 
-	nValue = D2CommonSkillsCalcParamThreeByLevel(nSkill, nLevel);
+	nValue = SkillsCalcParamThreeByLevel(nSkill, nLevel);
 	nFirst = UISkillDescWriteLabelNumberUnit(pwszText, 4323, nValue, 4275, TRUE);
-	nValue = D2CommonSkillsCalcParamThreeByLevel(nSkill, nLevel);
+	nValue = SkillsCalcParamThreeByLevel(nSkill, nLevel);
 	nLine = UISkillDescWriteLabelNumberUnit(pwszText, 4325, nValue, 4275, TRUE);
 	nCount = nLine + nFirst;
-	nValue = D2CommonSkillsCalcCurveParamFive(nLevel, nSkill);
+	nValue = SkillsCalcCurveParamFive(nLevel, nSkill);
 	nCount += UISkillDescWriteLabelNumberUnit(pwszText, 4343, nValue, 4275, TRUE);
-	return UISkillDescWriteYards(pwszText, 4270, D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel))
+	return UISkillDescWriteYards(pwszText, 4270, SkillsCalcParamOneByLevel(nSkill, nLevel))
 		+ nCount;
 }
 
@@ -3284,8 +3284,8 @@ static int __fastcall UISkillDescWriteConversion(WORD *pwszText, int nSkill, con
 	int nValue;
 
 	nCount = UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	nCount += UISkillDescWriteSeconds(pwszText, 4272, D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel));
-	nValue = D2CommonSkillsCalcCurveValue(nLevel, ptSkillTxt->Param[2], ptSkillTxt->Param[3]);
+	nCount += UISkillDescWriteSeconds(pwszText, 4272, SkillsCalcParamOneByLevel(nSkill, nLevel));
+	nValue = SkillsCalcCurveValue(nLevel, ptSkillTxt->Param[2], ptSkillTxt->Param[3]);
 	return UISkillDescWriteLabelNumberUnit(pwszText, 4352, nValue, 4275, FALSE) + nCount;
 }
 
@@ -3296,12 +3296,12 @@ static int __fastcall UISkillDescWriteHolyShield(WORD *pwszText, int nSkill, con
 	int nLine;
 
 	nCount = UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	nValue = D2CommonSkillsCalcCurveParamFive(nLevel, nSkill);
+	nValue = SkillsCalcCurveParamFive(nLevel, nSkill);
 	nLine = UISkillDescWriteLabelNumberUnit(pwszText, 4363, nValue, 4275, TRUE);
 	nCount += nLine;
-	nValue = D2CommonSkillsCalcParamThreeByLevel(nSkill, nLevel);
+	nValue = SkillsCalcParamThreeByLevel(nSkill, nLevel);
 	nLine = UISkillDescWriteLabelNumberUnit(pwszText, 4283, nValue, 4275, TRUE);
-	return UISkillDescWriteSeconds(pwszText, 4272, D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel))
+	return UISkillDescWriteSeconds(pwszText, 4272, SkillsCalcParamOneByLevel(nSkill, nLevel))
 		+ nLine + nCount;
 }
 
@@ -3310,7 +3310,7 @@ static int __fastcall UISkillDescWriteHolyShock(WORD *pwszText, int nSkill, cons
 	int nCount;
 
 	nCount = UISkillDescWriteElementLine(pwszText, nSkill, ptSkillTxt, nLevel, 0);
-	return UISkillDescWriteYards(pwszText, 4270, D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel))
+	return UISkillDescWriteYards(pwszText, 4270, SkillsCalcParamOneByLevel(nSkill, nLevel))
 		+ nCount;
 }
 
@@ -3319,7 +3319,7 @@ static int __fastcall UISkillDescWriteSanctuary(WORD *pwszText, int nSkill, cons
 	int nCount;
 
 	nCount = UISkillDescWriteElementLine(pwszText, nSkill, ptSkillTxt, nLevel, 0);
-	return UISkillDescWriteYards(pwszText, 4270, D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel))
+	return UISkillDescWriteYards(pwszText, 4270, SkillsCalcParamOneByLevel(nSkill, nLevel))
 		+ nCount;
 }
 
@@ -3328,9 +3328,9 @@ static int __fastcall UISkillDescWriteMeditation(WORD *pwszText, int nSkill, con
 	int nValue;
 	int nCount;
 
-	nValue = D2CommonSkillsCalcParamThreeByLevel(nSkill, nLevel);
+	nValue = SkillsCalcParamThreeByLevel(nSkill, nLevel);
 	nCount = UISkillDescWriteLabelNumberUnit(pwszText, 4342, nValue, 4275, TRUE);
-	return UISkillDescWriteYards(pwszText, 4270, D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel))
+	return UISkillDescWriteYards(pwszText, 4270, SkillsCalcParamOneByLevel(nSkill, nLevel))
 		+ nCount;
 }
 
@@ -3342,7 +3342,7 @@ static int __fastcall UISkillDescWriteFistOfTheHeavens(WORD *pwszText, int nSkil
 
 	UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
 	UISkillDescWriteElementLine(pwszText, nSkill, ptSkillTxt, nLevel, 0);
-	ptMissile = (const MISSILESTXT *)D2CommonMissileTblsGetMissile(MISSILE_FISTOFTHEHEAVENSBOLT);
+	ptMissile = (const MISSILESTXT *)MissileTblsGetMissile(MISSILE_FISTOFTHEHEAVENSBOLT);
 	nMin = ptMissile->EMin + (nLevel - 1) * ptMissile->ELevel;
 	nMax = ptMissile->EMax + (nLevel - 1) * ptMissile->ELevel;
 	if (nMin || nMax || ptMissile->ELevel)
@@ -3363,11 +3363,11 @@ static int __fastcall UISkillDescWriteFanaticism(WORD *pwszText, int nSkill, con
 	int nLine;
 
 	nCount = UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	nValue = D2CommonSkillsCalcToHitByLevel(nSkill, nLevel);
+	nValue = SkillsCalcToHitByLevel(nSkill, nLevel);
 	nCount += UISkillDescWriteLabelNumberUnit(pwszText, 4274, nValue, 4275, TRUE);
-	nValue = D2CommonSkillsCalcCurveValue(nLevel, ptSkillTxt->Param[2], ptSkillTxt->Param[3]);
+	nValue = SkillsCalcCurveValue(nLevel, ptSkillTxt->Param[2], ptSkillTxt->Param[3]);
 	nLine = UISkillDescWriteLabelNumberUnit(pwszText, 4359, nValue, 4275, TRUE);
-	return UISkillDescWriteYards(pwszText, 4270, D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel))
+	return UISkillDescWriteYards(pwszText, 4270, SkillsCalcParamOneByLevel(nSkill, nLevel))
 		+ nLine + nCount;
 }
 
@@ -3377,11 +3377,11 @@ static int __fastcall UISkillDescWriteConviction(WORD *pwszText, int nSkill, con
 	int nCount;
 	int nLine;
 
-	nValue = D2CommonSkillsCalcCurveValue(nLevel, ptSkillTxt->Param[2], ptSkillTxt->Param[3]);
+	nValue = SkillsCalcCurveValue(nLevel, ptSkillTxt->Param[2], ptSkillTxt->Param[3]);
 	nCount = UISkillDescWriteLabelNumberUnit(pwszText, 4351, nValue, 4275, FALSE);
-	nValue = -D2CommonSkillsCalcCurveValue(nLevel, ptSkillTxt->Param[4], ptSkillTxt->Param[5]);
+	nValue = -SkillsCalcCurveValue(nLevel, ptSkillTxt->Param[4], ptSkillTxt->Param[5]);
 	nLine = UISkillDescWriteLabelNumberUnit(pwszText, 4273, nValue, 4275, FALSE);
-	return UISkillDescWriteYards(pwszText, 4270, D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel))
+	return UISkillDescWriteYards(pwszText, 4270, SkillsCalcParamOneByLevel(nSkill, nLevel))
 		+ nLine + nCount;
 }
 
@@ -3391,11 +3391,11 @@ static int __fastcall UISkillDescWriteRedemption(WORD *pwszText, int nSkill, con
 	int nCount;
 	int nLine;
 
-	nValue = D2CommonSkillsCalcParamFiveByLevel(nSkill, nLevel);
+	nValue = SkillsCalcParamFiveByLevel(nSkill, nLevel);
 	nCount = UISkillDescWriteLabelNumberUnit(pwszText, 4360, nValue, 4361, FALSE);
-	nValue = D2CommonSkillsCalcCurveValue(nLevel, ptSkillTxt->Param[2], ptSkillTxt->Param[3]);
+	nValue = SkillsCalcCurveValue(nLevel, ptSkillTxt->Param[2], ptSkillTxt->Param[3]);
 	nLine = UISkillDescWriteLabelNumberUnit(pwszText, 4362, nValue, 4275, FALSE);
-	return UISkillDescWriteYards(pwszText, 4270, D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel))
+	return UISkillDescWriteYards(pwszText, 4270, SkillsCalcParamOneByLevel(nSkill, nLevel))
 		+ nLine + nCount;
 }
 
@@ -3404,9 +3404,9 @@ static int __fastcall UISkillDescWriteWeaponMastery(WORD *pwszText, int nSkill, 
 	int nValue;
 	int nCount;
 
-	nValue = D2CommonSkillsGetDifficultyTableEntry(nLevel, nSkill, 1);
+	nValue = SkillsGetDifficultyTableEntry(nLevel, nSkill, 1);
 	UISkillDescWriteLabelNumberUnit(pwszText, 4274, nValue, 4275, TRUE);
-	nValue = D2CommonSkillsGetDifficultyTableEntry(nLevel, nSkill, 0);
+	nValue = SkillsGetDifficultyTableEntry(nLevel, nSkill, 0);
 	UISkillDescWriteLabelNumberUnit(pwszText, 4256, nValue, 4275, TRUE);
 	return 1;
 }
@@ -3417,11 +3417,11 @@ static int __fastcall UISkillDescWriteBash(WORD *pwszText, int nSkill, const SKI
 	int nCount;
 
 	UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	nValue = D2CommonSkillsCalcToHitByLevel(nSkill, nLevel);
+	nValue = SkillsCalcToHitByLevel(nSkill, nLevel);
 	UISkillDescWriteLabelNumberUnit(pwszText, 4274, nValue, 4275, TRUE);
-	nValue = D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel);
+	nValue = SkillsCalcParamOneByLevel(nSkill, nLevel);
 	UISkillDescWriteLabelNumberUnit(pwszText, 4256, nValue, 4275, TRUE);
-	nValue = D2CommonSkillsCalcParamThreeByLevel(nSkill, nLevel);
+	nValue = SkillsCalcParamThreeByLevel(nSkill, nLevel);
 	UISkillDescWriteLabelNumber(pwszText, 4256, nValue, TRUE);
 	return 1;
 }
@@ -3431,8 +3431,8 @@ static int __fastcall UISkillDescWriteHowl(WORD *pwszText, int nSkill, const SKI
 	int nCount;
 
 	nCount = UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	nCount += UISkillDescWriteSeconds(pwszText, 4313, D2CommonSkillsCalcParamFiveByLevel(nSkill, nLevel));
-	return UISkillDescWriteYards(pwszText, 4312, D2CommonSkillsCalcParamThreeByLevel(nSkill, nLevel))
+	nCount += UISkillDescWriteSeconds(pwszText, 4313, SkillsCalcParamFiveByLevel(nSkill, nLevel));
+	return UISkillDescWriteYards(pwszText, 4312, SkillsCalcParamThreeByLevel(nSkill, nLevel))
 		+ nCount;
 }
 
@@ -3442,14 +3442,14 @@ static int __fastcall UISkillDescWriteFindPotion(WORD *pwszText, int nSkill, con
 	int nCount;
 
 	nCount = UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	nValue = D2CommonSkillsCalcCurveValue(nLevel, ptSkillTxt->Param[0], ptSkillTxt->Param[1]);
+	nValue = SkillsCalcCurveValue(nLevel, ptSkillTxt->Param[0], ptSkillTxt->Param[1]);
 	return UISkillDescWriteNumberLabel(pwszText, 4276, nValue, FALSE) + nCount;
 }
 
 static int __fastcall UISkillDescWriteLeap(WORD *pwszText, int nSkill, const SKILLSTXT *ptSkillTxt, int nLevel)
 {
 	UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	UISkillDescWriteYards(pwszText, 4270, D2CommonSkillsCalcCurveParamOne(nLevel, nSkill));
+	UISkillDescWriteYards(pwszText, 4270, SkillsCalcCurveParamOne(nLevel, nSkill));
 	return 1;
 }
 
@@ -3459,7 +3459,7 @@ static int __fastcall UISkillDescWriteDoubleSwing(WORD *pwszText, int nSkill, co
 	int nCount;
 
 	nCount = UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	nValue = D2CommonSkillsCalcToHitByLevel(nSkill, nLevel);
+	nValue = SkillsCalcToHitByLevel(nSkill, nLevel);
 	return UISkillDescWriteLabelNumberUnit(pwszText, 4262, nValue, 4275, FALSE) + nCount;
 }
 
@@ -3469,9 +3469,9 @@ static int __fastcall UISkillDescWriteTaunt(WORD *pwszText, int nSkill, const SK
 	int nCount;
 
 	nCount = UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	nValue = D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel);
+	nValue = SkillsCalcParamOneByLevel(nSkill, nLevel);
 	nCount += UISkillDescWriteLabelNumberUnit(pwszText, 4311, nValue, 4275, FALSE);
-	nValue = D2CommonSkillsCalcParamThreeByLevel(nSkill, nLevel);
+	nValue = SkillsCalcParamThreeByLevel(nSkill, nLevel);
 	nCount += UISkillDescWriteLabelNumberUnit(pwszText, 4290, nValue, 4275, FALSE);
 	return nCount;
 }
@@ -3482,8 +3482,8 @@ static int __fastcall UISkillDescWriteShout(WORD *pwszText, int nSkill, const SK
 	int nCount;
 
 	nCount = UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	nCount += UISkillDescWriteSeconds(pwszText, 4272, D2CommonSkillsCalcParamThreeByLevel(nSkill, nLevel));
-	nValue = D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel);
+	nCount += UISkillDescWriteSeconds(pwszText, 4272, SkillsCalcParamThreeByLevel(nSkill, nLevel));
+	nValue = SkillsCalcParamOneByLevel(nSkill, nLevel);
 	return UISkillDescWriteLabelNumberUnit(pwszText, 4273, nValue, 4275, TRUE) + nCount;
 }
 
@@ -3492,9 +3492,9 @@ static int __fastcall UISkillDescWriteStun(WORD *pwszText, int nSkill, const SKI
 	int nValue;
 
 	UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	nValue = D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel);
+	nValue = SkillsCalcParamOneByLevel(nSkill, nLevel);
 	UISkillDescWriteSeconds(pwszText, 4272, nValue > 250 ? 250 : nValue);
-	nValue = D2CommonSkillsCalcToHitByLevel(nSkill, nLevel);
+	nValue = SkillsCalcToHitByLevel(nSkill, nLevel);
 	UISkillDescWriteLabelNumberUnit(pwszText, 4274, nValue, 4275, nLevel);
 	return 1;
 }
@@ -3537,7 +3537,7 @@ static int __fastcall UISkillDescWriteIncreasedStamina(WORD *pwszText, int nSkil
 {
 	int nValue;
 
-	nValue = D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel);
+	nValue = SkillsCalcParamOneByLevel(nSkill, nLevel);
 	return UISkillDescWriteLabelNumberUnit(pwszText, 4325, nValue, 4275, TRUE);
 }
 
@@ -3546,7 +3546,7 @@ static int __fastcall UISkillDescWriteFindItem(WORD *pwszText, int nSkill, const
 	int nValue;
 
 	UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	nValue = D2CommonSkillsCalcCurveParamOne(nLevel, nSkill);
+	nValue = SkillsCalcCurveParamOne(nLevel, nSkill);
 	UISkillDescWriteNumberLabel(pwszText, 4276, nValue, FALSE);
 	return 1;
 }
@@ -3556,9 +3556,9 @@ static int __fastcall UISkillDescWriteLeapAttack(WORD *pwszText, int nSkill, con
 	int nValue;
 
 	UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	nValue = D2CommonSkillsCalcToHitByLevel(nSkill, nLevel);
+	nValue = SkillsCalcToHitByLevel(nSkill, nLevel);
 	UISkillDescWriteLabelNumberUnit(pwszText, 4274, nValue, 4275, TRUE);
-	nValue = D2CommonSkillsCalcParamThreeByLevel(nSkill, nLevel);
+	nValue = SkillsCalcParamThreeByLevel(nSkill, nLevel);
 	UISkillDescWriteLabelNumberUnit(pwszText, 4256, nValue, 4275, TRUE);
 	return 1;
 }
@@ -3569,9 +3569,9 @@ static int __fastcall UISkillDescWriteConcentrate(WORD *pwszText, int nSkill, co
 	int nCount;
 
 	nCount = UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	nValue = D2CommonSkillsCalcToHitByLevel(nSkill, nLevel);
+	nValue = SkillsCalcToHitByLevel(nSkill, nLevel);
 	nCount += UISkillDescWriteLabelNumberUnit(pwszText, 4274, nValue, 4275, TRUE);
-	nValue = D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel);
+	nValue = SkillsCalcParamOneByLevel(nSkill, nLevel);
 	nCount += UISkillDescWriteLabelNumberUnit(pwszText, 4273, nValue, 4275, TRUE);
 	return nCount;
 }
@@ -3580,7 +3580,7 @@ static int __fastcall UISkillDescWriteIronSkin(WORD *pwszText, int nSkill, const
 {
 	int nValue;
 
-	nValue = D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel);
+	nValue = SkillsCalcParamOneByLevel(nSkill, nLevel);
 	return UISkillDescWriteNumberLabel(pwszText, 4275, nValue, TRUE);
 }
 
@@ -3591,11 +3591,11 @@ static int __fastcall UISkillDescWriteBattleCry(WORD *pwszText, int nSkill, cons
 	int nLine;
 
 	nCount = UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	nValue = D2CommonSkillsCalcParamFiveByLevel(nSkill, nLevel);
+	nValue = SkillsCalcParamFiveByLevel(nSkill, nLevel);
 	nCount += UISkillDescWriteLabelNumberUnit(pwszText, 4256, nValue, 4275, FALSE);
-	nValue = D2CommonSkillsCalcParamThreeByLevel(nSkill, nLevel);
+	nValue = SkillsCalcParamThreeByLevel(nSkill, nLevel);
 	nLine = UISkillDescWriteLabelNumberUnit(pwszText, 4273, nValue, 4275, FALSE);
-	return UISkillDescWriteSeconds(pwszText, 4272, D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel))
+	return UISkillDescWriteSeconds(pwszText, 4272, SkillsCalcParamOneByLevel(nSkill, nLevel))
 		+ nLine + nCount;
 }
 
@@ -3606,9 +3606,9 @@ static int __fastcall UISkillDescWriteFrenzy(WORD *pwszText, int nSkill, const S
 	int nLine;
 
 	nCount = UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	nValue = D2CommonSkillsCalcToHitByLevel(nSkill, nLevel);
+	nValue = SkillsCalcToHitByLevel(nSkill, nLevel);
 	nLine = UISkillDescWriteLabelNumberUnit(pwszText, 4274, nValue, 4275, TRUE);
-	return UISkillDescWriteSeconds(pwszText, 4272, D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel))
+	return UISkillDescWriteSeconds(pwszText, 4272, SkillsCalcParamOneByLevel(nSkill, nLevel))
 		+ nLine + nCount;
 }
 
@@ -3616,7 +3616,7 @@ static int __fastcall UISkillDescWriteIncreasedSpeed(WORD *pwszText, int nSkill,
 {
 	int nValue;
 
-	nValue = D2CommonSkillsCalcCurveValue(nLevel, ptSkillTxt->Param[0], ptSkillTxt->Param[1]);
+	nValue = SkillsCalcCurveValue(nLevel, ptSkillTxt->Param[0], ptSkillTxt->Param[1]);
 	return UISkillDescWriteLabelNumberUnit(pwszText, 4343, nValue, 4275, TRUE);
 }
 
@@ -3627,11 +3627,11 @@ static int __fastcall UISkillDescWriteBattleOrders(WORD *pwszText, int nSkill, c
 	int nLine;
 
 	nCount = UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	nValue = D2CommonSkillsCalcCurveValue(nLevel, ptSkillTxt->Param[2], ptSkillTxt->Param[3]);
+	nValue = SkillsCalcCurveValue(nLevel, ptSkillTxt->Param[2], ptSkillTxt->Param[3]);
 	nCount += UISkillDescWriteLabelNumberUnit(pwszText, 4354, nValue, 4275, FALSE);
 	nCount += UISkillDescWriteLabelNumberUnit(pwszText, 4353, nValue, 4275, FALSE);
 	nLine = UISkillDescWriteLabelNumberUnit(pwszText, 4355, nValue, 4275, FALSE);
-	return UISkillDescWriteSeconds(pwszText, 4272, D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel))
+	return UISkillDescWriteSeconds(pwszText, 4272, SkillsCalcParamOneByLevel(nSkill, nLevel))
 		+ nLine + nCount;
 }
 
@@ -3640,8 +3640,8 @@ static int __fastcall UISkillDescWriteGrimWard(WORD *pwszText, int nSkill, const
 	int nCount;
 
 	nCount = UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	nCount += UISkillDescWriteYards(pwszText, 4270, D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel));
-	return UISkillDescWriteSeconds(pwszText, 4272, D2CommonSkillsCalcParamThreeByLevel(nSkill, nLevel))
+	nCount += UISkillDescWriteYards(pwszText, 4270, SkillsCalcParamOneByLevel(nSkill, nLevel));
+	return UISkillDescWriteSeconds(pwszText, 4272, SkillsCalcParamThreeByLevel(nSkill, nLevel))
 		+ nCount;
 }
 
@@ -3651,9 +3651,9 @@ static int __fastcall UISkillDescWriteWhirlwind(WORD *pwszText, int nSkill, cons
 	int nCount;
 
 	nCount = UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	nValue = D2CommonSkillsCalcToHitByLevel(nSkill, nLevel);
+	nValue = SkillsCalcToHitByLevel(nSkill, nLevel);
 	nCount += UISkillDescWriteLabelNumberUnit(pwszText, 4274, nValue, 4275, TRUE);
-	nValue = D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel);
+	nValue = SkillsCalcParamOneByLevel(nSkill, nLevel);
 	nCount += UISkillDescWriteLabelNumberUnit(pwszText, 4256, nValue, 4275, TRUE);
 	return nCount;
 }
@@ -3665,12 +3665,12 @@ static int __fastcall UISkillDescWriteBerserk(WORD *pwszText, int nSkill, const 
 	int nLength;
 
 	nCount = UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	nValue = D2CommonSkillsCalcCurveValue(nLevel, 0, ptSkillTxt->Param[3] - ptSkillTxt->Param[2]);
+	nValue = SkillsCalcCurveValue(nLevel, 0, ptSkillTxt->Param[3] - ptSkillTxt->Param[2]);
 	nLength = ptSkillTxt->Param[3] - nValue;
 	nCount += UISkillDescWriteSeconds(pwszText, 4272, nLength);
-	nValue = D2CommonSkillsGetDifficultyTableEntry(nLevel, nSkill, 0) << 1;
+	nValue = SkillsGetDifficultyTableEntry(nLevel, nSkill, 0) << 1;
 	nCount += UISkillDescWriteLabelNumberUnit(pwszText, 4291, nValue, 4275, TRUE);
-	nValue = D2CommonSkillsGetDifficultyTableEntry(nLevel, nSkill, 1) << 1;
+	nValue = SkillsGetDifficultyTableEntry(nLevel, nSkill, 1) << 1;
 	nCount += UISkillDescWriteLabelNumberUnit(pwszText, 4262, nValue, 4275, TRUE);
 	return nCount;
 }
@@ -3679,7 +3679,7 @@ static int __fastcall UISkillDescWriteNaturalResist(WORD *pwszText, int nSkill, 
 {
 	int nValue;
 
-	nValue = D2CommonSkillsCalcCurveValue(nLevel, ptSkillTxt->Param[0], ptSkillTxt->Param[1]);
+	nValue = SkillsCalcCurveValue(nLevel, ptSkillTxt->Param[0], ptSkillTxt->Param[1]);
 	return UISkillDescWriteLabelNumberUnit(pwszText, 4344, nValue, 4275, TRUE);
 }
 
@@ -3689,7 +3689,7 @@ static int __fastcall UISkillDescWriteWarCry(WORD *pwszText, int nSkill, const S
 	int nCount;
 
 	nCount = UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	nValue = D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel);
+	nValue = SkillsCalcParamOneByLevel(nSkill, nLevel);
 	if (nValue > 250)
 		nValue = 250;
 	nCount += UISkillDescWriteSeconds(pwszText, 4302, nValue);
@@ -3701,7 +3701,7 @@ static int __fastcall UISkillDescWriteBattleCommand(WORD *pwszText, int nSkill, 
 	int nCount;
 
 	nCount = UISkillDescWriteManaCost(pwszText, nSkill, ptSkillTxt, nLevel);
-	return UISkillDescWriteSeconds(pwszText, 4272, D2CommonSkillsCalcParamOneByLevel(nSkill, nLevel))
+	return UISkillDescWriteSeconds(pwszText, 4272, SkillsCalcParamOneByLevel(nSkill, nLevel))
 		+ nCount;
 }
 
@@ -3709,8 +3709,8 @@ static inline BOOL UISkillDescTestBonus(UNIT *ptPlayer, int nSkill)
 {
 	DWORD dwSkill;
 
-	dwSkill = D2CommonSkillsFindByKey(ptPlayer, nSkill);
-	return dwSkill && D2CommonSkillsCalcNodeLevel(ptPlayer, dwSkill, 1) && !D2CommonSkillsCalcNodeLevel(ptPlayer, dwSkill, 0);
+	dwSkill = SkillsFindByKey(ptPlayer, nSkill);
+	return dwSkill && SkillsCalcNodeLevel(ptPlayer, dwSkill, 1) && !SkillsCalcNodeLevel(ptPlayer, dwSkill, 0);
 }
 
 void __fastcall UISkillDescDrawTreeHint(int nSkill, int nLevel, int nX, int nY)
@@ -3733,7 +3733,7 @@ void __fastcall UISkillDescDrawTreeHint(int nSkill, int nLevel, int nX, int nY)
 		ptDesc->pfnDrawTreeHint(nSkill, nLevel, nX, nY);
 		return;
 	}
-	ptSkillTxt = (const SKILLSTXT *)D2CommonDataTblsGetSkill(nSkill);
+	ptSkillTxt = (const SKILLSTXT *)DataTblsGetSkill(nSkill);
 	Unicode wszText[512];
 	Unicode wszLevel[32];
 	fBonus = FALSE;
@@ -3787,8 +3787,8 @@ void __fastcall UISkillDescDrawTreeHint(int nSkill, int nLevel, int nX, int nY)
 		{
 			for (i = 6; i < 156; i++)
 			{
-				dwSkill = D2CommonSkillsFindByKey(ptPlayer, i);
-				if (dwSkill && D2CommonSkillsCalcNodeLevel(ptPlayer, dwSkill, 0))
+				dwSkill = SkillsFindByKey(ptPlayer, i);
+				if (dwSkill && SkillsCalcNodeLevel(ptPlayer, dwSkill, 0))
 				{
 					sgdwSkillDesc10142d00 = 1;
 					goto learnt;
@@ -3832,7 +3832,7 @@ void __fastcall UISkillDescDrawButtonHint(int nSkill, DWORD dwColor, int nLevel,
 			pfnHint(nSkill, dwColor, nLevel, nX, nY);
 			return;
 		}
-		ptSkillTxt = (const SKILLSTXT *)D2CommonDataTblsGetSkill(nSkill);
+		ptSkillTxt = (const SKILLSTXT *)DataTblsGetSkill(nSkill);
 		Unicode wszText[512];
 		Unicode wszLevel[32];
 		D2LangUnicodestrcpy(wszText, (const WORD *)D2LangStrGetStringByIndex(4252));
@@ -3893,7 +3893,7 @@ static void UISkillDescDrawRequiredText(int nSkill, int nLevel, int nX, int nY, 
 		ptDesc->pfnDrawRequiredHint(nSkill, nLevel, nX, nY);
 		return;
 	}
-	ptSkillTxt = (const SKILLSTXT *)D2CommonDataTblsGetSkill(nSkill);
+	ptSkillTxt = (const SKILLSTXT *)DataTblsGetSkill(nSkill);
 	Unicode wszText[512];
 	Unicode wszLevel[32];
 	D2LangUnicodestrcpy(wszText, (const WORD *)D2LangStrGetStringByIndex(4252));
@@ -3918,7 +3918,7 @@ static void UISkillDescDrawRequiredText(int nSkill, int nLevel, int nX, int nY, 
 		D2LangUnicodestrcat(wszText, (const WORD *)D2LangStrGetStringByIndex(3998));
 	}
 	ptPlayer = UnitGetPlayer();
-	if (ptPlayer && (dwSkill = D2CommonSkillsFindByKey(ptPlayer, nSkill)) != 0 && (int)D2CommonSkillsCalcNodeLevel(ptPlayer, dwSkill, 0) >= 20)
+	if (ptPlayer && (dwSkill = SkillsFindByKey(ptPlayer, nSkill)) != 0 && (int)SkillsCalcNodeLevel(ptPlayer, dwSkill, 0) >= 20)
 	{
 		D2LangUnicodestrcat(wszText, (const WORD *)D2LangStrGetStringByIndex(4369));
 		D2LangUnicodestrcat(wszText, (const WORD *)D2LangStrGetStringByIndex(3998));
@@ -3972,8 +3972,8 @@ static BOOL __fastcall UISkillDescHasClassSkill(void)
 	{
 		for (i = 6; i < 156; i++)
 		{
-			dwSkill = D2CommonSkillsFindByKey(ptPlayer, i);
-			if (dwSkill && D2CommonSkillsCalcNodeLevel(ptPlayer, dwSkill, 0))
+			dwSkill = SkillsFindByKey(ptPlayer, i);
+			if (dwSkill && SkillsCalcNodeLevel(ptPlayer, dwSkill, 0))
 			{
 				sgdwSkillDesc10142d00 = 1;
 				return TRUE;
@@ -4013,7 +4013,7 @@ void __fastcall UISkillDescDrawSheetSkills(void)
 
 	if (!sgbSkillDesc10142d05)
 	{
-		if (D2LangStrGetUseLanguage() >= 6 && D2LangStrGetUseLanguage() <= 9)
+		if (StrGetUseLanguage() >= 6 && StrGetUseLanguage() <= 9)
 		{
 			sgatSkillDescSheet[0].nY--;
 			sgatSkillDescSheet[6].nY--;
@@ -4021,12 +4021,12 @@ void __fastcall UISkillDescDrawSheetSkills(void)
 		sgbSkillDesc10142d05 = 1;
 	}
 	ptUnit = UnitGetControlUnit();
-	dwSkill = D2CommonUnitGetLeftSkill(ptUnit);
+	dwSkill = UnitGetLeftSkill(ptUnit);
 	nPlace = 0;
 	do
 	{
-		dwSkillTxt = D2CommonSkillsGetNodeTypeRecord(dwSkill);
-		nLevel = (int)D2CommonSkillsCalcNodeLevel(ptUnit, dwSkill, 1);
+		dwSkillTxt = SkillsGetNodeTypeRecord(dwSkill);
+		nLevel = (int)SkillsCalcNodeLevel(ptUnit, dwSkill, 1);
 #line 6274
 		nKind = (int)D2CommonSkillsGetNodeType(dwSkill);
 		D2WinFontSet(6);
@@ -4037,7 +4037,7 @@ void __fastcall UISkillDescDrawSheetSkills(void)
 		UIUpperCaseText((WORD *)wszName);
 		UICharDrawTextCentered(sgatSkillDescSheet[nPlace].nLeft, sgatSkillDescSheet[nPlace].nY, sgatSkillDescSheet[nPlace].nRight, (WORD *)wszName, 0);
 		ptDesc = nKind < sgnSkillDescCount ? &sgatSkillDesc[nKind] : NULL;
-		nUsable = D2CommonSkillsTestUsable(ptUnit, dwSkill);
+		nUsable = SkillsTestUsable(ptUnit, dwSkill);
 		fDraw = FALSE;
 		fNumbers = FALSE;
 		Unicode wszText[200];
@@ -4107,7 +4107,7 @@ void __fastcall UISkillDescDrawSheetSkills(void)
 		}
 		else
 			nPlace += 3;
-		dwSkill = D2CommonUnitGetRightSkill(ptUnit);
+		dwSkill = UnitGetRightSkill(ptUnit);
 		nPlace++;
 	} while (nPlace < 12);
 }
@@ -4125,11 +4125,11 @@ int __fastcall UISkillDescCalcSheetRating(BOOL fLeft)
 	const SKILLDESC *ptDesc;
 	ptUnit = UnitGetControlUnit();
 	if (fLeft)
-		dwSkill = D2CommonUnitGetLeftSkill(ptUnit);
+		dwSkill = UnitGetLeftSkill(ptUnit);
 	else
-		dwSkill = D2CommonUnitGetRightSkill(ptUnit);
-	dwSkillTxt = D2CommonSkillsGetNodeTypeRecord(dwSkill);
-	nLevel = (int)D2CommonSkillsCalcNodeLevel(ptUnit, dwSkill, 1);
+		dwSkill = UnitGetRightSkill(ptUnit);
+	dwSkillTxt = SkillsGetNodeTypeRecord(dwSkill);
+	nLevel = (int)SkillsCalcNodeLevel(ptUnit, dwSkill, 1);
 #line 6426
 	nKind = (int)D2CommonSkillsGetNodeType(dwSkill);
 	ptDesc = nKind < sgnSkillDescCount ? &sgatSkillDesc[nKind] : NULL;

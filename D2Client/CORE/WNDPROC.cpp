@@ -53,7 +53,7 @@ LRESULT __stdcall ClientWndProc(HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lPar
 	RecordOnWindowMessage(uMsg, wParam, lParam);
 	if (!RecordTestReplay() || uMsg == WM_CLOSE)
 	{
-		if (StormSMsgDispatchMessage(hWnd, uMsg, wParam, lParam, &fUsed, &lResult) && fUsed)
+		if (SMsgDispatchMessage(hWnd, uMsg, wParam, lParam, &fUsed, &lResult) && fUsed)
 			return lResult;
 	}
 	return DefWindowProcA(hWnd, uMsg, wParam, lParam);
@@ -75,10 +75,10 @@ int __fastcall ClientPump(PFNCLIENTIDLE pfnIdle)
 			nGot = GetMessageA(&tMsg, NULL, 0, 0);
 			if (nGot)
 			{
-				if (!sghLngAccel || !TranslateAcceleratorA(D2gfxWindowGetHandle(), sghLngAccel, &tMsg))
+				if (!sghLngAccel || !TranslateAcceleratorA(D2GfxWindowGetHandle(), sghLngAccel, &tMsg))
 				{
 					if (sghAccelTable)
-						TranslateAcceleratorA(D2gfxWindowGetHandle(), sghAccelTable, &tMsg);
+						TranslateAcceleratorA(D2GfxWindowGetHandle(), sghAccelTable, &tMsg);
 				}
 			}
 			TranslateMessage(&tMsg);
@@ -112,16 +112,16 @@ void __fastcall WndProcRegisterOne(HWND hWnd, DWORD dwType, DWORD id, PFNCLIENTM
 	case CLIENTMSG_MESSAGE:
 #line 308
 		D2ASSERT(id != WM_COMMAND);
-		StormSMsgRegisterMessage(hWnd, id, pfnHandler);
+		SMsgRegisterMessage(hWnd, id, pfnHandler);
 		break;
 	case CLIENTMSG_COMMAND:
-		StormSMsgRegisterCommand(hWnd, id, pfnHandler);
+		SMsgRegisterCommand(hWnd, id, pfnHandler);
 		break;
 	case CLIENTMSG_KEYUP:
-		StormSMsgRegisterKeyUp(hWnd, id, pfnHandler);
+		SMsgRegisterKeyUp(hWnd, id, pfnHandler);
 		break;
 	case CLIENTMSG_KEYDOWN:
-		StormSMsgRegisterKeyDown(hWnd, id, pfnHandler);
+		SMsgRegisterKeyDown(hWnd, id, pfnHandler);
 		break;
 	}
 }
@@ -135,16 +135,16 @@ void __fastcall WndProcUnregisterOne(HWND hWnd, DWORD dwType, DWORD id, PFNCLIEN
 	case CLIENTMSG_MESSAGE:
 #line 341
 		D2ASSERT(id != WM_COMMAND);
-		StormSMsgUnregisterMessage(hWnd, id, pfnHandler);
+		SMsgUnregisterMessage(hWnd, id, pfnHandler);
 		break;
 	case CLIENTMSG_COMMAND:
-		StormSMsgUnregisterCommand(hWnd, id, pfnHandler);
+		SMsgUnregisterCommand(hWnd, id, pfnHandler);
 		break;
 	case CLIENTMSG_KEYUP:
-		StormSMsgUnregisterKeyUp(hWnd, id, pfnHandler);
+		SMsgUnregisterKeyUp(hWnd, id, pfnHandler);
 		break;
 	case CLIENTMSG_KEYDOWN:
-		StormSMsgUnregisterKeyDown(hWnd, id, pfnHandler);
+		SMsgUnregisterKeyDown(hWnd, id, pfnHandler);
 		break;
 	}
 }
@@ -183,12 +183,12 @@ BOOL __fastcall WndProcInit(HWND hWnd)
 #line 406
 	D2ASSERT(hWnd);
 	WndProcRegister(hWnd, sgatWndProcHandlers, 6);
-	StormSMsgPushRegisterState(hWnd);
+	SMsgPushRegisterState(hWnd);
 	return TRUE;
 }
 
 DWORD __fastcall WndProcFree(HWND hWnd)
 {
 	WndProcUnregister(hWnd, sgatWndProcHandlers, 6);
-	return StormSMsgPopRegisterState(hWnd);
+	return SMsgPopRegisterState(hWnd);
 }

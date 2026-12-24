@@ -1,14 +1,11 @@
 #define D2_THIS_FILE "C:\\Projects\\D2106\\Source\\D2BNClient\\BnConnect.cpp"
 #include "Bnclient.h"
-#include "D2Macros.h"
-#include "FogImports.h"
-#include "StormImports.h"
+#include "Macros.h"
+#include "Fog.h"
+#include "Storm.h"
 
 #include "BnConnect.h"
 
-extern int PLACEHOLDER_SymbolCounterPad00; extern int PLACEHOLDER_SymbolCounterPad01; extern int PLACEHOLDER_SymbolCounterPad02; extern int PLACEHOLDER_SymbolCounterPad03; extern int PLACEHOLDER_SymbolCounterPad04; extern int PLACEHOLDER_SymbolCounterPad05; extern int PLACEHOLDER_SymbolCounterPad06; extern int PLACEHOLDER_SymbolCounterPad07;
-extern int PLACEHOLDER_SymbolCounterPad08; extern int PLACEHOLDER_SymbolCounterPad09; extern int PLACEHOLDER_SymbolCounterPad10; extern int PLACEHOLDER_SymbolCounterPad11; extern int PLACEHOLDER_SymbolCounterPad12; extern int PLACEHOLDER_SymbolCounterPad13; extern int PLACEHOLDER_SymbolCounterPad14; extern int PLACEHOLDER_SymbolCounterPad15;
-extern int PLACEHOLDER_SymbolCounterPad16;
 BNHOSTNAME sgszGateway = { 0 };
 u_long sgdwHostAddress = 0;
 int sgnStage = 0;
@@ -237,11 +234,11 @@ DWORD WINAPI GetServersList(LPVOID pArg)
 			BnclientLogPrintf("ERROR GetServersList: inet_addr failed to convert IP (%d)", WSAGetLastError());
 			return 0;
 		}
-		sgdwHostAddress = dwAddress;
 		sgtHostEnt.h_addr_list = sgapszHostAddrs;
 		sgapszHostAddrs[0] = (char *)&sgdwHostAddress;
 		sgapszHostAddrs[1] = NULL;
 		ptHost = &sgtHostEnt;
+		sgdwHostAddress = dwAddress;
 		if (!ptHost)
 			return 0;
 	}
@@ -263,8 +260,7 @@ DWORD WINAPI GetServersList(LPVOID pArg)
 	BnConnectDebugPrint("");
 	BnConnectDebugPrint("Scrambled servlist:");
 	srand(GetTickCount());
-	nLast = nCount - 1;
-	for (swapA = 0; swapA < nLast; swapA++)
+	for (swapA = 0, nLast = nCount - 1; swapA < nLast; swapA++)
 	{
 		swapB = rand() * (nLast - swapA) / 32768 + swapA;
 #line 436
@@ -278,8 +274,8 @@ DWORD WINAPI GetServersList(LPVOID pArg)
 	pszOut = pszResult;
 	for (ppszAddress = ptHost->h_addr_list; *ppszAddress; ppszAddress++)
 	{
-		pszOut += StormSStrCopy(pszOut, inet_ntoa(*(struct in_addr *)*ppszAddress), 2147483647);
-		pszOut += StormSStrCopy(pszOut, ";", 2147483647);
+		pszOut += SStrCopy(pszOut, inet_ntoa(*(struct in_addr *)*ppszAddress), 2147483647);
+		pszOut += SStrCopy(pszOut, ";", 2147483647);
 	}
 	if (pszOut > pszResult)
 		pszOut[-1] = 0;
@@ -320,9 +316,9 @@ void __fastcall BnConnectGetGateway(char *pszHost, int nSize)
 	*pszHost = 0;
 	gtGateways.Load();
 	nGateway = gtGateways.CurGateway();
-	StormSStrCopy(pszHost, gtGateways.DNS(nGateway), nSize);
+	SStrCopy(pszHost, gtGateways.DNS(nGateway), nSize);
 	if (SRegLoadString("Diablo II", "BNETIP", 0, szValue, sizeof(szValue)))
-		StormSStrCopy(pszHost, szValue, nSize);
+		SStrCopy(pszHost, szValue, nSize);
 }
 
 DWORD __cdecl BattleConnectFastest(void)

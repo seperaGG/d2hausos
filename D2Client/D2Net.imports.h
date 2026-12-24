@@ -10,10 +10,10 @@ typedef void(__fastcall *QSADDRESSHOOK)(DWORD, const char *, int);
 DWORD WINAPI D2NetClientInit(int, const char *);
 int WINAPI D2NetClientClose(void);
 DWORD WINAPI ServerWait(DWORD);
-QSERVER *WINAPI ServerInit(int, BOOL);
-DWORD __cdecl ServerShutdown(void);
+QSERVER *WINAPI D2NetServerInit(int, BOOL);
+DWORD __cdecl D2NetServerShutdown(void);
 DWORD WINAPI ServerSend(BYTE, SOCKET, const BYTE *, int);
-int WINAPI ClientReceiveGameMessage(BYTE *, DWORD);
+int WINAPI D2NetClientReceiveGameMessage(BYTE *, DWORD);
 int WINAPI D2NetGetCltSysMsg(BYTE *, DWORD);
 int WINAPI ServerReceiveClientCommand(BYTE *, DWORD);
 int WINAPI ServerReceiveSystemMessage(BYTE *, DWORD);
@@ -28,10 +28,10 @@ QSADDRESSHOOK WINAPI ServerSetUnusedHook(QSADDRESSHOOK);
 void WINAPI ServerSetValue(SOCKET, DWORD);
 DWORD WINAPI ServerGetValue(SOCKET);
 DWORD WINAPI ServerService(DWORD);
-DWORD WINAPI ServerSetBlocking(DWORD);
+DWORD WINAPI D2NetServerSetBlocking(DWORD);
 int WINAPI D2NetGetLastError(void);
-int WINAPI ClientPollConnect(void);
-void WINAPI ServerSetMaxConnections(DWORD);
+int WINAPI D2NetClientPollConnect(void);
+void WINAPI D2NetServerSetMaxConnections(DWORD);
 int __fastcall D2NetGetServerMessageSize(const BYTE *, int, int *);
 
 extern "C"

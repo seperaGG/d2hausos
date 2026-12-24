@@ -16,7 +16,7 @@ static inline PLAYERLIST *PlayerListGet(UNIT *hPlayer  , UNIT *hUnit)
 	PLAYERLIST *ptList;
 	DWORD dwId;
 
-	ptInfo = (PLRINFO *)D2CommonUnitGetPlrInfo(hPlayer);
+	ptInfo = (PLRINFO *)UnitGetPlrInfo(hPlayer);
 	dwId = hUnit->dwId;
 	if (hPlayer == hUnit)
 		return NULL;
@@ -32,7 +32,7 @@ void __fastcall PlayerListFree(GAME *ptGame  , UNIT *hPlayer  )
 	PLAYERLIST *ptList;
 	PLAYERLIST *ptNext;
 
-	ptInfo = (PLRINFO *)D2CommonUnitGetPlrInfo(hPlayer);
+	ptInfo = (PLRINFO *)UnitGetPlrInfo(hPlayer);
 	SUnitForEachPlayer(ptGame, PlayerListRemoveUnit, hPlayer);
 	for (ptList = ptInfo->ptPlayerList; ptList; ptList = ptNext)
 	{
@@ -50,7 +50,7 @@ void __fastcall PlayerListRemoveUnit(GAME *ptGame  , UNIT *hPlayer , void *pArg)
 	PLAYERLIST *ptPrev;
 	DWORD dwUnitId;
 
-	ptInfo = (PLRINFO *)D2CommonUnitGetPlrInfo(hPlayer);
+	ptInfo = (PLRINFO *)UnitGetPlrInfo(hPlayer);
 	ptPrev = NULL;
 	dwUnitId = ((UNIT *)pArg)->dwId;
 	if (hPlayer == (UNIT *)pArg)
@@ -77,12 +77,12 @@ void __fastcall PlayerListAdd(GAME *ptGame  , UNIT *hPlayer  , UNIT *hUnit)
 	PLAYERLIST *ptList;
 	int i;
 
-	ptInfo = (PLRINFO *)D2CommonUnitGetPlrInfo(hPlayer);
+	ptInfo = (PLRINFO *)UnitGetPlrInfo(hPlayer);
 	if (hPlayer == hUnit)
 		return;
-	if (D2CommonStatsGetState(hUnit, UNITFLAG_7))
+	if (StatsGetState(hUnit, UNITFLAG_7))
 		return;
-	if (D2CommonStatsGetState(hPlayer, UNITFLAG_7))
+	if (StatsGetState(hPlayer, UNITFLAG_7))
 		return;
 	if (PlayerListGet(hPlayer, hUnit))
 		return;
@@ -203,7 +203,7 @@ void __fastcall PlayerListJoin(GAME *ptGame  , UNIT *hUnit, void *pArg)
 		PlayerListSetState(hPlayer, hUnit, 1);
 	PlayerListSendState(hPlayer, hUnit);
 	PlayerListSendState(hUnit, hPlayer);
-	for (ptList = ((PLRINFO *)D2CommonUnitGetPlrInfo(hPlayer))->ptPlayerList; ptList; ptList = ptList->pNext)
+	for (ptList = ((PLRINFO *)UnitGetPlrInfo(hPlayer))->ptPlayerList; ptList; ptList = ptList->pNext)
 		SCmdSendRelation(hPlayer, dwUnitId, ptList->dwUnitId, (WORD)ptList->dwFlags);
 }
 
@@ -212,7 +212,7 @@ void __fastcall PlayerListRefresh(GAME *ptGame  , UNIT *hPlayer )
 	PLAYERLIST *ptList;
 	UNIT *hUnit;
 
-	for (ptList = ((PLRINFO *)D2CommonUnitGetPlrInfo(hPlayer))->ptPlayerList; ptList; ptList = ptList->pNext)
+	for (ptList = ((PLRINFO *)UnitGetPlrInfo(hPlayer))->ptPlayerList; ptList; ptList = ptList->pNext)
 	{
 		if (ptList->dwState != 2)
 			continue;

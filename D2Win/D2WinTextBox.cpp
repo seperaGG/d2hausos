@@ -17,7 +17,7 @@ static int sgnTextBoxLineGap = 4;
 
 static void __fastcall sTextBoxSetLineGap(DWORD dwFont)
 {
-	if (D2LangStrGetUseLanguage() == 7)
+	if (StrGetUseLanguage() == 7)
 	{
 		DWORD dwOldFont = D2WinFontSet(dwFont);
 		if ((int)D2WinFontGetHeight() > 13)
@@ -26,7 +26,7 @@ static void __fastcall sTextBoxSetLineGap(DWORD dwFont)
 			sgnTextBoxLineGap = (int)D2WinFontGetHeight() > 7 ? 7 : 6;
 		D2WinFontSet(dwOldFont);
 	}
-	else if (D2LangStrGetUseLanguage() == 9)
+	else if (StrGetUseLanguage() == 9)
 	{
 		DWORD dwOldFont = D2WinFontSet(dwFont);
 		if ((int)D2WinFontGetHeight() > 13)
@@ -254,7 +254,7 @@ static inline BOOL D2WinTextBoxAddBrokenLine(D2WINTEXTBOX *ptTextData, const WOR
 	D2ASSERT(ptTextData->eType == D2WIN_TEXTBOX);
 	nWidth = ptTextData->nWidth - ptTextData->nTextMarginX * 2;
 #line 979
-	pwszBuffer = (Unicode *)StormSMemAlloc(1024 * sizeof(Unicode), D2_THIS_FILE, __LINE__, 0);
+	pwszBuffer = (Unicode *)SMemAlloc(1024 * sizeof(Unicode), D2_THIS_FILE, __LINE__, 0);
 	Unicode::strcpy(pwszBuffer, (const Unicode *)pwszText);
 	nHead = 0;
 	nLength = Unicode::strlen(pwszBuffer);
@@ -277,19 +277,19 @@ static inline BOOL D2WinTextBoxAddBrokenLine(D2WINTEXTBOX *ptTextData, const WOR
 		pwszChar++;
 	}
 #line 1011
-	pwszHead = (Unicode *)StormSMemAlloc(1024 * sizeof(Unicode), D2_THIS_FILE, __LINE__, 0);
-	pwszTail = (Unicode *)StormSMemAlloc(1024 * sizeof(Unicode), D2_THIS_FILE, __LINE__, 0);
+	pwszHead = (Unicode *)SMemAlloc(1024 * sizeof(Unicode), D2_THIS_FILE, __LINE__, 0);
+	pwszTail = (Unicode *)SMemAlloc(1024 * sizeof(Unicode), D2_THIS_FILE, __LINE__, 0);
 	Unicode::strncpy(pwszHead, pwszBuffer, nHead);
 	pwszHead[nHead] = 0;
 	Unicode::strncpy(pwszTail, (const Unicode *)pwszChar, nLength - nHead);
 	pwszTail[nLength - nHead] = 0;
 #line 1019
-	StormSMemFree(pwszBuffer, D2_THIS_FILE, __LINE__, 0);
+	SMemFree(pwszBuffer, D2_THIS_FILE, __LINE__, 0);
 	D2WinTextBoxAddColorLineUnicode(ptTextData, (const WORD *)pwszHead, dwColor, 1);
 	D2WinTextBoxAddColorLineUnicode(ptTextData, (const WORD *)pwszTail, dwColor, 0);
 #line 1024
-	StormSMemFree(pwszHead, D2_THIS_FILE, __LINE__, 0);
-	StormSMemFree(pwszTail, D2_THIS_FILE, __LINE__, 0);
+	SMemFree(pwszHead, D2_THIS_FILE, __LINE__, 0);
+	SMemFree(pwszTail, D2_THIS_FILE, __LINE__, 0);
 	return TRUE;
 }
 
@@ -548,7 +548,6 @@ void __fastcall D2WinTextBoxSetColumnAlign(D2WINTEXTBOX *hChild, int nColumn, DW
 #line 586
 	D2ASSERT(nColumn >= 0);
 	pdwAlign = ptTextData->adwColumnAlign;
-	D2_OPAQUE(pdwAlign);
 	pdwAlign[nColumn] = dwAlign;
 }
 
@@ -654,7 +653,7 @@ BOOL __fastcall D2WinTextBoxDraw(D2WINTEXTBOX *ptChild)
 		tCelContext.hCelFile = ptTextData->hCelFile;
 		tCelContext.dwDirection = 0;
 		tCelContext.dwFrame = 0;
-		D2gfxScaleDrawCel(&tCelContext, ptTextData->nX, ptTextData->nY - 1, -1, 5, 0);
+		D2GfxScaleDrawCel(&tCelContext, ptTextData->nX, ptTextData->nY - 1, -1, 5, 0);
 	}
 	sTextBoxSetLineGap(ptTextData->tFont.dwFont);
 	D2WinFontSet(ptTextData->tFont.dwFont);

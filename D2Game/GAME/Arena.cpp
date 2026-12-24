@@ -2,7 +2,6 @@
 #include "../D2game.h"
 #include "../StormNew.h"
 #include "D2Macros.h"
-#include "../D2gameImports.h"
 #include "Arena.h"
 #include "Game.h"
 #include "Clients.h"
@@ -52,7 +51,7 @@ void __fastcall ArenaUnitNew(GAME *ptGame, UNIT *hUnit)
 	ptArenaUnit = (ARENAUNIT *)D2ALLOCPOOL(ptGame->pMemPool, sizeof(ARENAUNIT));
 	for (i = 0; i < (int)(sizeof(ARENAUNIT) / sizeof(DWORD)); i++)
 		((DWORD *)ptArenaUnit)[i] = 0;
-	ptPlayerInfo = (PLRINFO *)D2CommonUnitGetPlrInfo(hUnit);
+	ptPlayerInfo = (PLRINFO *)UnitGetPlrInfo(hUnit);
 #line 72
 	D2ASSERT(ptPlayerInfo);
 	ptPlayerInfo->ptArenaUnit = ptArenaUnit;
@@ -62,7 +61,7 @@ void __fastcall ArenaUnitFree(GAME *ptGame, UNIT *hUnit)
 {
 	PLRINFO *ptPlayerInfo;
 
-	ptPlayerInfo = (PLRINFO *)D2CommonUnitGetPlrInfo(hUnit);
+	ptPlayerInfo = (PLRINFO *)UnitGetPlrInfo(hUnit);
 #line 80
 	D2ASSERT(ptPlayerInfo);
 	if (ptPlayerInfo->ptArenaUnit)
@@ -79,7 +78,7 @@ void __fastcall ArenaUnitClear(GAME *ptGame, UNIT *hUnit)
 
 #line 195
 	D2ASSERT(UnitGetType ( hUnit ) == UNIT_PLAYER);
-	ptArenaUnit = ((PLRINFO *)D2CommonUnitGetPlrInfo(hUnit))->ptArenaUnit;
+	ptArenaUnit = ((PLRINFO *)UnitGetPlrInfo(hUnit))->ptArenaUnit;
 #line 199
 	D2ASSERT(ptArenaUnit);
 	ptArenaUnit->field_04 = 0;
@@ -96,7 +95,7 @@ __inline DWORD ArenaUnitGetTagGate(UNIT *hUnit)
 {
 	ARENAUNIT *ptArenaUnit;
 
-	ptArenaUnit = ((PLRINFO *)D2CommonUnitGetPlrInfo(hUnit))->ptArenaUnit;
+	ptArenaUnit = ((PLRINFO *)UnitGetPlrInfo(hUnit))->ptArenaUnit;
 #line 217
 	D2ASSERT(ptArenaUnit);
 	return ptArenaUnit->field_04;
@@ -107,7 +106,7 @@ __inline WORD ArenaUnitGetTag(UNIT *hUnit)
 {
 	ARENAUNIT *ptArenaUnit;
 
-	ptArenaUnit = ((PLRINFO *)D2CommonUnitGetPlrInfo(hUnit))->ptArenaUnit;
+	ptArenaUnit = ((PLRINFO *)UnitGetPlrInfo(hUnit))->ptArenaUnit;
 #line 227
 	D2ASSERT(ptArenaUnit);
 	return ptArenaUnit->wSortKey;

@@ -187,25 +187,25 @@ static __inline void CmdAssignBegin(void)
 {
 	sgfCmdAssign = TRUE;
 	UIShutdownPanel(11);
-	WndProcRegister(D2gfxWindowGetHandle(), sgatCmdAssignHandlers, 6);
+	WndProcRegister(D2GfxWindowGetHandle(), sgatCmdAssignHandlers, 6);
 	if (GameHasMButton())
-		WndProcRegister(D2gfxWindowGetHandle(), sgatCmdAssignMButton, 1);
+		WndProcRegister(D2GfxWindowGetHandle(), sgatCmdAssignMButton, 1);
 	if (GameHasXButton())
-		WndProcRegister(D2gfxWindowGetHandle(), sgatCmdAssignXButton, 1);
+		WndProcRegister(D2GfxWindowGetHandle(), sgatCmdAssignXButton, 1);
 	if (GameHasWheel())
-		WndProcRegister(D2gfxWindowGetHandle(), sgatCmdAssignWheel, 1);
+		WndProcRegister(D2GfxWindowGetHandle(), sgatCmdAssignWheel, 1);
 	SoundInstCreateOrReuse(2, NULL, 0, 0, 0);
 }
 
 static __inline void CmdAssignEnd(void)
 {
-	WndProcUnregister(D2gfxWindowGetHandle(), sgatCmdAssignHandlers, 6);
+	WndProcUnregister(D2GfxWindowGetHandle(), sgatCmdAssignHandlers, 6);
 	if (GameHasWheel())
-		WndProcUnregister(D2gfxWindowGetHandle(), sgatCmdAssignWheel, 1);
+		WndProcUnregister(D2GfxWindowGetHandle(), sgatCmdAssignWheel, 1);
 	if (GameHasXButton())
-		WndProcUnregister(D2gfxWindowGetHandle(), sgatCmdAssignXButton, 1);
+		WndProcUnregister(D2GfxWindowGetHandle(), sgatCmdAssignXButton, 1);
 	if (GameHasMButton())
-		WndProcUnregister(D2gfxWindowGetHandle(), sgatCmdAssignMButton, 1);
+		WndProcUnregister(D2GfxWindowGetHandle(), sgatCmdAssignMButton, 1);
 	UIInitPanel(11);
 	sgfCmdAssign = FALSE;
 }
@@ -359,20 +359,20 @@ void __fastcall CmdDrawScreen(void)
 	tCelContext.dwFrame = 13;
 	tCelContext.hCelFile = sghCmdSlider;
 	for (nY = 69; nY < 321; nY += 12)
-		D2gfxScaleDrawCel(&tCelContext, 599, nY, -1, 5, 0);
+		D2GfxScaleDrawCel(&tCelContext, 599, nY, -1, 5, 0);
 	tCelContext.dwFrame = 14;
 	for (i = 0; i < 6; i++)
-		D2gfxScaleDrawCel(&tCelContext, 598, sgnCmdThumb + 12 + i * 12, -1, 5, 0);
+		D2GfxScaleDrawCel(&tCelContext, 598, sgnCmdThumb + 12 + i * 12, -1, 5, 0);
 	if (sgafCmdHeld[1] && nMouseX >= 599 && nMouseX <= 612 && nMouseY >= 45 && nMouseY <= 57)
 		tCelContext.dwFrame = 9;
 	else
 		tCelContext.dwFrame = 11;
-	D2gfxScaleDrawCel(&tCelContext, 599, 57, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 599, 57, -1, 5, 0);
 	if (sgafCmdHeld[2] && nMouseX >= 599 && nMouseX <= 612 && nMouseY >= 303 && nMouseY <= 315)
 		tCelContext.dwFrame = 8;
 	else
 		tCelContext.dwFrame = 10;
-	D2gfxScaleDrawCel(&tCelContext, 599, 315, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 599, 315, -1, 5, 0);
 	for (i = 0; i < 3; i++)
 	{
 		dwColour = i == sgnCmdButton ? sgatCmdButtons[i].dwColour : 4;
@@ -550,7 +550,7 @@ void __stdcall CmdOnMouseDown(_PARAMS *ptMsg)
 	CmdUpdatePointer(nX, nY);
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 void __stdcall CmdOnMouseUp(_PARAMS *ptMsg)
@@ -588,7 +588,7 @@ void __stdcall CmdOnMouseUp(_PARAMS *ptMsg)
 	CmdUpdatePointer(nX, nY);
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 void __stdcall CmdOnWheel(_PARAMS *ptMsg)
@@ -608,7 +608,7 @@ void __stdcall CmdOnWheel(_PARAMS *ptMsg)
 	}
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 void __stdcall CmdOnArrowUp(_PARAMS *ptMsg)
@@ -628,7 +628,7 @@ void __stdcall CmdOnArrowUp(_PARAMS *ptMsg)
 		SoundInstCreateOrReuse(1, NULL, 0, 0, 0);
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 void __stdcall CmdOnArrowDown(_PARAMS *ptMsg)
@@ -648,7 +648,7 @@ void __stdcall CmdOnArrowDown(_PARAMS *ptMsg)
 		SoundInstCreateOrReuse(1, NULL, 0, 0, 0);
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 void __stdcall CmdOnArrowLeft(_PARAMS *ptMsg)
@@ -665,7 +665,7 @@ void __stdcall CmdOnArrowLeft(_PARAMS *ptMsg)
 	}
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 void __stdcall CmdOnArrowRight(_PARAMS *ptMsg)
@@ -682,7 +682,7 @@ void __stdcall CmdOnArrowRight(_PARAMS *ptMsg)
 	}
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 void __stdcall CmdOnEnter(_PARAMS *ptMsg)
@@ -704,7 +704,7 @@ void __stdcall CmdOnEnter(_PARAMS *ptMsg)
 		sgfCmdKeyArmed = TRUE;
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 void __stdcall CmdOnClearBinding(_PARAMS *ptMsg)
@@ -726,7 +726,7 @@ void __stdcall CmdOnClearBinding(_PARAMS *ptMsg)
 		sgfCmdKeyArmed = TRUE;
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 void __stdcall CmdOnCancelKey(_PARAMS *ptMsg)
@@ -750,7 +750,7 @@ void __stdcall CmdOnCancelKey(_PARAMS *ptMsg)
 		sgfCmdKeyArmed = TRUE;
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 static void __stdcall CmdAssignOnMouseDown(_PARAMS *ptMsg)
@@ -770,7 +770,7 @@ static void __stdcall CmdAssignOnMouseDown(_PARAMS *ptMsg)
 	CmdUpdatePointer(nX, nY);
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 static void __stdcall CmdAssignOnKeyDown(_PARAMS *ptMsg)
@@ -809,7 +809,7 @@ static void __stdcall CmdAssignOnKeyDown(_PARAMS *ptMsg)
 	}
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 static void __stdcall CmdAssignOnKeyUp(_PARAMS *ptMsg)
@@ -835,7 +835,7 @@ static void __stdcall CmdAssignOnKeyUp(_PARAMS *ptMsg)
 	CmdMessageSet(dwMessage);
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 static void __stdcall CmdAssignOnMButtonDown(_PARAMS *ptMsg)
@@ -854,7 +854,7 @@ static void __stdcall CmdAssignOnMButtonDown(_PARAMS *ptMsg)
 		CmdMessageSet(dwMessage);
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 static void __stdcall CmdAssignOnXButtonDown(_PARAMS *ptMsg)
@@ -891,7 +891,7 @@ static void __stdcall CmdAssignOnXButtonDown(_PARAMS *ptMsg)
 	}
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 static void __stdcall CmdAssignOnWheel(_PARAMS *ptMsg)
@@ -916,5 +916,5 @@ static void __stdcall CmdAssignOnWheel(_PARAMS *ptMsg)
 	}
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }

@@ -17,7 +17,7 @@ BOOL __stdcall MsgConnLeaveIdle(DWORD dwCount);
 BOOL __stdcall MsgUpdateJoinedGame(DWORD dwCount)
 {
 	BYTE abBuffer[512];
-	if (!D2gfxWindowUpdateMinimized())
+	if (!D2GfxWindowUpdateMinimized())
 	{
 		if (GetTickCount() - sgdwConnectTick > 10000)
 		{
@@ -56,9 +56,9 @@ BOOL __stdcall MsgUpdateConnect(DWORD dwCount)
 {
 	DWORD dwState;
 
-	if (!(D2gfxWindowUpdateMinimized()))
+	if (!(D2GfxWindowUpdateMinimized()))
 	{
-		dwState = ClientPollConnect();
+		dwState = D2NetClientPollConnect();
 		if (!dwState)
 		{
 			GameLeaveWithReason(6);
@@ -81,20 +81,20 @@ int __fastcall ClientJoinMode(void)
 	sgfServerSessionOpen = FALSE;
 	if (gnGameType == 0)
 	{
-		(void)ServerInit(1, 1);
+		(void)D2NetServerInit(1, 1);
 		D2NetClientInit(1, 0);
 		ClientPump(MsgUpdateConnect);
-		ServerSetBlocking(0);
+		D2NetServerSetBlocking(0);
 		D2gameGameSetDataTable(&sgtDatTbl, &sgdwGameList);
 		sgfLocalServer = TRUE;
 		GameServerInit();
 	}
 	else if (gnGameType == 1)
 	{
-		(void)ServerInit(2, 1);
+		(void)D2NetServerInit(2, 1);
 		D2NetClientInit(2, 0);
 		ClientPump(MsgUpdateConnect);
-		ServerSetBlocking(0);
+		D2NetServerSetBlocking(0);
 		D2gameGameSetDataTable(&sgtDatTbl, &sgdwGameList);
 		sgfLocalServer = TRUE;
 		GameServerInit();
@@ -106,9 +106,9 @@ int __fastcall ClientJoinMode(void)
 	}
 	else if (gnGameType == 6)
 	{
-		(void)ServerInit(0, 1);
-		ServerSetMaxConnections(8);
-		ServerSetBlocking(0);
+		(void)D2NetServerInit(0, 1);
+		D2NetServerSetMaxConnections(8);
+		D2NetServerSetBlocking(0);
 		D2NetClientInit(0, sgszServer);
 		ClientPump(MsgUpdateConnect);
 		D2gameGameSetDataTable(&sgtDatTbl, &sgdwGameList);
@@ -130,7 +130,7 @@ BOOL __stdcall MsgConnLeaveIdle(DWORD dwCount)
 {
 	BYTE abBuffer[512];
 
-	D2gfxWindowUpdateMinimized();
+	D2GfxWindowUpdateMinimized();
 	if (gnGameType == 0 || gnGameType == 1)
 		GameProcessMessages();
 	SCmdDispatchSysMsg(abBuffer, D2NetGetCltSysMsg(abBuffer, sizeof(abBuffer)));
@@ -145,6 +145,6 @@ int __fastcall ClientLeaveMode(void)
 	ClientPump(MsgConnLeaveIdle);
 	D2NetClientClose();
 	if (gnGameType == 0 || gnGameType == 1 || gnGameType == 6)
-		ServerShutdown();
+		D2NetServerShutdown();
 	return ClientAppModePop();
 }
