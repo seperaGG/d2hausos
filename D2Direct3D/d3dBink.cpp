@@ -1,8 +1,8 @@
 #define D2_THIS_FILE "C:\\Projects\\Diablo2\\Source\\D2Direct3D\\Src\\d3dBink.cpp"
 #include "d3dCore.h"
-#include "StormImports.h"
+#include "Storm.h"
 #include "D2Direct3DImports.h"
-#include "D2Macros.h"
+#include "Macros.h"
 
 struct BINK
 {
@@ -15,7 +15,7 @@ struct BINK
 static DWORD sgnBinkX = 0;
 static DWORD sgnBinkY = 0;
 static BINK *sgptBink = 0;
-static DWORD PLACEHOLDER_UnreferencedData_10025510 = 0;
+static DWORD sgdwBinkUnread = 0;
 static DWORD sgdwBinkSurfaceType = 0;
 static BOOL sgfBinkStop = 0;
 static BOOL sgfBinkQuit = 0;
@@ -33,7 +33,7 @@ void __fastcall Direct3DPlayBinkFile(const char *pszFileName, int nMode, void (_
 
 	fSkip = FALSE;
 	sgfBinkStop = FALSE;
-	FogErrorManagerLog("About to play bink file");
+	ErrorManagerLog("About to play bink file");
 	if (sgptBink || gfSuspended)
 		return;
 	sgdwBinkSurfaceType = BinkDDSurfaceType((DWORD)glpddsPrimary);
@@ -43,7 +43,7 @@ void __fastcall Direct3DPlayBinkFile(const char *pszFileName, int nMode, void (_
 		dwQuality = 5;
 	SFileOpenFileEx(0, pszFileName, dwQuality, &hFile);
 	if (!hFile)
-		FogErrorManagerLog("Direct3DPlayBinkFile: *** Couldn't load Bink movie \"%s\".", pszFileName);
+		ErrorManagerLog("Direct3DPlayBinkFile: *** Couldn't load Bink movie \"%s\".", pszFileName);
 	else
 	{
 		dwFlags = 8388608;
@@ -65,7 +65,7 @@ void __fastcall Direct3DPlayBinkFile(const char *pszFileName, int nMode, void (_
 		sgptBink = (BINK *)BinkOpen((DWORD)hFile, dwFlags);
 		if (!sgptBink)
 		{
-			FogErrorManagerLog("BinkOpen failed on '%'.", pszFileName);
+			ErrorManagerLog("BinkOpen failed on '%'.", pszFileName);
 			CloseHandle(hFile);
 		}
 		else

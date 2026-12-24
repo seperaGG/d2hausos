@@ -35,132 +35,124 @@ struct CMDDEFAULTSFILE
 };
 #pragma pack(pop)
 
-static struct
+static CMDMAPPING sgatCmdDefaults[NUM_CMD_MAPPINGS] =
 {
-	CMDMAPPING atCmdDefaults[NUM_CMD_MAPPINGS];
-	BYTE field_384[4];
-} sgtCmdDefaultsBlock =
-{
-	{
-		{ 0, 'A', 1 },
-		{ 0, 'C' },
-		{ 1, 'B' },
-		{ 1, 'I', 1 },
-		{ 2, 'P', 1 },
-		{ 2, 65535 },
-		{ 3, 'M', 1 },
-		{ 3, 65535 },
-		{ 4, 'Q', 1 },
-		{ 4, 65535 },
-		{ 5, VK_RETURN, 1 },
-		{ 5, 65535 },
-		{ 6, 'H', 1 },
-		{ 6, 65535 },
-		{ 7, 9, 1 },
-		{ 7, 256 },
-		{ 8, VK_F9, 1 },
-		{ 8, 65535 },
-		{ 9, VK_F10, 1 },
-		{ 9, 65535 },
-		{ 10, VK_F11, 1 },
-		{ 10, 65535 },
-		{ 11, VK_F12, 1 },
-		{ 11, 65535 },
-		{ 12, 'T', 1 },
-		{ 12, 65535 },
-		{ 13, 'S', 1 },
-		{ 13, 65535 },
-		{ 14, VK_F1, 1 },
-		{ 14, 65535 },
-		{ 15, VK_F2, 1 },
-		{ 15, 65535 },
-		{ 16, VK_F3, 1 },
-		{ 16, 65535 },
-		{ 17, VK_F4, 1 },
-		{ 17, 65535 },
-		{ 18, VK_F5, 1 },
-		{ 18, 65535 },
-		{ 19, VK_F6, 1 },
-		{ 19, 65535 },
-		{ 20, VK_F7, 1 },
-		{ 20, 65535 },
-		{ 22, VK_OEM_3, 1 },
-		{ 22, 65535 },
-		{ 23, '1', 1 },
-		{ 23, 65535 },
-		{ 24, '2', 1 },
-		{ 24, 65535 },
-		{ 25, '3', 1 },
-		{ 25, 65535 },
-		{ 26, '4', 1 },
-		{ 26, 65535 },
-		{ 27, VK_NUMPAD0, 1 },
-		{ 27, 65535 },
-		{ 28, VK_NUMPAD1, 1 },
-		{ 28, 65535 },
-		{ 29, VK_NUMPAD2, 1 },
-		{ 29, 65535 },
-		{ 30, VK_NUMPAD3, 1 },
-		{ 30, 65535 },
-		{ 31, VK_NUMPAD4, 1 },
-		{ 31, 65535 },
-		{ 32, VK_NUMPAD5, 1 },
-		{ 32, 65535 },
-		{ 33, VK_NUMPAD6, 1 },
-		{ 33, 65535 },
-		{ 34, VK_CONTROL, 1 },
-		{ 34, 65535 },
-		{ 35, 'R', 1 },
-		{ 35, 258 },
-		{ 36, VK_SHIFT, 1 },
-		{ 36, 65535 },
-		{ 37, VK_MENU, 1 },
-		{ 37, 257 },
-		{ 38, VK_SPACE, 1 },
-		{ 38, 65535 },
-		{ 39, 259, 1 },
-		{ 39, 65535 },
-		{ 40, 260, 1 },
-		{ 40, 65535 },
-		{ 41, 'N', 1 },
-		{ 41, 65535 },
-		{ 42, VK_SNAPSHOT, 1 },
-		{ 42, 65535 },
-		{ 43, 'Z', 1 },
-		{ 43, 65535 },
-		{ 44, 'W', 1 },
-		{ 44, 65535 },
-		{ 45, 'V', 1 },
-		{ 45, 65535 },
-		{ 21, VK_F8, 1 },
-		{ 21, 65535 },
-		{ 46, 65535, 1 },
-		{ 46, 65535 },
-		{ 47, 65535, 1 },
-		{ 47, 65535 },
-		{ 48, 65535, 1 },
-		{ 48, 65535 },
-		{ 49, 65535, 1 },
-		{ 49, 65535 },
-		{ 50, 65535, 1 },
-		{ 50, 65535 },
-		{ 51, 65535, 1 },
-		{ 51, 65535 },
-		{ 52, 65535, 1 },
-		{ 52, 65535 },
-		{ 53, 65535, 1 },
-		{ 53, 65535 },
-		{ 54, 'O', 1 },
-		{ 54, 65535 },
-		{ 55, VK_NUMPAD7, 1 },
-		{ 55, 65535 },
-		{ 56, VK_ESCAPE, 1 },
-		{ 56, 65535 },
-	},
-	{ 114 },
+	{ 0, 'A', 1 },
+	{ 0, 'C' },
+	{ 1, 'B' },
+	{ 1, 'I', 1 },
+	{ 2, 'P', 1 },
+	{ 2, 65535 },
+	{ 3, 'M', 1 },
+	{ 3, 65535 },
+	{ 4, 'Q', 1 },
+	{ 4, 65535 },
+	{ 5, VK_RETURN, 1 },
+	{ 5, 65535 },
+	{ 6, 'H', 1 },
+	{ 6, 65535 },
+	{ 7, 9, 1 },
+	{ 7, 256 },
+	{ 8, VK_F9, 1 },
+	{ 8, 65535 },
+	{ 9, VK_F10, 1 },
+	{ 9, 65535 },
+	{ 10, VK_F11, 1 },
+	{ 10, 65535 },
+	{ 11, VK_F12, 1 },
+	{ 11, 65535 },
+	{ 12, 'T', 1 },
+	{ 12, 65535 },
+	{ 13, 'S', 1 },
+	{ 13, 65535 },
+	{ 14, VK_F1, 1 },
+	{ 14, 65535 },
+	{ 15, VK_F2, 1 },
+	{ 15, 65535 },
+	{ 16, VK_F3, 1 },
+	{ 16, 65535 },
+	{ 17, VK_F4, 1 },
+	{ 17, 65535 },
+	{ 18, VK_F5, 1 },
+	{ 18, 65535 },
+	{ 19, VK_F6, 1 },
+	{ 19, 65535 },
+	{ 20, VK_F7, 1 },
+	{ 20, 65535 },
+	{ 22, VK_OEM_3, 1 },
+	{ 22, 65535 },
+	{ 23, '1', 1 },
+	{ 23, 65535 },
+	{ 24, '2', 1 },
+	{ 24, 65535 },
+	{ 25, '3', 1 },
+	{ 25, 65535 },
+	{ 26, '4', 1 },
+	{ 26, 65535 },
+	{ 27, VK_NUMPAD0, 1 },
+	{ 27, 65535 },
+	{ 28, VK_NUMPAD1, 1 },
+	{ 28, 65535 },
+	{ 29, VK_NUMPAD2, 1 },
+	{ 29, 65535 },
+	{ 30, VK_NUMPAD3, 1 },
+	{ 30, 65535 },
+	{ 31, VK_NUMPAD4, 1 },
+	{ 31, 65535 },
+	{ 32, VK_NUMPAD5, 1 },
+	{ 32, 65535 },
+	{ 33, VK_NUMPAD6, 1 },
+	{ 33, 65535 },
+	{ 34, VK_CONTROL, 1 },
+	{ 34, 65535 },
+	{ 35, 'R', 1 },
+	{ 35, 258 },
+	{ 36, VK_SHIFT, 1 },
+	{ 36, 65535 },
+	{ 37, VK_MENU, 1 },
+	{ 37, 257 },
+	{ 38, VK_SPACE, 1 },
+	{ 38, 65535 },
+	{ 39, 259, 1 },
+	{ 39, 65535 },
+	{ 40, 260, 1 },
+	{ 40, 65535 },
+	{ 41, 'N', 1 },
+	{ 41, 65535 },
+	{ 42, VK_SNAPSHOT, 1 },
+	{ 42, 65535 },
+	{ 43, 'Z', 1 },
+	{ 43, 65535 },
+	{ 44, 'W', 1 },
+	{ 44, 65535 },
+	{ 45, 'V', 1 },
+	{ 45, 65535 },
+	{ 21, VK_F8, 1 },
+	{ 21, 65535 },
+	{ 46, 65535, 1 },
+	{ 46, 65535 },
+	{ 47, 65535, 1 },
+	{ 47, 65535 },
+	{ 48, 65535, 1 },
+	{ 48, 65535 },
+	{ 49, 65535, 1 },
+	{ 49, 65535 },
+	{ 50, 65535, 1 },
+	{ 50, 65535 },
+	{ 51, 65535, 1 },
+	{ 51, 65535 },
+	{ 52, 65535, 1 },
+	{ 52, 65535 },
+	{ 53, 65535, 1 },
+	{ 53, 65535 },
+	{ 54, 'O', 1 },
+	{ 54, 65535 },
+	{ 55, VK_NUMPAD7, 1 },
+	{ 55, 65535 },
+	{ 56, VK_ESCAPE, 1 },
+	{ 56, 65535 },
 };
-typedef CMDMAPPING T_sgatCmdDefaults[NUM_CMD_MAPPINGS];
-#define sgatCmdDefaults (*(T_sgatCmdDefaults *)((BYTE *)&sgtCmdDefaultsBlock + 0))
+static DWORD sgdwCmdDefaultsUnused1140 = 114;
 static PFNCMDKEY sgpfnMouse5LiftFn;
 static Unicode sgwszCmdKeyName[4];
 static PFNCMDKEY sgpfnMouse5DownFn = NULL;
@@ -220,10 +212,10 @@ static void __cdecl UICmdTblOnHelp(void)
 	if (GameGetLeave() || UnitTestNoControlUnitOrDead())
 		return;
 	UIChangeState(33, 2, 0);
-	if (!StormSRegLoadValue("Diablo II", "Help Menu", 1, &dwHelp) || !dwHelp)
+	if (!SRegLoadValue("Diablo II", "Help Menu", 1, &dwHelp) || !dwHelp)
 	{
 		dwHelp = 1;
-		StormSRegSaveValue("Diablo II", "Help Menu", 1, 1);
+		SRegSaveValue("Diablo II", "Help Menu", 1, 1);
 	}
 }
 
@@ -438,7 +430,7 @@ void __cdecl UICmdTblOnBeltShow(void)
 	ptPlayer = UnitGetPlayer();
 	if (!ptPlayer)
 		return;
-	hItem = D2CommonINVENTORYGetLocSlot(ptPlayer->ptInventory, 8);
+	hItem = INVENTORYGetLocSlot(ptPlayer->ptInventory, 8);
 	if (hItem && D2CommonITEMSIsA(hItem, 19))
 		UIChangeState(31, 2, 0);
 }
@@ -511,7 +503,7 @@ static void __cdecl UICmdTblOnRun(void)
 	ptPlayer = UnitGetPlayer();
 	if (!ptPlayer || GameGetLeave() || UnitTestNoControlUnitOrDead())
 		return;
-	if (ptPlayer->eType == 0 && ptPlayer->dwMode == 2 && D2CommonStatsUnitGetValue(ptPlayer, 10))
+	if (ptPlayer->eType == 0 && ptPlayer->dwMode == 2 && StatsUnitGetValue(ptPlayer, 10))
 	{
 		UnitSndChangeMode(ptPlayer, 3);
 		MsgSendCommand(83);
@@ -784,7 +776,7 @@ static __inline void UICmdTblLoadDefaultKeysInline(BOOL fSaved)
 	BOOL fRead;
 	int i;
 
-	D2LangStrGetLanguageName(szLanguage, 0);
+	StrGetLanguageName(szLanguage, 0);
 	fRead = FALSE;
 	if (fSaved)
 	{
@@ -795,8 +787,8 @@ static __inline void UICmdTblLoadDefaultKeysInline(BOOL fSaved)
 		hFile = (DWORD)SafesockCreateFile(szPath, GENERIC_READ, 0, 0, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, 0);
 		if (hFile != (DWORD)-1)
 		{
-			FogSafesockReadFile(hFile, &tFile, sizeof(tFile), &dwRead, 0);
-			FogSafesockCloseHandle(hFile);
+			SafesockReadFile(hFile, &tFile, sizeof(tFile), &dwRead, 0);
+			SafesockCloseHandle(hFile);
 			if (dwRead == sizeof(tFile))
 			{
 #line 1279
@@ -849,8 +841,8 @@ void __fastcall UICmdTblInit(void)
 		tFile.wVersion = 0;
 		memset(tFile.atMappings, 0, sizeof(tFile.atMappings));
 		dwRead = 0;
-		FogSafesockReadFile(hFile, &tFile, sizeof(tFile), &dwRead, 0);
-		FogSafesockCloseHandle(hFile);
+		SafesockReadFile(hFile, &tFile, sizeof(tFile), &dwRead, 0);
+		SafesockCloseHandle(hFile);
 		if (dwRead == sizeof(tFile) && tFile.wVersion == CMD_KEYFILE_VERSION)
 		{
 			fBad = FALSE;
@@ -998,17 +990,17 @@ static HANDLE __fastcall UICmdTblOpenKeyFile(DWORD dwDesiredAccess, DWORD dwCrea
 	char szRealmDirectory[MAX_PATH] = "";
 	HANDLE hFile;
 
-	FogSafesockGetSavePath(szDirectory, MAX_PATH);
+	SafesockGetSavePath(szDirectory, MAX_PATH);
 	if (gszRealm[0])
 	{
-		StormSStrPrintf(szRealmDirectory, MAX_PATH, "%s%s\\", szDirectory, gszRealm);
+		SStrPrintf(szRealmDirectory, MAX_PATH, "%s%s\\", szDirectory, gszRealm);
 		SafesockCreateDirectories(szRealmDirectory);
-		StormSStrPrintf(szPath, MAX_PATH, "%s%s.key", szRealmDirectory, gszPlrName);
+		SStrPrintf(szPath, MAX_PATH, "%s%s.key", szRealmDirectory, gszPlrName);
 		hFile = SafesockCreateFile(szPath, dwDesiredAccess, 0, 0, dwCreationDisposition, FILE_ATTRIBUTE_NORMAL, 0);
 		if (hFile != INVALID_HANDLE_VALUE)
 			return hFile;
 	}
-	StormSStrPrintf(szPath, MAX_PATH, "%s%s.key", szDirectory, gszPlrName);
+	SStrPrintf(szPath, MAX_PATH, "%s%s.key", szDirectory, gszPlrName);
 	return SafesockCreateFile(szPath, dwDesiredAccess, 0, 0, dwCreationDisposition, FILE_ATTRIBUTE_NORMAL, 0);
 }
 
@@ -1028,8 +1020,8 @@ static void __fastcall UICmdTblWriteKeyFile(void)
 	for (i = 0; i < NUM_CMD_MAPPINGS; i++)
 		tFile.atMappings[i].wKey = CMD_KEY_NONE;
 	memcpy(tFile.atMappings, sgCurrCmdMapping, sizeof(tFile.atMappings));
-	FogSafesockWriteFile(hFile, &tFile, sizeof(tFile), &dwWritten, 0);
-	FogSafesockCloseHandle(hFile);
+	SafesockWriteFile(hFile, &tFile, sizeof(tFile), &dwWritten, 0);
+	SafesockCloseHandle(hFile);
 	{
 		char szPath[MAX_PATH];
 
@@ -1045,10 +1037,10 @@ static void __fastcall UICmdTblWriteKeyFile(void)
 		awHeader[0] = CMD_DEFAULTS_MAGIC;
 		awHeader[1] = CMD_KEYFILE_VERSION;
 		awHeader[2] = CMD_DEFAULTS_SIZE;
-		FogSafesockWriteFile(hFile, awHeader, sizeof(awHeader), &dwWritten, 0);
+		SafesockWriteFile(hFile, awHeader, sizeof(awHeader), &dwWritten, 0);
 	}
-	FogSafesockWriteFile(hFile, sgCurrCmdMapping, sizeof(sgCurrCmdMapping), &dwWritten, 0);
-	FogSafesockCloseHandle(hFile);
+	SafesockWriteFile(hFile, sgCurrCmdMapping, sizeof(sgCurrCmdMapping), &dwWritten, 0);
+	SafesockCloseHandle(hFile);
 }
 
 void __fastcall UICmdTblShutdown(void)
@@ -1066,7 +1058,7 @@ void __fastcall UICmdTblLoadDefaultKeys(BOOL fSaved)
 	BOOL fRead;
 	int i;
 
-	D2LangStrGetLanguageName(szLanguage, 0);
+	StrGetLanguageName(szLanguage, 0);
 	fRead = FALSE;
 	if (fSaved)
 	{
@@ -1077,8 +1069,8 @@ void __fastcall UICmdTblLoadDefaultKeys(BOOL fSaved)
 		hFile = (DWORD)SafesockCreateFile(szPath, GENERIC_READ, 0, 0, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, 0);
 		if (hFile != (DWORD)-1)
 		{
-			FogSafesockReadFile(hFile, &tFile, sizeof(tFile), &dwRead, 0);
-			FogSafesockCloseHandle(hFile);
+			SafesockReadFile(hFile, &tFile, sizeof(tFile), &dwRead, 0);
+			SafesockCloseHandle(hFile);
 			if (dwRead == sizeof(tFile))
 			{
 #line 1279
@@ -1578,7 +1570,7 @@ static void __stdcall UICmdTblOnKeyDown(_PARAMS *ptMsg)
 			sgtKeyFunctions[sgCurrCmdMapping[idx].eCmd].FKeyDown();
 			ptMsg->dwHandled = 1;
 			ptMsg->dwResult = 0;
-			StormSMsgBreakHandlerChain(ptMsg);
+			SMsgBreakHandlerChain(ptMsg);
 			return;
 		}
 	}
@@ -1605,7 +1597,7 @@ static void __stdcall UICmdTblOnKeyLift(_PARAMS *ptMsg)
 			sgtKeyFunctions[sgCurrCmdMapping[idx].eCmd].FKeyLift();
 			ptMsg->dwHandled = 1;
 			ptMsg->dwResult = 0;
-			StormSMsgBreakHandlerChain(ptMsg);
+			SMsgBreakHandlerChain(ptMsg);
 			return;
 		}
 	}
@@ -1628,11 +1620,11 @@ void __fastcall UICmdTblRegisterKeyHandlers(DWORD dwRegister, DWORD dwLift)
 		{
 			if (sgfCmdLiftRegistered != FALSE)
 			{
-				WndProcUnregister(D2gfxWindowGetHandle(), sgatCmdLiftHandlers, 2);
+				WndProcUnregister(D2GfxWindowGetHandle(), sgatCmdLiftHandlers, 2);
 				sgfCmdLiftRegistered = FALSE;
 			}
 		}
-		WndProcRegister(D2gfxWindowGetHandle(), sgatCmdHandlers, 4);
+		WndProcRegister(D2GfxWindowGetHandle(), sgatCmdHandlers, 4);
 		return;
 	}
 	if (fRegistered != TRUE)
@@ -1640,12 +1632,12 @@ void __fastcall UICmdTblRegisterKeyHandlers(DWORD dwRegister, DWORD dwLift)
 		return;
 	}
 	sgfCmdRegistered = FALSE;
-	WndProcUnregister(D2gfxWindowGetHandle(), sgatCmdHandlers, 4);
+	WndProcUnregister(D2GfxWindowGetHandle(), sgatCmdHandlers, 4);
 	if (dwLift != FALSE)
 	{
 		if (sgfCmdLiftRegistered == FALSE)
 		{
-			WndProcRegister(D2gfxWindowGetHandle(), sgatCmdLiftHandlers, 2);
+			WndProcRegister(D2GfxWindowGetHandle(), sgatCmdLiftHandlers, 2);
 			sgfCmdLiftRegistered = TRUE;
 		}
 	}

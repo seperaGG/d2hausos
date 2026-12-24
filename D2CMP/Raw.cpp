@@ -1,7 +1,7 @@
 #define D2_THIS_FILE "C:\\Projects\\Diablo2\\Source\\D2CMP\\SRC\\Raw.cpp"
 #include "D2Cmp.h"
 #include "D2Cmp.h"
-#include "D2Macros.h"
+#include "Macros.h"
 #include "CelList.h"
 
 void __fastcall RawBuildCelFile(CELLIST *ptList, D2CELFILE *pFile)
@@ -35,7 +35,7 @@ void __fastcall RawBuildCelFile(CELLIST *ptList, D2CELFILE *pFile)
 			dwTurn = (i / dwFrames << 6) / ptList->dwNumDirections;
 		else
 			dwTurn = 1;
-		pFile->aptCels[CelGetGameDirection(dwTurn, ptList->dwNumDirections) * dwFrames + i % dwFrames] = pCel;
+		pFile->aptCels[D2CMPCelGetGameDirection(dwTurn, ptList->dwNumDirections) * dwFrames + i % dwFrames] = pCel;
 		i++;
 	}
 }

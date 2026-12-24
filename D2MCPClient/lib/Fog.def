@@ -1,20 +1,20 @@
 LIBRARY Fog
 EXPORTS
-    ?SafesockGetError@@YIHPAUSAFESOCK@@PAK1@Z @10016 NONAME
-    FogOrdinal10023 @10023 NONAME
-    @FogOrdinal10042@16 @10042 NONAME
-    @FogOrdinal10043@16 @10043 NONAME
-    ?SafesockAddressToString@@YIPBDK@Z @10014 NONAME
-    ?SafesockGetPeerName@@YIHPAUSAFESOCK@@PAUsockaddr@@PAH@Z @10012 NONAME
-    ?D2QSSocketSendRaw@@YGHPAUD2QSSOCKET@@PBEG@Z @10071 NONAME
-    ?D2QSSocketStop@@YGXPAUD2QSSOCKET@@@Z @10075 NONAME
-    ?D2QSSocketSend@@YGHPAUD2QSSOCKET@@PBEG@Z @10070 NONAME
-    ?D2QSSocketGetConnection@@YGPAUSAFESOCK@@PAUD2QSSOCKET@@@Z @10079 NONAME
-    ?D2QSSocketStart@@YGXPAUD2QSSOCKET@@@Z @10073 NONAME
-    ?D2QSSocketSetDispatcher@@YGXPAUD2QSSOCKET@@P6IHPAEKPAX@Z2@Z @10077 NONAME
-    ?D2QSSocketCreate@@YGPAUD2QSSOCKET@@PBDK0@Z @10068 NONAME
-    ?D2QSSocketDestroy@@YGXPAUD2QSSOCKET@@@Z @10069 NONAME
-    ?D2QSSocketReceive@@YGKPAUD2QSSOCKET@@PAEG@Z @10072 NONAME
+    @SafesockGetError@12 @10016 NONAME
+    ErrorManagerAssert @10023 NONAME
+    @ErrorManagerAlloc@16 @10042 NONAME
+    @ErrorManagerFree@16 @10043 NONAME
+    @SafesockAddressToString@4 @10014 NONAME
+    @SafesockGetPeerName@12 @10012 NONAME
+    D2QSSocketSendRaw@12 @10071 NONAME
+    D2QSSocketStop@4 @10075 NONAME
+    D2QSSocketSend@12 @10070 NONAME
+    D2QSSocketGetConnection@4 @10079 NONAME
+    D2QSSocketStart@4 @10073 NONAME
+    D2QSSocketSetDispatcher@12 @10077 NONAME
+    D2QSSocketCreate@12 @10068 NONAME
+    D2QSSocketDestroy@4 @10069 NONAME
+    D2QSSocketReceive@12 @10072 NONAME
     gcsCriticalSectionTimer DATA
     gfTimeCriticalSections DATA
     gqwCriticalSectionTimer DATA

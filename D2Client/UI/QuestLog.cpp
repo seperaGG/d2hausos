@@ -120,692 +120,659 @@ static QUESTLOGRECT sgatCloseButtonRects[4] =
 	{ gnScreenWidth / 2 + 40, gnScreenWidth / 2 + 75, gnScreenHeight - 195, gnScreenHeight - 160, gnScreenHeight - 198 },
 };
 
-static struct
+static const char *sgapszQuestPictureNames[27] =
 {
-	const char *apsz100fe858[27];
-	BYTE field_a4[4];
-	QUESTLOGDESC at100fe8b0[28];
-	QUESTLOGBUTTONPOSITIONT QuestLogButtonPositions[6];
-	int aan100fee90[5][2];
-	QUESTLOGQUEST at100feeb0[41];
-	int n100ff0f0;
-	int n100ff0f4;
-	int n100ff0f8;
-	int n100ff0fc;
-	int n100ff100;
-} sgtQuestLogCloseBlock =
-{
-	{
-		"a1q1",
-		"a1q2",
-		"a1q3",
-		"a1q4",
-		"a1q5",
-		"a1q6",
-		"a2q1",
-		"a2q2",
-		"a2q3",
-		"a2q4",
-		"a2q5",
-		"a2q6",
-		"a3q1",
-		"a3q2",
-		"a3q3",
-		"a3q4",
-		"a3q5",
-		"a3q6",
-		"a4q1",
-		"a4q2",
-		"a4q3",
-		"a5q1",
-		"a5q2",
-		"a5q3",
-		"a5q4",
-		"a5q5",
-		"a5q6",
-	},
-	{ 0 },
-	{
-		{
-			3714,
-			76,
-			4,
-			{
-				{ 3735, 64 },
-				{ 3736, 64 },
-				{ 3737, 64 },
-				{ 3738, 64 },
-				{ 3740, 64 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3740, 64 },
-				{ 3728, 3725 },
-				{ 3727, 3725 },
-				{ 3726, 64 },
-			},
-		},
-		{
-			3715,
-			92,
-			2,
-			{
-				{ 3741, 81 },
-				{ 3742, 81 },
-				{ 3743, 81 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3743, 81 },
-				{ 3728, 3725 },
-				{ 3727, 3725 },
-				{ 3726, 81 },
-			},
-		},
-		{
-			3716,
-			163,
-			65535,
-			{
-				{ 3755, 146 },
-				{ 3756, 146 },
-				{ 3733, 146 },
-				{ 3732, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3757, 163 },
-				{ 3728, 3725 },
-				{ 3727, 3725 },
-				{ 3726, 146 },
-			},
-		},
-		{
-			3717,
-			123,
-			65535,
-			{
-				{ 3744, 97 },
-				{ 3745, 97 },
-				{ 3746, 97 },
-				{ 3747, 97 },
-				{ 3748, 97 },
-				{ 3749, 97 },
-				{ 3734, 97 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3750, 97 },
-				{ 3728, 3725 },
-				{ 3727, 3725 },
-				{ 3726, 97 },
-			},
-		},
-		{
-			3718,
-			127,
-			65535,
-			{
-				{ 3751, 127 },
-				{ 3754, 127 },
-				{ 3752, 127 },
-				{ 3753, 127 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3728, 3725 },
-				{ 3727, 3725 },
-				{ 3726, 127 },
-			},
-		},
-		{
-			3719,
-			184,
-			9,
-			{
-				{ 3758, 166 },
-				{ 3759, 166 },
-				{ 3761, 166 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3760, 166 },
-				{ 3728, 3725 },
-				{ 3727, 3725 },
-				{ 3726, 184 },
-			},
-		},
-		{
-			923,
-			334,
-			2,
-			{
-				{ 941, 304 },
-				{ 942, 304 },
-				{ 943, 304 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 943, 3725 },
-				{ 3728, 3725 },
-				{ 3727, 3725 },
-				{ 3726, 304 },
-			},
-		},
-		{
-			924,
-			339,
-			65535,
-			{
-				{ 944, 3725 },
-				{ 945, 335 },
-				{ 946, 338 },
-				{ 948, 3725 },
-				{ 947, 339 },
-				{ 947, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3730, 3725 },
-				{ 947, 3725 },
-				{ 3728, 3725 },
-				{ 3727, 3725 },
-				{ 3726, 339 },
-			},
-		},
-		{
-			925,
-			3725,
-			65535,
-			{
-				{ 950, 3725 },
-				{ 951, 3725 },
-				{ 952, 348 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 952, 3725 },
-				{ 3728, 3725 },
-				{ 3727, 3725 },
-				{ 3726, 3725 },
-			},
-		},
-		{
-			926,
-			3725,
-			65535,
-			{
-				{ 954, 3725 },
-				{ 953, 373 },
-				{ 953, 377 },
-				{ 955, 377 },
-				{ 956, 396 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 956, 396 },
-				{ 3728, 396 },
-				{ 3727, 3725 },
-				{ 3726, 396 },
-			},
-		},
-		{
-			927,
-			3725,
-			65535,
-			{
-				{ 957, 3725 },
-				{ 958, 3725 },
-				{ 3726, 3725 },
-				{ 959, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 959, 3725 },
-				{ 3728, 3725 },
-				{ 3727, 3725 },
-				{ 3726, 3725 },
-			},
-		},
-		{
-			928,
-			442,
-			4,
-			{
-				{ 960, 430 },
-				{ 962, 431 },
-				{ 10828, 431 },
-				{ 964, 431 },
-				{ 965, 302 },
-				{ 966, 442 },
-				{ 961, 396 },
-				{ 3729, 3725 },
-				{ 3730, 3725 },
-				{ 965, 3725 },
-				{ 3728, 3725 },
-				{ 3727, 3725 },
-				{ 3726, 442 },
-			},
-		},
-		{
-			929,
-			3725,
-			65535,
-			{
-				{ 967, 465 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-			},
-		},
-		{
-			930,
-			564,
-			65535,
-			{
-				{ 968, 549 },
-				{ 969, 549 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3730, 3725 },
-				{ 3729, 3725 },
-				{ 3725, 3725 },
-				{ 3728, 3725 },
-				{ 3727, 3725 },
-				{ 3726, 3725 },
-			},
-		},
-		{
-			931,
-			548,
-			65535,
-			{
-				{ 970, 543 },
-				{ 971, 543 },
-				{ 972, 543 },
-				{ 973, 543 },
-				{ 974, 543 },
-				{ 975, 548 },
-				{ 976, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3728, 3725 },
-				{ 3727, 3725 },
-				{ 3726, 3725 },
-			},
-		},
-		{
-			932,
-			587,
-			65535,
-			{
-				{ 993, 3725 },
-				{ 977, 571 },
-				{ 978, 571 },
-				{ 979, 571 },
-				{ 980, 587 },
-				{ 981, 587 },
-				{ 3730, 3725 },
-				{ 3729, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3728, 3725 },
-				{ 3727, 3725 },
-				{ 3726, 587 },
-			},
-		},
-		{
-			933,
-			3725,
-			4,
-			{
-				{ 982, 3725 },
-				{ 983, 527 },
-				{ 984, 529 },
-				{ 985, 531 },
-				{ 986, 534 },
-				{ 3729, 3725 },
-				{ 3730, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3728, 3725 },
-				{ 3727, 3725 },
-				{ 3726, 3725 },
-			},
-		},
-		{
-			934,
-			3725,
-			3,
-			{
-				{ 994, 3725 },
-				{ 987, 594 },
-				{ 988, 594 },
-				{ 989, 594 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 989, 594 },
-				{ 3728, 626 },
-				{ 3727, 3725 },
-				{ 3726, 626 },
-			},
-		},
-		{
-			935,
-			3725,
-			4,
-			{
-				{ 995, 3725 },
-				{ 990, 628 },
-				{ 991, 628 },
-				{ 992, 628 },
-				{ 935, 628 },
-				{ 3729, 3725 },
-				{ 3730, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3728, 3725 },
-				{ 3728, 3725 },
-				{ 3727, 3725 },
-				{ 3726, 3725 },
-			},
-		},
-		{
-			937,
-			675,
-			65535,
-			{
-				{ 996, 670 },
-				{ 997, 670 },
-				{ 998, 670 },
-				{ 999, 675 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 999, 3725 },
-				{ 3728, 3725 },
-				{ 3727, 3725 },
-				{ 3726, 676 },
-			},
-		},
-		{
-			938,
-			3725,
-			65535,
-			{
-				{ 1004, 681 },
-				{ 1005, 681 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3728, 3725 },
-				{ 3727, 3725 },
-				{ 3726, 3725 },
-			},
-		},
-		{
-			939,
-			3725,
-			65535,
-			{
-				{ 1000, 678 },
-				{ 1001, 678 },
-				{ 1002, 678 },
-				{ 1000, 679 },
-				{ 3725, 3725 },
-				{ 3729, 3725 },
-				{ 3730, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3728, 3725 },
-				{ 3728, 3725 },
-				{ 3727, 3725 },
-				{ 3726, 3725 },
-			},
-		},
-		{
-			22618,
-			3725,
-			65535,
-			{
-				{ 22619, 20077 },
-				{ 22620, 20077 },
-				{ 22621, 20077 },
-				{ 21786, 20090 },
-				{ 3725, 3725 },
-				{ 3729, 3725 },
-				{ 3730, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 21786, 20090 },
-				{ 3728, 3725 },
-				{ 3727, 3725 },
-				{ 3726, 3725 },
-			},
-		},
-		{
-			22622,
-			3725,
-			65535,
-			{
-				{ 22623, 20096 },
-				{ 22624, 20104 },
-				{ 22625, 20096 },
-				{ 22626, 20096 },
-				{ 21789, 20096 },
-				{ 3729, 3725 },
-				{ 3730, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 22625, 20096 },
-				{ 3728, 3725 },
-				{ 3727, 3725 },
-				{ 3726, 3725 },
-			},
-		},
-		{
-			22627,
-			3725,
-			65535,
-			{
-				{ 22628, 20116 },
-				{ 21788, 20116 },
-				{ 22629, 20116 },
-				{ 22630, 20116 },
-				{ 22631, 20116 },
-				{ 22632, 20116 },
-				{ 3730, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 22631, 20116 },
-				{ 3728, 3725 },
-				{ 3727, 3725 },
-				{ 3726, 3725 },
-			},
-		},
-		{
-			22633,
-			3725,
-			65535,
-			{
-				{ 22634, 20137 },
-				{ 21787, 20137 },
-				{ 22635, 20137 },
-				{ 22636, 20137 },
-				{ 21790, 20148 },
-				{ 3729, 3725 },
-				{ 3730, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 21790, 3725 },
-				{ 3728, 3725 },
-				{ 3727, 3725 },
-				{ 3726, 3725 },
-			},
-		},
-		{
-			22637,
-			3725,
-			3,
-			{
-				{ 22638, 20153 },
-				{ 22639, 20153 },
-				{ 22640, 20002 },
-				{ 22639, 20002 },
-				{ 3725, 3725 },
-				{ 3729, 3725 },
-				{ 3730, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 22639, 20002 },
-				{ 3728, 3725 },
-				{ 3727, 3725 },
-				{ 3726, 3725 },
-			},
-		},
-		{
-			22641,
-			3725,
-			65535,
-			{
-				{ 21792, 20169 },
-				{ 21881, 20169 },
-				{ 22643, 20169 },
-				{ 22644, 20169 },
-				{ 22645, 20169 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3725, 3725 },
-				{ 3728, 3725 },
-				{ 3728, 3725 },
-				{ 3727, 3725 },
-				{ 3726, 3725 },
-			},
-		},
-	},
-	{
-		{ 26, 121, 32, 65 },
-		{ 123, 121, 128, 65 },
-		{ 220, 121, 224, 65 },
-		{ 26, 218, 32, 163 },
-		{ 123, 218, 128, 163 },
-		{ 220, 218, 224, 163 },
-	},
-	{ { 0, 5 }, { 6, 11 }, { 12, 17 }, { 18, 20 }, { 21, 26 } },
-	{
-		{ 0, 0, 0, 0, NULL, 37, 0 },
-		{ 1, 0, 0, 0, (const QUESTLOGDESC *)((BYTE *)&sgtQuestLogCloseBlock + 112), 1, 1 },
-		{ 1, 1, 1, 0, (const QUESTLOGDESC *)((BYTE *)&sgtQuestLogCloseBlock + 176), 2, 2 },
-		{ 1, 2, 4, 0, (const QUESTLOGDESC *)((BYTE *)&sgtQuestLogCloseBlock + 240), 3, 3 },
-		{ 1, 3, 2, 0, (const QUESTLOGDESC *)((BYTE *)&sgtQuestLogCloseBlock + 304), 4, 4 },
-		{ 1, 4, 3, 0, (const QUESTLOGDESC *)((BYTE *)&sgtQuestLogCloseBlock + 368), 5, 5 },
-		{ 1, 5, 5, 0, (const QUESTLOGDESC *)((BYTE *)&sgtQuestLogCloseBlock + 432), 6, 6 },
-		{ 0, 0, 0, 0, NULL, 37, 7 },
-		{ 0, 0, 0, 1, NULL, 37, 8 },
-		{ 1, 6, 0, 1, (const QUESTLOGDESC *)((BYTE *)&sgtQuestLogCloseBlock + 496), 8, 9 },
-		{ 1, 7, 1, 1, (const QUESTLOGDESC *)((BYTE *)&sgtQuestLogCloseBlock + 560), 9, 10 },
-		{ 1, 8, 2, 1, (const QUESTLOGDESC *)((BYTE *)&sgtQuestLogCloseBlock + 624), 10, 11 },
-		{ 1, 9, 3, 1, (const QUESTLOGDESC *)((BYTE *)&sgtQuestLogCloseBlock + 688), 11, 12 },
-		{ 1, 10, 4, 1, (const QUESTLOGDESC *)((BYTE *)&sgtQuestLogCloseBlock + 752), 12, 13 },
-		{ 1, 11, 5, 1, (const QUESTLOGDESC *)((BYTE *)&sgtQuestLogCloseBlock + 816), 13, 14 },
-		{ 0, 0, 0, 1, NULL, 37, 15 },
-		{ 0, 0, 0, 2, NULL, 37, 16 },
-		{ 1, 12, 3, 2, (const QUESTLOGDESC *)((BYTE *)&sgtQuestLogCloseBlock + 944), 15, 17 },
-		{ 1, 13, 2, 2, (const QUESTLOGDESC *)((BYTE *)&sgtQuestLogCloseBlock + 1008), 16, 18 },
-		{ 1, 14, 1, 2, (const QUESTLOGDESC *)((BYTE *)&sgtQuestLogCloseBlock + 1072), 17, 19 },
-		{ 1, 15, 0, 2, (const QUESTLOGDESC *)((BYTE *)&sgtQuestLogCloseBlock + 1136), 18, 20 },
-		{ 1, 16, 4, 2, (const QUESTLOGDESC *)((BYTE *)&sgtQuestLogCloseBlock + 1200), 19, 21 },
-		{ 1, 17, 5, 2, (const QUESTLOGDESC *)((BYTE *)&sgtQuestLogCloseBlock + 1264), 20, 22 },
-		{ 0, 0, 0, 2, NULL, 37, 23 },
-		{ 0, 0, 0, 3, NULL, 37, 24 },
-		{ 1, 18, 0, 3, (const QUESTLOGDESC *)((BYTE *)&sgtQuestLogCloseBlock + 1328), 22, 25 },
-		{ 1, 20, 2, 3, (const QUESTLOGDESC *)((BYTE *)&sgtQuestLogCloseBlock + 1392), 23, 26 },
-		{ 1, 19, 1, 3, (const QUESTLOGDESC *)((BYTE *)&sgtQuestLogCloseBlock + 1456), 24, 27 },
-		{ 0, 0, 0, 3, NULL, 37, 28 },
-		{ 0, 0, 0, 9, NULL, 37, 29 },
-		{ 0, 0, 0, 9, NULL, 37, 30 },
-		{ 0, 0, 0, 9, NULL, 37, 31 },
-		{ 0, 0, 0, 9, NULL, 37, 32 },
-		{ 0, 0, 0, 9, NULL, 37, 33 },
-		{ 0, 0, 0, 4, NULL, 30, 34 },
-		{ 1, 21, 0, 4, (const QUESTLOGDESC *)((BYTE *)&sgtQuestLogCloseBlock + 1520), 31, 35 },
-		{ 1, 22, 1, 4, (const QUESTLOGDESC *)((BYTE *)&sgtQuestLogCloseBlock + 1584), 32, 36 },
-		{ 1, 23, 2, 4, (const QUESTLOGDESC *)((BYTE *)&sgtQuestLogCloseBlock + 1648), 33, 37 },
-		{ 1, 24, 3, 4, (const QUESTLOGDESC *)((BYTE *)&sgtQuestLogCloseBlock + 1712), 34, 38 },
-		{ 1, 25, 4, 4, (const QUESTLOGDESC *)((BYTE *)&sgtQuestLogCloseBlock + 1776), 35, 39 },
-		{ 1, 26, 5, 4, (const QUESTLOGDESC *)((BYTE *)&sgtQuestLogCloseBlock + 1840), 36, 40 },
-	},
-	-1,
-	-1,
-	16,
-	248,
-	270,
+	"a1q1",
+	"a1q2",
+	"a1q3",
+	"a1q4",
+	"a1q5",
+	"a1q6",
+	"a2q1",
+	"a2q2",
+	"a2q3",
+	"a2q4",
+	"a2q5",
+	"a2q6",
+	"a3q1",
+	"a3q2",
+	"a3q3",
+	"a3q4",
+	"a3q5",
+	"a3q6",
+	"a4q1",
+	"a4q2",
+	"a4q3",
+	"a5q1",
+	"a5q2",
+	"a5q3",
+	"a5q4",
+	"a5q5",
+	"a5q6",
 };
-typedef const char *T_sgapszQuestPictureNames[27];
-#define sgapszQuestPictureNames (*(T_sgapszQuestPictureNames *)((BYTE *)&sgtQuestLogCloseBlock + 0))
-typedef QUESTLOGDESC T_sgatQuestDescs[28];
-#define sgatQuestDescs (*(T_sgatQuestDescs *)((BYTE *)&sgtQuestLogCloseBlock + 112))
-typedef QUESTLOGBUTTONPOSITIONT T_sgQuestLogButtonPositions[6];
-#define sgQuestLogButtonPositions (*(T_sgQuestLogButtonPositions *)((BYTE *)&sgtQuestLogCloseBlock + 1904))
-typedef int T_sgaanActPictureRanges[5][2];
-#define sgaanActPictureRanges (*(T_sgaanActPictureRanges *)((BYTE *)&sgtQuestLogCloseBlock + 2000))
-typedef QUESTLOGQUEST T_sgatQuestLogQuests[41];
-#define sgatQuestLogQuests (*(T_sgatQuestLogQuests *)((BYTE *)&sgtQuestLogCloseBlock + 2040))
-typedef int T_sgnQuestDoneOffsetY;
-#define sgnQuestDoneOffsetY (*(T_sgnQuestDoneOffsetY *)((BYTE *)&sgtQuestLogCloseBlock + 2696))
-typedef int T_sgnQuestSocketOffsetY;
-#define sgnQuestSocketOffsetY (*(T_sgnQuestSocketOffsetY *)((BYTE *)&sgtQuestLogCloseBlock + 2700))
-typedef int T_sgnQuestTextX;
-#define sgnQuestTextX (*(T_sgnQuestTextX *)((BYTE *)&sgtQuestLogCloseBlock + 2704))
-typedef int T_sgnQuestTitleY;
-#define sgnQuestTitleY (*(T_sgnQuestTitleY *)((BYTE *)&sgtQuestLogCloseBlock + 2708))
-typedef int T_sgnQuestTextY;
-#define sgnQuestTextY (*(T_sgnQuestTextY *)((BYTE *)&sgtQuestLogCloseBlock + 2712))
+static QUESTLOGDESC sgatQuestDescs[28] =
+{
+	{
+		3714,
+		76,
+		4,
+		{
+			{ 3735, 64 },
+			{ 3736, 64 },
+			{ 3737, 64 },
+			{ 3738, 64 },
+			{ 3740, 64 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3740, 64 },
+			{ 3728, 3725 },
+			{ 3727, 3725 },
+			{ 3726, 64 },
+		},
+	},
+	{
+		3715,
+		92,
+		2,
+		{
+			{ 3741, 81 },
+			{ 3742, 81 },
+			{ 3743, 81 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3743, 81 },
+			{ 3728, 3725 },
+			{ 3727, 3725 },
+			{ 3726, 81 },
+		},
+	},
+	{
+		3716,
+		163,
+		65535,
+		{
+			{ 3755, 146 },
+			{ 3756, 146 },
+			{ 3733, 146 },
+			{ 3732, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3757, 163 },
+			{ 3728, 3725 },
+			{ 3727, 3725 },
+			{ 3726, 146 },
+		},
+	},
+	{
+		3717,
+		123,
+		65535,
+		{
+			{ 3744, 97 },
+			{ 3745, 97 },
+			{ 3746, 97 },
+			{ 3747, 97 },
+			{ 3748, 97 },
+			{ 3749, 97 },
+			{ 3734, 97 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3750, 97 },
+			{ 3728, 3725 },
+			{ 3727, 3725 },
+			{ 3726, 97 },
+		},
+	},
+	{
+		3718,
+		127,
+		65535,
+		{
+			{ 3751, 127 },
+			{ 3754, 127 },
+			{ 3752, 127 },
+			{ 3753, 127 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3728, 3725 },
+			{ 3727, 3725 },
+			{ 3726, 127 },
+		},
+	},
+	{
+		3719,
+		184,
+		9,
+		{
+			{ 3758, 166 },
+			{ 3759, 166 },
+			{ 3761, 166 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3760, 166 },
+			{ 3728, 3725 },
+			{ 3727, 3725 },
+			{ 3726, 184 },
+		},
+	},
+	{
+		923,
+		334,
+		2,
+		{
+			{ 941, 304 },
+			{ 942, 304 },
+			{ 943, 304 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 943, 3725 },
+			{ 3728, 3725 },
+			{ 3727, 3725 },
+			{ 3726, 304 },
+		},
+	},
+	{
+		924,
+		339,
+		65535,
+		{
+			{ 944, 3725 },
+			{ 945, 335 },
+			{ 946, 338 },
+			{ 948, 3725 },
+			{ 947, 339 },
+			{ 947, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3730, 3725 },
+			{ 947, 3725 },
+			{ 3728, 3725 },
+			{ 3727, 3725 },
+			{ 3726, 339 },
+		},
+	},
+	{
+		925,
+		3725,
+		65535,
+		{
+			{ 950, 3725 },
+			{ 951, 3725 },
+			{ 952, 348 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 952, 3725 },
+			{ 3728, 3725 },
+			{ 3727, 3725 },
+			{ 3726, 3725 },
+		},
+	},
+	{
+		926,
+		3725,
+		65535,
+		{
+			{ 954, 3725 },
+			{ 953, 373 },
+			{ 953, 377 },
+			{ 955, 377 },
+			{ 956, 396 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 956, 396 },
+			{ 3728, 396 },
+			{ 3727, 3725 },
+			{ 3726, 396 },
+		},
+	},
+	{
+		927,
+		3725,
+		65535,
+		{
+			{ 957, 3725 },
+			{ 958, 3725 },
+			{ 3726, 3725 },
+			{ 959, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 959, 3725 },
+			{ 3728, 3725 },
+			{ 3727, 3725 },
+			{ 3726, 3725 },
+		},
+	},
+	{
+		928,
+		442,
+		4,
+		{
+			{ 960, 430 },
+			{ 962, 431 },
+			{ 10828, 431 },
+			{ 964, 431 },
+			{ 965, 302 },
+			{ 966, 442 },
+			{ 961, 396 },
+			{ 3729, 3725 },
+			{ 3730, 3725 },
+			{ 965, 3725 },
+			{ 3728, 3725 },
+			{ 3727, 3725 },
+			{ 3726, 442 },
+		},
+	},
+	{
+		929,
+		3725,
+		65535,
+		{
+			{ 967, 465 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+		},
+	},
+	{
+		930,
+		564,
+		65535,
+		{
+			{ 968, 549 },
+			{ 969, 549 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3730, 3725 },
+			{ 3729, 3725 },
+			{ 3725, 3725 },
+			{ 3728, 3725 },
+			{ 3727, 3725 },
+			{ 3726, 3725 },
+		},
+	},
+	{
+		931,
+		548,
+		65535,
+		{
+			{ 970, 543 },
+			{ 971, 543 },
+			{ 972, 543 },
+			{ 973, 543 },
+			{ 974, 543 },
+			{ 975, 548 },
+			{ 976, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3728, 3725 },
+			{ 3727, 3725 },
+			{ 3726, 3725 },
+		},
+	},
+	{
+		932,
+		587,
+		65535,
+		{
+			{ 993, 3725 },
+			{ 977, 571 },
+			{ 978, 571 },
+			{ 979, 571 },
+			{ 980, 587 },
+			{ 981, 587 },
+			{ 3730, 3725 },
+			{ 3729, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3728, 3725 },
+			{ 3727, 3725 },
+			{ 3726, 587 },
+		},
+	},
+	{
+		933,
+		3725,
+		4,
+		{
+			{ 982, 3725 },
+			{ 983, 527 },
+			{ 984, 529 },
+			{ 985, 531 },
+			{ 986, 534 },
+			{ 3729, 3725 },
+			{ 3730, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3728, 3725 },
+			{ 3727, 3725 },
+			{ 3726, 3725 },
+		},
+	},
+	{
+		934,
+		3725,
+		3,
+		{
+			{ 994, 3725 },
+			{ 987, 594 },
+			{ 988, 594 },
+			{ 989, 594 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 989, 594 },
+			{ 3728, 626 },
+			{ 3727, 3725 },
+			{ 3726, 626 },
+		},
+	},
+	{
+		935,
+		3725,
+		4,
+		{
+			{ 995, 3725 },
+			{ 990, 628 },
+			{ 991, 628 },
+			{ 992, 628 },
+			{ 935, 628 },
+			{ 3729, 3725 },
+			{ 3730, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3728, 3725 },
+			{ 3728, 3725 },
+			{ 3727, 3725 },
+			{ 3726, 3725 },
+		},
+	},
+	{
+		937,
+		675,
+		65535,
+		{
+			{ 996, 670 },
+			{ 997, 670 },
+			{ 998, 670 },
+			{ 999, 675 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 999, 3725 },
+			{ 3728, 3725 },
+			{ 3727, 3725 },
+			{ 3726, 676 },
+		},
+	},
+	{
+		938,
+		3725,
+		65535,
+		{
+			{ 1004, 681 },
+			{ 1005, 681 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3728, 3725 },
+			{ 3727, 3725 },
+			{ 3726, 3725 },
+		},
+	},
+	{
+		939,
+		3725,
+		65535,
+		{
+			{ 1000, 678 },
+			{ 1001, 678 },
+			{ 1002, 678 },
+			{ 1000, 679 },
+			{ 3725, 3725 },
+			{ 3729, 3725 },
+			{ 3730, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3728, 3725 },
+			{ 3728, 3725 },
+			{ 3727, 3725 },
+			{ 3726, 3725 },
+		},
+	},
+	{
+		22618,
+		3725,
+		65535,
+		{
+			{ 22619, 20077 },
+			{ 22620, 20077 },
+			{ 22621, 20077 },
+			{ 21786, 20090 },
+			{ 3725, 3725 },
+			{ 3729, 3725 },
+			{ 3730, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 21786, 20090 },
+			{ 3728, 3725 },
+			{ 3727, 3725 },
+			{ 3726, 3725 },
+		},
+	},
+	{
+		22622,
+		3725,
+		65535,
+		{
+			{ 22623, 20096 },
+			{ 22624, 20104 },
+			{ 22625, 20096 },
+			{ 22626, 20096 },
+			{ 21789, 20096 },
+			{ 3729, 3725 },
+			{ 3730, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 22625, 20096 },
+			{ 3728, 3725 },
+			{ 3727, 3725 },
+			{ 3726, 3725 },
+		},
+	},
+	{
+		22627,
+		3725,
+		65535,
+		{
+			{ 22628, 20116 },
+			{ 21788, 20116 },
+			{ 22629, 20116 },
+			{ 22630, 20116 },
+			{ 22631, 20116 },
+			{ 22632, 20116 },
+			{ 3730, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 22631, 20116 },
+			{ 3728, 3725 },
+			{ 3727, 3725 },
+			{ 3726, 3725 },
+		},
+	},
+	{
+		22633,
+		3725,
+		65535,
+		{
+			{ 22634, 20137 },
+			{ 21787, 20137 },
+			{ 22635, 20137 },
+			{ 22636, 20137 },
+			{ 21790, 20148 },
+			{ 3729, 3725 },
+			{ 3730, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 21790, 3725 },
+			{ 3728, 3725 },
+			{ 3727, 3725 },
+			{ 3726, 3725 },
+		},
+	},
+	{
+		22637,
+		3725,
+		3,
+		{
+			{ 22638, 20153 },
+			{ 22639, 20153 },
+			{ 22640, 20002 },
+			{ 22639, 20002 },
+			{ 3725, 3725 },
+			{ 3729, 3725 },
+			{ 3730, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 22639, 20002 },
+			{ 3728, 3725 },
+			{ 3727, 3725 },
+			{ 3726, 3725 },
+		},
+	},
+	{
+		22641,
+		3725,
+		65535,
+		{
+			{ 21792, 20169 },
+			{ 21881, 20169 },
+			{ 22643, 20169 },
+			{ 22644, 20169 },
+			{ 22645, 20169 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3725, 3725 },
+			{ 3728, 3725 },
+			{ 3728, 3725 },
+			{ 3727, 3725 },
+			{ 3726, 3725 },
+		},
+	},
+};
+static QUESTLOGBUTTONPOSITIONT sgQuestLogButtonPositions[6] =
+{
+	{ 26, 121, 32, 65 },
+	{ 123, 121, 128, 65 },
+	{ 220, 121, 224, 65 },
+	{ 26, 218, 32, 163 },
+	{ 123, 218, 128, 163 },
+	{ 220, 218, 224, 163 },
+};
+static int sgaanActPictureRanges[5][2] = { { 0, 5 }, { 6, 11 }, { 12, 17 }, { 18, 20 }, { 21, 26 } };
+static QUESTLOGQUEST sgatQuestLogQuests[41] =
+{
+	{ 0, 0, 0, 0, NULL, 37, 0 },
+	{ 1, 0, 0, 0, &sgatQuestDescs[0], 1, 1 },
+	{ 1, 1, 1, 0, &sgatQuestDescs[1], 2, 2 },
+	{ 1, 2, 4, 0, &sgatQuestDescs[2], 3, 3 },
+	{ 1, 3, 2, 0, &sgatQuestDescs[3], 4, 4 },
+	{ 1, 4, 3, 0, &sgatQuestDescs[4], 5, 5 },
+	{ 1, 5, 5, 0, &sgatQuestDescs[5], 6, 6 },
+	{ 0, 0, 0, 0, NULL, 37, 7 },
+	{ 0, 0, 0, 1, NULL, 37, 8 },
+	{ 1, 6, 0, 1, &sgatQuestDescs[6], 8, 9 },
+	{ 1, 7, 1, 1, &sgatQuestDescs[7], 9, 10 },
+	{ 1, 8, 2, 1, &sgatQuestDescs[8], 10, 11 },
+	{ 1, 9, 3, 1, &sgatQuestDescs[9], 11, 12 },
+	{ 1, 10, 4, 1, &sgatQuestDescs[10], 12, 13 },
+	{ 1, 11, 5, 1, &sgatQuestDescs[11], 13, 14 },
+	{ 0, 0, 0, 1, NULL, 37, 15 },
+	{ 0, 0, 0, 2, NULL, 37, 16 },
+	{ 1, 12, 3, 2, &sgatQuestDescs[13], 15, 17 },
+	{ 1, 13, 2, 2, &sgatQuestDescs[14], 16, 18 },
+	{ 1, 14, 1, 2, &sgatQuestDescs[15], 17, 19 },
+	{ 1, 15, 0, 2, &sgatQuestDescs[16], 18, 20 },
+	{ 1, 16, 4, 2, &sgatQuestDescs[17], 19, 21 },
+	{ 1, 17, 5, 2, &sgatQuestDescs[18], 20, 22 },
+	{ 0, 0, 0, 2, NULL, 37, 23 },
+	{ 0, 0, 0, 3, NULL, 37, 24 },
+	{ 1, 18, 0, 3, &sgatQuestDescs[19], 22, 25 },
+	{ 1, 20, 2, 3, &sgatQuestDescs[20], 23, 26 },
+	{ 1, 19, 1, 3, &sgatQuestDescs[21], 24, 27 },
+	{ 0, 0, 0, 3, NULL, 37, 28 },
+	{ 0, 0, 0, 9, NULL, 37, 29 },
+	{ 0, 0, 0, 9, NULL, 37, 30 },
+	{ 0, 0, 0, 9, NULL, 37, 31 },
+	{ 0, 0, 0, 9, NULL, 37, 32 },
+	{ 0, 0, 0, 9, NULL, 37, 33 },
+	{ 0, 0, 0, 4, NULL, 30, 34 },
+	{ 1, 21, 0, 4, &sgatQuestDescs[22], 31, 35 },
+	{ 1, 22, 1, 4, &sgatQuestDescs[23], 32, 36 },
+	{ 1, 23, 2, 4, &sgatQuestDescs[24], 33, 37 },
+	{ 1, 24, 3, 4, &sgatQuestDescs[25], 34, 38 },
+	{ 1, 25, 4, 4, &sgatQuestDescs[26], 35, 39 },
+	{ 1, 26, 5, 4, &sgatQuestDescs[27], 36, 40 },
+};
+static int sgnQuestDoneOffsetY = -1;
+static int sgnQuestSocketOffsetY = -1;
+static int sgnQuestTextX = 16;
+static int sgnQuestTitleY = 248;
+static int sgnQuestTextY = 270;
 static struct QUESTLOGBLOCK
 {
 	QUESTLOGSTATE QuestLog;
@@ -835,7 +802,7 @@ void __fastcall UIQuestLogInit(void)
 {
 	int i;
 
-	StormSRegSaveValue("Diablo II", "GAMEOVER", 0, 0);
+	SRegSaveValue("Diablo II", "GAMEOVER", 0, 0);
 	sgQuestLog.dwPanelState = 0;
 	sgQuestLog.hQuestBackground = NULL;
 	sgQuestLog.hQuestTabs = NULL;
@@ -979,13 +946,13 @@ void __fastcall UIQuestLogDraw(void)
 	{
 		tCelContext.hCelFile = sgQuestLog.hQuestBackground;
 		tCelContext.dwFrame = 0;
-		D2gfxScaleDrawCel(&tCelContext, gnUiPanelX, gnScreenHeight + gnUiPanelY - 224, -1, 5, 0);
+		D2GfxScaleDrawCel(&tCelContext, gnUiPanelX, gnScreenHeight + gnUiPanelY - 224, -1, 5, 0);
 		tCelContext.dwFrame = 1;
-		D2gfxScaleDrawCel(&tCelContext, gnUiPanelX + 256, gnScreenHeight + gnUiPanelY - 224, -1, 5, 0);
+		D2GfxScaleDrawCel(&tCelContext, gnUiPanelX + 256, gnScreenHeight + gnUiPanelY - 224, -1, 5, 0);
 		tCelContext.dwFrame = 2;
-		D2gfxScaleDrawCel(&tCelContext, gnUiPanelX, gnScreenHeight + gnUiPanelY - 48, -1, 5, 0);
+		D2GfxScaleDrawCel(&tCelContext, gnUiPanelX, gnScreenHeight + gnUiPanelY - 48, -1, 5, 0);
 		tCelContext.dwFrame = 3;
-		D2gfxScaleDrawCel(&tCelContext, gnUiPanelX + 256, gnScreenHeight + gnUiPanelY - 48, -1, 5, 0);
+		D2GfxScaleDrawCel(&tCelContext, gnUiPanelX + 256, gnScreenHeight + gnUiPanelY - 48, -1, 5, 0);
 	}
 	if (sgQuestLog.hQuestTabs)
 	{
@@ -1016,7 +983,7 @@ void __fastcall UIQuestLogDraw(void)
 			if (i == sgQuestLog.nActShown)
 			{
 				tCelContext.dwFrame = 2 * i;
-				D2gfxScaleDrawCel(&tCelContext, anTabX[i] + gnUiPanelX, gnScreenHeight + gnUiPanelY + nTabY - 448, -1, 5, 0);
+				D2GfxScaleDrawCel(&tCelContext, anTabX[i] + gnUiPanelX, gnScreenHeight + gnUiPanelY + nTabY - 448, -1, 5, 0);
 			}
 			else
 			{
@@ -1024,26 +991,26 @@ void __fastcall UIQuestLogDraw(void)
 				switch (i)
 				{
 				case 1:
-					if (D2CommonStepTestGridBit(UINPCMenuGetFirstQuestRecord(), 7, 0))
+					if (StepTestGridBit(UINPCMenuGetFirstQuestRecord(), 7, 0))
 						break;
 					continue;
 				case 2:
-					if (D2CommonStepTestGridBit(UINPCMenuGetFirstQuestRecord(), 15, 0))
+					if (StepTestGridBit(UINPCMenuGetFirstQuestRecord(), 15, 0))
 						break;
 					continue;
 				case 3:
-					if (D2CommonStepTestGridBit(UINPCMenuGetFirstQuestRecord(), 23, 0))
+					if (StepTestGridBit(UINPCMenuGetFirstQuestRecord(), 23, 0))
 						break;
 					continue;
 				case 4:
-					if (!D2CommonStepTestGridBit(UINPCMenuGetFirstQuestRecord(), 26, 0))
+					if (!StepTestGridBit(UINPCMenuGetFirstQuestRecord(), 26, 0))
 						fAllowed = FALSE;
 					if (FogIsExpansion() && GameIsExpansion() && fAllowed)
 						break;
 					continue;
 				}
 				tCelContext.dwFrame = 2 * i + 1;
-				D2gfxScaleDrawCel(&tCelContext, anTabX[i] + gnUiPanelX, gnScreenHeight + gnUiPanelY + nTabY - 448, -1, 5, 0);
+				D2GfxScaleDrawCel(&tCelContext, anTabX[i] + gnUiPanelX, gnScreenHeight + gnUiPanelY + nTabY - 448, -1, 5, 0);
 			}
 		}
 	}
@@ -1074,12 +1041,12 @@ void __fastcall UIQuestLogDraw(void)
 					{
 						nFrame = 24;
 						hQuest = UINPCMenuGetFirstQuestRecord();
-						D2CommonQuestRecordSetBit(hQuest, ptQuest->dwQuestRecordIndex, 12);
+						QuestRecordSetBit(hQuest, ptQuest->dwQuestRecordIndex, 12);
 						MsgSendCommandWord(88, (WORD)ptQuest->dwQuestRecordIndex);
 					}
 					tCelContext.dwFrame = (DWORD)nFrame;
 					tCelContext.hCelFile = sgQuestLog.ahQuestPictures[ptQuest->bPicture];
-					D2gfxScaleDrawCel(&tCelContext, sgQuestLogButtonPositions[ptQuest->bSlot].nPictureX + gnUiPanelX, sgQuestLogButtonPositions[ptQuest->bSlot].nPictureY - gnUiPanelY, -1, 5, 0);
+					D2GfxScaleDrawCel(&tCelContext, sgQuestLogButtonPositions[ptQuest->bSlot].nPictureX + gnUiPanelX, sgQuestLogButtonPositions[ptQuest->bSlot].nPictureY - gnUiPanelY, -1, 5, 0);
 					dwTick = GetTickCount();
 					if (!sgQuestLog.adwDoneFrameTicks[sgQuestLog.nPageActiveButtonCount])
 						sgQuestLog.adwDoneFrameTicks[sgQuestLog.nPageActiveButtonCount] = dwTick;
@@ -1099,13 +1066,13 @@ void __fastcall UIQuestLogDraw(void)
 					{
 						tCelContext.hCelFile = sgQuestLog.hQuestDone;
 						tCelContext.dwFrame = ptQuest->bPicture;
-						D2gfxScaleDrawCel(&tCelContext, sgQuestLogButtonPositions[ptQuest->bSlot].nPictureX + (int)sgQuestLog.field_fac + gnUiPanelX, sgQuestLogButtonPositions[ptQuest->bSlot].nPictureY - gnUiPanelY + sgnQuestDoneOffsetY, -1, 5, 0);
+						D2GfxScaleDrawCel(&tCelContext, sgQuestLogButtonPositions[ptQuest->bSlot].nPictureX + (int)sgQuestLog.field_fac + gnUiPanelX, sgQuestLogButtonPositions[ptQuest->bSlot].nPictureY - gnUiPanelY + sgnQuestDoneOffsetY, -1, 5, 0);
 					}
 					else
 					{
 						tCelContext.dwFrame = 24;
 						tCelContext.hCelFile = sgQuestLog.ahQuestPictures[ptQuest->bPicture];
-						D2gfxScaleDrawCel(&tCelContext, sgQuestLogButtonPositions[ptQuest->bSlot].nPictureX + gnUiPanelX, sgQuestLogButtonPositions[ptQuest->bSlot].nPictureY - gnUiPanelY, -1, 5, 0);
+						D2GfxScaleDrawCel(&tCelContext, sgQuestLogButtonPositions[ptQuest->bSlot].nPictureX + gnUiPanelX, sgQuestLogButtonPositions[ptQuest->bSlot].nPictureY - gnUiPanelY, -1, 5, 0);
 					}
 					nSlot = ptQuest->bSlot;
 					sgQuestLog.nPageActiveButtonCount++;
@@ -1114,7 +1081,7 @@ void __fastcall UIQuestLogDraw(void)
 					sgQuestLog.atRecs[sgQuestLog.nPageActiveButtonCount].bShown = 1;
 					tCelContext.dwFrame = 26;
 					tCelContext.hCelFile = sgQuestLog.ahQuestPictures[ptQuest->bPicture];
-					D2gfxScaleDrawCel(&tCelContext, sgQuestLogButtonPositions[ptQuest->bSlot].nPictureX + gnUiPanelX, sgQuestLogButtonPositions[ptQuest->bSlot].nPictureY - gnUiPanelY, -1, 5, 0);
+					D2GfxScaleDrawCel(&tCelContext, sgQuestLogButtonPositions[ptQuest->bSlot].nPictureX + gnUiPanelX, sgQuestLogButtonPositions[ptQuest->bSlot].nPictureY - gnUiPanelY, -1, 5, 0);
 					nSlot = ptQuest->bSlot;
 					sgQuestLog.nPageActiveButtonCount++;
 					break;
@@ -1124,7 +1091,7 @@ void __fastcall UIQuestLogDraw(void)
 					sgQuestLog.atRecs[sgQuestLog.nPageActiveButtonCount].bShown = 1;
 					tCelContext.hCelFile = sgQuestLog.ahQuestPictures[ptQuest->bPicture];
 					tCelContext.dwFrame = sgQuestLog.nHeldSlot == ptQuest->bSlot ? 25 : 0;
-					D2gfxScaleDrawCel(&tCelContext, sgQuestLogButtonPositions[ptQuest->bSlot].nPictureX + gnUiPanelX, sgQuestLogButtonPositions[ptQuest->bSlot].nPictureY - gnUiPanelY, -1, 5, 0);
+					D2GfxScaleDrawCel(&tCelContext, sgQuestLogButtonPositions[ptQuest->bSlot].nPictureX + gnUiPanelX, sgQuestLogButtonPositions[ptQuest->bSlot].nPictureY - gnUiPanelY, -1, 5, 0);
 					nSlot = ptQuest->bSlot;
 					sgQuestLog.nPageActiveButtonCount++;
 					break;
@@ -1133,12 +1100,12 @@ void __fastcall UIQuestLogDraw(void)
 				if (nSlot == sgQuestLog.nSelectedSlot)
 				{
 					tCelContext.dwFrame = 1;
-					D2gfxScaleDrawCel(&tCelContext, sgQuestLogButtonPositions[ptQuest->bSlot].nPictureX + gnUiPanelX - 4, sgQuestLogButtonPositions[ptQuest->bSlot].nPictureY - gnUiPanelY + sgnQuestSocketOffsetY + 5, -1, 5, 0);
+					D2GfxScaleDrawCel(&tCelContext, sgQuestLogButtonPositions[ptQuest->bSlot].nPictureX + gnUiPanelX - 4, sgQuestLogButtonPositions[ptQuest->bSlot].nPictureY - gnUiPanelY + sgnQuestSocketOffsetY + 5, -1, 5, 0);
 				}
 				else
 				{
 					tCelContext.dwFrame = 0;
-					D2gfxScaleDrawCel(&tCelContext, sgQuestLogButtonPositions[ptQuest->bSlot].nPictureX + gnUiPanelX - 4, sgQuestLogButtonPositions[ptQuest->bSlot].nPictureY - gnUiPanelY + (int)sgQuestLog.field_fb0 + 5, -1, 5, 0);
+					D2GfxScaleDrawCel(&tCelContext, sgQuestLogButtonPositions[ptQuest->bSlot].nPictureX + gnUiPanelX - 4, sgQuestLogButtonPositions[ptQuest->bSlot].nPictureY - gnUiPanelY + (int)sgQuestLog.field_fb0 + 5, -1, 5, 0);
 				}
 			}
 			nQuest++;
@@ -1153,7 +1120,7 @@ void __fastcall UIQuestLogDraw(void)
 			tCelContext.dwFrame = (DWORD)nFrame;
 			if (nFrame < 0 || nFrame > 6)
 				tCelContext.dwFrame = 0;
-			D2gfxScaleDrawCel(&tCelContext, gnUiPanelX + 110, gnScreenHeight + gnUiPanelY - 110, -1, 3, 0);
+			D2GfxScaleDrawCel(&tCelContext, gnUiPanelX + 110, gnScreenHeight + gnUiPanelY - 110, -1, 3, 0);
 		}
 	}
 	D2WinFontSet(8);
@@ -1199,7 +1166,7 @@ void __fastcall UIQuestLogDraw(void)
 	}
 	tCelContext.hCelFile = UILoadBuySellFile();
 	tCelContext.dwFrame = sgQuestLog.bCloseButtonHeld ? 11 : 10;
-	D2gfxScaleDrawCel(&tCelContext, gnUiPanelX + 278, gnScreenHeight + gnUiPanelY - 58, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, gnUiPanelX + 278, gnScreenHeight + gnUiPanelY - 58, -1, 5, 0);
 	nX = (int)CursorGetX();
 	nY = (int)CursorGetY();
 	nX -= gnUiPanelX;
@@ -1212,7 +1179,7 @@ void __fastcall UIQuestLogDraw(void)
 	}
 	tCelContext.hCelFile = sgQuestLog.hQuestLast;
 	tCelContext.dwFrame = sgQuestLog.bSpeechButtonHeld ? 1 : 0;
-	D2gfxScaleDrawCel(&tCelContext, gnUiPanelX + 226, gnScreenHeight + gnUiPanelY - 58, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, gnUiPanelX + 226, gnScreenHeight + gnUiPanelY - 58, -1, 5, 0);
 	if (nX > 229 && nX < 260 && nY > 390 && nY < 424)
 	{
 		pwszName = (const WORD *)D2LangStrGetStringByIndex(3720);
@@ -1221,7 +1188,7 @@ void __fastcall UIQuestLogDraw(void)
 	}
 }
 
-#define StrGetStringByIndex(nString)	((const WORD *)D2LangStrGetStringByIndexRaw(nString))
+#define StrGetStringByIndex(nString)	((const WORD *)StrGetStringByIndexRaw(nString))
 #define QUESTLOG_MAX_CHARS	300
 #define strQuestA1Q140		3739
 
@@ -1268,9 +1235,9 @@ lFail:
 		ptRec->dwPictureState = 2;
 		return;
 	}
-	fStarted = D2CommonStepTestGridBit(hQuest, sgatQuestLogQuests[nIndex].dwQuestRecordIndex, 0);
-	fDone = D2CommonStepTestGridBit(hQuest, sgatQuestLogQuests[nIndex].dwQuestRecordIndex, 13);
-	fRewarded = D2CommonStepTestGridBit(hQuest, sgatQuestLogQuests[nIndex].dwQuestRecordIndex, 1);
+	fStarted = StepTestGridBit(hQuest, sgatQuestLogQuests[nIndex].dwQuestRecordIndex, 0);
+	fDone = StepTestGridBit(hQuest, sgatQuestLogQuests[nIndex].dwQuestRecordIndex, 13);
+	fRewarded = StepTestGridBit(hQuest, sgatQuestLogQuests[nIndex].dwQuestRecordIndex, 1);
 	pQuestLog = sgatQuestLogQuests[nIndex].ptDesc;
 	if (pQuestLog == &sgatQuestDescs[22] && fRewarded)
 	{
@@ -1280,7 +1247,7 @@ lFail:
 	}
 	if (pQuestLog == &sgatQuestDescs[11] && !fStarted && !fDone)
 	{
-		if ((D2CommonStepTestGridBit(hQuest, 12, 0) || D2CommonStepTestGridBit(hQuest, 12, 13)) && bStatus == 1)
+		if ((StepTestGridBit(hQuest, 12, 0) || StepTestGridBit(hQuest, 12, 13)) && bStatus == 1)
 		{
 			ptRec->wNameId = pQuestLog->wNameId;
 			bStatus = 7;
@@ -1293,7 +1260,7 @@ lFail:
 			ptRec->bStatus = bStatus;
 			return;
 		}
-		if (D2CommonStepTestGridBit(hQuest, 14, 3) == 1)
+		if (StepTestGridBit(hQuest, 14, 3) == 1)
 		{
 			ptRec->wNameId = pQuestLog->wNameId;
 			bStatus = 5;
@@ -1306,7 +1273,7 @@ lFail:
 			ptRec->bStatus = bStatus;
 			return;
 		}
-		if (D2CommonStepTestGridBit(hQuest, 14, 4) == 1)
+		if (StepTestGridBit(hQuest, 14, 4) == 1)
 		{
 			ptRec->wNameId = pQuestLog->wNameId;
 			bStatus = 6;
@@ -1364,24 +1331,24 @@ lFail:
 		ptRec->wSpeechId = pQuestLog->wSpeechId;
 		sgQuestLog.abStatusShown[nIndex] = bStatus;
 		ptRec->bHasText = 1;
-		if (D2CommonStepTestGridBit(hQuest, sgatQuestLogQuests[nIndex].dwQuestRecordIndex, 12))
+		if (StepTestGridBit(hQuest, sgatQuestLogQuests[nIndex].dwQuestRecordIndex, 12))
 			ptRec->dwPictureState = 1;
 		else
 			ptRec->dwPictureState = 0;
 		return;
 	}
-	if (fRewarded && D2CommonStepTestGridBit(hQuest, sgatQuestLogQuests[nIndex].dwQuestRecordIndex, 15))
+	if (fRewarded && StepTestGridBit(hQuest, sgatQuestLogQuests[nIndex].dwQuestRecordIndex, 15))
 	{
 		bStatus = 10;
 		if (ptRec->dwQuestRecordIndex == 37)
 		{
-			if (D2CommonStepTestGridBit(hQuest, 37, 8) && !D2CommonStepTestGridBit(hQuest, 37, 9))
+			if (StepTestGridBit(hQuest, 37, 8) && !StepTestGridBit(hQuest, 37, 9))
 				bStatus = 6;
-			else if (!D2CommonStepTestGridBit(hQuest, 37, 8))
+			else if (!StepTestGridBit(hQuest, 37, 8))
 				bStatus = 5;
 		}
 		if (ptRec->dwQuestRecordIndex == 34)
-			bStatus = D2CommonStepTestGridBit(hQuest, 38, 4) != 0 ? 5 : 4;
+			bStatus = StepTestGridBit(hQuest, 38, 4) != 0 ? 5 : 4;
 		ptRec->bStatus = bStatus;
 		if (!pQuestLog || pQuestLog->QuestStatus[bStatus - 1].wShortDescriptionId == 3725)
 		{
@@ -1453,12 +1420,12 @@ lShowStatus:
 			ptRec->bHasText = 1;
 			ptRec->bStatus = bStatus;
 			if (bStatus == 13)
-				ptRec->dwPictureState = D2CommonStepTestGridBit(hQuest, sgatQuestLogQuests[nIndex].dwQuestRecordIndex, 12)
+				ptRec->dwPictureState = StepTestGridBit(hQuest, sgatQuestLogQuests[nIndex].dwQuestRecordIndex, 12)
 					? 1 : 0;
 			return;
 		}
 		ptRec->wNameId = pQuestLog->wNameId;
-		if ((!fStarted && !fDone && !D2CommonStepTestGridBit(hQuest, sgatQuestLogQuests[nIndex].dwQuestRecordIndex, 1) && hQuest2 && D2CommonStepTestGridBit(hQuest2, sgatQuestLogQuests[nIndex].dwQuestRecordIndex, 13) && ptRec->dwQuestRecordIndex != 19) || D2CommonStepTestGridBit(hQuest, sgatQuestLogQuests[nIndex].dwQuestRecordIndex, 14))
+		if ((!fStarted && !fDone && !StepTestGridBit(hQuest, sgatQuestLogQuests[nIndex].dwQuestRecordIndex, 1) && hQuest2 && StepTestGridBit(hQuest2, sgatQuestLogQuests[nIndex].dwQuestRecordIndex, 13) && ptRec->dwQuestRecordIndex != 19) || StepTestGridBit(hQuest, sgatQuestLogQuests[nIndex].dwQuestRecordIndex, 14))
 			wStringId = gnGameType ? 3730 : 3729;
 		else
 		{
@@ -1487,12 +1454,12 @@ lShowStatus:
 		ptRec->dwPictureState = 3;
 		ptRec->bHasText = 1;
 		if (bStatus == 13)
-			ptRec->dwPictureState = D2CommonStepTestGridBit(hQuest, sgatQuestLogQuests[nIndex].dwQuestRecordIndex, 12) ? 1 : 0;
+			ptRec->dwPictureState = StepTestGridBit(hQuest, sgatQuestLogQuests[nIndex].dwQuestRecordIndex, 12) ? 1 : 0;
 		return;
 	}
-	if (D2CommonStepTestGridBit(hQuest2, sgatQuestLogQuests[nIndex].dwQuestRecordIndex, 13))
+	if (StepTestGridBit(hQuest2, sgatQuestLogQuests[nIndex].dwQuestRecordIndex, 13))
 	{
-		if (ptRec->dwQuestRecordIndex == 21 && !D2CommonStepTestGridBit(hQuest, 21, 0) && D2CommonStepTestGridBit(hQuest, 21, 4) == 1)
+		if (ptRec->dwQuestRecordIndex == 21 && !StepTestGridBit(hQuest, 21, 0) && StepTestGridBit(hQuest, 21, 4) == 1)
 		{
 			wStringId = 989;
 			D2LangUnicodestrncpy(ptRec->wszText, StrGetStringByIndex(wStringId), QUESTLOG_MAX_CHARS);
@@ -1504,7 +1471,7 @@ lShowStatus:
 		}
 		else
 		{
-			if (fDone || D2CommonStepTestGridBit(hQuest, sgatQuestLogQuests[nIndex].dwQuestRecordIndex, 1))
+			if (fDone || StepTestGridBit(hQuest, sgatQuestLogQuests[nIndex].dwQuestRecordIndex, 1))
 			{
 				goto lFail;
 			}
@@ -1519,9 +1486,9 @@ lShowStatus:
 			return;
 		}
 	}
-	else if (D2CommonStepTestGridBit(hQuest2, sgatQuestLogQuests[nIndex].dwQuestRecordIndex, 15))
+	else if (StepTestGridBit(hQuest2, sgatQuestLogQuests[nIndex].dwQuestRecordIndex, 15))
 	{
-		if (fDone || D2CommonStepTestGridBit(hQuest, sgatQuestLogQuests[nIndex].dwQuestRecordIndex, 1))
+		if (fDone || StepTestGridBit(hQuest, sgatQuestLogQuests[nIndex].dwQuestRecordIndex, 1))
 		{
 			goto lFail;
 		}
@@ -1549,7 +1516,7 @@ void __fastcall UIQuestLogSendDoneRecords(void)
 		if (!sgQuestLog.atRecs[i].dwPictureState)
 		{
 			DWORD dwRec = UINPCMenuGetFirstQuestRecord();
-			D2CommonQuestRecordSetBit(dwRec, sgQuestLog.atRecs[i].dwQuestRecordIndex, 12);
+			QuestRecordSetBit(dwRec, sgQuestLog.atRecs[i].dwQuestRecordIndex, 12);
 			MsgSendCommandWord(88, (WORD)sgQuestLog.atRecs[i].dwQuestRecordIndex);
 		}
 }
@@ -1716,7 +1683,7 @@ void __stdcall UIQuestLogOnPanelButtonDown(_PARAMS *ptMsg)
 	{
 		ptMsg->dwHandled = 1;
 		ptMsg->dwResult = 0;
-		StormSMsgBreakHandlerChain(ptMsg);
+		SMsgBreakHandlerChain(ptMsg);
 		return;
 	}
 	nTab = UIQuestLogTabAt(nY, nX);
@@ -1728,7 +1695,7 @@ void __stdcall UIQuestLogOnPanelButtonDown(_PARAMS *ptMsg)
 			{
 				ptMsg->dwHandled = 1;
 				ptMsg->dwResult = 0;
-				StormSMsgBreakHandlerChain(ptMsg);
+				SMsgBreakHandlerChain(ptMsg);
 				return;
 			}
 			UIQuestLogSendDoneRecords();
@@ -1759,7 +1726,7 @@ void __stdcall UIQuestLogOnPanelButtonDown(_PARAMS *ptMsg)
 				}
 			ptMsg->dwHandled = 1;
 			ptMsg->dwResult = 0;
-			StormSMsgBreakHandlerChain(ptMsg);
+			SMsgBreakHandlerChain(ptMsg);
 			return;
 		}
 		if (nX >= 278 && nX <= 313 && nY >= 392 && nY <= 425)
@@ -1775,7 +1742,7 @@ void __stdcall UIQuestLogOnPanelButtonDown(_PARAMS *ptMsg)
 	}
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 static void __fastcall UIQuestLogSelectAct(int nAct)
@@ -1787,31 +1754,31 @@ static void __fastcall UIQuestLogSelectAct(int nAct)
 	switch (nAct)
 	{
 	case 2:
-		if (!D2CommonStepTestGridBit(UINPCMenuGetFirstQuestRecord(), 15, 0))
+		if (!StepTestGridBit(UINPCMenuGetFirstQuestRecord(), 15, 0))
 			nAct = 1;
-		if (!D2CommonStepTestGridBit(UINPCMenuGetFirstQuestRecord(), 7, 0))
+		if (!StepTestGridBit(UINPCMenuGetFirstQuestRecord(), 7, 0))
 			nAct = 0;
 		break;
 	case 3:
-		if (!D2CommonStepTestGridBit(UINPCMenuGetFirstQuestRecord(), 23, 0))
+		if (!StepTestGridBit(UINPCMenuGetFirstQuestRecord(), 23, 0))
 			nAct = 2;
-		if (!D2CommonStepTestGridBit(UINPCMenuGetFirstQuestRecord(), 15, 0))
+		if (!StepTestGridBit(UINPCMenuGetFirstQuestRecord(), 15, 0))
 			nAct = 1;
-		if (!D2CommonStepTestGridBit(UINPCMenuGetFirstQuestRecord(), 7, 0))
+		if (!StepTestGridBit(UINPCMenuGetFirstQuestRecord(), 7, 0))
 			nAct = 0;
 		break;
 	case 1:
-		if (!D2CommonStepTestGridBit(UINPCMenuGetFirstQuestRecord(), 7, 0))
+		if (!StepTestGridBit(UINPCMenuGetFirstQuestRecord(), 7, 0))
 			nAct = 0;
 		break;
 	case 4:
-		if (!D2CommonStepTestGridBit(UINPCMenuGetFirstQuestRecord(), 26, 0))
+		if (!StepTestGridBit(UINPCMenuGetFirstQuestRecord(), 26, 0))
 			nAct = 3;
-		if (!D2CommonStepTestGridBit(UINPCMenuGetFirstQuestRecord(), 23, 0))
+		if (!StepTestGridBit(UINPCMenuGetFirstQuestRecord(), 23, 0))
 			nAct = 2;
-		if (!D2CommonStepTestGridBit(UINPCMenuGetFirstQuestRecord(), 15, 0))
+		if (!StepTestGridBit(UINPCMenuGetFirstQuestRecord(), 15, 0))
 			nAct = 1;
-		if (!D2CommonStepTestGridBit(UINPCMenuGetFirstQuestRecord(), 7, 0))
+		if (!StepTestGridBit(UINPCMenuGetFirstQuestRecord(), 7, 0))
 			nAct = 0;
 		break;
 	}
@@ -1888,7 +1855,7 @@ void __stdcall UIQuestLogOnPanelButtonUp(_PARAMS *ptMsg)
 	GameButtonsClear();
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 static BOOL __fastcall UIQuestLogOnQuestionAnswered(DWORD dwContext, BOOL fByInput, DWORD dwButtonDown)
@@ -1902,7 +1869,7 @@ void __stdcall UIQuestLogOnCloseKey(_PARAMS *ptMsg)
 {
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 	if (sgQuestLog.dwPanelState == 2)
 	{
 		sgQuestLog.dwPanelState = 0;
@@ -1927,8 +1894,8 @@ static __inline void UIQuestLogOpenPanel(BOOL fMoveCursor)
 	UIQuestLogLoadCels();
 	sgQuestLog.dwPanelState = 2;
 	ptPlayer = UnitGetPlayer();
-	if (ptPlayer && (dwRoom = D2CommonUnitGetPathRoom(ptPlayer)) != 0 && (dwLevel = D2CommonDungeonRoomGetLevelId(dwRoom)) != 0)
-		UIQuestLogSelectAct(D2CommonDrlgGetActNum(0, dwLevel));
+	if (ptPlayer && (dwRoom = UnitGetPathRoom(ptPlayer)) != 0 && (dwLevel = D2CommonDungeonRoomGetLevelId(dwRoom)) != 0)
+		UIQuestLogSelectAct(DrlgGetActNum(0, dwLevel));
 	else
 		UIQuestLogSelectAct(0);
 	UIQuestLogBuildActRecords(sgQuestLog.nActShown, FALSE);
@@ -1997,7 +1964,7 @@ void __fastcall UIQuestLogOnPanelClosed(void)
 			if (!sgQuestLog.atRecs[i].dwPictureState)
 			{
 				DWORD dwRec = UINPCMenuGetFirstQuestRecord();
-				D2CommonQuestRecordSetBit(dwRec, sgQuestLog.atRecs[i].dwQuestRecordIndex, 12);
+				QuestRecordSetBit(dwRec, sgQuestLog.atRecs[i].dwQuestRecordIndex, 12);
 				MsgSendCommandWord(88, (WORD)sgQuestLog.atRecs[i].dwQuestRecordIndex);
 			}
 	sgQuestLog.bOpenButtonHeld = 0;
@@ -2028,7 +1995,7 @@ void __stdcall UIQuestLogOnOpenButtonDown(_PARAMS *ptMsg)
 		SoundInstCreateOrReuse(4, NULL, 0, 0, 0);
 		ptMsg->dwHandled = 1;
 		ptMsg->dwResult = 0;
-		StormSMsgBreakHandlerChain(ptMsg);
+		SMsgBreakHandlerChain(ptMsg);
 		return;
 	}
 	sgQuestLog.bOpenButtonHeld = 0;
@@ -2058,7 +2025,7 @@ void __stdcall UIQuestLogOnOpenButtonUp(_PARAMS *ptMsg)
 		sgQuestLog.bOpenButtonHeld = 0;
 		ptMsg->dwHandled = 1;
 		ptMsg->dwResult = 0;
-		StormSMsgBreakHandlerChain(ptMsg);
+		SMsgBreakHandlerChain(ptMsg);
 		return;
 	}
 	sgQuestLog.bOpenButtonHeld = 0;
@@ -2113,7 +2080,7 @@ void __fastcall UIQuestLogDrawOpenButton(void)
 		nRect = nScroll == 2 ? (D2GfxGetResolution() == 2 ? 1 : 3) : (D2GfxGetResolution() == 2 ? 0 : 2);
 	else
 		nRect = nScroll == 2 ? (D2GfxGetResolution() == 2 || UIGetState(2) ? 1 : 3) : (D2GfxGetResolution() == 2 ? 0 : 2);
-	nWidth = (int)D2CMPCelGetWidth(CelContextGetCel(&tCelContext));
+	nWidth = (int)D2CMPCelGetWidth(D2CMPCelContextGetCel(&tCelContext));
 	nTextWidth = D2WinFontGetTextWidth(D2LangStrGetStringByIndex(3928));
 	nX = nWidth / 2 - nTextWidth / 2 + sgatCloseButtonRects[nRect].nLeft + 1;
 	nY = sgatCloseButtonRects[nRect].nTextY + gnScreenHeight - 480;
@@ -2124,10 +2091,10 @@ void __fastcall UIQuestLogDrawOpenButton(void)
 	nY = sgatCloseButtonRects[nRect].nBottom + gnScreenHeight - 480;
 	if (ScrollGetSplit() == 2)
 		nX += (gnScreenWidth - 640) / 2;
-	D2gfxScaleDrawCel(&tCelContext, nX, nY, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, nX, nY, -1, 5, 0);
 	tCelContext.hCelFile = sghLevelButton;
 	tCelContext.dwFrame = sgQuestLog.bOpenButtonHeld && UIQuestLogTestPointerOverOpenButton();
-	D2gfxScaleDrawCel(&tCelContext, nX + 3, nY - 4, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, nX + 3, nY - 4, -1, 5, 0);
 }
 
 static int UIQuestLogFindQuest(DWORD dwQuest)
@@ -2244,9 +2211,9 @@ void __fastcall UIQuestLogOnUpdate(DWORD dwUnused1, BYTE *pbCmd)
 			else
 			{
 				hQuest = UINPCMenuGetFirstQuestRecord();
-				if (hQuest && D2CommonStepTestGridBit(hQuest, 1, 0))
+				if (hQuest && StepTestGridBit(hQuest, 1, 0))
 					return;
-				if (D2CommonStepTestGridBit(hQuest, 1, 1))
+				if (StepTestGridBit(hQuest, 1, 1))
 					return;
 				sgQuestLog.field_01c = pbCmd[4];
 				if ((int)sgQuestLog.field_01c > 5 || (int)sgQuestLog.field_01c < 0)
@@ -2279,7 +2246,7 @@ void __fastcall UIQuestLogOnUpdate(DWORD dwUnused1, BYTE *pbCmd)
 	if (nIndex != -1)
 	{
 		if (pbCmd[3] >= 14)
-			FogErrorManagerLog("Bad ptCmd->bNewStatus = %d for %d alert %d\n", pbCmd[3], pbCmd[1], pbCmd[2]);
+			ErrorManagerLog("Bad ptCmd->bNewStatus = %d for %d alert %d\n", pbCmd[3], pbCmd[1], pbCmd[2]);
 		sgQuestLog.tMsg.abStatus[nIndex] = pbCmd[3];
 		if (!sgQuestLog.bTextActive)
 		{
@@ -2340,7 +2307,7 @@ BOOL __fastcall UIQuestLogTestQuestFlagsClear(DWORD dwQuest)
 			if (sgatQuestLogQuests[i].dwQuestId == dwQuest)
 			{
 				dwNumber = sgatQuestLogQuests[i].dwQuestRecordIndex;
-				if (dwNumber != 41 && UINPCMenuGetSecondQuestRecord() && !D2CommonStepTestGridBit(UINPCMenuGetSecondQuestRecord(), dwNumber, 13) && UINPCMenuGetFirstQuestRecord() && !D2CommonStepTestGridBit(UINPCMenuGetFirstQuestRecord(), dwNumber, 1) && !D2CommonStepTestGridBit(UINPCMenuGetFirstQuestRecord(), dwNumber, 0) && !D2CommonStepTestGridBit(UINPCMenuGetFirstQuestRecord(), dwNumber, 14))
+				if (dwNumber != 41 && UINPCMenuGetSecondQuestRecord() && !StepTestGridBit(UINPCMenuGetSecondQuestRecord(), dwNumber, 13) && UINPCMenuGetFirstQuestRecord() && !StepTestGridBit(UINPCMenuGetFirstQuestRecord(), dwNumber, 1) && !StepTestGridBit(UINPCMenuGetFirstQuestRecord(), dwNumber, 0) && !StepTestGridBit(UINPCMenuGetFirstQuestRecord(), dwNumber, 14))
 				{
 					if (dwQuest == 1)
 					{
@@ -2405,7 +2372,7 @@ void __fastcall UIQuestLogSpawnQuestUnits(int nX, int nY)
 	if (!sgQuestLog.fQuestUnitPending)
 		return;
 	pdwSeed = &UnitGetPlayer()->tSeed;
-	nCount = (int)D2CommonSeedRand(pdwSeed, 3) + 2;
+	nCount = (int)SeedRand(pdwSeed, 3) + 2;
 	for (i = 0; i < nCount; i++)
 	{
 		sgQuestLog.dwQuestUnitId = UnitCreateWithClientId(149, nX + i % 2, nY + i % 2, UNIT_MONSTER, 1)->dwId;

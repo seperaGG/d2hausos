@@ -198,7 +198,7 @@ void __fastcall SkillItemUse(UNIT *ptUnit, DWORD dwSkill, DWORD dwLevel, UNIT *p
 
 	if (!ptUnit)
 		return;
-	ptSkillData = (SKILLSTXT *)D2CommonDataTblsGetSkill(dwSkill);
+	ptSkillData = (SKILLSTXT *)DataTblsGetSkill(dwSkill);
 #line 172
 	D2ASSERT(ptSkillData);
 #line 173
@@ -207,12 +207,12 @@ void __fastcall SkillItemUse(UNIT *ptUnit, DWORD dwSkill, DWORD dwLevel, UNIT *p
 	if (!ptEffect)
 		return;
 	ptOldTarget = UnitFindPathTarget(ptUnit);
-	dwOldX = D2CommonPathGetTargetXRaw((DWORD)ptUnit->ptPath);
-	dwOldY = D2CommonPathGetTargetYRaw((DWORD)ptUnit->ptPath);
+	dwOldX = PathGetTargetXRaw((DWORD)ptUnit->ptPath);
+	dwOldY = PathGetTargetYRaw((DWORD)ptUnit->ptPath);
 	if (ptTarget)
-		D2CommonUnitSetTarget(ptUnit, ptTarget);
+		UnitSetTarget(ptUnit, ptTarget);
 	else
-		D2CommonPathSetTargetCoordRaw((DWORD)ptUnit->ptPath, dwX, dwY);
+		PathSetTargetCoordRaw((DWORD)ptUnit->ptPath, dwX, dwY);
 	if (!ptEffect->pfnStart || ptEffect->pfnStart(ptUnit, (int)dwLevel))
 	{
 		if (ptEffect->pfnDo)
@@ -227,9 +227,9 @@ void __fastcall SkillItemUse(UNIT *ptUnit, DWORD dwSkill, DWORD dwLevel, UNIT *p
 			SkillsSpawnMissileTowardAim(ptUnit, ptEffect->dwMissile, dwLevel);
 	}
 	if (ptOldTarget)
-		D2CommonUnitSetTarget(ptUnit, ptOldTarget);
+		UnitSetTarget(ptUnit, ptOldTarget);
 	else
-		D2CommonPathSetTargetCoordRaw((DWORD)ptUnit->ptPath, dwOldX, dwOldY);
+		PathSetTargetCoordRaw((DWORD)ptUnit->ptPath, dwOldX, dwOldY);
 }
 
 void __fastcall SkillItemUseAtPoint(UNIT *ptUnit, DWORD dwSkill, DWORD dwLevel, DWORD dwX, DWORD dwY, WORD wArg)
@@ -242,7 +242,7 @@ DWORD __fastcall SkillsCalcAheadPosition(UNIT *ptUnit, int *pnX, int *pnY)
 	int nDir;
 	int nY;
 
-	nDir = D2CommonUnitGetPathFlagByte(ptUnit) >> 3;
+	nDir = UnitGetPathFlagByte(ptUnit) >> 3;
 	{
 		int anAround[16] = SKILLITEM_AROUND;
 
@@ -268,12 +268,12 @@ BOOL __fastcall SkillsGetAimPosition(UNIT *ptUnit, DWORD *pdwArg2, DWORD *pdwArg
 	else
 	{
 		hPath = (DWORD)ptUnit->ptPath;
-		*pdwArg2 = D2CommonPathGetTargetXRaw(hPath);
-		*pdwArg3 = D2CommonPathGetTargetYRaw(hPath);
+		*pdwArg2 = PathGetTargetXRaw(hPath);
+		*pdwArg3 = PathGetTargetYRaw(hPath);
 	}
 	if (!*pdwArg2 || !*pdwArg3)
 	{
-		nDir = D2CommonUnitGetPathFlagByte(ptUnit) >> 3;
+		nDir = UnitGetPathFlagByte(ptUnit) >> 3;
 		{
 			int anAround[16] = SKILLITEM_AROUND;
 

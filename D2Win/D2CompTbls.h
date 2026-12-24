@@ -3,7 +3,7 @@
 
 #include <stddef.h>
 
-struct EXCELCOLDESC
+struct EXCELFIELD
 {
 	const char *pszName;
 	int nType;
@@ -11,7 +11,6 @@ struct EXCELCOLDESC
 	int nOffset;
 	void *pIndex;
 };
-typedef struct EXCELCOLDESC EXCELCOLDESC, *PTEXCELCOLDESC;
 
 #define EXCEL_TYPE_END 0
 #define EXCEL_TYPE_STRING 1
@@ -116,7 +115,7 @@ struct ITEMSTXT
 	char group[16];
 	DWORD TMogType;
 	char name[64];
-	WORD wszName[64];
+	Unicode wszName[64];
 	char flippyfile[32];
 	char invfile[32];
 	char uniqueinvfile[32];
@@ -201,29 +200,5 @@ struct ITEMTYPESTATSTBLDESC
 	PTITEMTYPESTXT ptItemTypeStats;
 };
 
-extern "C"
-{
-	void *__stdcall FogOrdinal10211(void);
-	int __stdcall FogOrdinal10215(void *, DWORD);
-	void __stdcall FogOrdinal10207(void *, void *, void *, DWORD, DWORD);
-	void *__stdcall FogOrdinal10208(void *, int);
-	void __stdcall FogOrdinal10209(void *);
-	DWORD __stdcall FogOrdinal10210(void *);
-	DWORD __fastcall D2LangOrdinal10003(DWORD);
-}
-#define FogExcelReadRecords(hExcel, pFields, pRecords, nRows, nStride) \
-	FogOrdinal10207((hExcel), (pFields), (pRecords), (DWORD)(nRows), (DWORD)(nStride))
-#define FogExcelOpen(pBuffer, nSize) \
-	FogOrdinal10208((pBuffer), (nSize))
-#define FogExcelClose(hExcel) \
-	FogOrdinal10209(hExcel)
-#define FogExcelGetRowCount(hExcel) \
-	FogOrdinal10210(hExcel)
-#define FogExcelIndexCreate() \
-	FogOrdinal10211()
-#define FogExcelIndexAddCode(hIndex, dwCode) \
-	FogOrdinal10215((hIndex), (DWORD)(dwCode))
-#define D2LangStrGetStringByKey(pszKey) \
-	((void *)D2LangOrdinal10003((DWORD)(pszKey)))
 
 #endif

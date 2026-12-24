@@ -4,7 +4,6 @@
 #include <windows.h>
 #include <ctype.h>
 #include "Archive.h"
-#include "D2LangLinkNames.h"
 
 #define UNICODE_TOUPPER(w)	((w) < 256 ? Unicode::_toUpperTable[(w)] : (w))
 
@@ -147,6 +146,6 @@ void __stdcall StrFormatInt(Unicode *pszDst, int nValue, int nMaxLength);
 void __stdcall StrFormatUnsigned(Unicode *pszDst, unsigned int nValue, int nMaxLength);
 void __stdcall StrFormatInt64(Unicode *pszDst, __int64 nValue, int nMaxLength);
 void __stdcall StrFormatUInt64Suffix(Unicode *pszDst, unsigned __int64 nValue, int nMaxLength);
-WORD __stdcall StrGetStringIndexByKey(const char *pszKey, Unicode **ppString);
+WORD __stdcall StrGetStringIdByKey(const char *pszKey, Unicode **ppString);
 
 #endif

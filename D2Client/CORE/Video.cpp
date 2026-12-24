@@ -39,7 +39,7 @@ void __fastcall VideoRaiseAuxBattleNet(int nVideo)
 
 	nId = gatVideos[nVideo].nId;
 	nLast = 34;
-	if (StormSRegLoadString("Diablo II", "Aux Battle.net", 0, szValue, sizeof(szValue)))
+	if (SRegLoadString("Diablo II", "Aux Battle.net", 0, szValue, sizeof(szValue)))
 	{
 		sscanf(szValue, "%d.%d.%d.%d", &nAddress1, &nAddress2, &nAddress3, &nLast);
 		bHave = (BYTE)nLast;
@@ -108,7 +108,7 @@ void __fastcall VideoRaiseAuxBattleNet(int nVideo)
 			break;
 		}
 		sprintf(szValue, "%d.%d.%d.%d", 216, 148, 246, nLast);
-		StormSRegSaveString("Diablo II", "Aux Battle.net", 0, szValue);
+		SRegSaveString("Diablo II", "Aux Battle.net", 0, szValue);
 	}
 }
 
@@ -159,17 +159,17 @@ void __fastcall VideoPlay(int VideoId)
 	{
 		char szLocale[4];
 
-		D2LangStrGetLanguageName(szLocale, 0);
+		StrGetLanguageName(szLocale, 0);
 		sprintf(szPath, "%s\\video\\%s\\%s", "DATA\\LOCAL", szLocale, szName);
 	}
 	else
 	{
 		sprintf(szPath, "%s\\video\\%s", "DATA\\GLOBAL", szName);
 	}
-	FogErrorManagerLog("video sound prep start %d\n", GetTickCount());
+	ErrorManagerLog("video sound prep start %d\n", GetTickCount());
 	SoundHdrStopAll();
 	SoundSongInit();
-	FogErrorManagerLog("video sound prep end %d\n", GetTickCount());
+	ErrorManagerLog("video sound prep end %d\n", GetTickCount());
 	D2WinArchiveCloseDiscs();
 	fExpansion = FALSE;
 	fOpened = FALSE;
@@ -194,7 +194,7 @@ void __fastcall VideoPlay(int VideoId)
 	else if (VideoId == 6)
 		fExpansion = TRUE;
 	DiscSetExpansion(fExpansion);
-	FogErrorManagerLog("switch to video cd %d\n", GetTickCount());
+	ErrorManagerLog("switch to video cd %d\n", GetTickCount());
 	if (D2WinArchiveOpenCinematicsDisc(fExpansion ? DiscAskPlay : DiscAskCinematics, FALSE, fExpansion))
 	{
 		fOpened = TRUE;
@@ -202,8 +202,8 @@ void __fastcall VideoPlay(int VideoId)
 		{
 			HANDLE hFile;
 
-			if (StormSFileOpenFileEx(0, szPath, 0, &hFile))
-				StormSFileCloseFile(hFile);
+			if (SFileOpenFileEx(0, szPath, 0, &hFile))
+				SFileCloseFile(hFile);
 			else
 				sprintf(szPath, "%s\\video\\%s\\%s", "DATA\\LOCAL", "ENG", szName);
 		}
@@ -213,9 +213,9 @@ void __fastcall VideoPlay(int VideoId)
 		if (D2WinCutsceneCreateWindow())
 		{
 			if (sgbLeaveAfterVideo)
-				D2gfxWindowPlayCutscene(szPath, dwMode, 0);
+				D2GfxWindowPlayCutscene(szPath, dwMode, 0);
 			else
-				D2gfxWindowPlayCutscene(szPath, dwMode, MsgSendPing);
+				D2GfxWindowPlayCutscene(szPath, dwMode, MsgSendPing);
 			fWindow = TRUE;
 		}
 		if (VideoId != 5 || !sgbPlaySecondVideo)
@@ -250,20 +250,20 @@ void __fastcall VideoPlay(int VideoId)
 			{
 				char szLocale[4];
 
-				D2LangStrGetLanguageName(szLocale, 0);
+				StrGetLanguageName(szLocale, 0);
 				sprintf(szPath, "%s\\video\\%s\\%s", "DATA\\LOCAL", szLocale, szName);
 			}
 			else
 			{
 				sprintf(szPath, "%s\\video\\%s", "DATA\\GLOBAL", szName);
 			}
-			if (StormSFileOpenFileEx(0, szPath, 0, &hFile))
-				StormSFileCloseFile(hFile);
+			if (SFileOpenFileEx(0, szPath, 0, &hFile))
+				SFileCloseFile(hFile);
 			else
 				sprintf(szPath, "%s\\video\\%s\\%s", "DATA\\LOCAL", "ENG", szName);
 			if (D2WinCutsceneCreateWindow())
 			{
-				D2gfxWindowPlayCutscene(szPath, dwMode, MsgSendPing);
+				D2GfxWindowPlayCutscene(szPath, dwMode, MsgSendPing);
 				VideoRaiseAuxBattleNet(6);
 			}
 		}
@@ -290,5 +290,5 @@ void __fastcall VideoPlay(int VideoId)
 	D2WinArchiveCloseDiscs();
 	D2WinArchiveOpenPlayDisc(DiscAskPlay, DiscAskPlayAgain, FALSE, sgptInitParams);
 	sgbVideoBusy = FALSE;
-	FogErrorManagerLog("switch to play cd %d\n", GetTickCount());
+	ErrorManagerLog("switch to play cd %d\n", GetTickCount());
 }

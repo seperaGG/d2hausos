@@ -98,7 +98,7 @@ static void __fastcall SkillsBarOnHowlUse(UNIT *ptUnit, int nLevel)
 {
 	DWORD dwValue;
 
-	dwValue = D2CommonSkillsGetTypeParamOne(SKILL_HOWL) * (DWORD)(nLevel - 1) + (DWORD)D2CommonMissileTblsGetVel(MISSILE_HOWL);
+	dwValue = SkillsGetTypeParamOne(SKILL_HOWL) * (DWORD)(nLevel - 1) + (DWORD)MissileTblsGetVel(MISSILE_HOWL);
 	ptUnit->dwFlags0 |= 64;
 	SkillsSpawnMissileCircleAtUnit(ptUnit, ptUnit, MISSILE_HOWL, 65535, (DWORD)nLevel, dwValue);
 }
@@ -108,7 +108,7 @@ static BOOL __fastcall SkillsBarOnFindPotionStart(UNIT *ptUnit, int nLevel)
 	UNIT *ptTarget;
 
 	ptTarget = UnitFindPathTarget(ptUnit);
-	if (!ptTarget || !D2CommonSkillsUnitTestGuardD(ptTarget))
+	if (!ptTarget || !SkillsUnitTestGuardD(ptTarget))
 		return FALSE;
 	SoundInstCreateOrReuse(2496, ptUnit, 0, 0, 0);
 	return TRUE;
@@ -130,9 +130,9 @@ static void __fastcall SkillsBarOnShoutUse(UNIT *ptUnit, int nLevel)
 {
 	MISSILESTXT *ptMissileTxt;
 
-	ptMissileTxt = (MISSILESTXT *)D2CommonMissileTblsGetMissile(MISSILE_SHOUT);
+	ptMissileTxt = (MISSILESTXT *)MissileTblsGetMissile(MISSILE_SHOUT);
 	ptUnit->dwFlags0 |= 64;
-	SkillsSpawnMissileCircleAtUnit(ptUnit, ptUnit, MISSILE_SHOUT, 65535, (DWORD)nLevel, (DWORD)D2CommonMissileTblsGetVel(MISSILE_SHOUT) + (DWORD)(ptMissileTxt->Param1 * (nLevel - 1)));
+	SkillsSpawnMissileCircleAtUnit(ptUnit, ptUnit, MISSILE_SHOUT, 65535, (DWORD)nLevel, (DWORD)MissileTblsGetVel(MISSILE_SHOUT) + (DWORD)(ptMissileTxt->Param1 * (nLevel - 1)));
 }
 
 static BOOL __fastcall SkillsBarOnStunStart(UNIT *ptUnit, int nLevel)
@@ -155,7 +155,7 @@ static BOOL __fastcall SkillsBarOnConcentrateStart(UNIT *ptUnit, int nLevel)
 
 static BOOL __fastcall SkillsBarOnFrenzyStart(UNIT *ptUnit, int nLevel)
 {
-	SoundInstCreateOrReuse(UnitSndGetHitClassSound(ptUnit, D2CommonUnitGetStateByte(ptUnit)), ptUnit, 0, 0, 0);
+	SoundInstCreateOrReuse(UnitSndGetHitClassSound(ptUnit, UnitGetStateByte(ptUnit)), ptUnit, 0, 0, 0);
 	return TRUE;
 }
 
@@ -165,10 +165,10 @@ static void __fastcall SkillsBarOnFrenzyUse(UNIT *ptUnit, int nLevel)
 
 	if ((int)(ptUnit->nSeqPos & 0xFFFFFF00) >= 1536)
 		return;
-	SoundInstCreateOrReuse(UnitSndGetHitClassSound(ptUnit, D2CommonUnitGetStateByte(ptUnit)), ptUnit, 4, 0, 0);
+	SoundInstCreateOrReuse(UnitSndGetHitClassSound(ptUnit, UnitGetStateByte(ptUnit)), ptUnit, 4, 0, 0);
 	ptNext = SkillsBarFindNextUnitNear(ptUnit);
 	if (ptNext)
-		D2CommonPathTurnToSquare(ptUnit->ptPath, D2CommonUnitGetX(ptNext), D2CommonUnitGetY(ptNext), 0);
+		PathTurnToSquare(ptUnit->ptPath, D2CommonUnitGetX(ptNext), D2CommonUnitGetY(ptNext), 0);
 }
 
 static UNIT * __fastcall SkillsBarFindNextUnitNear(UNIT *ptUnit)
@@ -190,7 +190,7 @@ static UNIT * __fastcall SkillsBarFindNextUnitNear(UNIT *ptUnit)
 	ptCompared = UnitFindPathTarget(ptUnit);
 	ptLeast = NULL;
 	ptGreatest = NULL;
-	hRoom = D2CommonUnitGetPathRoom(ptUnit);
+	hRoom = UnitGetPathRoom(ptUnit);
 	dwLeastId = 0xFFFFFFFF;
 	dwGreatestId = 0;
 	nX = (int)D2CommonUnitGetX(ptUnit);
@@ -203,12 +203,12 @@ static UNIT * __fastcall SkillsBarFindNextUnitNear(UNIT *ptUnit)
 	tArgs.nDistance = 5;
 	tArgs.pFieldPair = (void *)D2CommonFieldTblsAllocPair();
 	D2CommonFieldTblsSetPair(tArgs.pFieldPair, nX, nY);
-	D2CommonUnitFindsInit(0, &tFind, hRoom, nX, nY, 3, 0, &tArgs);
-	D2CommonUnitFindsFindUnits(&tFind);
+	UnitFindsInit(0, &tFind, hRoom, nX, nY, 3, 0, &tArgs);
+	UnitFindsFindUnits(&tFind);
 	for (i = 0; i < tFind.nNumUnits; i++)
 	{
 		ptFound = tFind.phUnitsArray[i];
-		if (!UnitTestSelectEnemy(ptUnit, ptFound) || !D2CommonUnitTestPositionClear(ptUnit, ptFound, 0))
+		if (!UnitTestSelectEnemy(ptUnit, ptFound) || !UnitTestPositionClear(ptUnit, ptFound, 0))
 			continue;
 		if (ptFound->dwId < dwLeastId)
 		{
@@ -227,7 +227,7 @@ static UNIT * __fastcall SkillsBarFindNextUnitNear(UNIT *ptUnit)
 		ptNext = ptGreatest;
 	if (!ptNext)
 		ptNext = UnitFindPathTarget(ptUnit);
-	D2CommonUnitFindsFreeArray(&tFind);
+	UnitFindsFreeArray(&tFind);
 	D2CommonFieldTblsFreePair(tArgs.pFieldPair);
 	return ptNext;
 }
@@ -253,14 +253,14 @@ static void __fastcall SkillsBarOnDoubleThrowUse(UNIT *ptUnit, int nLevel)
 	DWORD hItem;
 	DWORD dwMissile;
 
-	hItem = D2CommonUnitGetActiveWeapon(ptUnit, TRUE);
+	hItem = UnitGetActiveWeapon(ptUnit, TRUE);
 	if ((int)(ptUnit->nSeqPos & 0xFFFFFF00) >= 2304)
 		ptUnit->dwFlags0 |= 64;
 	if (!hItem)
 		return;
-	if (!D2CommonITEMSGetTypeThrowable(hItem) && !D2CommonStatsGetTotalValue(hItem, 125))
+	if (!ITEMSGetTypeThrowable(hItem) && !StatsGetTotalValue(hItem, 125))
 		return;
-	dwMissile = D2CommonITEMSGetTypeMissileType(hItem);
+	dwMissile = ITEMSGetTypeMissileType(hItem);
 	if (dwMissile == 65535)
 		return;
 	if (D2CommonITEMSGetType(hItem) == 38)
@@ -277,7 +277,7 @@ static BOOL __fastcall SkillsBarOnFindItemStart(UNIT *ptUnit, int nLevel)
 	UNIT *ptTarget;
 
 	ptTarget = UnitFindPathTarget(ptUnit);
-	if (!ptTarget || !D2CommonSkillsUnitTestGuardA(ptTarget))
+	if (!ptTarget || !SkillsUnitTestGuardA(ptTarget))
 		return FALSE;
 	SoundInstCreateOrReuse(2496, ptUnit, 0, 0, 0);
 	return TRUE;
@@ -289,7 +289,7 @@ static void __fastcall SkillsBarOnFindItemUse(UNIT *ptUnit, int nLevel)
 
 	ptTarget = UnitFindPathTarget(ptUnit);
 	ptUnit->dwFlags0 |= 64;
-	if (!ptTarget || !D2CommonUnitTestMonsterSoft(ptTarget))
+	if (!ptTarget || !UnitTestMonsterSoft(ptTarget))
 		return;
 	MonsterSpawnBleedMissiles(ptTarget, FALSE);
 	SoundInstCreateOrReuse(2499, ptUnit, 0, 0, 0);
@@ -297,7 +297,7 @@ static void __fastcall SkillsBarOnFindItemUse(UNIT *ptUnit, int nLevel)
 
 static BOOL __fastcall SkillsBarOnDoubleSwingStart(UNIT *ptUnit, int nLevel)
 {
-	SoundInstCreateOrReuse(UnitSndGetHitClassSound(ptUnit, D2CommonUnitGetStateByte(ptUnit)), ptUnit, 0, 0, 0);
+	SoundInstCreateOrReuse(UnitSndGetHitClassSound(ptUnit, UnitGetStateByte(ptUnit)), ptUnit, 0, 0, 0);
 	return TRUE;
 }
 
@@ -307,23 +307,23 @@ static void __fastcall SkillsBarOnDoubleSwingUse(UNIT *ptUnit, int nLevel)
 
 	if ((int)(ptUnit->nSeqPos & 0xFFFFFF00) >= 1536)
 		return;
-	SoundInstCreateOrReuse(UnitSndGetHitClassSound(ptUnit, D2CommonUnitGetStateByte(ptUnit)), ptUnit, 4, 0, 0);
+	SoundInstCreateOrReuse(UnitSndGetHitClassSound(ptUnit, UnitGetStateByte(ptUnit)), ptUnit, 4, 0, 0);
 	ptNext = SkillsBarFindNextUnitNear(ptUnit);
 	if (ptNext)
-		D2CommonPathTurnToSquare(ptUnit->ptPath, D2CommonUnitGetX(ptNext), D2CommonUnitGetY(ptNext), 0);
+		PathTurnToSquare(ptUnit->ptPath, D2CommonUnitGetX(ptNext), D2CommonUnitGetY(ptNext), 0);
 }
 
 static BOOL SkillsBarTestPointInTown(UNIT *ptUnit, int nX, int nY)
 {
 	DWORD hRoom;
 
-	hRoom = D2CommonUnitGetPathRoom(ptUnit);
+	hRoom = UnitGetPathRoom(ptUnit);
 	if (!hRoom)
 		return TRUE;
 	hRoom = (DWORD)D2CommonDungeonFindRoomGame(hRoom, nX, nY);
 	if (!hRoom)
 		return TRUE;
-	return D2CommonDungeonRoomIsTown(hRoom);
+	return DungeonRoomIsTown(hRoom);
 }
 
 BOOL __fastcall SkillsBarOnLeapStart(UNIT *ptUnit, int nLevel)
@@ -346,7 +346,7 @@ BOOL __fastcall SkillsBarOnLeapStart(UNIT *ptUnit, int nLevel)
 	int nFoundY;
 	BOOL fFound;
 
-	hSkill = D2CommonUnitGetSkillThirdCached(ptUnit);
+	hSkill = UnitGetSkillThirdCached(ptUnit);
 	fMonster = ptUnit->eType == UNIT_MONSTER;
 #line 488
 	D2ASSERT(hSkill);
@@ -357,7 +357,7 @@ BOOL __fastcall SkillsBarOnLeapStart(UNIT *ptUnit, int nLevel)
 		{
 			if (!SkillsGetAimPosition(ptUnit, (DWORD *)&nX, (DWORD *)&nY))
 				return FALSE;
-			D2CommonSkillsSetNodeScratchF(hSkill, 0xFFFFFFFF);
+			SkillsSetNodeScratchF(hSkill, 0xFFFFFFFF);
 		}
 		else
 		{
@@ -368,7 +368,7 @@ BOOL __fastcall SkillsBarOnLeapStart(UNIT *ptUnit, int nLevel)
 		}
 		tPoint.dwX = (DWORD)nX;
 		tPoint.dwY = (DWORD)nY;
-		if (!D2CommonCollisnFindSpawnPointNear(D2CommonUnitGetPathRoom(ptUnit), &tPoint, D2CommonUnitGetSizeX(ptUnit), 15361, 0))
+		if (!CollisnFindSpawnPointNear(UnitGetPathRoom(ptUnit), &tPoint, UnitGetSizeX(ptUnit), 15361, 0))
 			return FALSE;
 		nX = (int)tPoint.dwX;
 		nY = (int)tPoint.dwY;
@@ -379,8 +379,8 @@ BOOL __fastcall SkillsBarOnLeapStart(UNIT *ptUnit, int nLevel)
 			return FALSE;
 		if (SkillsBarTestPointInTown(ptUnit, nX, nY))
 			return FALSE;
-		nRange = D2CommonSkillsCalcCurveParamOne(nLevel, D2CommonSkillsGetNodeType(hSkill));
-		nDist = D2CommonUnitUtilGetDistance(ptUnit, nX, nY);
+		nRange = SkillsCalcCurveParamOne(nLevel, D2CommonSkillsGetNodeType(hSkill));
+		nDist = UnitUtilGetDistance(ptUnit, nX, nY);
 		if (!nDist)
 			nDist = 1;
 		nUnitX = (int)D2CommonUnitGetX(ptUnit);
@@ -406,11 +406,11 @@ BOOL __fastcall SkillsBarOnLeapStart(UNIT *ptUnit, int nLevel)
 		fFound = FALSE;
 		while (nTries)
 		{
-			hRoom = (DWORD)D2CommonDungeonFindRoomGame(D2CommonUnitGetPathRoom(ptUnit), tPoint.dwX, tPoint.dwY);
-			hRoom = (DWORD)D2CommonCollisnFindSpawnPointNear(hRoom, &tPoint, D2CommonUnitGetSizeX(ptUnit), 7177, 1);
+			hRoom = (DWORD)D2CommonDungeonFindRoomGame(UnitGetPathRoom(ptUnit), tPoint.dwX, tPoint.dwY);
+			hRoom = (DWORD)CollisnFindSpawnPointNear(hRoom, &tPoint, UnitGetSizeX(ptUnit), 7177, 1);
 			nFoundX = (int)tPoint.dwX;
 			nFoundY = (int)tPoint.dwY;
-			if (hRoom && !D2CommonCollisnTestPatternAnyRaw(hRoom, nFoundX, nFoundY, D2CommonPathGetCollisionPatternByUnit(ptUnit), 7177) && D2CommonSkillsAddFieldA(nUnitX, nUnitY, nFoundX, nFoundY, hRoom, 2052) && D2CommonUnitUtilGetDistance(ptUnit, nFoundX, nFoundY) <= nRange)
+			if (hRoom && !CollisnTestPatternAnyRaw(hRoom, nFoundX, nFoundY, PathGetCollisionPatternByUnit(ptUnit), 7177) && SkillsAddFieldA(nUnitX, nUnitY, nFoundX, nFoundY, hRoom, 2052) && UnitUtilGetDistance(ptUnit, nFoundX, nFoundY) <= nRange)
 			{
 				nX = nFoundX;
 				nY = nFoundY;
@@ -436,23 +436,23 @@ BOOL __fastcall SkillsBarOnLeapStart(UNIT *ptUnit, int nLevel)
 			return FALSE;
 		}
 	}
-	hRoom = (DWORD)D2CommonDungeonFindRoomGame(D2CommonUnitGetPathRoom(ptUnit), nX, nY);
-	D2CommonCollisnSetPattern(hRoom, nX, nY, D2CommonPathGetCollisionPatternByUnit(ptUnit), 128);
+	hRoom = (DWORD)D2CommonDungeonFindRoomGame(UnitGetPathRoom(ptUnit), nX, nY);
+	CollisnSetPattern(hRoom, nX, nY, PathGetCollisionPatternByUnit(ptUnit), 128);
 	D2CommonStatsUnitSetActiveStateBit(ptUnit, 54, 1);
-	D2CommonSkillsSetNodeScratchC(hSkill, nX);
-	D2CommonSkillsSetNodeScratchD(hSkill, nY);
+	SkillsSetNodeScratchC(hSkill, nX);
+	SkillsSetNodeScratchD(hSkill, nY);
 	if (fMonster)
 	{
 		ptTarget = UnitFindPathTarget(ptUnit);
 		if (ptTarget)
 		{
-			D2CommonSkillsSetNodeScratchE(hSkill, ptTarget->eType);
-			D2CommonSkillsSetNodeScratchF(hSkill, ptTarget->dwId);
+			SkillsSetNodeScratchE(hSkill, ptTarget->eType);
+			SkillsSetNodeScratchF(hSkill, ptTarget->dwId);
 		}
 	}
 	else
 		SoundInstCreateOrReuse(2514, ptUnit, 0, 0, 0);
-	D2CommonSkillsSetNodeFlags(hSkill, 4224);
+	SkillsSetNodeFlags(hSkill, 4224);
 	SkillsCreateDelayEvent(ptUnit);
 	return TRUE;
 }
@@ -466,20 +466,20 @@ void __fastcall SkillsBarSetLeapPath(UNIT *ptUnit, DWORD hSkill)
 	DWORD dwSpeed;
 
 	hPath = ptUnit->ptPath;
-	nX = (int)D2CommonSkillsGetNodeScratchC(hSkill);
-	nY = (int)D2CommonSkillsGetNodeScratchD(hSkill);
+	nX = (int)SkillsGetNodeScratchC(hSkill);
+	nY = (int)SkillsGetNodeScratchD(hSkill);
 	fMonster = ptUnit->eType == UNIT_MONSTER;
-	D2CommonSkillsSetNodeFlags(hSkill, 4353);
-	D2CommonPathSetCollisionTestMask(hPath, 0);
-	D2CommonPathSetCollisionMask(hPath, 0);
-	D2CommonPathSetTargetCoord(hPath, nX, nY);
-	D2CommonPathSetType(hPath, 9);
+	SkillsSetNodeFlags(hSkill, 4353);
+	PathSetCollisionTestMask(hPath, 0);
+	PathSetCollisionMask(hPath, 0);
+	PathSetTargetCoord(hPath, nX, nY);
+	PathSetType(hPath, 9);
 	if (fMonster)
-	{ dwSpeed = (DWORD)((MONSTATS *)D2CommonMonsterTblsGetStats(ptUnit->dwClassId))->Run << 8; D2CommonPathSetVelocity(hPath, dwSpeed); }
+	{ dwSpeed = (DWORD)((MONSTATS *)MonsterTblsGetStats(ptUnit->dwClassId))->Run << 8; PathSetVelocity(hPath, dwSpeed); }
 	else
-	{ dwSpeed = (DWORD)((CHARSTATSTXT *)D2CommonDataTblsGetCharStats(ptUnit->dwClassId))->RunVelocity << 8; D2CommonPathSetVelocity(hPath, dwSpeed); }
+	{ dwSpeed = (DWORD)((CHARSTATSTXT *)DataTblsGetCharStats(ptUnit->dwClassId))->RunVelocity << 8; PathSetVelocity(hPath, dwSpeed); }
 
-	D2CommonPathCompute(hPath, ptUnit);
+	PathCompute(hPath, ptUnit);
 }
 
 void __fastcall SkillsBarSetLeapParticles(UNIT *ptUnit, DWORD hSkill)
@@ -494,12 +494,12 @@ void __fastcall SkillsBarSetLeapParticles(UNIT *ptUnit, DWORD hSkill)
 	int i;
 
 	hPath = ptUnit->ptPath;
-	nX = (int)D2CommonSkillsGetNodeScratchC(hSkill);
-	nY = (int)D2CommonSkillsGetNodeScratchD(hSkill);
-	nPathVel = (int)D2CommonPathGetVelocity(hPath) >> 8;
+	nX = (int)SkillsGetNodeScratchC(hSkill);
+	nY = (int)SkillsGetNodeScratchD(hSkill);
+	nPathVel = (int)PathGetVelocity(hPath) >> 8;
 #line 648
 	D2ASSERT(nPathVel);
-	nDist = D2CommonUnitUtilGetDistance(ptUnit, nX, nY);
+	nDist = UnitUtilGetDistance(ptUnit, nX, nY);
 	if (nDist < 1)
 		nDist = 1;
 	nFrames = (nDist << 16) / (nPathVel << 12);
@@ -527,12 +527,12 @@ BOOL __fastcall SkillsBarUpdateLeap(UNIT *ptUnit, DWORD hSkill, DWORD dwOverlay)
 	UNIT *ptTarget;
 	DWORD hRoom;
 
-	nX = (int)D2CommonSkillsGetNodeScratchC(hSkill);
-	nY = (int)D2CommonSkillsGetNodeScratchD(hSkill);
+	nX = (int)SkillsGetNodeScratchC(hSkill);
+	nY = (int)SkillsGetNodeScratchD(hSkill);
 	nParticles = ParticleGetUpWhole(ptUnit);
 	fMonster = ptUnit->eType == UNIT_MONSTER;
 	if (fMonster)
-		nClass = (int)D2CommonMonsterUnitGetTypeLocalIndex(ptUnit);
+		nClass = (int)MonsterUnitGetTypeLocalIndex(ptUnit);
 	else
 		nClass = 575;
 	if ((int)D2CommonUnitGetX(ptUnit) == nX && (int)D2CommonUnitGetY(ptUnit) == nY || !nParticles)
@@ -548,26 +548,26 @@ BOOL __fastcall SkillsBarUpdateLeap(UNIT *ptUnit, DWORD hSkill, DWORD dwOverlay)
 			{
 				SoundInstCreateOrReuse(UnitSndGetFootstepSound(ptUnit, TRUE), ptUnit, 0, 0, 0);
 				hPath = ptUnit->ptPath;
-				ptTarget = UnitGetFromId(D2CommonSkillsGetNodeScratchF(hSkill), D2CommonSkillsGetNodeScratchE(hSkill));
+				ptTarget = UnitGetFromId(SkillsGetNodeScratchF(hSkill), SkillsGetNodeScratchE(hSkill));
 				if (ptTarget)
 				{
-					D2CommonSkillsSetNodeFlags(hSkill, 1);
-					D2CommonUnitSetAnimSequencePos(ptUnit, 12);
+					SkillsSetNodeFlags(hSkill, 1);
+					UnitSetAnimSequencePos(ptUnit, 12);
 					ptUnit->nAnimLength = (ptUnit->nAnimLength & 0xFFFFFF00) + 256;
-					D2CommonPathUnitSetPeriodicRecalc(ptUnit, 0);
-					D2CommonStepSnapToSquare(hPath);
-					D2CommonPathSetDistMax(hPath, 5);
-					D2CommonPathSetStopDistance(hPath, 1);
-					D2CommonPathSetTarget(hPath, 0);
+					PathUnitSetPeriodicRecalc(ptUnit, 0);
+					StepSnapToSquare(hPath);
+					PathSetDistMax(hPath, 5);
+					PathSetStopDistance(hPath, 1);
+					PathSetTarget(hPath, 0);
 					nX = 3 * nX - 2 * (int)D2CommonUnitGetX(ptTarget);
 					nY = 3 * nY - 2 * (int)D2CommonUnitGetY(ptTarget);
-					hRoom = (DWORD)D2CommonDungeonFindRoomGame(D2CommonUnitGetPathRoom(ptUnit), nX, nY);
-					if (!hRoom || !D2CommonDungeonRoomIsTown(hRoom))
+					hRoom = (DWORD)D2CommonDungeonFindRoomGame(UnitGetPathRoom(ptUnit), nX, nY);
+					if (!hRoom || !DungeonRoomIsTown(hRoom))
 					{
-						D2CommonPathSetTargetCoord(hPath, nX, nY);
-						D2CommonPathSetType(hPath, 11);
-						D2CommonPathSetSquareCountdown(hPath, 5);
-						D2CommonPathCompute(hPath, ptUnit);
+						PathSetTargetCoord(hPath, nX, nY);
+						PathSetType(hPath, 11);
+						PathSetSquareCountdown(hPath, 5);
+						PathCompute(hPath, ptUnit);
 					}
 				}
 			}
@@ -586,12 +586,12 @@ BOOL __fastcall SkillsBarUpdateLeap(UNIT *ptUnit, DWORD hSkill, DWORD dwOverlay)
 		if (nClass == 78)
 			nSequence = 8;
 		else if (nClass == 540)
-			nSequence = (DWORD)D2CommonUnitUtilGetDistance(ptUnit, nX, nY) < 2 ? 12 : 10;
-		D2CommonUnitSetAnimSequencePos(ptUnit, nSequence);
+			nSequence = (DWORD)UnitUtilGetDistance(ptUnit, nX, nY) < 2 ? 12 : 10;
+		UnitSetAnimSequencePos(ptUnit, nSequence);
 		ptUnit->nAnimLength = (ptUnit->nAnimLength & 0xFFFFFF00) + 256;
 		return FALSE;
 	}
-	D2CommonUnitSetAnimSequencePos(ptUnit, 10);
+	UnitSetAnimSequencePos(ptUnit, 10);
 	ptUnit->nAnimLength = (ptUnit->nAnimLength & 0xFFFFFF00) + 256;
 	return FALSE;
 }
@@ -604,25 +604,25 @@ static void __fastcall SkillsBarSetPathWalking(UNIT *ptUnit, int nX, int nY)
 
 	fMonster = ptUnit->eType == UNIT_MONSTER;
 	hPath = ptUnit->ptPath;
-	hRoom = D2CommonUnitGetPathRoom(ptUnit);
+	hRoom = UnitGetPathRoom(ptUnit);
 	if (fMonster)
 	{
 		if (nX && nY)
-			D2CommonCollisnClearPattern(hRoom, nX, nY, D2CommonPathGetCollisionPatternByUnit(ptUnit), 256);
-		D2CommonPathSetCollisionMask(hPath, 256);
-		D2CommonPathSetCollisionTestMask(hPath, 15361);
-		D2CommonPathSetType(hPath, 2);
+			CollisnClearPattern(hRoom, nX, nY, PathGetCollisionPatternByUnit(ptUnit), 256);
+		PathSetCollisionMask(hPath, 256);
+		PathSetCollisionTestMask(hPath, 15361);
+		PathSetType(hPath, 2);
 	}
 	else
 	{
 		if (nX && nY)
-			D2CommonCollisnClearPattern(hRoom, nX, nY, D2CommonPathGetCollisionPatternByUnit(ptUnit), 128);
-		D2CommonPathSetCollisionMask(hPath, 128);
-		D2CommonPathSetCollisionTestMask(hPath, 7177);
-		D2CommonPathSetType(hPath, 7);
+			CollisnClearPattern(hRoom, nX, nY, PathGetCollisionPatternByUnit(ptUnit), 128);
+		PathSetCollisionMask(hPath, 128);
+		PathSetCollisionTestMask(hPath, 7177);
+		PathSetType(hPath, 7);
 	}
 	if (UnitIsDead(ptUnit))
-		D2CommonPathReplaceCollisionMask(ptUnit, 0);
+		PathReplaceCollisionMask(ptUnit, 0);
 }
 
 void __fastcall SkillsBarOnLeapEnd(UNIT *ptUnit)
@@ -635,14 +635,14 @@ void __fastcall SkillsBarOnLeapEnd(UNIT *ptUnit)
 	PATH *hPath;
 
 	hPath = ptUnit->ptPath;
-	dwMask = D2CommonPathGetCollisionMask(hPath);
+	dwMask = PathGetCollisionMask(hPath);
 	dwWalk = ptUnit->eType != UNIT_MONSTER ? 128 : 256;
 	if (dwMask == dwWalk)
 		return;
-	hSkill = D2CommonUnitGetSkillThirdCached(ptUnit);
-	nX = hSkill ? (int)D2CommonSkillsGetNodeScratchC(hSkill) : 0;
-	nY = hSkill ? (int)D2CommonSkillsGetNodeScratchD(hSkill) : 0;
-	D2CommonCollisnClearPattern(D2CommonUnitGetPathRoom(ptUnit), nX, nY, D2CommonPathGetCollisionPatternByUnit(ptUnit), dwWalk);
+	hSkill = UnitGetSkillThirdCached(ptUnit);
+	nX = hSkill ? (int)SkillsGetNodeScratchC(hSkill) : 0;
+	nY = hSkill ? (int)SkillsGetNodeScratchD(hSkill) : 0;
+	CollisnClearPattern(UnitGetPathRoom(ptUnit), nX, nY, PathGetCollisionPatternByUnit(ptUnit), dwWalk);
 	UnitWarpToPoint(ptUnit, nX, nY, 0);
 	SkillsBarSetPathWalking(ptUnit, nX, nY);
 	D2CommonStatsUnitSetActiveStateBit(ptUnit, 54, FALSE);
@@ -654,8 +654,8 @@ static void __fastcall SkillsBarOnLeapUse(UNIT *ptUnit, int nLevel)
 	DWORD dwFlags;
 	BOOL fMonster;
 
-	hSkill = D2CommonSkillsFindByKey(ptUnit, SKILL_LEAP);
-	dwFlags = D2CommonSkillsGetNodeFlags(hSkill);
+	hSkill = SkillsFindByKey(ptUnit, SKILL_LEAP);
+	dwFlags = SkillsGetNodeFlags(hSkill);
 	fMonster = ptUnit->eType == UNIT_MONSTER;
 	if (!hSkill)
 		return;
@@ -668,7 +668,7 @@ static void __fastcall SkillsBarOnLeapUse(UNIT *ptUnit, int nLevel)
 		return;
 	}
 	if (!fMonster)
-		D2CommonSkillsSetNodeFlags(hSkill, 4096);
+		SkillsSetNodeFlags(hSkill, 4096);
 }
 
 static BOOL __fastcall SkillsBarOnLeapAttackStart(UNIT *ptUnit, int nLevel)
@@ -679,35 +679,35 @@ static BOOL __fastcall SkillsBarOnLeapAttackStart(UNIT *ptUnit, int nLevel)
 	UNIT *ptTarget;
 	DWORD hRoom;
 
-	hSkill = D2CommonSkillsFindByKey(ptUnit, SKILL_LEAP_ATTACK);
+	hSkill = SkillsFindByKey(ptUnit, SKILL_LEAP_ATTACK);
 	if (!hSkill)
 		return FALSE;
 	ptTarget = UnitFindPathTarget(ptUnit);
 	nX = 0;
 	nY = 0;
-	if (!D2CommonSkillsGetFieldPastTarget(ptUnit, ptTarget, &nX, &nY))
+	if (!SkillsGetFieldPastTarget(ptUnit, ptTarget, &nX, &nY))
 	{
-		if (ptTarget && D2CommonUnitTestPositionClear(ptUnit, ptTarget, 0))
+		if (ptTarget && UnitTestPositionClear(ptUnit, ptTarget, 0))
 			return SkillsSetModeAtTarget(ptUnit, ptTarget);
 		if (ptUnit->eType != UNIT_MONSTER)
 			UnitSndPlayPlayerEvent(ptUnit, 18);
 		return FALSE;
 	}
 	SoundInstCreateOrReuse(2518, ptUnit, 0, 0, 0);
-	hRoom = D2CommonUnitGetPathRoom(ptUnit);
-	DWORD dwPattern = D2CommonPathGetCollisionPatternByUnit(ptUnit);
-	D2CommonCollisnSetPattern(hRoom, nX, nY, dwPattern, 128);
+	hRoom = UnitGetPathRoom(ptUnit);
+	DWORD dwPattern = PathGetCollisionPatternByUnit(ptUnit);
+	CollisnSetPattern(hRoom, nX, nY, dwPattern, 128);
 	D2CommonStatsUnitSetActiveStateBit(ptUnit, 54, 1);
-	D2CommonSkillsSetNodeScratchC(hSkill, nX);
-	D2CommonSkillsSetNodeScratchD(hSkill, nY);
+	SkillsSetNodeScratchC(hSkill, nX);
+	SkillsSetNodeScratchD(hSkill, nY);
 	if (ptTarget)
 	{
-		D2CommonSkillsSetNodeScratchE(hSkill, ptTarget->eType);
-		D2CommonSkillsSetNodeScratchF(hSkill, ptTarget->dwId);
+		SkillsSetNodeScratchE(hSkill, ptTarget->eType);
+		SkillsSetNodeScratchF(hSkill, ptTarget->dwId);
 	}
 	else
-		D2CommonSkillsSetNodeScratchE(hSkill, 6);
-	D2CommonSkillsSetNodeFlags(hSkill, 4224);
+		SkillsSetNodeScratchE(hSkill, 6);
+	SkillsSetNodeFlags(hSkill, 4224);
 	SkillsCreateDelayEvent(ptUnit);
 	return TRUE;
 }
@@ -721,16 +721,16 @@ static void __fastcall SkillsBarOnLeapAttackUse(UNIT *ptUnit, int nLevel)
 	UNIT *ptTarget;
 	DWORD dwState;
 
-	hSkill = D2CommonSkillsFindByKeyAnyItem(ptUnit, SKILL_LEAP_ATTACK);
-	dwFlags = D2CommonSkillsGetNodeFlags(hSkill);
+	hSkill = SkillsFindByKeyAnyItem(ptUnit, SKILL_LEAP_ATTACK);
+	dwFlags = SkillsGetNodeFlags(hSkill);
 	if (!hSkill)
 		return;
 	if (dwFlags & 256)
 	{
 		if (!SkillsBarUpdateLeap(ptUnit, hSkill, 1))
 			return;
-		dwType = D2CommonSkillsGetNodeScratchE(hSkill);
-		dwId = D2CommonSkillsGetNodeScratchF(hSkill);
+		dwType = SkillsGetNodeScratchE(hSkill);
+		dwId = SkillsGetNodeScratchF(hSkill);
 		ptTarget = NULL;
 		if (dwType != 6)
 			ptTarget = UnitGetFromId(dwId, dwType);
@@ -738,9 +738,9 @@ static void __fastcall SkillsBarOnLeapAttackUse(UNIT *ptUnit, int nLevel)
 			ptTarget = SkillsBarFindNextUnitNear(ptUnit);
 		if (ptTarget)
 		{
-			D2CommonUnitSetTarget(ptUnit, ptTarget);
+			UnitSetTarget(ptUnit, ptTarget);
 			UnitTurnToFollowed(ptUnit, 0);
-			dwState = D2CommonUnitGetStateByte(ptUnit);
+			dwState = UnitGetStateByte(ptUnit);
 			SoundInstCreateOrReuse(UnitSndGetHitClassSound(ptUnit, dwState), ptUnit, 0, 0, 0);
 		}
 		else
@@ -752,7 +752,7 @@ static void __fastcall SkillsBarOnLeapAttackUse(UNIT *ptUnit, int nLevel)
 		SkillsBarSetLeapParticles(ptUnit, hSkill);
 		return;
 	}
-	D2CommonSkillsSetNodeFlags(hSkill, 4096);
+	SkillsSetNodeFlags(hSkill, 4096);
 }
 
 static void __fastcall SkillsBarOnBattleCryUse(UNIT *ptUnit, int nLevel)
@@ -785,22 +785,22 @@ static BOOL __fastcall SkillsBarOnGrimWardStart(UNIT *ptUnit, int nLevel)
 	DWORD hSkill;
 	UNIT *ptTarget;
 
-	hSkill = D2CommonUnitGetSkillThirdCached(ptUnit);
+	hSkill = UnitGetSkillThirdCached(ptUnit);
 	ptTarget = UnitFindPathTarget(ptUnit);
-	if (!hSkill || !ptTarget || !D2CommonSkillsUnitTestGuardE(ptTarget))
+	if (!hSkill || !ptTarget || !SkillsUnitTestGuardE(ptTarget))
 		return FALSE;
-	D2CommonSkillsSetNodeScratchC(hSkill, D2CommonUnitGetX(ptTarget));
-	D2CommonSkillsSetNodeScratchD(hSkill, D2CommonUnitGetY(ptTarget));
-	switch (((MONSTATS *)D2CommonMonsterTblsGetStats(ptTarget->dwClassId))->OverlayHeight)
+	SkillsSetNodeScratchC(hSkill, D2CommonUnitGetX(ptTarget));
+	SkillsSetNodeScratchD(hSkill, D2CommonUnitGetY(ptTarget));
+	switch (((MONSTATS *)MonsterTblsGetStats(ptTarget->dwClassId))->OverlayHeight)
 	{
 	case 2:
-		D2CommonSkillsSetNodeScratchE(hSkill, 252);
+		SkillsSetNodeScratchE(hSkill, 252);
 		return TRUE;
 	case 3:
-		D2CommonSkillsSetNodeScratchE(hSkill, 255);
+		SkillsSetNodeScratchE(hSkill, 255);
 		return TRUE;
 	}
-	D2CommonSkillsSetNodeScratchE(hSkill, 249);
+	SkillsSetNodeScratchE(hSkill, 249);
 	return TRUE;
 }
 
@@ -813,11 +813,11 @@ static void __fastcall SkillsBarOnGrimWardUse(UNIT *ptUnit, int nLevel)
 	UNIT *ptMissile;
 	void *hRoom;
 
-	hSkill = D2CommonUnitGetSkillThirdCached(ptUnit);
+	hSkill = UnitGetSkillThirdCached(ptUnit);
 	ptUnit->dwFlags0 |= 64;
 	if (!hSkill)
 		return;
-	dwType = D2CommonSkillsGetNodeScratchE(hSkill);
+	dwType = SkillsGetNodeScratchE(hSkill);
 	switch (dwType)
 	{
 	case 249:
@@ -827,15 +827,15 @@ static void __fastcall SkillsBarOnGrimWardUse(UNIT *ptUnit, int nLevel)
 	default:
 		return;
 	}
-	tPoint.dwX = D2CommonSkillsGetNodeScratchC(hSkill);
-	tPoint.dwY = D2CommonSkillsGetNodeScratchD(hSkill);
-	hRoom = D2CommonDungeonFindRoomGame(D2CommonUnitGetPathRoom(ptUnit), tPoint.dwX, tPoint.dwY);
-	(void)D2CommonCollisnFindSpawnPointNear(hRoom, &tPoint, 2, 4096, 1);
+	tPoint.dwX = SkillsGetNodeScratchC(hSkill);
+	tPoint.dwY = SkillsGetNodeScratchD(hSkill);
+	hRoom = D2CommonDungeonFindRoomGame(UnitGetPathRoom(ptUnit), tPoint.dwX, tPoint.dwY);
+	(void)CollisnFindSpawnPointNear(hRoom, &tPoint, 2, 4096, 1);
 	memset(&tCreate, 0, sizeof(CMISSILEARGS));
 	tCreate.dwFlags = 8193;
 	tCreate.hSource = ptUnit;
 	tCreate.nLevel = nLevel;
-	tCreate.dwMissile = D2CommonSkillsGetNodeScratchE(hSkill);
+	tCreate.dwMissile = SkillsGetNodeScratchE(hSkill);
 	tCreate.nX = (int)tPoint.dwX;
 	tCreate.nY = (int)tPoint.dwY;
 	MissileSpawnFromArgs(&tCreate);
@@ -859,7 +859,7 @@ static BOOL __fastcall SkillsBarOnWhirlwindStart(UNIT *hUnit, int nLevel)
 	DWORD dwTestMask;
 	DWORD dwMask;
 
-	hSkill = D2CommonSkillsFindByKeyAnyItem(hUnit, SKILL_WHIRLWIND);
+	hSkill = SkillsFindByKeyAnyItem(hUnit, SKILL_WHIRLWIND);
 	fPlayer = hUnit->eType == UNIT_PLAYER;
 	hPath = hUnit->ptPath;
 	dwTestMask = fPlayer ? 7177 : 15361;
@@ -869,39 +869,39 @@ static BOOL __fastcall SkillsBarOnWhirlwindStart(UNIT *hUnit, int nLevel)
 	if (!SkillsGetAimPosition(hUnit, (DWORD *)&nX, (DWORD *)&nY))
 		return FALSE;
 	ptTarget = UnitFindPathTarget(hUnit);
-	if (ptTarget && D2CommonUnitTestPositionClear(hUnit, ptTarget, 0))
+	if (ptTarget && UnitTestPositionClear(hUnit, ptTarget, 0))
 		return SkillsSetModeAtTarget(hUnit, ptTarget);
-	D2CommonPathSetCollisionTestMask(hPath, 3073);
-	D2CommonPathSetType(hPath, 7);
-	if (!D2CommonPathCompute(hPath, hUnit))
+	PathSetCollisionTestMask(hPath, 3073);
+	PathSetType(hPath, 7);
+	if (!PathCompute(hPath, hUnit))
 	{
-		D2CommonPathSetCollisionTestMask(hPath, dwTestMask);
+		PathSetCollisionTestMask(hPath, dwTestMask);
 		return FALSE;
 	}
 	if (fPlayer)
 	{
-		ptStats = (CHARSTATSTXT *)D2CommonDataTblsGetCharStats(hUnit->dwClassId);
+		ptStats = (CHARSTATSTXT *)DataTblsGetCharStats(hUnit->dwClassId);
 #line 1225
 		D2ASSERT(ptStats);
-		D2CommonPathSetVelocity(hPath, (DWORD)ptStats->WalkVelocity << 8);
+		PathSetVelocity(hPath, (DWORD)ptStats->WalkVelocity << 8);
 	}
 	else
 	{
 #line 1228
 		D2ASSERT(UnitGetType (hUnit) == UNIT_MONSTER);
-		D2CommonPathSetVelocity(hPath, (DWORD)((MONSTATS *)D2CommonMonsterTblsGetStats(hUnit->dwClassId))->nVelocity << 8);
+		PathSetVelocity(hPath, (DWORD)((MONSTATS *)MonsterTblsGetStats(hUnit->dwClassId))->nVelocity << 8);
 	}
-	D2CommonPathSetCollisionTestMask(hPath, 1025);
-	nLength = (int)D2CommonPathGetSteps(hPath, &ptPoints);
+	PathSetCollisionTestMask(hPath, 1025);
+	nLength = (int)PathGetSteps(hPath, &ptPoints);
 #line 1240
 	D2ASSERT(nLength);
 	nX = ptPoints[nLength - 1].wX;
 	nY = ptPoints[nLength - 1].wY;
-	D2CommonCollisnSetPattern(D2CommonUnitGetPathRoom(hUnit), nX, nY, D2CommonPathGetCollisionPatternByUnit(hUnit), dwMask);
+	CollisnSetPattern(UnitGetPathRoom(hUnit), nX, nY, PathGetCollisionPatternByUnit(hUnit), dwMask);
 	D2CommonStatsUnitSetActiveStateBit(hUnit, 54, 1);
-	D2CommonSkillsSetNodeFlags(hSkill, 1);
-	D2CommonSkillsSetNodeScratchC(hSkill, nX);
-	D2CommonSkillsSetNodeScratchD(hSkill, nY);
+	SkillsSetNodeFlags(hSkill, 1);
+	SkillsSetNodeScratchC(hSkill, nX);
+	SkillsSetNodeScratchD(hSkill, nY);
 	SoundInstCreateOrReuse(2531, hUnit, 0, 0, 0);
 	SkillsCreateDelayEvent(hUnit);
 	return TRUE;
@@ -916,25 +916,25 @@ void __fastcall SkillsBarDrawWhirlingUnit(UNIT *ptUnit, DWORD dwLight, DWORD dwP
 	int nTurned;
 
 	hPath = ptUnit->ptPath;
-	dwDirection = D2CommonPathGetFacingRaw((DWORD)hPath) & 255;
+	dwDirection = PathGetFacingRaw((DWORD)hPath) & 255;
 	if (dwPreDraw)
 		nTurned = (int)(dwDirection + 21) % 64;
 	else
 		nTurned = (int)(dwDirection + 42) % 64;
-	D2CommonPathSetFacingImmediate(hPath, nTurned);
+	PathSetFacingImmediate(hPath, nTurned);
 	if (D2GfxGetPerspective())
 	{
-		D2gfxScaleProjectPointDepth(D2CommonUnitGetXFixed(ptUnit), D2CommonUnitGetYFixed(ptUnit), 96, &nScreenX, &nScreenY, 0);
+		D2GfxScaleProjectPointDepth(UnitGetXFixed(ptUnit), UnitGetYFixed(ptUnit), 96, &nScreenX, &nScreenY, 0);
 		nScreenX += ScrollGetOffsetX();
 		nScreenY += ScrollGetOffsetY();
 	}
 	else
 	{
-		nScreenX = D2CommonUnitGetScreenX(ptUnit);
-		nScreenY = D2CommonUnitGetScreenY(ptUnit);
+		nScreenX = UnitGetScreenX(ptUnit);
+		nScreenY = UnitGetScreenY(ptUnit);
 	}
 	GfxUnitDraw(ptUnit, dwLight, (int)nScreenX, (int)nScreenY, ptUnit->eType == UNIT_PLAYER, 0);
-	D2CommonPathSetFacingImmediate(hPath, dwDirection);
+	PathSetFacingImmediate(hPath, dwDirection);
 }
 
 static void __fastcall SkillsBarOnWhirlwindUse(UNIT *ptUnit, int nLevel)
@@ -947,28 +947,28 @@ static void __fastcall SkillsBarOnWhirlwindUse(UNIT *ptUnit, int nLevel)
 	BOOL fPlayer;
 	DWORD dwMask;
 
-	hSkill = D2CommonSkillsFindByKeyAnyItem(ptUnit, SKILL_WHIRLWIND);
+	hSkill = SkillsFindByKeyAnyItem(ptUnit, SKILL_WHIRLWIND);
 	hPath = ptUnit->ptPath;
 	fPlayer = ptUnit->eType == UNIT_PLAYER;
 	dwMask = fPlayer ? 128 : 256;
 	if (!hSkill)
 		return;
-	nX = (int)D2CommonSkillsGetNodeScratchC(hSkill);
-	nY = (int)D2CommonSkillsGetNodeScratchD(hSkill);
-	dwFlags = D2CommonSkillsGetNodeFlags(hSkill);
+	nX = (int)SkillsGetNodeScratchC(hSkill);
+	nY = (int)SkillsGetNodeScratchD(hSkill);
+	dwFlags = SkillsGetNodeFlags(hSkill);
 	if ((dwFlags & 3) == 3)
 	{
 		D2CommonStatsUnitSetActiveStateBit(ptUnit, 54, 0);
-		D2CommonCollisnClearPattern(D2CommonUnitGetPathRoom(ptUnit), nX, nY, D2CommonPathGetCollisionPatternByUnit(ptUnit), dwMask);
-		D2CommonPathSetCollisionMask(hPath, dwMask);
-		D2CommonPathSetCollisionTestMask(hPath, fPlayer ? 7177 : 15361);
-		D2CommonSkillsSetNodeFlags(hSkill, 0);
+		CollisnClearPattern(UnitGetPathRoom(ptUnit), nX, nY, PathGetCollisionPatternByUnit(ptUnit), dwMask);
+		PathSetCollisionMask(hPath, dwMask);
+		PathSetCollisionTestMask(hPath, fPlayer ? 7177 : 15361);
+		SkillsSetNodeFlags(hSkill, 0);
 		SoundInstStopByHandle(UnitSndFindInstanceInGroup(ptUnit, 2531));
 		return;
 	}
 	if ((BYTE)dwFlags & 1)
 	{
-		D2CommonUnitSetAnimSequencePos(ptUnit, 3);
+		UnitSetAnimSequencePos(ptUnit, 3);
 		ptUnit->nAnimLength = 1280;
 	}
 }
@@ -978,12 +978,12 @@ void __fastcall SkillsBarOnWhirlwindEnd(UNIT *ptUnit)
 	DWORD hSkill;
 	DWORD dwFlags;
 
-	hSkill = D2CommonSkillsFindByKeyAnyItem(ptUnit, SKILL_WHIRLWIND);
+	hSkill = SkillsFindByKeyAnyItem(ptUnit, SKILL_WHIRLWIND);
 	if (hSkill)
 	{
-		dwFlags = D2CommonSkillsGetNodeFlags(hSkill);
+		dwFlags = SkillsGetNodeFlags(hSkill);
 		if ((BYTE)dwFlags & 1)
-			D2CommonSkillsSetNodeFlags(hSkill, dwFlags | 2);
+			SkillsSetNodeFlags(hSkill, dwFlags | 2);
 	}
 	SoundInstStopByHandle(UnitSndFindInstanceInGroup(ptUnit, 2531));
 	D2CommonStatsUnitSetActiveStateBit(ptUnit, 54, 0);
@@ -995,7 +995,7 @@ void __fastcall SkillsBarOnSkillUse(UNIT *ptUnit, int nSkillId, int nLevel)
 	DWORD hSkill;
 	DWORD dwLight;
 
-	hSkill = D2CommonUnitGetSkillThirdCached(ptUnit);
+	hSkill = UnitGetSkillThirdCached(ptUnit);
 	nSkillId -= SKILL_BARBARIAN_FIRST;
 #line 1515
 	D2ASSERT(nSkillId >= 0 && nSkillId < NUM_BARBARIAN_SKILLS);
@@ -1010,7 +1010,7 @@ void __fastcall SkillsBarOnSkillUse(UNIT *ptUnit, int nSkillId, int nLevel)
 		sgatBarbarianSkills[nSkillId].pfnDo(ptUnit, nLevel);
 	else
 		ptUnit->dwFlags0 |= 64;
-	dwLight = D2CommonSkillsExchangeSelected(ptUnit, 0);
+	dwLight = SkillsExchangeSelected(ptUnit, 0);
 	if (dwLight)
 		DLightMapDestroyLight((LIGHT *)dwLight);
 }
@@ -1024,7 +1024,7 @@ void __fastcall SkillsBarOnSkillStart(UNIT *ptUnit, int nSkillId, int nLevel)
 	D2ASSERT(nSkillId >= 0 && nSkillId < NUM_BARBARIAN_SKILLS);
 	if (sgatBarbarianSkills[nSkillId].pfnStart && !sgatBarbarianSkills[nSkillId].pfnStart(ptUnit, nLevel))
 	{
-		D2CommonUnitSetSkillThirdCached(ptUnit, 0);
+		UnitSetSkillThirdCached(ptUnit, 0);
 		if (ptUnit->eType == UNIT_PLAYER)
 			UnitSndChangeMode(ptUnit, 1);
 		if (ptUnit->eType == UNIT_MONSTER)

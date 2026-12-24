@@ -5,7 +5,7 @@
 #include <stdio.h>
 #include <eh.h>
 #include <string.h>
-#include "StormImports.h"
+#include "Storm.h"
 #include "FogLocalSafesock.h"
 #include "D2Macros.h"
 
@@ -190,7 +190,7 @@ void __fastcall sDumpStack(HANDLE hThread)
 	int nPriority;
 
 	dwNoStackDump = 0;
-	StormSRegLoadValue("Diablo II", "NoStackDump", 0, &dwNoStackDump);
+	SRegLoadValue("Diablo II", "NoStackDump", 0, &dwNoStackDump);
 	if (dwNoStackDump)
 	{
 		ErrorManagerLogTo("", "sDumpStack: Stack dump turned off in registry");
@@ -320,7 +320,7 @@ extern __inline BOOL ErrorManagerGetLogicalAddress(void *pAddress, char *pszModu
 	DWORD dwEnd;
 	UINT i;
 
-	StormSStrCopy(pszModule, sgszUnknown, dwLength);
+	SStrCopy(pszModule, sgszUnknown, dwLength);
 	if (!VirtualQuery(pAddress, &tMemory, sizeof(tMemory)))
 		return FALSE;
 	hModule = (HMODULE)tMemory.AllocationBase;
@@ -328,7 +328,7 @@ extern __inline BOOL ErrorManagerGetLogicalAddress(void *pAddress, char *pszModu
 		hModule = GetModuleHandleA(NULL);
 	if (!GetModuleFileNameA(hModule, pszModule, dwLength))
 	{
-		StormSStrCopy(pszModule, sgszUnknown, dwLength);
+		SStrCopy(pszModule, sgszUnknown, dwLength);
 		return FALSE;
 	}
 	if (!hModule)
@@ -404,13 +404,13 @@ static __inline void ErrorManagerAnnotateStack(HANDLE hProcess, CONTEXT *ptConte
 		fFound = FALSE;
 		if (IsBadReadPtr(pbStack, nLine))
 		{
-			StormSStrCopy(szLine, "<unreadable>", 2147483647);
+			SStrCopy(szLine, "<unreadable>", 2147483647);
 			break;
 		}
 		for (i = 0; i < nLine; i += 4)
 		{
 			nLength = strlen(szLine);
-			StormSStrPrintf(szLine + nLength, sizeof(szLine) - nLength, " %02X%02X%02X%02X", pbStack[i], pbStack[i + 1], pbStack[i + 2], pbStack[i + 3]);
+			SStrPrintf(szLine + nLength, sizeof(szLine) - nLength, " %02X%02X%02X%02X", pbStack[i], pbStack[i + 1], pbStack[i + 2], pbStack[i + 3]);
 			if (ErrorManagerFindModule(*(DWORD *)&pbStack[i], ptModules))
 			{
 				fFound = TRUE;
@@ -420,7 +420,7 @@ static __inline void ErrorManagerAnnotateStack(HANDLE hProcess, CONTEXT *ptConte
 		}
 		nDumped = i;
 		for (j = (16 - (UINT)nDumped) * 9 / 4 + 2; j > 0; j--)
-			StormSStrAppend(szLine, " ", sizeof(szLine));
+			SStrAppend(szLine, " ", sizeof(szLine));
 		nLength = strlen(szLine);
 		for (i = 0; i < nDumped; i++)
 		{
@@ -566,7 +566,7 @@ BOOL __fastcall ErrorManagerCrashReport(HANDLE hThread, CONTEXT *ptContext)
 	int i;
 
 	dwNoStackDump = 0;
-	StormSRegLoadValue("Diablo II", "NoStackDump", 0, &dwNoStackDump);
+	SRegLoadValue("Diablo II", "NoStackDump", 0, &dwNoStackDump);
 	if (dwNoStackDump)
 	{
 		ErrorManagerLogTo("", "sShowStack: Stack dump turned off in registry");
@@ -672,7 +672,7 @@ BOOL __fastcall ErrorManagerCrashReport(HANDLE hThread, CONTEXT *ptContext)
 		{
 			pszFile = strrchr(tLine.FileName, '\\');
 			pszFile = pszFile ? pszFile + 1 : tLine.FileName;
-			nWidth = 24 - StormSStrLen(pszName);
+			nWidth = 24 - SStrLen(pszName);
 			if (nWidth < 1)
 				nWidth = 1;
 			ErrorManagerLogTextTo("", "%*s %s, %d", nWidth, " ", pszFile, tLine.LineNumber);

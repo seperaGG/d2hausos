@@ -2,6 +2,7 @@
 #define D2RE_D2VIDTST_H
 
 #include <windows.h>
+#include "Fog.h"
 
 #define VIDTST_TEXTMAX 4096
 #define VIDTST_CAPTIONMAX 256
@@ -252,14 +253,6 @@ struct VTD3DDEVICEINFO
 	VTMODE atModes[VIDTST_MODES];
 	int nModes;
 };
-
-extern "C" DWORD __fastcall FogOrdinal10019(DWORD, DWORD, DWORD, DWORD);
-extern "C" void *__fastcall FogOrdinal10022(void);
-extern "C" DWORD __cdecl FogOrdinal10029(...);
-#define FogErrorManagerInit(pszAppName, pfnCallback, pszExtra, fLog) \
-	FogOrdinal10019((DWORD)(pszAppName), (DWORD)(pfnCallback), (DWORD)(pszExtra), (DWORD)(fLog))
-#define FogErrorManagerGetSysInfo() FogOrdinal10022()
-#define FogErrorManagerLog FogOrdinal10029
 
 extern "C" HRESULT __stdcall DirectDrawEnumerateA(BOOL(__stdcall *pfnCallback)(GUID *, LPSTR, LPSTR, LPVOID), LPVOID pContext);
 extern "C" HRESULT __stdcall DirectDrawCreate(GUID *ptGuid, VTDDRAW **pptDDraw, void *pUnused);

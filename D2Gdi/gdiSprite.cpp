@@ -1,7 +1,7 @@
 #define D2_THIS_FILE "C:\\Projects\\Diablo2\\Source\\D2Gdi\\Src\\gdiSprite.cpp"
 #include "gdiCore.h"
 #include "D2GdiImports.h"
-#include "D2Macros.h"
+#include "Macros.h"
 #include "gdiCel.h"
 
 struct GDIBLENDPAIR
@@ -16,7 +16,7 @@ void __fastcall GdiSpriteDrawRows(D2CELCONTEXT *ptCelContext, int nX, int nY, in
 {
 	BYTE *pbBlend;
 
-	if (!SpriteCacheGetContextCel(ptCelContext, 0, 1))
+	if (!D2CMPSpriteCacheGetContextCel(ptCelContext, 0, 1))
 		return;
 	if (!GdiCelIsVisible(ptCelContext->hCel, nX, nY, FALSE))
 		return;
@@ -30,7 +30,7 @@ void __fastcall GdiSpriteDrawRows(D2CELCONTEXT *ptCelContext, int nX, int nY, in
 	case 6: pbBlend = gptEnvInfo->pbBlendMode6; break;
 	default: pbBlend = NULL; break;
 	}
-	CelContextDrawRows(ptCelContext, nX, nY, gnGdiClipLeft, gnGdiClipRight, gpbOffscreenBuffer, gnBufferHeight, gnBufferWidth, NULL, pbBlend, nFromBottom, nRows, NULL);
+	D2CMPCelContextDrawRows(ptCelContext, nX, nY, gnGdiClipLeft, gnGdiClipRight, gpbOffscreenBuffer, gnBufferHeight, gnBufferWidth, NULL, pbBlend, nFromBottom, nRows, NULL);
 }
 
 static BOOL __fastcall GdiCelClipRows(D2CEL *ptCel, int nX, int nY, const D2CLIPRECT *ptSourceRect, D2CLIPRECT *ptClipRect)
@@ -42,13 +42,13 @@ static BOOL __fastcall GdiCelClipRows(D2CEL *ptCel, int nX, int nY, const D2CLIP
 	int nLeft;
 	int nRight;
 
-	nWidth = CelGetWidth(ptCel);
-	nHeight = CelGetHeight(ptCel);
+	nWidth = D2CMPCelGetWidth(ptCel);
+	nHeight = D2CMPCelGetHeight(ptCel);
 	nLeft = max(ptSourceRect->left, 0);
 	nRight = min(ptSourceRect->right, gnBufferWidth);
 	if (nLeft > nRight)
 		return FALSE;
-	nX += CelGetOffsetX(ptCel);
+	nX += D2CMPCelGetOffsetX(ptCel);
 	if (nX >= nRight)
 		return FALSE;
 	nWidth += nX;
@@ -58,7 +58,7 @@ static BOOL __fastcall GdiCelClipRows(D2CEL *ptCel, int nX, int nY, const D2CLIP
 	nBottom = min(ptSourceRect->bottom, gnBufferHeight);
 	if (nTop > nBottom)
 		return FALSE;
-	nY += CelGetOffsetY(ptCel);
+	nY += D2CMPCelGetOffsetY(ptCel);
 	if (nY < nTop)
 		return FALSE;
 	if (nY - nHeight > nBottom)
@@ -83,7 +83,7 @@ void __fastcall GdiSpriteDrawClipped(D2CELCONTEXT *ptCelContext, int nX, int nY,
 	D2CLIPRECT tClip;
 	BYTE *pbBlend;
 
-	if (!SpriteCacheGetContextCel(ptCelContext, 0, 1))
+	if (!D2CMPSpriteCacheGetContextCel(ptCelContext, 0, 1))
 		return;
 	if (!GdiCelClipRows(ptCelContext->hCel, nX, nY, ptSourceRect, &tClip))
 		return;
@@ -97,21 +97,21 @@ void __fastcall GdiSpriteDrawClipped(D2CELCONTEXT *ptCelContext, int nX, int nY,
 	case 6: pbBlend = gptEnvInfo->pbBlendMode6; break;
 	default: pbBlend = NULL; break;
 	}
-	CelContextDrawRows(ptCelContext, nX, nY, tClip.left, tClip.right, gpbOffscreenBuffer, gnBufferHeight, gnBufferWidth, NULL, pbBlend, tClip.top, tClip.bottom, NULL);
+	D2CMPCelContextDrawRows(ptCelContext, nX, nY, tClip.left, tClip.right, gpbOffscreenBuffer, gnBufferHeight, gnBufferWidth, NULL, pbBlend, tClip.top, tClip.bottom, NULL);
 }
 
 void __fastcall GdiSpriteDrawShadow(D2CELCONTEXT *ptCelContext, int nX, int nY)
 {
 	BYTE *pbTable;
 
-	if (!SpriteCacheGetContextCel(ptCelContext, 0, 1))
+	if (!D2CMPSpriteCacheGetContextCel(ptCelContext, 0, 1))
 		return;
 	if (!GdiCelIsVisible(ptCelContext->hCel, nX, nY, TRUE))
 		return;
 	pbTable = NULL;
 	if (GdiGetDrawCtxFlag())
 		pbTable = gptEnvInfo->pbBlendMode2;
-	CelContextDrawShadow(ptCelContext, nX, nY, gnGdiClipLeft, gnGdiClipRight, gpbOffscreenBuffer, gnBufferHeight, gnBufferWidth, pbTable, 0);
+	D2CMPCelContextDrawShadow(ptCelContext, nX, nY, gnGdiClipLeft, gnGdiClipRight, gpbOffscreenBuffer, gnBufferHeight, gnBufferWidth, pbTable, 0);
 }
 
 void __stdcall GdiSpriteStub(DWORD dwY, DWORD dwColor)
@@ -124,7 +124,7 @@ void __fastcall GdiSpriteWarp(int nX, int nY)
 	D2ASSERT(nX > 0 && nX < gnBufferWidth - 80);
 #line 425
 	D2ASSERT(nY > 0 && nY < gnBufferHeight - 80);
-	FastCmpWarp(gpbOffscreenBuffer + nY * gnBufferWidth + nX, gnBufferWidth);
+	D2CMPFastCmpWarp(gpbOffscreenBuffer + nY * gnBufferWidth + nX, gnBufferWidth);
 }
 
 BOOL __fastcall GdiSpriteDrawUnitBlocks(D2TILE *ptTile, int nX, int nY, DWORD dwUnused, int nBoundaryMode)
@@ -138,7 +138,7 @@ BOOL __fastcall GdiSpriteDrawUnitBlocks(D2TILE *ptTile, int nX, int nY, DWORD dw
 	BOOL fFound;
 
 	fFound = FALSE;
-	if (TileCacheLoadTile(ptTile, 1, 0))
+	if (D2CMPTileCacheLoadTile(ptTile, 1, 0))
 	{
 		nLeftBound = -32;
 		nRightBound = gnBufferWidth;
@@ -184,7 +184,7 @@ BOOL __fastcall GdiSpriteDrawWallShaded(D2TILE *ptTile, int nX, int nY, const BY
 	GDIBLENDPAIR tBlend;
 
 	fFound = FALSE;
-	if (TileCacheLoadTile(ptTile, 1, 0))
+	if (D2CMPTileCacheLoadTile(ptTile, 1, 0))
 	{
 		nLeftBound = -32;
 		nRightBound = gnBufferWidth;
@@ -233,7 +233,7 @@ BOOL __fastcall GdiSpriteDrawWallLow(D2TILE *ptTile, int nX, int nY, const BYTE 
 	GDIBLENDPAIR tBlend;
 
 	fFound = FALSE;
-	if (TileCacheLoadTile(ptTile, 1, 0))
+	if (D2CMPTileCacheLoadTile(ptTile, 1, 0))
 	{
 		nLeftBound = -32;
 		nRightBound = gnBufferWidth;

@@ -1,5 +1,5 @@
 #include "FogLocal.h"
-#include "StormImports.h"
+#include "Storm.h"
 #include "FogLocalSafesock.h"
 
 void __fastcall SafesockGetInstallPath(char *pszPath, DWORD dwSize);
@@ -22,11 +22,11 @@ BOOL __fastcall FogIsExpansion(void)
 	{
 		sgfExpansionChecked = TRUE;
 		SafesockGetInstallPath(szPath, sizeof(szPath));
-		StormSStrAppend(szPath, "d2exp.mpq", sizeof(szPath));
+		SStrAppend(szPath, "d2exp.mpq", sizeof(szPath));
 		fFound = ExpansionFileExists(szPath);
 		if (!fFound)
 		{
-			StormSStrCopy(szPath, "d2exp.mpq", sizeof(szPath));
+			SStrCopy(szPath, "d2exp.mpq", sizeof(szPath));
 			fFound = ExpansionFileExists(szPath);
 		}
 		if (fFound || SafesockGetFileOption())

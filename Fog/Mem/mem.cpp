@@ -1,11 +1,12 @@
 #define D2_THIS_FILE "C:\\Projects\\Diablo2\\Source\\Fog\\Src\\Mem\\mem.cpp"
 #include "FogLocal.h"
+#include <stddef.h>   /* FIT: only the number of names it declares counts; nothing of it is used */
 #include <stdlib.h>
 #include <stdio.h>
 #include <string.h>
 #include <time.h>
 #include "mem.h"
-#include "StormImports.h"
+#include "Storm.h"
 #include "FogLocalSafesock.h"
 #include "D2Macros.h"
 
@@ -162,7 +163,7 @@ static void __cdecl MemOutOfMemory(D2POOLSYSTEM *ptPoolSystem, const char *pszFo
 	ErrorManagerLogTo("", "");
 }
 
-extern __inline void * __fastcall MemLargeAlloc(D2POOLSYSTEM *ptPoolSystem, int nSize, const char *pszFile, int nLine)
+void * __fastcall MemLargeAlloc(D2POOLSYSTEM *ptPoolSystem, int nSize, const char *pszFile, int nLine)
 {
 	D2POOLLARGEHDR *pHdr;
 	int nHash;
@@ -180,7 +181,16 @@ extern __inline void * __fastcall MemLargeAlloc(D2POOLSYSTEM *ptPoolSystem, int 
 	return pHdr + 1;
 }
 
-extern __inline void __fastcall MemLargeFree(D2POOLSYSTEM *ptPoolSystem, void *pMemory, const char *pszFile, int nLine)
+/* name ours: MemLargeFree and MemLargeRealloc take the block out of its hash list with these lines */
+static void __fastcall MemLargeUnlink(D2POOLSYSTEM *ptPoolSystem, int nHash, D2POOLLARGEHDR *pPrev, D2POOLLARGEHDR *pHdr)
+{
+	if (!pPrev)
+		ptPoolSystem->ptLargeBlocks[nHash] = pHdr->pNext;
+	else
+		pPrev->pNext = pHdr->pNext;
+}
+
+void __fastcall MemLargeFree(D2POOLSYSTEM *ptPoolSystem, void *pMemory, const char *pszFile, int nLine)
 {
 	D2POOLLARGEHDR *pPrev;
 	D2POOLLARGEHDR *pHdr;
@@ -195,10 +205,7 @@ extern __inline void __fastcall MemLargeFree(D2POOLSYSTEM *ptPoolSystem, void *p
 	{
 		if (pHdr == pMemory)
 		{
-			if (!pPrev)
-				ptPoolSystem->ptLargeBlocks[nHash] = pHdr->pNext;
-			else
-				pPrev->pNext = pHdr->pNext;
+			MemLargeUnlink(ptPoolSystem, nHash, pPrev, pHdr);
 #line 999
 			FOG_LEAVE_CRITICAL_SECTION(&ptPoolSystem->tLock);
 			free(pMemory);
@@ -226,10 +233,7 @@ void * __fastcall MemLargeRealloc(D2POOLSYSTEM *ptPoolSystem, void *pMemory, int
 	{
 		if (pHdr == pMemory)
 		{
-			if (!pPrev)
-				ptPoolSystem->ptLargeBlocks[nHash] = pHdr->pNext;
-			else
-				pPrev->pNext = pHdr->pNext;
+			MemLargeUnlink(ptPoolSystem, nHash, pPrev, pHdr);
 			pHdr = (D2POOLLARGEHDR *)realloc(pMemory, nSize + sizeof(D2POOLLARGEHDR));
 			if (!pHdr)
 			{
@@ -853,7 +857,7 @@ void __cdecl MemPoolSystemDestroy(D2POOLSYSTEM *ptPoolSystem)
 		DeleteCriticalSection(&sgtMemorySystem.tLock);
 	}
 }
-extern int sgnMemPad01; extern int sgnMemPad02; extern int sgnMemPad03; extern int sgnMemPad04; extern int sgnMemPad05; extern int sgnMemPad06; extern int sgnMemPad07; extern int sgnMemPad08; extern int sgnMemPad09; extern int sgnMemPad10; extern int sgnMemPad11; extern int sgnMemPad12; extern int sgnMemPad13; extern int sgnMemPad14; extern int sgnMemPad15; extern int sgnMemPad16; extern int sgnMemPad17;
+
 DWORD __cdecl MemPoolSystemInit(D2POOLSYSTEM **pptPoolSystem, const char *pszName, int nLargestSize, int nMaxPoolBlocks)
 {
 	D2POOLSYSTEM *ptPoolSystem;
@@ -894,7 +898,7 @@ DWORD __cdecl MemPoolSystemInit(D2POOLSYSTEM **pptPoolSystem, const char *pszNam
 	FOG_ENTER_CRITICAL_SECTION(&ptPoolSystem->tLock);
 	if (pszName)
 	{
-		StormSStrCopy(ptPoolSystem->szName, pszName, sizeof(ptPoolSystem->szName));
+		SStrCopy(ptPoolSystem->szName, pszName, sizeof(ptPoolSystem->szName));
 		ptPoolSystem->szName[sizeof(ptPoolSystem->szName) - 1] = '\0';
 	}
 	nPools = MemGetPoolIndex(nLargestSize) + 1;

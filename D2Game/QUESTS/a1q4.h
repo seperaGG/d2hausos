@@ -86,7 +86,6 @@ int __fastcall A1Q4OperateStone(OBJOPERATE *pObjectParam);
 int __fastcall A1Q4OperateTree(OBJOPERATE *pObjectParam);
 void __fastcall A1Q4SendOrder(GAME *ptGame, UNIT *hUnit);
 void __fastcall A1Q4Init(QUEST *pQuest);
-void __fastcall A1Q4SpawnNpc(GAME *ptGame, GAMEROOM *hRoom, int nX, int nY);
 void __fastcall A1Q4TreeObjInit(OBJINIT *ptInit);
 void __fastcall A1Q4AttachObjInit(OBJINIT *ptInit);
 void __fastcall A1Q4CairnObjInit(QUEST *pQuest, OBJINIT *ptInit);

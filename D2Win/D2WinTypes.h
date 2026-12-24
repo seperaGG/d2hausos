@@ -2,72 +2,10 @@
 #define D2RE_D2WIN_TYPES_H
 
 #include <windows.h>
-#include "D2WinLinkNames.h"
 #include "D2WinImports.h"
+#include "D2Lang.h"
 
-struct Unicode
-{
-	WORD wChar;
-	__declspec(dllimport) Unicode(WORD wCh = 0) { wChar = wCh; }
-	operator WORD() const                           { return wChar; }
-	__declspec(dllimport) static int __fastcall strlen(const Unicode *pwszStr);
-	__declspec(dllimport) static Unicode * __fastcall strcpy(Unicode *pwszDest, const Unicode *pwszSrc);
-	__declspec(dllimport) static Unicode * __fastcall strcat(Unicode *pwszDest, const Unicode *pwszSrc);
-	__declspec(dllimport) static Unicode * __fastcall strncpy(Unicode *pwszDest, const Unicode *pwszSrc, int nCount);
-	__declspec(dllimport) static int __fastcall strnicmp(const Unicode *pwszA, const Unicode *pwszB, unsigned int nCount);
-	__declspec(dllimport) static int __fastcall isLineBreak(const Unicode *pwszStr, unsigned int nCount);
-	__declspec(dllimport) static Unicode * __fastcall toUnicode(Unicode *pwszDest, const char *pszSrc, int nCount);
-	__declspec(dllimport) static char * __fastcall unicode2Win(char *pszDest, const Unicode *pwszSrc, int nCount);
-	__declspec(dllimport) static Unicode * __fastcall win2Unicode(Unicode *pwszDest, const char *pszSrc, int nCount);
-	__declspec(dllimport) static void __cdecl sprintf(int nSize, Unicode *pwszDest, const Unicode *pwszFormat, ...);
-	static int strlen(const WORD *pwsz)             { return D2LangUnicodestrlen(pwsz); }
-	static WORD *strcpy(WORD *pwszDest, const WORD *pwszSrc)
-		{ return (WORD *)D2LangUnicodestrcpy(pwszDest, pwszSrc); }
-	static WORD *strcat(WORD *pwszDest, const WORD *pwszSrc)
-		{ return (WORD *)D2LangUnicodestrcat(pwszDest, pwszSrc); }
-	static WORD *strncpy(WORD *pwszDest, const WORD *pwszSrc, int nCount)
-		{ return (WORD *)D2LangUnicodestrncpy(pwszDest, pwszSrc, nCount); }
-	static int strnicmp(const WORD *pwszA, const WORD *pwszB, DWORD dwCount)
-		{ return D2LangUnicodestrnicmp(pwszA, pwszB, dwCount); }
-	static const WORD *strstr(const WORD *pwszStr, const WORD *pwszSub)
-		{ return (const WORD *)D2LangUnicodestrstr(pwszStr, pwszSub); }
-	static WORD *toUnicode(WORD *pwszDest, const char *pszSrc, int nCount)
-		{ return (WORD *)D2LangUnicodetoUnicode(pwszDest, pszSrc, nCount); }
-	static char *unicode2Win(char *pszDest, const WORD *pwszSrc, int nCount)
-		{ return D2LangUnicodeunicode2Win(pszDest, pwszSrc, nCount); }
-	static WORD *win2Unicode(WORD *pwszDest, const char *pszSrc, int nCount)
-		{ return (WORD *)D2LangUnicodewin2Unicode(pwszDest, pszSrc, nCount); }
-	static char *toUtf(char *pszDest, const WORD *pwszSrc, int nCount)
-		{ return D2LangUnicodetoUtf(pszDest, pwszSrc, nCount); }
-	static unsigned int unicodenwidth(const char *pszSrc, int nBytes)
-		{ return D2LangUnicodeunicodenwidth(pszSrc, nBytes); }
-	static WORD *strcpy(WORD *pwszDest, const Unicode *pwszSrc)
-		{ return (WORD *)D2LangUnicodestrcpy(pwszDest, pwszSrc); }
-	static Unicode *strcpy(Unicode *pwszDest, const WORD *pwszSrc)
-		{ return (Unicode *)D2LangUnicodestrcpy(pwszDest, pwszSrc); }
-	static WORD *strcat(WORD *pwszDest, const Unicode *pwszSrc)
-		{ return (WORD *)D2LangUnicodestrcat(pwszDest, pwszSrc); }
-	static Unicode *strcat(Unicode *pwszDest, const WORD *pwszSrc)
-		{ return (Unicode *)D2LangUnicodestrcat(pwszDest, pwszSrc); }
-	static WORD *strncpy(WORD *pwszDest, const Unicode *pwszSrc, int nCount)
-		{ return (WORD *)D2LangUnicodestrncpy(pwszDest, pwszSrc, nCount); }
-	static Unicode *strncpy(Unicode *pwszDest, const WORD *pwszSrc, int nCount)
-		{ return (Unicode *)D2LangUnicodestrncpy(pwszDest, pwszSrc, nCount); }
-	static int strnicmp(const WORD *pwszA, const Unicode *pwszB, DWORD dwCount)
-		{ return D2LangUnicodestrnicmp(pwszA, pwszB, dwCount); }
-	static int strnicmp(const Unicode *pwszA, const WORD *pwszB, DWORD dwCount)
-		{ return D2LangUnicodestrnicmp(pwszA, pwszB, dwCount); }
-	static const WORD *strstr(const WORD *pwszStr, const Unicode *pwszSub)
-		{ return (const WORD *)D2LangUnicodestrstr(pwszStr, pwszSub); }
-	static const Unicode *strstr(const Unicode *pwszStr, const WORD *pwszSub)
-		{ return (const Unicode *)D2LangUnicodestrstr(pwszStr, pwszSub); }
-	static const Unicode *strstr(const Unicode *pwszStr, const Unicode *pwszSub)
-		{ return (const Unicode *)D2LangUnicodestrstr(pwszStr, pwszSub); }
-	static char *toUtf(char *pszDest, const Unicode *pwszSrc, int nCount)
-		{ return D2LangUnicodetoUtf(pszDest, pwszSrc, nCount); }
-};
-
-typedef struct HCELFILE__ *HCELFILE;
+typedef struct D2CELFILE *HCELFILE;
 typedef struct D2CEL D2CEL;
 
 struct D2UNITINFO
@@ -192,7 +130,7 @@ struct D2WINBUTTON : D2WINCONTROL
  	int			nDisabledCel;
  	int			nFirstCel;
  	DWORD		dwFont;
- 	WORD		wszText[256];
+ 	Unicode		wszText[256];
  	DWORD		dwColor;
  	PFNWINMSG	pfnHover;
  	BOOL		fLastHover;
@@ -276,7 +214,7 @@ struct D2WINMSGENTRY
 {
  	DWORD		eType;
  	DWORD		id;
- 	void		*pfnCallback;
+ 	PFNMSGHANDLER	pfnCallback;
 };
 
 #define NUM_COMPONENTS			16
@@ -295,14 +233,12 @@ struct TCOFHEADER
 };
 typedef TCOFHEADER *PTCOFHEADER;
 
-#pragma pack(push, 1)
 struct TCOFLAYER
 {
  	BYTE		bComponent;
  	BYTE		unobserved_01[4];
  	char		szWClass[4];
 };
-#pragma pack(pop)
 
 struct TCOFNODE
 {
@@ -351,10 +287,10 @@ struct D2COMPOSITEUNIT
  	BYTE		unobserved_c2[2];
  	D2COMPOSITEUNIT	*ptNext;
  	D2COMPOSITEUNIT	*ptPrev;
- 	WORD		wszAccountName[64];
- 	WORD		wszCharacterName[64];
- 	WORD		wszBracedText[16];
- 	WORD		wszRealmName[32];
+ 	Unicode		wszAccountName[64];
+ 	Unicode		wszCharacterName[64];
+ 	Unicode		wszBracedText[16];
+ 	Unicode		wszRealmName[32];
  	int			nLevel;
  	DWORD		dwProduct;
 };
@@ -366,9 +302,9 @@ struct D2COMPPALETTE
 };
 
 typedef struct D2WINEDITBOX D2WINEDITBOX;
-typedef BOOL (__stdcall *PFNEDITKEY)(D2WINEDITBOX *ptEditData, int nPos, char *pchKey);
-typedef void (__stdcall *PFNEDITRETURN)(const WORD *pwszText);
-typedef void (__stdcall *PFNEDITPOST)(DWORD dwZero);
+typedef BOOL (__stdcall *PFNEDITKEY)(void *hChild, int nPos, char *pchKey);
+typedef void (__stdcall *PFNEDITRETURN)(const Unicode *pwszText);
+typedef BOOL (__stdcall *PFNEDITPOST)(_PARAMS *ptMsg);
 
 enum
 {
@@ -389,7 +325,7 @@ struct D2WINEDITBOX : D2WINCONTROL
  	int			nLastShown;
  	int			nSelectionStart;
  	int			nSelectionEnd;
- 	WORD		wszText[256];
+ 	Unicode		wszText[256];
  	int			nCaretPos;
  	DWORD		dwEditBoxFlags;
  	PFNEDITRETURN	pfnEditReturn;
@@ -401,7 +337,6 @@ struct D2WINEDITBOX : D2WINCONTROL
  	BOOL		fMouseDown;
 };
 
-#pragma pack(push, 1)
 struct D2FONTGLYPH
 {
  	WORD		wChar;
@@ -419,7 +354,6 @@ struct D2FONTTABLE
  	BYTE		bHeight;
  	BYTE		unobserved_0b;
 };
-#pragma pack(pop)
 
 struct D2FONT
 {
@@ -455,6 +389,20 @@ struct D2WINIMAGE : D2WINCONTROL
  	D2WINHOTSPOT	*ptHotSpots;
 };
 
+struct D2CLIPRECT
+{
+ 	int			nX1;
+ 	int			nX2;
+ 	int			nY1;
+ 	int			nY2;
+};
+
+struct D2WINFRAMEIMAGE : D2WINIMAGE
+{
+ 	int			nEdgeX;
+ 	int			nEdgeY;
+};
+
 #define MAX_LIST_STRCHARS		256
 
 struct D2WINLISTENTRY
@@ -468,7 +416,7 @@ struct D2WINLISTENTRY
 
 struct D2WINLISTITEM
 {
- 	WORD		wszText[MAX_LIST_STRCHARS];
+ 	Unicode		wszText[MAX_LIST_STRCHARS];
  	int			nTextWidth;
  	PFNWINMSG	pfnCallback;
  	int			nLeft;
@@ -500,7 +448,7 @@ typedef void (__cdecl *PFNPOPUPCHOICE)(void);
 
 struct D2WINPOPUPENTRY
 {
- 	WORD		wszText[64];
+ 	Unicode		wszText[64];
  	PFNPOPUPCHOICE	pfnCallback;
 };
 
@@ -536,7 +484,7 @@ struct D2WINSMACKFILE
  	DWORD		dwFrameNum;
 };
 
-struct D2WINSMACKVIEW
+struct D2SMACKVIDEO
 {
  	D2WINSMACKFILE	*ptSmack;
  	void		*pData;
@@ -547,14 +495,14 @@ struct D2WINSMACKVIEW
 struct D2WINSMACK : D2WINCONTROL
 {
  	char		szFile[256];
- 	D2WINSMACKVIEW	tView;
+ 	D2SMACKVIDEO	tView;
 };
 
 #define MAX_TEXTBOX_COLUMNS		5
 
 struct D2WINTEXTLINE
 {
- 	WORD		*szText[MAX_TEXTBOX_COLUMNS];
+ 	Unicode		*szText[MAX_TEXTBOX_COLUMNS];
  	DWORD		dwColor;
  	BYTE		bBroken;
  	BYTE		unobserved_19[3];

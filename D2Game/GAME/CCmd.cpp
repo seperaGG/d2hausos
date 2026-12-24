@@ -1,7 +1,6 @@
 #define D2_THIS_FILE "C:\\Projects\\Diablo2\\Source\\D2Game\\GAME\\CCmd.cpp"
 #include "../D2game.h"
 #include "D2Macros.h"
-#include "../D2gameImports.h"
 #include "CCmd.h"
 #include "Event.h"
 #include "Clients.h"
@@ -9,7 +8,7 @@
 #include "../PLAYER/PlrMsg.h"
 #include "Arena.h"
 #include "SCmd.h"
-#include "D2NetImports.h"
+#include "D2Net.imports.h"
 
 void __stdcall GameKickClient(DWORD dwClientId);
 
@@ -93,7 +92,7 @@ void __fastcall ProcessCltSysMessage(SRVMSG *ptMsg, DWORD dwLength)
 			GameOnEndGame(dwClientId, 1);
 		return;
 	case 103:
-		if (GameReturnTrue(dwClientId))
+		if (GameCanReceiveSave(dwClientId))   /* FIT: names GameCanReceiveSave, the right function is GameCanListGames */
 		{
 			GameSendGameList(dwClientId);
 			return;
@@ -115,7 +114,7 @@ void __fastcall ProcessCltSysMessage(SRVMSG *ptMsg, DWORD dwLength)
 	case 105:
 	{
 		SRVPACKET *ptPacket = (SRVPACKET *)ptMsg;
-		if (GameReturnTrue(dwClientId))
+		if (GameCanReceiveSave(dwClientId))
 		{
 			GameReceiveDataChunk(dwClientId, ptPacket);
 			return;
@@ -136,7 +135,7 @@ void __fastcall ProcessCltSysMessage(SRVMSG *ptMsg, DWORD dwLength)
 		GameDropClient(dwClientId, D2_THIS_FILE, __LINE__);
 		return;
 	case 109:
-		D2gameGameKickClient(dwClientId);
+		GameKickClient(dwClientId);
 		return;
 	}
 }

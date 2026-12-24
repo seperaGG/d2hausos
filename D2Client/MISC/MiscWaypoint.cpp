@@ -75,19 +75,19 @@ static void __cdecl WpFill(void);
 
 void __fastcall WpInit(void)
 {
-	sgdwWpHistory = (DWORD)D2CommonWaypointNewHistory(0);
+	sgdwWpHistory = (DWORD)WaypointNewHistory(0);
 	sgfWpSent = 0;
 }
 
 void __fastcall WpShutdown(void)
 {
-	if (!sgfWpSent && UnitGetPlayer() && D2CommonUnitGetPathRoom(UnitGetPlayer()))
+	if (!sgfWpSent && UnitGetPlayer() && UnitGetPathRoom(UnitGetPlayer()))
 	{
 		MsgSendCommandTwoDwords(73, sgdwWpUnitId, 0);
 		sgfWpSent = 1;
 	}
 	if (sgdwWpHistory)
-		D2CommonWaypointFreeHistory(0, sgdwWpHistory);
+		WaypointFreeHistory(0, sgdwWpHistory);
 	sgdwWpHistory = 0;
 	if (sghWpBackground)
 	{
@@ -145,7 +145,7 @@ void __fastcall WpDraw(void)
 	if (UnitTestNoControlUnitOrDead())
 	{
 		UIChangeState(20, 1, 0);
-		if (!sgfWpSent && UnitGetPlayer() && D2CommonUnitGetPathRoom(UnitGetPlayer()))
+		if (!sgfWpSent && UnitGetPlayer() && UnitGetPathRoom(UnitGetPlayer()))
 		{
 			MsgSendCommandTwoDwords(73, sgdwWpUnitId, 0);
 			sgfWpSent = 1;
@@ -156,13 +156,13 @@ void __fastcall WpDraw(void)
 	tCelContext.hCelFile = sghWpBackground;
 	tCelContext.dwDirection = 0;
 	tCelContext.dwFrame = 0;
-	D2gfxScaleDrawCel(&tCelContext, gnUiPanelX, gnScreenHeight + gnUiPanelY - 224, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, gnUiPanelX, gnScreenHeight + gnUiPanelY - 224, -1, 5, 0);
 	tCelContext.dwFrame = 1;
-	D2gfxScaleDrawCel(&tCelContext, gnUiPanelX + 256, gnUiPanelY + gnScreenHeight - 224, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, gnUiPanelX + 256, gnUiPanelY + gnScreenHeight - 224, -1, 5, 0);
 	tCelContext.dwFrame = 2;
-	D2gfxScaleDrawCel(&tCelContext, gnUiPanelX, gnUiPanelY + gnScreenHeight - 48, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, gnUiPanelX, gnUiPanelY + gnScreenHeight - 48, -1, 5, 0);
 	tCelContext.dwFrame = 3;
-	D2gfxScaleDrawCel(&tCelContext, gnUiPanelX + 256, gnUiPanelY + gnScreenHeight - 48, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, gnUiPanelX + 256, gnUiPanelY + gnScreenHeight - 48, -1, 5, 0);
 	nCursorX = (int)CursorGetX();
 	nCursorY = (int)CursorGetY();
 	nCursorX -= gnUiPanelX;
@@ -192,7 +192,7 @@ void __fastcall WpDraw(void)
 		if (i == sgnWpTab)
 		{
 			tCelContext.dwFrame = i + i;
-			D2gfxScaleDrawCel(&tCelContext, anTabX[i] + gnUiPanelX, nTabY - gnUiPanelY + 33, -1, 5, 0);
+			D2GfxScaleDrawCel(&tCelContext, anTabX[i] + gnUiPanelX, nTabY - gnUiPanelY + 33, -1, 5, 0);
 		}
 		else
 		{
@@ -200,19 +200,19 @@ void __fastcall WpDraw(void)
 			switch (i)
 			{
 			case 1:
-				if (!D2CommonStepTestGridBit(UINPCMenuGetFirstQuestRecord(), 7, 0))
+				if (!StepTestGridBit(UINPCMenuGetFirstQuestRecord(), 7, 0))
 					bOpen = FALSE;
 				break;
 			case 2:
-				if (!D2CommonStepTestGridBit(UINPCMenuGetFirstQuestRecord(), 15, 0))
+				if (!StepTestGridBit(UINPCMenuGetFirstQuestRecord(), 15, 0))
 					bOpen = FALSE;
 				break;
 			case 3:
-				if (!D2CommonStepTestGridBit(UINPCMenuGetFirstQuestRecord(), 23, 0))
+				if (!StepTestGridBit(UINPCMenuGetFirstQuestRecord(), 23, 0))
 					bOpen = FALSE;
 				break;
 			case 4:
-				if (!D2CommonStepTestGridBit(UINPCMenuGetFirstQuestRecord(), 26, 0))
+				if (!StepTestGridBit(UINPCMenuGetFirstQuestRecord(), 26, 0))
 					bOpen = FALSE;
 				if (!FogIsExpansion() || !GameIsExpansion())
 					bOpen = FALSE;
@@ -221,14 +221,14 @@ void __fastcall WpDraw(void)
 			if (bOpen)
 			{
 				tCelContext.dwFrame = i + i + 1;
-				D2gfxScaleDrawCel(&tCelContext, anTabX[i] + gnUiPanelX, nTabY - gnUiPanelY + 33, -1, 5, 0);
+				D2GfxScaleDrawCel(&tCelContext, anTabX[i] + gnUiPanelX, nTabY - gnUiPanelY + 33, -1, 5, 0);
 			}
 		}
 	}
 	tCelContext.hCelFile = UILoadBuySellFile();
 	tCelContext.dwFrame = (sgfWpClose != 0) + 10;
-	D2gfxScaleDrawCel(&tCelContext, gnUiPanelX + 273, 417 - gnUiPanelY, -1, 5, 0);
-	dwLevel = D2CommonDungeonRoomGetLevelId(D2CommonUnitGetPathRoom(UnitGetPlayer()));
+	D2GfxScaleDrawCel(&tCelContext, gnUiPanelX + 273, 417 - gnUiPanelY, -1, 5, 0);
+	dwLevel = D2CommonDungeonRoomGetLevelId(UnitGetPathRoom(UnitGetPlayer()));
 	tCelContext.hCelFile = sghWpIcons;
 	for (i = 0; i < sgnWpEntries; i++)
 	{
@@ -238,7 +238,7 @@ void __fastcall WpDraw(void)
 				tCelContext.dwFrame = sgnWpPressed == i;
 			else
 				tCelContext.dwFrame = (sgnWpPressed == i) + 3;
-			D2gfxScaleDrawCel(&tCelContext, sgatWpSlot[i].nIconX + gnUiPanelX, sgatWpSlot[i].nIconY - gnUiPanelY, -1, 5, 0);
+			D2GfxScaleDrawCel(&tCelContext, sgatWpSlot[i].nIconX + gnUiPanelX, sgatWpSlot[i].nIconY - gnUiPanelY, -1, 5, 0);
 			dwColor = 0;
 		}
 		else
@@ -249,7 +249,7 @@ void __fastcall WpDraw(void)
 		{
 			dwColor = 3;
 			tCelContext.dwFrame = 0;
-			D2gfxScaleDrawCel(&tCelContext, sgatWpSlot[i].nIconX + gnUiPanelX, sgatWpSlot[i].nIconY - gnUiPanelY, -1, 5, 0);
+			D2GfxScaleDrawCel(&tCelContext, sgatWpSlot[i].nIconX + gnUiPanelX, sgatWpSlot[i].nIconY - gnUiPanelY, -1, 5, 0);
 		}
 		D2WinFontDrawText(UIGetLevelName(sgatWpEntry[i].dwLevel), sgatWpSlot[i].nTextX + gnUiPanelX, sgatWpSlot[i].nTextY - gnUiPanelY, dwColor, 0);
 	}
@@ -257,7 +257,7 @@ void __fastcall WpDraw(void)
 	{
 		pwszText = (const WORD *)D2LangStrGetStringByIndex(4130);
 		nTextWidth = D2WinFontGetTextWidth(pwszText);
-		D2gfxScaleFillSpan(gnUiPanelX - nTextWidth / 2 + 287, 370 - gnUiPanelY, nTextWidth / 2 + gnUiPanelX + 294, 387 - gnUiPanelY, 0, 2);
+		D2GfxScaleFillSpan(gnUiPanelX - nTextWidth / 2 + 287, 370 - gnUiPanelY, nTextWidth / 2 + gnUiPanelX + 294, 387 - gnUiPanelY, 0, 2);
 		D2WinFontDrawText(pwszText, gnUiPanelX - nTextWidth / 2 + 292, 385 - gnUiPanelY, 0, 0);
 	}
 	if (!sgnWpActive)
@@ -282,12 +282,12 @@ void __stdcall WpCancel(_PARAMS *ptMsg)
 	UIChangeState(20, 1, 1);
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 void __fastcall WpSendClose(void)
 {
-	if (!sgfWpSent && UnitGetPlayer() && D2CommonUnitGetPathRoom(UnitGetPlayer()))
+	if (!sgfWpSent && UnitGetPlayer() && UnitGetPathRoom(UnitGetPlayer()))
 	{
 		MsgSendCommandTwoDwords(73, sgdwWpUnitId, 0);
 		sgfWpSent = TRUE;
@@ -304,13 +304,13 @@ void __fastcall WpOpenPanel(SCMD_5C *ptCmd)
 		return;
 	GameButtonsRelease();
 	ptPlayer = UnitGetPlayer();
-	if (ptPlayer && (hRoom = D2CommonUnitGetPathRoom(ptPlayer)) != 0 && (dwLevel = D2CommonDungeonRoomGetLevelId(hRoom)) != 0)
-		WpSetTab(D2CommonDrlgGetActNum(0, dwLevel));
+	if (ptPlayer && (hRoom = UnitGetPathRoom(ptPlayer)) != 0 && (dwLevel = D2CommonDungeonRoomGetLevelId(hRoom)) != 0)
+		WpSetTab(DrlgGetActNum(0, dwLevel));
 	else
 		WpSetTab(0);
 	WpFill();
 	sgdwWpUnitId = ptCmd->dwObjectId;
-	(void)D2CommonWaypointCopyAndResetHistory(sgdwWpHistory, ptCmd->abWaypointHistory);
+	(void)WaypointCopyAndResetHistory(sgdwWpHistory, ptCmd->abWaypointHistory);
 	sgfWpSent = FALSE;
 	WpFill();
 }
@@ -322,31 +322,31 @@ static void __fastcall WpSetTab(int nTab)
 	switch (nTab)
 	{
 	case 1:
-		if (!D2CommonStepTestGridBit(UINPCMenuGetFirstQuestRecord(), 7, 0))
+		if (!StepTestGridBit(UINPCMenuGetFirstQuestRecord(), 7, 0))
 			nTab = 0;
 		break;
 	case 2:
-		if (!D2CommonStepTestGridBit(UINPCMenuGetFirstQuestRecord(), 15, 0))
+		if (!StepTestGridBit(UINPCMenuGetFirstQuestRecord(), 15, 0))
 			nTab = 1;
-		if (!D2CommonStepTestGridBit(UINPCMenuGetFirstQuestRecord(), 7, 0))
+		if (!StepTestGridBit(UINPCMenuGetFirstQuestRecord(), 7, 0))
 			nTab = 0;
 		break;
 	case 3:
-		if (!D2CommonStepTestGridBit(UINPCMenuGetFirstQuestRecord(), 23, 0))
+		if (!StepTestGridBit(UINPCMenuGetFirstQuestRecord(), 23, 0))
 			nTab = 2;
-		if (!D2CommonStepTestGridBit(UINPCMenuGetFirstQuestRecord(), 15, 0))
+		if (!StepTestGridBit(UINPCMenuGetFirstQuestRecord(), 15, 0))
 			nTab = 1;
-		if (!D2CommonStepTestGridBit(UINPCMenuGetFirstQuestRecord(), 7, 0))
+		if (!StepTestGridBit(UINPCMenuGetFirstQuestRecord(), 7, 0))
 			nTab = 0;
 		break;
 	case 4:
-		if (!D2CommonStepTestGridBit(UINPCMenuGetFirstQuestRecord(), 28, 0))
+		if (!StepTestGridBit(UINPCMenuGetFirstQuestRecord(), 28, 0))
 			nTab = 3;
-		if (!D2CommonStepTestGridBit(UINPCMenuGetFirstQuestRecord(), 23, 0))
+		if (!StepTestGridBit(UINPCMenuGetFirstQuestRecord(), 23, 0))
 			nTab = 2;
-		if (!D2CommonStepTestGridBit(UINPCMenuGetFirstQuestRecord(), 15, 0))
+		if (!StepTestGridBit(UINPCMenuGetFirstQuestRecord(), 15, 0))
 			nTab = 1;
-		if (!D2CommonStepTestGridBit(UINPCMenuGetFirstQuestRecord(), 7, 0))
+		if (!StepTestGridBit(UINPCMenuGetFirstQuestRecord(), 7, 0))
 			nTab = 0;
 		break;
 	}
@@ -367,7 +367,7 @@ static void __cdecl WpFill(void)
 
 	sgnWpEntries = 0;
 	sgnWpActive = 0;
-	dwPlayerLevel = D2CommonDungeonRoomGetLevelId(D2CommonUnitGetPathRoom(UnitGetPlayer()));
+	dwPlayerLevel = D2CommonDungeonRoomGetLevelId(UnitGetPathRoom(UnitGetPlayer()));
 	for (i = 0; i < 9; i++)
 	{
 		sgatWpEntry[i].dwLevel = 0;
@@ -383,7 +383,7 @@ static void __cdecl WpFill(void)
 		sgatWpTab[sgnWpTab].fInit = TRUE;
 		for (nLevel = sgatWpTab[sgnWpTab].nFirst; nLevel <= sgatWpTab[sgnWpTab].nLast; nLevel++)
 		{
-			if (D2CommonWaypointGetLevelIndex(nLevel, &dwWp))
+			if (WaypointGetLevelIndex(nLevel, &dwWp))
 			{
 				bWp = (BYTE)dwWp;
 				if (sgatWpTab[sgnWpTab].bMin == 255)
@@ -397,9 +397,9 @@ static void __cdecl WpFill(void)
 	}
 	for (nWp = sgatWpTab[sgnWpTab].bMin; nWp <= (int)sgatWpTab[sgnWpTab].bMax; nWp++)
 	{
-		if (D2CommonWaypointTestField(sgdwWpHistory, nWp))
+		if (WaypointTestField(sgdwWpHistory, nWp))
 		{
-			if (!D2CommonWaypointFindLevelByIndex(nWp, &dwWp))
+			if (!WaypointFindLevelByIndex(nWp, &dwWp))
 				continue;
 			nEntry = sgnWpEntries;
 			sgatWpEntry[nEntry].dwLevel = dwWp;
@@ -414,7 +414,7 @@ static void __cdecl WpFill(void)
 		}
 		else
 		{
-			if (!D2CommonWaypointFindLevelByIndex(nWp, &dwLevel))
+			if (!WaypointFindLevelByIndex(nWp, &dwLevel))
 				continue;
 			nEntry = sgnWpEntries;
 			sgatWpEntry[nEntry].dwLevel = dwLevel;
@@ -465,7 +465,7 @@ void __stdcall WpMouseUp(_PARAMS *ptMsg)
 	{
 		ptMsg->dwHandled = 1;
 		ptMsg->dwResult = 0;
-		StormSMsgBreakHandlerChain(ptMsg);
+		SMsgBreakHandlerChain(ptMsg);
 		MsgSendCommandTwoDwords(73, sgdwWpUnitId, sgatWpEntry[sgnWpPressed].dwLevel);
 		sgfWpSent = TRUE;
 		sgfWpClose = FALSE;
@@ -474,14 +474,14 @@ void __stdcall WpMouseUp(_PARAMS *ptMsg)
 		SoundInstCreateOrReuse(2231, NULL, 0, 0, 0);
 		ptMsg->dwHandled = 1;
 		ptMsg->dwResult = 0;
-		StormSMsgBreakHandlerChain(ptMsg);
+		SMsgBreakHandlerChain(ptMsg);
 		return;
 	}
 	sgfWpClose = FALSE;
 	sgnWpPressed = -1;
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 void __stdcall WpMouseDown(_PARAMS *ptMsg)
@@ -531,7 +531,7 @@ SetTab:
 		WpFill();
 		ptMsg->dwHandled = 1;
 		ptMsg->dwResult = 0;
-		StormSMsgBreakHandlerChain(ptMsg);
+		SMsgBreakHandlerChain(ptMsg);
 	}
 	sgnWpPressed = -1;
 	if (nX >= 273 && nX <= 308 && nY >= 387 && nY <= 420)
@@ -550,5 +550,5 @@ SetTab:
 		return;
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }

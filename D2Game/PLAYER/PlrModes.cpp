@@ -35,7 +35,6 @@
 #define UnitGetType(hUnit)	((hUnit)->eType)
 #define UnitGetMode(hUnit)	((hUnit)->dwMode)
 #define UnitGetId(hUnit)	((hUnit)->dwId)
-#define ITEMSGetType(hItem)	D2CommonITEMSGetTypeRaw((DWORD)(hItem))
 
 BOOL __fastcall PlrCanBeInterrupted(UNIT *hUnit, BOOL bCheckSkill, BOOL bCheckChance);
 void __fastcall ClientSetLifeManaUnit(CLIENT *ptClient, UNIT *hUnit);
@@ -87,13 +86,13 @@ static const PFNPLRMODEEVENT scpfnEventFunctions[14] =
 	PlrModeEventRegenerate,
 	NULL,
 	SkillsActiveStates,
-	PlrModeEventChat,
+	PlrModeEventChatEnd,
 	NULL,
 	SkillsEventPeriodic,
 	SkillsEventAura,
 	NULL,
 	PlrModeEventPeriodic,
-	ITEMSModeEventExpire,
+	ITEMSModeEventExpire,   /* FIT: names ITEMSModeEventExpire, the right function is PlrModeEventExpire */
 	PlrTradeUpdate,
 };
 
@@ -101,11 +100,11 @@ static DWORD sgdwPlrModeWearModes[3] = { 7, 8, 11 };
 static int sgnPlrModeWearModes = 3;
 static PFNPLRMODEDO sgpfnDoMode[40] =
 {
-	PlrModeUpdateNone,      PlrModeUpdateNone,      PlrModeUpdateMove,      PlrModeUpdateMove,
-	PlrModeUpdateAnim,      PlrModeUpdateNone,      PlrModeUpdateMove,      PlrModeUpdateSkill,
+	PlrModeUpdateDead,      PlrModeUpdateDead,      PlrModeUpdateMove,      PlrModeUpdateMove,   /* FIT: names PlrModeUpdateDead, the right function is PlrModeUpdateNeutral */
+	PlrModeUpdateAnim,      PlrModeUpdateDead,      PlrModeUpdateMove,      PlrModeUpdateSkill,   /* FIT: names PlrModeUpdateDead, the right function is PlrModeUpdateNeutral */
 	PlrModeUpdateSkill,     PlrModeUpdateAnim,      PlrModeUpdateSkill,     PlrModeUpdateSkill,
 	PlrModeUpdateSkill,    PlrModeUpdateSkill,     PlrModeUpdateSkill,     PlrModeUpdateSkill,
-	PlrModeUpdateSkill,    PlrModeUpdateNone,      PlrModeUpdateSkill,     PlrModeUpdateMove,
+	PlrModeUpdateSkill,    PlrModeUpdateDead,      PlrModeUpdateSkill,     PlrModeUpdateMove,
 	NULL,                               NULL,
 	(PFNPLRMODEDO)PlrModeStartMoveToUnit,  (PFNPLRMODEDO)PlrModeStartMoveToUnit,
 	NULL,                               NULL,
@@ -124,7 +123,7 @@ BOOL __fastcall PlrCanBeInterrupted(UNIT *hUnit, BOOL bCheckSkill, BOOL bCheckCh
 	SKILLSTXT *ptSkillsTxt;
 	int nChance;
 
-	if (D2CommonStatsGetState(hUnit, 54))
+	if (StatsGetState(hUnit, 54))
 		return FALSE;
 	if (!hUnit->dwMode || hUnit->dwMode == 17)
 		return FALSE;
@@ -132,22 +131,20 @@ BOOL __fastcall PlrCanBeInterrupted(UNIT *hUnit, BOOL bCheckSkill, BOOL bCheckCh
 		return TRUE;
 	if (bCheckChance)
 	{
-		hSkill = (void *)D2CommonUnitGetSkillThirdCached(hUnit);
+		hSkill = (void *)UnitGetSkillThirdCached(hUnit);
 		if (!hSkill)
 			return TRUE;
-#line 150
-		ptSkillsTxt = (SKILLSTXT *)D2CommonDataTblsGetSkill(D2CommonSkillsGetNodeType(hSkill));
-#line 249
+		ptSkillsTxt = (SKILLSTXT *)DataTblsGetSkill(SkillsGetNodeType(hSkill));
 		if (!ptSkillsTxt->Interrupt)
 			return FALSE;
-		if (D2CommonStatsGetState(hUnit, 42))
+		if (StatsGetState(hUnit, 42))
 		{
-			DWORD hStateList = D2CommonStatsFindListByState(hUnit, 42);
-			nChance = D2CommonStatsListGetValueA(hStateList, 164);
-			if ((int)D2CommonSeedRand(&hUnit->tSeed, 100) < nChance)
+			STATLIST *hStateList = (STATLIST *)StatsFindListByState(hUnit, 42);
+			nChance = StatsListGetValueA((void *)hStateList, 164);
+			if ((int)SeedRand(&hUnit->tSeed, 100) < nChance)
 				return FALSE;
 		}
-		return !D2CommonStatsGetState(hUnit, 15);
+		return !StatsGetState(hUnit, 15);
 	}
 	return TRUE;
 }
@@ -156,65 +153,65 @@ void __fastcall PlrModeStartNeutral(GAME *ptGame, UNIT *hPlayer, int nMode, int 
 {
 	GAMEROOM *hRoom;
 
-	hRoom = (GAMEROOM *)D2CommonUnitGetPathRoom(hPlayer);
+	hRoom = (GAMEROOM *)UnitGetPathRoom(hPlayer);
 	if (hRoom)
 	{
-		if (D2CommonDungeonRoomIsTown(hRoom))
+		if (DungeonRoomIsTown((DUNGEONROOM *)hRoom))
 			nMode = 5;
 		else
 			nMode = 1;
 	}
 	SUnitClearModeEvents(ptGame, hPlayer);
 	SUnitSetMode(ptGame, hPlayer, nMode);
-	D2CommonUnitSetSkillThirdCached(hPlayer, 0);
+	UnitSetSkillThirdCached(hPlayer, 0);
 }
 
-int __fastcall PlrModeUpdateNone(GAME *ptGame, UNIT *hPlayer)
+int __fastcall PlrModeUpdateDead(GAME *ptGame, UNIT *hPlayer)
 {
 	return 1;
 }
 
 void __fastcall PlrModeStartMoveToUnit(GAME *ptGame, UNIT *hPlayer, int nMode, UNIT *hTarget)
 {
-	void *ptPath;
+	PATH *ptPath;
 
 #line 267
 	D2ASSERT(ptGame);
 	ptPath = hPlayer->ptPath;
 	if (nMode == 19 && UnitGetMode(hPlayer) == 19)
 		return;
-	D2CommonPathSetTarget(ptPath, hTarget);
+	PathSetTarget(ptPath, hTarget);
 	PlrModeStartMove(ptGame, hPlayer, nMode);
 }
 
 void __fastcall PlrModeStartMove(GAME *ptGame, UNIT *hPlayer, int nMode)
 {
-	void *ptPath;
+	PATH *ptPath;
 
 #line 217
 	D2ASSERT(ptGame);
 	ptPath = hPlayer->ptPath;
-	D2CommonPathRestoreType(ptPath);
+	PathRestoreType(ptPath);
 	switch (nMode)
 	{
 	case 3:
-		if (D2CommonStatsUnitGetValue(hPlayer, 10))
+		if (StatsUnitGetValue(hPlayer, 10))
 			break;
 	case 2:
 	case 6:
-		if (D2CommonDungeonRoomIsTown(D2CommonUnitGetPathRoom(hPlayer)))
+		if (DungeonRoomIsTown((DUNGEONROOM *)UnitGetPathRoom(hPlayer)))
 			nMode = 6;
 		else
 			nMode = 2;
 		break;
 	case 19:
-		D2CommonPathSetType(ptPath, 8);
-		D2CommonPathSetSquareCountdown(ptPath, 5);
+		PathSetType(ptPath, 8);
+		PathSetSquareCountdown(ptPath, 5);
 		break;
 	}
-	D2CommonPathCompute(ptPath, hPlayer, 0);
-	D2CommonUnitSetSkillThirdCached(hPlayer, 0);
-	if (!D2CommonPathGetStepCount(ptPath))
+	PathCompute(ptPath, hPlayer, 0);
+	UnitSetSkillThirdCached(hPlayer, 0);
+	if (!PathGetStepCount(ptPath))
 	{
 		PlrModeStartNeutral(ptGame, hPlayer, 1, 0, 0);
 		return;
@@ -228,7 +225,7 @@ void __fastcall PlrModeStartMoveTo(GAME *ptGame, UNIT *hPlayer, int nMode, int n
 {
 #line 281
 	D2ASSERT(ptGame);
-	D2CommonPathSetTargetCoord(hPlayer->ptPath, nX, nY);
+	PathSetTargetCoord(hPlayer->ptPath, nX, nY);
 	PlrModeStartMove(ptGame, hPlayer, nMode);
 }
 
@@ -242,7 +239,7 @@ int __fastcall PlrModeUpdateMove(GAME *ptGame, UNIT *hPlayer)
 	int nBonus;
 	int nStep;
 	int nSkill;
-	void *ptSkill;
+	SKILL *ptSkill;
 	DWORD dwMode;
 	DWORD dwTick;
 	PLRINFO *ptInfo;
@@ -254,39 +251,39 @@ int __fastcall PlrModeUpdateMove(GAME *ptGame, UNIT *hPlayer)
 	int nY;
 
 	SUnitUpdateTarget(ptGame, hPlayer);
-	if (D2CommonStatsGetState(hPlayer, 13))
+	if (StatsGetState(hPlayer, 13))
 		SkillsBlazeStep(ptGame, hPlayer);
 	if (UnitGetMode(hPlayer) == 3)
 	{
 #line 304
 		D2ASSERT(hPlayer);
-		if (!D2CommonDungeonRoomIsTown(D2CommonUnitGetPathRoom(hPlayer)))
+		if (!DungeonRoomIsTown(UnitGetPathRoom(hPlayer)))
 		{
-			ptCharStats = (CHARSTATSTXT *)D2CommonDataTblsGetCharStats(hPlayer->dwClassId);
+			ptCharStats = (CHARSTATSTXT *)DataTblsGetCharStats(hPlayer->dwClassId);
 			nDrain = ptCharStats->RunDrain * 2;
 			pInventory = hPlayer->ptInventory;
-			hArmor = (UNIT *)D2CommonINVENTORYGetLocSlot(pInventory, 3);
+			hArmor = (UNIT *)INVENTORYGetLocSlot(pInventory, 3);
 			if (hArmor)
 			{
-				ptItemsTxt = (ITEMSTXT *)D2CommonItemTblsGetItemStats(hArmor->dwClassId);
+				ptItemsTxt = (ITEMSTXT *)ItemTblsGetItemStats(hArmor->dwClassId);
 				nDrain *= ptItemsTxt->speed / 10 + 1;
 			}
-			nBonus = (int)D2CommonStatsGetTotalValue(hPlayer, 154);
+			nBonus = (int)StatsGetTotalValue(hPlayer, 154);
 			if (nBonus)
 				nDrain += nBonus * nDrain / -100;
 			if (nDrain < 1)
 				nDrain = 1;
-			D2CommonStatsUnitAddValue(hPlayer, 10, -nDrain);
-			if (D2CommonStatsUnitGetValue(hPlayer, 10) < 0)
+			StatsUnitAddValue(hPlayer, 10, -nDrain);
+			if (StatsUnitGetValue(hPlayer, 10) < 0)
 			{
-				D2CommonStatsUnitSetValue(hPlayer, 10, 0);
+				StatsUnitSetValue(hPlayer, 10, 0);
 				PlrModeStartMove(ptGame, hPlayer, 2);
 			}
 		}
 	}
 	nStep = SUnitStepAnim(ptGame, hPlayer);
 	dwTick = GetTickCount();
-	ptInfo = (PLRINFO *)D2CommonUnitGetPlrInfo(hPlayer);
+	ptInfo = (PLRINFO *)UnitGetPlrInfo(hPlayer);
 	if (dwTick > ptInfo->dwTrailTick + 25)
 	{
 		bTrail = ptInfo->bTrail;
@@ -294,11 +291,11 @@ int __fastcall PlrModeUpdateMove(GAME *ptGame, UNIT *hPlayer)
 			bPrev = PLR_TRAIL_POINTS - 1;
 		else
 			bPrev = bTrail - 1;
-		nX = D2CommonUnitGetX(hPlayer);
-		nY = D2CommonUnitGetY(hPlayer);
+		nX = UnitGetX(hPlayer);
+		nY = UnitGetY(hPlayer);
 		nPrevX = ptInfo->atTrail[bPrev].nX;
 		nPrevY = ptInfo->atTrail[bPrev].nY;
-		if (D2CommonPathDistanceSquared(nX, nY, nPrevX, nPrevY) > 45)
+		if (PathDistanceSquared(nX, nY, nPrevX, nPrevY) > 45)
 		{
 			ptInfo->atTrail[bTrail].nX = nX;
 			ptInfo->atTrail[bTrail].nY = nY;
@@ -315,10 +312,10 @@ int __fastcall PlrModeUpdateMove(GAME *ptGame, UNIT *hPlayer)
 			nSkill = hPlayer->nKeptCmd;
 			if (nSkill >= 0)
 			{
-				ptSkill = (void *)D2CommonSkillsFindByKey(hPlayer, nSkill, -1);
+				ptSkill = (SKILL *)SkillsFindByKey(hPlayer, nSkill, -1);
 				if (ptSkill)
 				{
-					dwMode = D2CommonSkillsGetNodeModeIfAny(hPlayer, ptSkill);
+					dwMode = SkillsGetNodeModeIfAny(hPlayer, ptSkill);
 					PlrModeStartID(ptGame, hPlayer, ptSkill, (int)dwMode, hPlayer->dwKeptTargetType, hPlayer->dwKeptTargetId, FALSE);
 				}
 				else
@@ -344,43 +341,43 @@ __inline void PlrModeDropGold(GAME *ptGame, UNIT *hUnit, UNIT *hPlayer, int nGol
 	COLPOINT tCoord;
 	UNIT *hGold;
 
-	D2CommonUnitGetPosition(hUnit, &tCoord);
-	hGold = ITEMSDropOtherItem(ptGame, (GAMEROOM *)D2CommonUnitGetPathRoom(hUnit), &tCoord, ITEMTYPE_GOLD, TRUE, hPlayer);
+	UnitGetPosition(hUnit, (GAMECOORD *)&tCoord);
+	hGold = ITEMSDropOtherItem(ptGame, (GAMEROOM *)UnitGetPathRoom(hUnit), &tCoord, ITEMTYPE_GOLD, TRUE, hPlayer);
 	if (hGold)
 	{
 #line 459
 		D2ASSERT(ITEMSGetType(hGold) == ITEMTYPE_GOLD);
 		UnitStatSet(hGold, 14, nGold);
-		D2CommonITEMSDataSetOwnerId(hGold, hPlayer->dwId);
+		ITEMSDataSetOwnerId(hGold, hPlayer->dwId);
 	}
 }
 
 static void __fastcall PlrModeRemoveBodyItem(GAME *ptGame, int nLoc, UNIT *hItem, UNIT *hPlayer)
 {
-	void *hInventory;
+	INVENTORY *hInventory;
 	BOOL fSetComplete;
 	UNIT *hRemove;
 
 	hInventory = hPlayer->ptInventory;
-	fSetComplete = D2CommonITEMSTestSetComplete(hPlayer, hItem);
-	D2CommonINVENTORYOfferRemoveDelta(hInventory, hItem);
-	hRemove = (UNIT *)D2CommonINVENTORYRemoveItem(hInventory, hItem);
+	fSetComplete = ITEMSTestSetComplete(hPlayer, hItem);
+	INVENTORYOfferRemoveDelta(hInventory, hItem);
+	hRemove = (UNIT *)INVENTORYRemoveItem(hInventory, hItem);
 #line 476
 	D2ASSERT(hRemove);
 #line 477
 	D2ASSERT(hItem == hRemove);
-	D2CommonINVENTORYClearLocSlot(hInventory, nLoc);
-	if (D2CommonITEMSGetType(hItem) == 19)
+	INVENTORYClearLocSlot(hInventory, nLoc);
+	if (ITEMSGetType(hItem) == 19)
 		ITEMSModeDropBeltOverflow(ptGame, hPlayer, NULL);
 	hItem->dwFlags0 &= ~2;
 	ITEMSModeRemoveEffects(ptGame, hItem, hPlayer, FALSE, TRUE);
-	D2CommonITEMSDataSetFlags(hItem, 32, 1);
-	D2CommonITEMSDataSetCmdFlags(hItem, 1, 1);
-	D2CommonITEMSDataSetCmdFlags(hItem, 16, 1);
-	(void)D2CommonINVENTORYAddDeltaNode(hInventory, hItem);
+	ITEMSDataSetFlags(hItem, 32, 1);
+	ITEMSDataSetCmdFlags(hItem, 1, 1);
+	ITEMSDataSetCmdFlags(hItem, 16, 1);
+	INVENTORYAddDeltaNode(hInventory, hItem);
 	if (fSetComplete)
 		ITEMSModeRemoveSetBonus(hPlayer, hItem, FALSE);
-	D2CommonUnitSetChanged(hPlayer, 1);
+	UnitSetChanged(hPlayer, 1);
 }
 
 UNIT * __fastcall PlrModeCreateCorpse(GAME *ptGame, UNIT *hPlayer, int nX, int nY, GAMEROOM *hRoom)
@@ -403,15 +400,15 @@ UNIT * __fastcall PlrModeCreateCorpse(GAME *ptGame, UNIT *hPlayer, int nX, int n
 	int nType;
 
 	hInventory = hPlayer->ptInventory;
-	for (ptNode = D2CommonINVENTORYGetTrackedListHead(hInventory); ptNode; ptNode = ptNext)
+	for (ptNode = INVENTORYGetTrackedListHead(hInventory); ptNode; ptNode = ptNext)
 	{
-		ptNext = (void *)D2CommonINVENTORYNodeGetTrackedNext(ptNode);
-		dwCorpseId = D2CommonINVENTORYNodeGetTrackedKey(ptNode);
+		ptNext = (void *)INVENTORYNodeGetTrackedNext(ptNode);
+		dwCorpseId = (DWORD)INVENTORYNodeGetTrackedKey(ptNode);
 		if (!SUnitFind(ptGame, UNIT_PLAYER, dwCorpseId))
-			D2CommonINVENTORYRemoveTrackedNode(hInventory, dwCorpseId, 1);
+			INVENTORYRemoveTrackedNode(hInventory, dwCorpseId, 1);
 	}
 	hInventory = hPlayer->ptInventory;
-	if ((DWORD)D2CommonINVENTORYGetTrackedListCount(hInventory) > 0)
+	if ((DWORD)INVENTORYGetTrackedListCount(hInventory) > 0)
 	{
 		void *hDropInventory;
 		int nDropLoc;
@@ -422,9 +419,9 @@ UNIT * __fastcall PlrModeCreateCorpse(GAME *ptGame, UNIT *hPlayer, int nX, int n
 			COLPOINT tCoord;
 			COLPOINT tSpawn;
 			if (nDropLoc == -1)
-				hItem = (UNIT *)D2CommonINVENTORYGetCursorItem(hDropInventory);
+				hItem = (UNIT *)INVENTORYGetCursorItem(hDropInventory);
 			else
-				hItem = (UNIT *)D2CommonINVENTORYGetLocSlot(hDropInventory, nDropLoc);
+				hItem = (UNIT *)INVENTORYGetLocSlot(hDropInventory, nDropLoc);
 			if (!hItem)
 				continue;
 			if (nDropLoc == -1)
@@ -434,10 +431,10 @@ UNIT * __fastcall PlrModeCreateCorpse(GAME *ptGame, UNIT *hPlayer, int nX, int n
 				hCursorInventory = hPlayer->ptInventory;
 				ptClient = SUnitGetClient(hPlayer);
 				SCmdSendCursorCleared(ptClient, hPlayer);
-				D2CommonINVENTORYSetCursorItem(hCursorInventory, 0);
-				D2CommonITEMSDataSetCmdFlags(hItem, 1, 1);
-				(void)D2CommonINVENTORYAddDeltaNode(hCursorInventory, hItem);
-				D2CommonUnitSetChanged(hPlayer, 1);
+				INVENTORYSetCursorItem(hCursorInventory, 0);
+				ITEMSDataSetCmdFlags(hItem, 1, 1);
+				INVENTORYAddDeltaNode(hCursorInventory, hItem);
+				UnitSetChanged(hPlayer, 1);
 			}
 			else
 			{
@@ -446,23 +443,23 @@ UNIT * __fastcall PlrModeCreateCorpse(GAME *ptGame, UNIT *hPlayer, int nX, int n
 				PlrModeRemoveBodyItem(ptGame, nDropLoc, hItem, hPlayer);
 			}
 			hCopy = ITEMSDuplicate(ptGame, hItem, hPlayer, TRUE);
-			D2CommonUnitGetPosition(hPlayer, &tCoord);
-			hDropRoom = ITEMSFindDropSpot((GAMEROOM *)D2CommonUnitGetPathRoom(hPlayer), &tCoord, &tSpawn, 1);
+			UnitGetPosition(hPlayer, &tCoord);
+			hDropRoom = ITEMSFindDropSpot((GAMEROOM *)UnitGetPathRoom(hPlayer), &tCoord, &tSpawn, 1);
 			if (!hDropRoom)
 			{
 #line 561
 				D2ASSERT(0);
 			}
-			D2CommonUnitInitPosition(0, hCopy, hDropRoom, tSpawn.nX, tSpawn.nY);
-			D2CommonUnitSetCollision(hCopy, hDropRoom, tSpawn.nX, tSpawn.nY);
-			D2CommonAddUnitToRoom(hCopy, hDropRoom);
+			UnitInitPosition(hCopy, hDropRoom, tSpawn.nX, tSpawn.nY);
+			UnitSetCollision(hCopy, hDropRoom, tSpawn.nX, tSpawn.nY);
+			AddUnitToRoom(hCopy, hDropRoom);
 			hCopy->dwFlags0 |= 2;
-			D2CommonUnitSetMode(hCopy, 3);
-			D2CommonITEMSDataSetFlags(hCopy, 8192, 1);
+			UnitSetMode(hCopy, 3);
+			ITEMSDataSetFlags(hCopy, 8192, 1);
 			hCopy->dwFlags0 |= 33554432;
 			QuestsItemDropped(ptGame, hPlayer, hCopy);
 		}
-		nGold = D2CommonStatsUnitGetValue(hPlayer, 14);
+		nGold = StatsUnitGetValue(hPlayer, 14);
 		UnitStatSet(hPlayer, 14, 0);
 		PlayerDropGold(ptGame, hPlayer, hPlayer->dwId, nGold);
 		return NULL;
@@ -476,28 +473,28 @@ UNIT * __fastcall PlrModeCreateCorpse(GAME *ptGame, UNIT *hPlayer, int nX, int n
 	ptClient = SUnitGetClient(hPlayer);
 	hDeadBody->dwFlags0 &= ~4;
 	SUnitSetClient(hDeadBody, ptClient);
-	D2CommonUnitSetPlayerName(hDeadBody, ClientGetName(ptClient));
+	UnitSetPlayerName(hDeadBody, ClientGetName(ptClient));
 	SUnitInitSeed(hDeadBody, (D2SEED *)&ptGame->ptAct[NUM_ACTS]);
-	D2CommonUnitSetMode(hDeadBody, 17);
-	D2CommonStatsUnitSetActiveStateBit(hDeadBody, 7, 1);
+	UnitSetMode(hDeadBody, 17);
+	StatsUnitSetActiveStateBit(hDeadBody, 7, 1);
 	hDeadBody->dwFlags |= 4096;
 	hDeadBody->dwFlags0 |= 2;
 	nExp = ClientsGetExpLoss(ptClient) / 2;
 	ClientsSetExpLoss(ptClient, 0);
-	D2CommonStatsUnitSetValue(hDeadBody, 13, nExp);
-	D2CommonINVENTORYAppendTrackedNode(hInventory, hDeadBody->dwId, 0, 1);
+	StatsUnitSetValue(hDeadBody, 13, nExp);
+	INVENTORYAppendTrackedNode(hInventory, hDeadBody->dwId, 0, 1);
 	hBodyInventory = hDeadBody->ptInventory;
 #line 643
 	D2ASSERT(UnitGetId(hDeadBody) != UnitGetId(hPlayer));
-	D2CommonINVENTORYSetOwnerId(hBodyInventory, hPlayer->dwId);
+	INVENTORYSetOwnerId(hBodyInventory, hPlayer->dwId);
 	for (nLoc = -1; nLoc < 13; nLoc++)
 	{
 		COLPOINT tCoord;
 		COLPOINT tSpawn;
 		if (nLoc == -1)
-			hItem = (UNIT *)D2CommonINVENTORYGetCursorItem(hInventory);
+			hItem = (UNIT *)INVENTORYGetCursorItem(hInventory);
 		else
-			hItem = (UNIT *)D2CommonINVENTORYGetLocSlot(hInventory, nLoc);
+			hItem = (UNIT *)INVENTORYGetLocSlot(hInventory, nLoc);
 		if (!hItem)
 			continue;
 		if (nLoc == -1)
@@ -507,11 +504,10 @@ UNIT * __fastcall PlrModeCreateCorpse(GAME *ptGame, UNIT *hPlayer, int nX, int n
 			hCursorInventory = hPlayer->ptInventory;
 			ptClient = SUnitGetClient(hPlayer);
 			SCmdSendCursorCleared(ptClient, hPlayer);
-			D2CommonINVENTORYSetCursorItem(hCursorInventory, 0);
-			D2CommonITEMSDataSetCmdFlags(hItem, 1, 1);
-#line 670
-			(void)D2CommonINVENTORYAddDeltaNode(hCursorInventory, hItem);
-			D2CommonUnitSetChanged(hPlayer, 1);
+			INVENTORYSetCursorItem(hCursorInventory, 0);
+			ITEMSDataSetCmdFlags(hItem, 1, 1);
+			INVENTORYAddDeltaNode(hCursorInventory, hItem);
+			UnitSetChanged(hPlayer, 1);
 		}
 		else
 		{
@@ -519,44 +515,44 @@ UNIT * __fastcall PlrModeCreateCorpse(GAME *ptGame, UNIT *hPlayer, int nX, int n
 			D2ASSERT(UnitGetMode(hItem) == ITEM_MODE_INVBODY);
 			PlrModeRemoveBodyItem(ptGame, nLoc, hItem, hPlayer);
 		}
-		D2CommonITEMSDataSetPageRaw((DWORD)hItem, 0);
+		ITEMSDataSetPage(hItem, 0);
 		hCopy = ITEMSDuplicate(ptGame, hItem, hPlayer, TRUE);
 		if (nLoc == -1)
 		{
-			nRecord = D2CommonUnitGetInvRecordIndex(hDeadBody, 0, ptGame->fExpansion);
-			if (D2CommonINVENTORYPlaceItemRaw((DWORD)hBodyInventory, (DWORD)hCopy, nRecord, 0, 0) && D2CommonINVENTORYAddItem(hBodyInventory, hCopy, 1))
+			nRecord = UnitGetInvRecordIndex(hDeadBody, 0, ptGame->fExpansion);
+			if (INVENTORYPlaceItem(hBodyInventory, hCopy, nRecord, 0, 0) && INVENTORYAddItem(hBodyInventory, hCopy, 1))
 			{
 				hCopy->dwFlags0 &= ~2;
-				D2CommonUnitSetMode(hCopy, 0);
+				UnitSetMode(hCopy, 0);
 				hCopy->dwFlags0 &= ~33554432;
-				D2CommonITEMSDataSetCmdFlags(hCopy, 2, 1);
-				(void)D2CommonINVENTORYAddDeltaNode(hBodyInventory, hCopy);
-				D2CommonUnitSetChanged(hDeadBody, 1);
+				ITEMSDataSetCmdFlags(hCopy, 2, 1);
+				INVENTORYAddDeltaNode(hBodyInventory, hCopy);
+				UnitSetChanged(hDeadBody, 1);
 				QuestsItemAcquired(ptGame, hDeadBody, hCopy);
 				continue;
 			}
 		}
-		else if (D2CommonINVENTORYSetLocSlot(hBodyInventory, hCopy, nLoc))
+		else if (INVENTORYSetLocSlot(hBodyInventory, hCopy, nLoc))
 		{
 			nType = 3;
 			if (nLoc == 11 || nLoc == 12)
 				nType = 4;
-			if (D2CommonINVENTORYAddItem(hBodyInventory, hCopy, nType))
+			if (INVENTORYAddItem(hBodyInventory, hCopy, nType))
 			{
-				D2CommonITEMSSetCategory(hCopy, nLoc);
+				ITEMSSetCategory(hCopy, nLoc);
 				hCopy->dwFlags0 &= ~2;
-				D2CommonUnitSetMode(hCopy, 1);
-				D2CommonITEMSDataSetPage(hCopy, 255);
-				D2CommonITEMSDataSetCmdFlags(hCopy, 8, 1);
+				UnitSetMode(hCopy, 1);
+				ITEMSDataSetPage(hCopy, 255);
+				ITEMSDataSetCmdFlags(hCopy, 8, 1);
 				hCopy->dwFlags0 &= ~33554432;
-				(void)D2CommonINVENTORYAddDeltaNode(hBodyInventory, hCopy);
-				D2CommonUnitSetChanged(hDeadBody, 1);
+				INVENTORYAddDeltaNode(hBodyInventory, hCopy);
+				UnitSetChanged(hDeadBody, 1);
 				QuestsItemAcquired(ptGame, hDeadBody, hCopy);
 				continue;
 			}
 		}
-		D2CommonUnitGetPosition(hPlayer, &tCoord);
-		hDropRoom = ITEMSFindDropSpot((GAMEROOM *)D2CommonUnitGetPathRoom(hPlayer), &tCoord, &tSpawn, 1);
+		UnitGetPosition(hPlayer, &tCoord);
+		hDropRoom = ITEMSFindDropSpot((GAMEROOM *)UnitGetPathRoom(hPlayer), &tCoord, &tSpawn, 1);
 		if (!hDropRoom)
 		{
 #line 757
@@ -564,16 +560,16 @@ UNIT * __fastcall PlrModeCreateCorpse(GAME *ptGame, UNIT *hPlayer, int nX, int n
 		}
 		else
 		{
-			D2CommonUnitInitPosition(0, hCopy, hDropRoom, tSpawn.nX, tSpawn.nY);
-			D2CommonUnitSetCollision(hCopy, hDropRoom, tSpawn.nX, tSpawn.nY);
-			D2CommonAddUnitToRoom(hCopy, hDropRoom);
+			UnitInitPosition(hCopy, hDropRoom, tSpawn.nX, tSpawn.nY);
+			UnitSetCollision(hCopy, hDropRoom, tSpawn.nX, tSpawn.nY);
+			AddUnitToRoom(hCopy, hDropRoom);
 			hCopy->dwFlags0 |= 2;
 		}
 		hCopy->dwFlags0 |= 4096;
-		D2CommonUnitSetMode(hCopy, 3);
+		UnitSetMode(hCopy, 3);
 		QuestsItemDropped(ptGame, hPlayer, hCopy);
 	}
-	nGold = D2CommonStatsUnitGetValue(hPlayer, 14);
+	nGold = StatsUnitGetValue(hPlayer, 14);
 	UnitStatSet(hPlayer, 14, 0);
 	if (nGold > 0)
 		PlrModeDropGold(ptGame, hDeadBody, hPlayer, nGold);
@@ -583,7 +579,7 @@ UNIT * __fastcall PlrModeCreateCorpse(GAME *ptGame, UNIT *hPlayer, int nX, int n
 
 static BOOL __fastcall PlrModeCanPickupCorpse(GAME *ptGame, UNIT *hPlayer, UNIT *hDeadBody)
 {
-	void *pInventory;
+	INVENTORY *pInventory;
 	DWORD dwOwnerId;
 	UNIT *hOwner;
 
@@ -594,7 +590,7 @@ static BOOL __fastcall PlrModeCanPickupCorpse(GAME *ptGame, UNIT *hPlayer, UNIT 
 #line 789
 	D2ASSERT(UnitGetType(hPlayer) == UNIT_PLAYER);
 	pInventory = hDeadBody->ptInventory;
-	dwOwnerId = D2CommonINVENTORYGetOwnerId(pInventory);
+	dwOwnerId = INVENTORYGetOwnerId(pInventory);
 	if (hPlayer->dwId == dwOwnerId)
 		return TRUE;
 	hOwner = SUnitFind(ptGame, UNIT_PLAYER, dwOwnerId);
@@ -605,31 +601,31 @@ static BOOL __fastcall PlrModeCanPickupCorpse(GAME *ptGame, UNIT *hPlayer, UNIT 
 
 void __fastcall PlrModePickupCorpse(GAME *ptGame, UNIT *hPlayer, UNIT *hDeadBody)
 {
-	void *pInventory;
+	INVENTORY *pInventory;
 	DWORD dwOwnerId;
 	int nExp;
 
-	if (!D2CommonStatsGetState(hDeadBody, 7))
+	if (!StatsGetState(hDeadBody, 7))
 		return;
 	if (!PlrModeCanPickupCorpse(ptGame, hPlayer, hDeadBody))
 		return;
 	pInventory = hDeadBody->ptInventory;
-	dwOwnerId = D2CommonINVENTORYGetOwnerId(pInventory);
+	dwOwnerId = INVENTORYGetOwnerId(pInventory);
 	if (hPlayer->dwId == dwOwnerId)
 	{
-		nExp = D2CommonStatsUnitGetValue(hDeadBody, 13);
+		nExp = StatsUnitGetValue(hDeadBody, 13);
 		if (nExp)
 		{
-			D2CommonStatsUnitSetValue(hDeadBody, 13, 0);
+			StatsUnitSetValue(hDeadBody, 13, 0);
 			SUnitDmgAddExpNoScale(ptGame, hPlayer, nExp);
 		}
 	}
 	if (ITEMSTransferDeadBodyItemsToPlayer(ptGame, hPlayer, hDeadBody))
 	{
-		D2CommonINVENTORYRemoveTrackedNode(hPlayer->ptInventory, hDeadBody->dwId, 1);
-		D2CommonDungeonRoomAddNode(D2CommonUnitGetPathRoom(hDeadBody), hDeadBody->eType, hDeadBody->dwId);
+		INVENTORYRemoveTrackedNode(hPlayer->ptInventory, hDeadBody->dwId, 1);
+		DungeonRoomAddNode((GAMEROOM *)UnitGetPathRoom(hDeadBody), hDeadBody->eType, hDeadBody->dwId);
 		SCmdSendAllCorpse(ptGame, hPlayer->dwId, hDeadBody->dwId, 0);
-		D2CommonUnitClearCollision(hDeadBody);
+		UnitClearCollision(hDeadBody);
 		SUnitFree(ptGame, hDeadBody);
 		SUnitSetEvent(hPlayer, 92, hPlayer);
 		return;
@@ -644,15 +640,15 @@ void __fastcall PlrModeStartDeath(GAME *ptGame, UNIT *hPlayer, int nMode, UNIT *
 
 	if (hPlayer->dwClassId == 5)
 	{
-		if (D2CommonStatsGetState(hPlayer, 139))
+		if (StatsGetState(hPlayer, 139))
 		{
-			D2CommonSkillsEndWolfForm(hPlayer);
+			SkillsEndWolfForm(hPlayer);
 			PlrModeStartXY(ptGame, hPlayer, NULL, 1, 0, 0, TRUE);
 			return;
 		}
-		if (D2CommonStatsGetState(hPlayer, 140))
+		if (StatsGetState(hPlayer, 140))
 		{
-			D2CommonSkillsEndBearForm(hPlayer);
+			SkillsEndBearForm(hPlayer);
 			PlrModeStartXY(ptGame, hPlayer, NULL, 1, 0, 0, TRUE);
 			return;
 		}
@@ -662,17 +658,17 @@ void __fastcall PlrModeStartDeath(GAME *ptGame, UNIT *hPlayer, int nMode, UNIT *
 	CLIENT *t31 = SUnitGetClient(hPlayer);
 	ClientChangeFlags(t31, 8, TRUE);
 	SUnitResetAnim(hPlayer);
-	D2CommonStatsUnitSetValue(hPlayer, 6, 0);
-	D2CommonStatsUnitFreeLists(hPlayer);
-	D2CommonStatsUnitCommitPendingFlags(hPlayer, 0);
+	StatsUnitSetValue(hPlayer, 6, 0);
+	StatsUnitFreeLists(hPlayer);
+	StatsUnitCommitPendingFlags(hPlayer, 0);
 	CLIENT *t22 = SUnitGetClient(hPlayer);
 	ClientSetLifeManaUnit(t22, NULL);
-	D2CommonPathReplaceCollisionMask(hPlayer, 1);
+	PathReplaceCollisionMask(hPlayer, 1);
 	EventRemoveByType(ptGame, hPlayer, 8);
 	SUnitClearModeEvents(ptGame, hPlayer);
 	SUnitClearModeEvents(ptGame, hPlayer);
 	SUnitScheduleModeEvents(ptGame, hPlayer);
-	if (!D2CommonStatsGetState(hPlayer, 7))
+	if (!StatsGetState(hPlayer, 7))
 		hPlayer->dwFlags0 &= ~2;
 	if (hPlayer && hTarget && hPlayer->eType == UNIT_PLAYER && hPlayer != hTarget) {
 		if (hTarget->eType == UNIT_PLAYER)
@@ -696,7 +692,7 @@ static __inline void __fastcall PlrModeStartDead(GAME *ptGame, UNIT *hPlayer, in
 	GAMEROOM *hRoom;
 	int nUnitY;
 
-	PlrModeCreateCorpse(ptGame, hPlayer, (int)D2CommonUnitGetX(hPlayer), (int)D2CommonUnitGetY(hPlayer), (GAMEROOM *)D2CommonUnitGetPathRoom(hPlayer));
+	PlrModeCreateCorpse(ptGame, hPlayer, (int)UnitGetX(hPlayer), (int)UnitGetY(hPlayer), (GAMEROOM *)UnitGetPathRoom(hPlayer));
 	PlayerPetsClearAll(ptGame, hPlayer);
 	ptClient = SUnitGetClient(hPlayer);
 	ClientChangeFlags(ptClient, 8, TRUE);
@@ -704,12 +700,12 @@ static __inline void __fastcall PlrModeStartDead(GAME *ptGame, UNIT *hPlayer, in
 		PlrSaveCharacter(ptGame, hPlayer, ClientGetName(SUnitGetClient(hPlayer)), FALSE);
 	SUnitSetMode(ptGame, hPlayer, 17);
 	SUnitResetAnim(hPlayer);
-	D2CommonStatsUnitSetValue(hPlayer, 6, 0);
-	D2CommonStatsUnitFreeLists(hPlayer);
-	D2CommonStatsUnitCommitPendingFlags(hPlayer, 0);
+	StatsUnitSetValue(hPlayer, 6, 0);
+	StatsUnitFreeLists(hPlayer);
+	StatsUnitCommitPendingFlags(hPlayer, 0);
 	ptClient = SUnitGetClient(hPlayer);
 	ClientSetLifeManaUnit(ptClient, NULL);
-	D2CommonPathReplaceCollisionMask(hPlayer, 1);
+	PathReplaceCollisionMask(hPlayer, 1);
 	EventRemoveByType(ptGame, hPlayer, 8);
 	SUnitClearModeEvents(ptGame, hPlayer);
 	SUnitClearModeEvents(ptGame, hPlayer);
@@ -721,15 +717,15 @@ void __fastcall PlrModeStartBlock(GAME *ptGame, UNIT *hPlayer, int nMode, int nX
 	D2ASSERT(hPlayer);
 	SUnitSetMode(ptGame, hPlayer, nMode);
 	SUnitResetAnim(hPlayer);
-	D2CommonUnitSetSkillThirdCached(hPlayer, 0);
+	UnitSetSkillThirdCached(hPlayer, 0);
 	SUnitClearModeEvents(ptGame, hPlayer);
 	SUnitScheduleModeEvents(ptGame, hPlayer);
 }
 
 int __fastcall PlrModeUpdateAnim(GAME *ptGame, UNIT *hPlayer)
 {
-	D2CommonUnitStepAnimState(hPlayer);
-	if (D2CommonUnitTestAnimComplete(hPlayer))
+	UnitStepAnimState(hPlayer);
+	if (UnitTestAnimComplete(hPlayer))
 		return 2;
 	else
 		return 1;
@@ -741,16 +737,16 @@ void __fastcall PlrModeStartGetHit(GAME *ptGame, UNIT *hPlayer, int nMode, int n
 	D2ASSERT(hPlayer);
 	SUnitSetMode(ptGame, hPlayer, nMode);
 	SUnitResetAnim(hPlayer);
-	D2CommonUnitSetSkillThirdCached(hPlayer, 0);
+	UnitSetSkillThirdCached(hPlayer, 0);
 	SUnitClearModeEvents(ptGame, hPlayer);
 	SUnitScheduleModeEvents(ptGame, hPlayer);
 }
 
 void __fastcall PlrModeStartSkillXY(GAME *ptGame, UNIT *hPlayer, int nMode, int nX, int nY)
 {
-	D2CommonPathSetTargetCoord(hPlayer->ptPath, nX, nY);
+	PathSetTargetCoord(hPlayer->ptPath, nX, nY);
 	SUnitSetMode(ptGame, hPlayer, nMode);
-	D2CommonUnitSetTarget(hPlayer, 0);
+	UnitSetTarget(hPlayer, 0);
 	SUnitResetAnim(hPlayer);
 	SUnitClearModeEvents(ptGame, hPlayer);
 	SUnitSetStandingEvent(ptGame, hPlayer);
@@ -763,7 +759,7 @@ void __fastcall PlrModeStartSkillID(GAME *ptGame, UNIT *hPlayer, int nMode, UNIT
 	SUnitSetMode(ptGame, hPlayer, nMode);
 #line 1066
 	D2ASSERT(hTarget);
-	D2CommonUnitSetTarget(hPlayer, hTarget);
+	UnitSetTarget(hPlayer, hTarget);
 	SUnitResetAnim(hPlayer);
 	SUnitClearModeEvents(ptGame, hPlayer);
 	SUnitSetStandingEvent(ptGame, hPlayer);
@@ -773,16 +769,16 @@ void __fastcall PlrModeStartSkillID(GAME *ptGame, UNIT *hPlayer, int nMode, UNIT
 
 void __fastcall PlrModeWearWeapons(GAME *ptGame, UNIT *hUnit)
 {
-	void *hInventory;
+	INVENTORY *hInventory;
 	UNIT *hItem;
 
 	if (hUnit->eType != UNIT_PLAYER)
 		return;
 	hInventory = hUnit->ptInventory;
-	hItem = (UNIT *)D2CommonINVENTORYGetLocSlot(hInventory, 4);
+	hItem = (UNIT *)INVENTORYGetLocSlot(hInventory, 4);
 	if (hItem)
 		PlrModeWearItem(ptGame, hUnit, hItem);
-	hItem = (UNIT *)D2CommonINVENTORYGetLocSlot(hInventory, 5);
+	hItem = (UNIT *)INVENTORYGetLocSlot(hInventory, 5);
 	if (hItem)
 		PlrModeWearItem(ptGame, hUnit, hItem);
 }
@@ -800,40 +796,38 @@ void __fastcall PlrModeWearItem(GAME *ptGame, UNIT *hUnit, UNIT *hItem)
 	void *hInventory;
 	int nResult;
 
-	if (!D2CommonITEMSGetTypeStackable(hItem) && !D2CommonITEMSGetTypeThrowable(hItem) && !D2CommonStatsGetTotalValue(hItem, 125))
+	if (!ITEMSGetTypeStackable(hItem) && !ITEMSGetTypeThrowable(hItem) && !StatsGetTotalValue(hItem, 125))
 		return;
-	if (D2CommonStatsUnitGetValue(hItem, 70) > 0)
+	if (StatsUnitGetValue(hItem, 70) > 0)
 		return;
-	if (D2CommonStatsGetTotalValue(hItem, 125))
+	if (StatsGetTotalValue(hItem, 125))
 	{
-		D2CommonStatsUnitSetValue(hItem, 70, 0);
+		StatsUnitSetValue(hItem, 70, 0);
 		return;
 	}
-	if (D2CommonITEMSIsWeapon(hItem) && D2CommonITEMSTestModTypeMagicOrAbove(hItem))
+	if (ITEMSIsA(hItem, 45) && ITEMSTestModTypeMagicOrAbove(hItem))
 	{
 #line 1142
-		if (D2CommonITEMSDataTestFlags(hItem, 256))
+		if (ITEMSDataTestFlagsDebug(hItem, 256, __LINE__, D2_THIS_FILE))
 			return;
 		ITEMSModeBreakItem(ptGame, hUnit, hItem);
 		return;
 	}
-	fWear = D2CommonITEMSIsReload(hItem);
-#line 1152
-	dwType = D2CommonITEMSGetType(hItem);
-#line 1115
-	bLoc = D2CommonITEMSGetCategory(hItem);
-	fReload = D2CommonITEMSIsReEquip(hItem);
-	D2CommonUnitSetMode(hUnit, 1);
-	ITEMSModeUnequipToCursor(ptGame, hUnit, D2CommonITEMSGetCategoryRaw((DWORD)hItem), TRUE, &nResult);
-	D2CommonITEMSDataSetCmdFlags(hItem, 1, 1);
+	fWear = ITEMSIsReload(hItem);
+	dwType = ITEMSGetType(hItem);
+	bLoc = ITEMSGetCategory(hItem);
+	fReload = ITEMSIsReEquip(hItem);
+	UnitSetMode(hUnit, 1);
+	ITEMSModeUnequipToCursor(ptGame, hUnit, ITEMSGetCategory(hItem), TRUE, &nResult);
+	ITEMSDataSetCmdFlags(hItem, 1, 1);
 	if (fWear)
 	{
-		hSame = (UNIT *)D2CommonINVENTORYFindGridItemByType(hUnit->ptInventory, dwType, 0);
+		hSame = (UNIT *)INVENTORYFindGridItemByType(hUnit->ptInventory, dwType, 0);
 		if (hSame && hItem->dwClassId == hSame->dwClassId)
 		{
-			if (D2CommonINVENTORYGetLocSlot(hUnit->ptInventory, bLoc))
+			if (INVENTORYGetLocSlot(hUnit->ptInventory, bLoc))
 			{
-				FogErrorManagerLog("sRestoreWeapon: trying to restore weapon to already occupied spot!  location: %d", bLoc);
+				ErrorManagerLog("sRestoreWeapon: trying to restore weapon to already occupied spot!  location: %d", bLoc);
 #line 1169
 				D2ASSERT(0);
 			}
@@ -846,64 +840,63 @@ void __fastcall PlrModeWearItem(GAME *ptGame, UNIT *hUnit, UNIT *hItem)
 	{
 		int nLoc;
 		nLoc = bLoc;
-		dwLastId = D2CommonUnitGetPlayerWeaponId(hUnit);
+		dwLastId = UnitGetPlayerWeaponId(hUnit);
 		if (!dwLastId)
 			return;
 		hLast = SUnitFind(ptGame, 4, dwLastId);
 		hInventory = hUnit->ptInventory;
-		if (hLast && hInventory && !D2CommonITEMSDataGetPage(hLast) && D2CommonINVENTORYTestHasItem(hInventory, hLast) && ITEMSModeFindBodyLoc(hUnit, hLast, &nLoc, FALSE))
+		if (hLast && hInventory && !ITEMSDataGetPage(hLast) && INVENTORYTestHasItem(hInventory, hLast) && ITEMSModeFindBodyLoc(hUnit, hLast, &nLoc, FALSE))
 		{
 			bSlot = (BYTE)nLoc;
-			if (D2CommonINVENTORYGetLocSlot(hInventory, nLoc))
+			if (INVENTORYGetLocSlot(hInventory, nLoc))
 			{
-				FogErrorManagerLog("sRestoreWeapon: trying to restore weapon to already occupied spot!  location: %d", bSlot);
+				ErrorManagerLog("sRestoreWeapon: trying to restore weapon to already occupied spot!  location: %d", bSlot);
 #line 1105
 				D2ASSERT(0);
 			}
 			ITEMSModeEquipFromGrid(ptGame, hUnit, dwLastId, bSlot);
 		}
 	}
-	D2CommonUnitSetPlayerWeaponId(hUnit, 0);
+	UnitSetPlayerWeaponId(hUnit, 0);
 }
 
 void __fastcall PlrModeBreakItems(GAME *ptGame, UNIT *hUnit)
 {
-	void *hInventory;
-	void *ptNode;
+	INVENTORY *hInventory;
+	INVLISTNODE *ptNode;
 	UNIT *hItem;
 	BOOL fModeSet;
 
 	if (hUnit->eType != UNIT_PLAYER)
 		return;
 	hInventory = hUnit->ptInventory;
-	ptNode = D2CommonINVENTORYGetCategoryListHead(hInventory);
+	ptNode = (INVLISTNODE *)INVENTORYGetCategoryListHead(hInventory);
 	fModeSet = FALSE;
 	while (ptNode)
 	{
-		if (D2CommonINVENTORYNodeGetCategory(ptNode) == 3)
+		if (INVENTORYNodeGetCategory(ptNode) == 3)
 		{
-			hItem = (UNIT *)D2CommonINVENTORYNodeGetKeyA(ptNode);
+			hItem = (UNIT *)INVENTORYNodeGetKeyA(ptNode);
 #line 1216
-			if (D2CommonITEMSIsWeapon(hItem) && D2CommonITEMSTestTypeHasDurability(hItem) && D2CommonStatsUnitGetValue(hItem, 72) <= 0 && !D2CommonITEMSDataTestFlags(hItem, 256))
-#line 1182
+			if (ITEMSIsA(hItem, 45) && ITEMSTestTypeHasDurability(hItem) && StatsUnitGetValue(hItem, 72) <= 0 && !ITEMSDataTestFlagsDebug(hItem, 256, __LINE__, D2_THIS_FILE))
 			{
 				if (!fModeSet)
 				{
-					D2CommonUnitSetMode(hUnit, 1);
+					UnitSetMode(hUnit, 1);
 					fModeSet = TRUE;
 				}
 				ITEMSModeBreakItem(ptGame, hUnit, hItem);
-				ptNode = D2CommonINVENTORYGetCategoryListHead(hInventory);
+				ptNode = (INVLISTNODE *)INVENTORYGetCategoryListHead(hInventory);
 				continue;
 			}
 		}
-		ptNode = (void *)D2CommonINVENTORYNodeGetNext(ptNode);
+		ptNode = (INVLISTNODE *)INVENTORYNodeGetNext(ptNode);
 	}
 }
 
 int __fastcall PlrModeUpdateSkill(GAME *ptGame, UNIT *hPlayer)
 {
-	void *ptSkill;
+	SKILL *ptSkill;
 	DWORD dwFlags;
 	BOOL fRun;
 	BOOL fWorn;
@@ -911,8 +904,8 @@ int __fastcall PlrModeUpdateSkill(GAME *ptGame, UNIT *hPlayer)
 	SKILLSTXT *ptSkillsTxt;
 	int i;
 
-	ptSkill = (void *)D2CommonUnitGetSkillThirdCached(hPlayer);
-	dwFlags = D2CommonSkillsGetNodeFlags(ptSkill);
+	ptSkill = (SKILL *)UnitGetSkillThirdCached(hPlayer);
+	dwFlags = SkillsGetNodeFlags(ptSkill);
 	fRun = TRUE;
 	if (dwFlags & 1)
 	{
@@ -920,7 +913,7 @@ int __fastcall PlrModeUpdateSkill(GAME *ptGame, UNIT *hPlayer)
 		if (SUnitStepAnim(ptGame, hPlayer) == 2)
 		{
 			dwFlags |= 2;
-			D2CommonSkillsSetNodeFlags(ptSkill, dwFlags);
+			SkillsSetNodeFlags(ptSkill, dwFlags);
 			SkillsUse(ptGame, hPlayer);
 			fRun = FALSE;
 		}
@@ -930,8 +923,8 @@ int __fastcall PlrModeUpdateSkill(GAME *ptGame, UNIT *hPlayer)
 		SkillsUse(ptGame, hPlayer);
 	if (SUnitIsDead(hPlayer))
 		return 2;
-	D2CommonUnitStepAnimState(hPlayer);
-	if (!(!D2CommonUnitTestAnimComplete(hPlayer)))
+	UnitStepAnimState(hPlayer);
+	if (!(!UnitTestAnimComplete(hPlayer)))
 	{
 		SUnitClearModeEvents(ptGame, hPlayer);
 		fWorn = FALSE;
@@ -945,9 +938,7 @@ int __fastcall PlrModeUpdateSkill(GAME *ptGame, UNIT *hPlayer)
 			}
 		if (ptSkill && !fWorn)
 		{
-#line 1307
-			ptSkillsTxt = (SKILLSTXT *)D2CommonDataTblsGetSkill(D2CommonSkillsGetNodeType(ptSkill));
-#line 1240
+			ptSkillsTxt = (SKILLSTXT *)DataTblsGetSkill(SkillsGetNodeType(ptSkill));
 			if (ptSkillsTxt && ptSkillsTxt->Durability)
 			{
 				PlrModeWearWeapons(ptGame, hPlayer);
@@ -977,27 +968,27 @@ void __fastcall PlrModeEventRegenerate(GAME *ptGame, UNIT *hPlayer)
 	EventAdd(ptGame, hPlayer, 3, ptGame->nFrame + 1);
 	if (SUnitIsDead(hPlayer))
 		return;
-	nRegen = D2CommonStatsUnitGetValue(hPlayer, 74);
+	nRegen = StatsUnitGetValue(hPlayer, 74);
 	if (nRegen)
 	{
-		nLife = D2CommonStatsUnitGetValue(hPlayer, 6);
-		nMax = D2CommonStatsUnitCalcMaxHp(hPlayer);
+		nLife = StatsUnitGetValue(hPlayer, 6);
+		nMax = StatsUnitCalcMaxHp(hPlayer);
 		nLife += nRegen;
 		if (nLife > nMax)
 		{
 			nLife = nMax;
-			ptList = (void *)D2CommonStatsFindListByState(hPlayer, 100);
+			ptList = (void *)StatsFindListByState(hPlayer, 100);
 			if (ptList)
 			{
-				D2CommonStatsUnitUnlinkList(hPlayer, ptList);
-				D2CommonStatsListFree(ptList);
+				StatsUnitUnlinkList(hPlayer, ptList);
+				StatsListFree(ptList);
 			}
 		}
 		if (nLife < 256)
 			nLife = 256;
-		D2CommonStatsUnitSetValue(hPlayer, 6, nLife);
+		StatsUnitSetValue(hPlayer, 6, nLife);
 	}
-	nStamina = D2CommonStatsUnitGetValue(hPlayer, 10);
+	nStamina = StatsUnitGetValue(hPlayer, 10);
 	nShift = 8;
 	switch (UnitGetMode(hPlayer))
 	{
@@ -1012,26 +1003,26 @@ void __fastcall PlrModeEventRegenerate(GAME *ptGame, UNIT *hPlayer)
 	case 1:
 	case 5:
 	regenerate:
-		nMax = D2CommonStatsUnitCalcMaxStamina(hPlayer);
+		nMax = StatsUnitCalcMaxStamina(hPlayer);
 		if (nStamina < nMax)
 		{
 			nAdd = nMax >> nShift;
-			nBonus = D2CommonStatsUnitGetValue(hPlayer, 28);
+			nBonus = StatsUnitGetValue(hPlayer, 28);
 			if (nBonus)
 				nAdd += nBonus * nAdd / 100;
 			nStamina += nAdd;
 			if (nStamina > nMax)
 				nStamina = nMax;
-			D2CommonStatsUnitSetValue(hPlayer, 10, nStamina);
+			StatsUnitSetValue(hPlayer, 10, nStamina);
 		}
 		break;
 	}
-	nMana = D2CommonStatsUnitGetValue(hPlayer, 8);
-	nMax = D2CommonStatsUnitCalcMaxMana(hPlayer);
+	nMana = StatsUnitGetValue(hPlayer, 8);
+	nMax = StatsUnitCalcMaxMana(hPlayer);
 	nAdd = 0;
-	if (!D2CommonStatsGetState(hPlayer, 85))
+	if (!StatsGetState(hPlayer, 85))
 	{
-		ptPlayerInitStats = (CHARSTATSTXT *)D2CommonDataTblsGetCharStats(hPlayer->dwClassId);
+		ptPlayerInitStats = (CHARSTATSTXT *)DataTblsGetCharStats(hPlayer->dwClassId);
 #line 1466
 		D2ASSERT(ptPlayerInitStats);
 		nDivisor = ptPlayerInitStats->ManaRegen * 25;
@@ -1041,29 +1032,29 @@ void __fastcall PlrModeEventRegenerate(GAME *ptGame, UNIT *hPlayer)
 			nRate = 1;
 		else
 			nRate = nMax / nDivisor;
-		nBonus = D2CommonStatsUnitGetValue(hPlayer, 27);
-		if (hPlayer->dwClassId == 1 && D2CommonStatsGetState(hPlayer, 70))
+		nBonus = StatsUnitGetValue(hPlayer, 27);
+		if (hPlayer->dwClassId == 1 && StatsGetState(hPlayer, 70))
 		{
-			D2CommonDataTblsGetSkill(SKILL_WARMTH);
-			nBonus += D2CommonSkillsCalcParamOneByLevel(SKILL_WARMTH, D2CommonSkillsCalcNodeLevel(hPlayer, D2CommonSkillsFindByKey(hPlayer, 37, -1), 1));
+			DataTblsGetSkill(SKILL_WARMTH);
+			nBonus += SkillsCalcParamOneByLevel(SKILL_WARMTH, SkillsCalcNodeLevel(hPlayer, (SKILL *)SkillsFindByKey(hPlayer, 37, -1), 1));
 		}
 		nAdd = (nBonus + 100) * nRate / 100;
 	}
-	nAdd += D2CommonStatsUnitGetValue(hPlayer, 26);
+	nAdd += StatsUnitGetValue(hPlayer, 26);
 	if (nMax <= nMana && nAdd > 0)
 	{
-		ptList = (void *)D2CommonStatsFindListByState(hPlayer, 106);
+		ptList = (void *)StatsFindListByState(hPlayer, 106);
 		if (ptList)
 		{
-			D2CommonStatsUnitUnlinkList(hPlayer, ptList);
-			D2CommonStatsListFree(ptList);
+			StatsUnitUnlinkList(hPlayer, ptList);
+			StatsListFree(ptList);
 		}
 	}
 	if (nAdd > nMax - nMana)
 		nAdd = nMax - nMana;
 	if (nAdd < -nMana)
 		nAdd = -nMana;
-	D2CommonStatsUnitAddValue(hPlayer, 8, nAdd);
+	StatsUnitAddValue(hPlayer, 8, nAdd);
 }
 
 void __fastcall PlrModeEventEndMode(GAME *ptGame, UNIT *hPlayer)
@@ -1117,16 +1108,16 @@ void __fastcall PlrModeSendUnit(GAME *ptGame, UNIT *hUnit, CLIENT *ptClient, BOO
 		SUnitMsgSendChat(hUnit, ptClient);
 	if (hUnit->dwFlags0 & 32768)
 		PlrModeSendLife(hUnit, ptClient);
-	if (D2CommonStatsUnitTestAnyActiveState(hUnit))
+	if (StatsUnitTestAnyActiveState(hUnit))
 		SUnitMsgSendStates(hUnit, ptClient, 0);
-	if (D2CommonStatsTestHasOverlay(hUnit))
+	if (StatsTestHasOverlay(hUnit))
 		SUnitMsgSendOverlay(hUnit, ptClient);
-	D2CommonStatsUnitCallChanged(hUnit, hPlayer, 67, PlrMsgStatChanged);
-	D2CommonStatsUnitCallChanged(hUnit, hPlayer, 68, PlrMsgStatChanged);
-	D2CommonStatsUnitCallChanged(hUnit, hPlayer, 12, PlrMsgStatChanged);
+	StatsUnitCallChanged(hUnit, hPlayer, 67, (void (__fastcall *)(UNIT *,int,int,unsigned long))PlrMsgStatChanged);
+	StatsUnitCallChanged(hUnit, hPlayer, 68, (void (__fastcall *)(UNIT *,int,int,unsigned long))PlrMsgStatChanged);
+	StatsUnitCallChanged(hUnit, hPlayer, 12, (void (__fastcall *)(UNIT *,int,int,unsigned long))PlrMsgStatChanged);
 }
 
-void __fastcall PlrModeStartXY(GAME *ptGame, UNIT *hPlayer, void *ptSkill, int nMode, int nX, int nY, BOOL fForce)
+void __fastcall PlrModeStartXY(GAME *ptGame, UNIT *hPlayer, SKILL *ptSkill, int nMode, int nX, int nY, BOOL fForce)
 {
 	const PLRMODESTARTCHART *cptStartChart;
 	BOOL fCanStart;
@@ -1142,7 +1133,7 @@ void __fastcall PlrModeStartXY(GAME *ptGame, UNIT *hPlayer, void *ptSkill, int n
 #line 1676
 	D2ASSERTMSG(!IsBadCodePtr((FARPROC)cptStartChart->pfnStartXY), "cptStartChart->pfnStartXY");
 	if (ptSkill)
-		D2CommonUnitSetSkillThirdCached(hPlayer, ptSkill);
+		UnitSetSkillThirdCached(hPlayer, ptSkill);
 	cptStartChart->pfnStartXY(ptGame, hPlayer, nMode, nX, nY);
 }
 
@@ -1160,9 +1151,9 @@ static BOOL PlrModeIsSequenceSkill(int nSkill)
 
 BOOL __fastcall PlrModeCanStart(UNIT *hPlayer, int nMode)
 {
-	void *ptSkill;
+	SKILL *ptSkill;
 
-	if (hPlayer->ptInventory && D2CommonINVENTORYGetCursorItem(hPlayer->ptInventory) && nMode != 0)
+	if (hPlayer->ptInventory && INVENTORYGetCursorItem(hPlayer->ptInventory) && nMode != 0)
 	{
 		if (nMode != 17)
 			return FALSE;
@@ -1199,15 +1190,13 @@ BOOL __fastcall PlrModeCanStart(UNIT *hPlayer, int nMode)
 			return FALSE;
 		break;
 	case 18:
-		ptSkill = (void *)D2CommonUnitGetSkillThirdCached(hPlayer);
-#line 109
-		return ptSkill && PlrModeIsSequenceSkill(D2CommonSkillsGetNodeType(ptSkill));
-#line 1721
+		ptSkill = (SKILL *)UnitGetSkillThirdCached(hPlayer);
+		return ptSkill && PlrModeIsSequenceSkill(SkillsGetNodeType(ptSkill));
 	}
 	return TRUE;
 }
 
-void __fastcall PlrModeStartID(GAME *ptGame, UNIT *hPlayer, void *ptSkill, int nMode, DWORD dwType, DWORD dwId, BOOL fForce)
+void __fastcall PlrModeStartID(GAME *ptGame, UNIT *hPlayer, SKILL *ptSkill, int nMode, DWORD dwType, DWORD dwId, BOOL fForce)
 {
 	UNIT *hTarget;
 	const PLRMODESTARTCHART *cptStartChart;
@@ -1218,7 +1207,7 @@ void __fastcall PlrModeStartID(GAME *ptGame, UNIT *hPlayer, void *ptSkill, int n
 	if (!hTarget)
 	{
 #line 1716
-		D2CommonLoggingWrite(1, 2, 4, 4, D2_THIS_FILE, __LINE__, "StartModeID: Bad Target");
+		LoggingWrite(1, 2, 4, 4, D2_THIS_FILE, __LINE__, "StartModeID: Bad Target");
 		return;
 	}
 	if (!PlrModeCanStart(hPlayer, nMode))
@@ -1231,11 +1220,11 @@ void __fastcall PlrModeStartID(GAME *ptGame, UNIT *hPlayer, void *ptSkill, int n
 #line 1739
 	D2ASSERTMSG(!IsBadCodePtr((FARPROC)cptStartChart->pfnStartID), "cptStartChart->pfnStartID");
 	if (ptSkill)
-		D2CommonUnitSetSkillThirdCached(hPlayer, ptSkill);
+		UnitSetSkillThirdCached(hPlayer, ptSkill);
 	cptStartChart->pfnStartID(ptGame, hPlayer, nMode, hTarget);
 }
 
-void __fastcall PlrModeEventChat(GAME *ptGame, UNIT *hPlayer)
+void __fastcall PlrModeEventChatEnd(GAME *ptGame, UNIT *hPlayer)
 {
 	void *ptChatNode;
 	DWORD dwFrame;
@@ -1243,19 +1232,18 @@ void __fastcall PlrModeEventChat(GAME *ptGame, UNIT *hPlayer)
 	ptChatNode = hPlayer->ptChatNode;
 	if (!ptChatNode)
 		return;
-	dwFrame = D2CommonChatNodeGetEndFrame(ptChatNode);
+	dwFrame = PathGetRawY(ptChatNode);
 	if (dwFrame <= (DWORD)ptGame->nFrame)
 	{
-		D2CommonChatNodeFree(ptGame->pMemPool, ptChatNode);
+		ChatNodeFree(ptGame->pMemPool, ptChatNode);
 		hPlayer->ptChatNode = NULL;
-		D2CommonUnitRoomAddToChangedList(hPlayer);
+		UnitRoomAddToChangedList(hPlayer);
 		hPlayer->dwFlags0 |= 256;
 		return;
 	}
 	EventAdd(ptGame, hPlayer, 6, (int)dwFrame);
 }
 
-#line 1745
 void __fastcall PlrModeEventPeriodic(GAME *ptGame, UNIT *hPlayer)
 {
 #line 1782

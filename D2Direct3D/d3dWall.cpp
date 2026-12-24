@@ -1,8 +1,8 @@
 #define D2_THIS_FILE "C:\\Projects\\Diablo2\\Source\\D2Direct3D\\Src\\d3dWall.cpp"
 #include "d3dCaches.h"
-#include "StormImports.h"
+#include "Storm.h"
 #include "D2Direct3DImports.h"
-#include "D2Macros.h"
+#include "Macros.h"
 
 #define NUMBER_OF_SUPPORTED_TILE_TYPES	10
 
@@ -331,10 +331,8 @@ BOOL __fastcall D3DDrawWallLit(D2TILE *pTile, int nX, int nY, const DWORD *pdwLi
 	return fDrawn;
 }
 
-extern int PLACEHOLDER_WallCounterPad00; extern int PLACEHOLDER_WallCounterPad01; extern int PLACEHOLDER_WallCounterPad02; extern int PLACEHOLDER_WallCounterPad03; extern int PLACEHOLDER_WallCounterPad04; extern int PLACEHOLDER_WallCounterPad05; extern int PLACEHOLDER_WallCounterPad06; extern int PLACEHOLDER_WallCounterPad07;
-extern int PLACEHOLDER_WallCounterPad08; extern int PLACEHOLDER_WallCounterPad09; extern int PLACEHOLDER_WallCounterPad10; extern int PLACEHOLDER_WallCounterPad11; extern int PLACEHOLDER_WallCounterPad12; extern int PLACEHOLDER_WallCounterPad13; extern int PLACEHOLDER_WallCounterPad14; extern int PLACEHOLDER_WallCounterPad15;
-extern int PLACEHOLDER_WallCounterPad16; extern int PLACEHOLDER_WallCounterPad17; extern int PLACEHOLDER_WallCounterPad18; extern int PLACEHOLDER_WallCounterPad19; extern int PLACEHOLDER_WallCounterPad20; extern int PLACEHOLDER_WallCounterPad21; extern int PLACEHOLDER_WallCounterPad22; extern int PLACEHOLDER_WallCounterPad23;
-extern int PLACEHOLDER_WallCounterPad24; extern int PLACEHOLDER_WallCounterPad25; extern int PLACEHOLDER_WallCounterPad26; extern int PLACEHOLDER_WallCounterPad27; extern int PLACEHOLDER_WallCounterPad28; extern int PLACEHOLDER_WallCounterPad29; extern int PLACEHOLDER_WallCounterPad30;
+extern int PLACEHOLDER_WallCounterPad00; extern int PLACEHOLDER_WallCounterPad01; extern int PLACEHOLDER_WallCounterPad02; extern int PLACEHOLDER_WallCounterPad03; extern int PLACEHOLDER_WallCounterPad04; extern int PLACEHOLDER_WallCounterPad05; extern int PLACEHOLDER_WallCounterPad06; extern int PLACEHOLDER_WallCounterPad07; extern int PLACEHOLDER_WallCounterPad08; extern int PLACEHOLDER_WallCounterPad09; extern int PLACEHOLDER_WallCounterPad10; extern int PLACEHOLDER_WallCounterPad11; extern int PLACEHOLDER_WallCounterPad12; extern int PLACEHOLDER_WallCounterPad13; extern int PLACEHOLDER_WallCounterPad14; extern int PLACEHOLDER_WallCounterPad15; extern int PLACEHOLDER_WallCounterPad16; extern int PLACEHOLDER_WallCounterPad17; extern int PLACEHOLDER_WallCounterPad18; extern int PLACEHOLDER_WallCounterPad19; extern int PLACEHOLDER_WallCounterPad20; extern int PLACEHOLDER_WallCounterPad21; extern int PLACEHOLDER_WallCounterPad22; extern int PLACEHOLDER_WallCounterPad23; extern int PLACEHOLDER_WallCounterPad24; extern int PLACEHOLDER_WallCounterPad25; extern int PLACEHOLDER_WallCounterPad26; extern int PLACEHOLDER_WallCounterPad27; extern int PLACEHOLDER_WallCounterPad28; extern int PLACEHOLDER_WallCounterPad29; extern int PLACEHOLDER_WallCounterPad30; extern int PLACEHOLDER_WallCounterPad31; extern int PLACEHOLDER_WallCounterPad32; extern int PLACEHOLDER_WallCounterPad33;
+
 static BOOL __fastcall D3DWallDrawLitPerspective(D2TILE *pTile, int nX, int nY, const DWORD *pdwLight, BYTE bAlpha, int nBoundary)
 {
 	DWORD adwColor[3];

@@ -1,13 +1,12 @@
 #define D2_THIS_FILE "C:\\Projects\\Diablo2\\Source\\D2Win\\Src\\D2WinPalette.cpp"
 #include <stdio.h>
 #include "D2Win.h"
-#include "D2Macros.h"
+#include "D2CMP.h"
+#include "Macros.h"
 #include "Archive.h"
 
-HD2ARCHIVE __fastcall D2WinArchiveGetArchive(void);
 void __fastcall D2CompSetEmblemColors(void);
 
-#pragma pack(push, 1)
 struct D2WINPL2FILE
 {
 	PALETTEENTRY atPalette[256];
@@ -21,9 +20,8 @@ struct D2WINPL2FILE
 	BYTE field_6b600[39];
 	BYTE aabPreMaps[13][256];
 };
-#pragma pack(pop)
 
-struct D2WINPALETTETABLES
+struct D2GFXENVINFO
 {
 	BYTE *apbBlendModes[3];
 	BYTE *apbColorMaps[49];
@@ -76,7 +74,7 @@ BOOL __fastcall D2WinPaletteSetAct(BYTE bAct)
 	sprintf(szDat, sgpszActFormat, "DATA\\GLOBAL", nAct, sgpszDatName);
 	sprintf(szPl2, sgpszActFormat, "DATA\\GLOBAL", nAct, sgpszPl2Name);
 	fResult = sPaletteLoad(szDat, szPl2);
-	D2gfxScaleSetPalette(sgatPalette);
+	D2GfxScaleSetPalette(sgatPalette);
 	return fResult;
 }
 
@@ -87,7 +85,7 @@ static inline int sPaletteBrighten(int nPart)
 
 static BOOL __fastcall sPaletteLoad(const char *pszDat, const char *pszPl2)
 {
-	D2WINPALETTETABLES tTables;
+	D2GFXENVINFO tTables;
 	PALETTEENTRY atDatPalette[256];
 	HD2ARCHIVE hArchive;
 	BYTE *pbDat;
@@ -130,9 +128,9 @@ static BOOL __fastcall sPaletteLoad(const char *pszDat, const char *pszPl2)
 		nRed = sPaletteBrighten(sgatPalette[i].peRed);
 		nGreen = sPaletteBrighten(sgatPalette[i].peGreen);
 		nBlue = sPaletteBrighten(sgatPalette[i].peBlue);
-		sgabBrightIndex[i] = (BYTE)D2CMPPaletteFindNearest(sgatPalette, 256, nRed & 255, nGreen & 255, nBlue & 255);
+		sgabBrightIndex[i] = (BYTE)D2CMPPaletteFindNearest((const BYTE *)sgatPalette, 256, nRed & 255, nGreen & 255, nBlue & 255);
 		bRed = sgatPalette[i].peRed;
-		sgabRedIndex[i] = (BYTE)D2CMPPaletteFindNearest(sgatPalette, 256, bRed, 0, 0);
+		sgabRedIndex[i] = (BYTE)D2CMPPaletteFindNearest((const BYTE *)sgatPalette, 256, bRed, 0, 0);
 	}
 	for (j = 0; j < 3; j++)
 		tTables.apbBlendModes[j] = sgaabTable03500[j];
@@ -147,8 +145,8 @@ static BOOL __fastcall sPaletteLoad(const char *pszDat, const char *pszPl2)
 	tTables.field_114 = sgabTable6b600;
 	tTables.pbBrightColorMap = sgabBrightIndex;
 	tTables.pbRedColorMap = sgabRedIndex;
-	D2gfxScaleSetEnvInfo(&tTables);
-	D2gfxScaleSetPalette(sgatPalette);
+	D2GfxScaleSetEnvInfo(&tTables);
+	D2GfxScaleSetPalette(sgatPalette);
 #line 150
 	D2FREE2(pbDat);
 #line 153
@@ -179,7 +177,7 @@ void __fastcall D2WinPaletteUpdate(void)
 	}
 	else
 		sgfRefresh = FALSE;
-	D2gfxScaleSetPalette(sgatPalette);
+	D2GfxScaleSetPalette(sgatPalette);
 }
 
 DWORD __fastcall D2WinPaletteRefresh(BOOL fTimed)
@@ -190,11 +188,11 @@ DWORD __fastcall D2WinPaletteRefresh(BOOL fTimed)
 		sgdwRefreshTick = GetTickCount();
 		sgnRefreshCount = 2;
 		sgfRefresh = TRUE;
-		return D2gfxScaleSetPalette(sgatPalette);
+		return D2GfxScaleSetPalette(sgatPalette);
 	}
 	sgfRefreshTimed = FALSE;
 	sgfRefresh = FALSE;
-	return D2gfxScaleSetPalette(sgatPalette);
+	return D2GfxScaleSetPalette(sgatPalette);
 }
 
 BOOL __stdcall D2WinPaletteLoad(const char *pszDat, const char *pszPl2)
@@ -214,14 +212,14 @@ BOOL __stdcall D2WinPaletteLoad(const char *pszDat, const char *pszPl2)
 	return TRUE;
 }
 
-DWORD __stdcall D2WinPaletteGetColor(BYTE dwRed, BYTE dwGreen, BYTE dwBlue)
+BYTE __stdcall D2WinPaletteGetColor(BYTE dwRed, BYTE dwGreen, BYTE dwBlue)
 {
-	return D2CMPPaletteFindNearest(sgatPalette, 256, dwRed, dwGreen, dwBlue);
+	return D2CMPPaletteFindNearest((const BYTE *)sgatPalette, 256, dwRed, dwGreen, dwBlue);
 }
 
 DWORD __fastcall D2WinPaletteApply(void)
 {
-	return D2gfxScaleSetPalette(sgatPalette);
+	return D2GfxScaleSetPalette(sgatPalette);
 }
 
 void __fastcall D2WinPaletteCopyPL2Tables(BYTE *pbBuffer)

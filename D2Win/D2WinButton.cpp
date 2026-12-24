@@ -1,6 +1,7 @@
 #define D2_THIS_FILE "C:\\Projects\\Diablo2\\Source\\D2Win\\Src\\D2WinButton.cpp"
 #include "D2Win.h"
-#include "D2Macros.h"
+#include "D2sound.h"
+#include "Macros.h"
 
 BOOL __fastcall D2WinButtonDraw(D2WINBUTTON *ptBtnData);
 static BOOL __stdcall D2WinButtonMouseDown(_PARAMS *ptMsg);
@@ -40,7 +41,7 @@ D2WINBUTTON * __fastcall D2WinButtonCreate(int nX, int nY, int nWidth, int nHeig
 	ptBtnData->nFirstCel = nFirstCel;
 	if (dwStringId)
 	{
-		(void)D2LangUnicodestrcpy(ptBtnData->wszText, D2LangStrGetStringByIndex(dwStringId));
+		Unicode::strcpy(ptBtnData->wszText, StrGetStringByIndex(dwStringId));
 	}
 	nCelsX = (nWidth + 255) >> 8;
 	nCelsY = (nHeight + 255) >> 8;
@@ -53,15 +54,21 @@ D2WINBUTTON * __fastcall D2WinButtonCreate(int nX, int nY, int nWidth, int nHeig
 	return ptBtnData;
 }
 
-DWORD __fastcall D2WinButtonDestroy(D2WINBUTTON *ptBtnData)
+DWORD __fastcall D2WinButtonDestroy(void *hChild)
 {
+	D2WINBUTTON *ptBtnData;
+
+	ptBtnData = (D2WINBUTTON *)hChild;
 #line 89
 	D2ASSERT(ptBtnData->eType == D2WIN_BUTTON);
 	return D2WinMainFreeChild(ptBtnData);
 }
 
-BOOL __fastcall D2WinButtonIsPressed(D2WINBUTTON *ptBtnData)
+BOOL __fastcall D2WinButtonIsPressed(void *hChild)
 {
+	D2WINBUTTON *ptBtnData;
+
+	ptBtnData = (D2WINBUTTON *)hChild;
 #line 101
 	D2ASSERT(ptBtnData->eType == D2WIN_BUTTON);
 	if (ptBtnData->fPressed && ptBtnData->fMouseInside)
@@ -69,34 +76,46 @@ BOOL __fastcall D2WinButtonIsPressed(D2WINBUTTON *ptBtnData)
 	return FALSE;
 }
 
-void __fastcall D2WinButtonSetPressed(D2WINBUTTON *ptBtnData, BOOL fPressed)
+void __fastcall D2WinButtonSetPressed(void *hChild, BOOL fPressed)
 {
+	D2WINBUTTON *ptBtnData;
+
+	ptBtnData = (D2WINBUTTON *)hChild;
 #line 114
 	D2ASSERT(ptBtnData->eType == D2WIN_BUTTON);
 	ptBtnData->fPressed = fPressed;
 	ptBtnData->fMouseInside = fPressed;
 }
 
-void __fastcall D2WinButtonSetTextUnicode(D2WINBUTTON *ptBtnData, DWORD dwFont, const wchar_t *pwszText, DWORD dwColor)
+void __fastcall D2WinButtonSetTextUnicode(void *hChild, DWORD dwFont, const Unicode *pwszText, DWORD dwColor)
 {
+	D2WINBUTTON *ptBtnData;
+
+	ptBtnData = (D2WINBUTTON *)hChild;
 #line 132
 	D2ASSERT(ptBtnData->eType == D2WIN_BUTTON);
 	ptBtnData->dwFont = dwFont;
 	ptBtnData->dwColor = dwColor;
-	(void)D2LangUnicodestrcpy(ptBtnData->wszText, pwszText);
+	Unicode::strcpy(ptBtnData->wszText, pwszText);
 }
 
-void __fastcall D2WinButtonSetText(D2WINBUTTON *ptBtnData, DWORD dwFont, DWORD dwStringId, DWORD dwColor)
+void __fastcall D2WinButtonSetText(void *hChild, DWORD dwFont, DWORD dwStringId, DWORD dwColor)
 {
+	D2WINBUTTON *ptBtnData;
+
+	ptBtnData = (D2WINBUTTON *)hChild;
 #line 150
 	D2ASSERT(ptBtnData->eType == D2WIN_BUTTON);
 	ptBtnData->dwFont = dwFont;
 	ptBtnData->dwColor = dwColor;
-	(void)D2LangUnicodestrcpy(ptBtnData->wszText, D2LangStrGetStringByIndex(dwStringId));
+	Unicode::strcpy(ptBtnData->wszText, StrGetStringByIndex(dwStringId));
 }
 
-void __fastcall D2WinButtonSetRect(D2WINBUTTON *ptBtnData, int nX, int nY, int nWidth, int nHeight)
+void __fastcall D2WinButtonSetRect(void *hChild, int nX, int nY, int nWidth, int nHeight)
 {
+	D2WINBUTTON *ptBtnData;
+
+	ptBtnData = (D2WINBUTTON *)hChild;
 #line 171
 	D2ASSERT(ptBtnData->eType == D2WIN_BUTTON);
 	ptBtnData->nX = nX;
@@ -127,8 +146,11 @@ void __fastcall D2WinButtonClick(_PARAMS *ptMsg)
 	}
 }
 
-void __fastcall D2WinButtonSetFirstCel(D2WINBUTTON *ptBtnData, int nFirstCel)
+void __fastcall D2WinButtonSetFirstCel(void *hChild, int nFirstCel)
 {
+	D2WINBUTTON *ptBtnData;
+
+	ptBtnData = (D2WINBUTTON *)hChild;
 #line 214
 	D2ASSERT(ptBtnData->eType == D2WIN_BUTTON);
 	ptBtnData->nFirstCel = nFirstCel;
@@ -173,8 +195,11 @@ static inline BOOL D2WinButtonHitTest(D2WINBUTTON *ptBtnData, int nX, int nY)
 	return FALSE;
 }
 
-void __fastcall D2WinButtonSetSecondText(D2WINBUTTON *ptBtnData, DWORD dwStringId)
+void __fastcall D2WinButtonSetSecondText(void *hChild, DWORD dwStringId)
 {
+	D2WINBUTTON *ptBtnData;
+
+	ptBtnData = (D2WINBUTTON *)hChild;
 #line 256
 	D2ASSERT(ptBtnData->eType == D2WIN_BUTTON);
 	ptBtnData->dwSecondStringId = dwStringId;
@@ -232,7 +257,7 @@ BOOL __fastcall D2WinButtonDraw(D2WINBUTTON *ptBtnData)
 			for (nCol = 0; nCol < nCols; nCol++)
 			{
 				tCelContext.dwFrame = nCel + nRow * 4 + nCol;
-				D2gfxScaleDrawCel(&tCelContext, nLeft + nCol * 256, nY + (nRow + 1) * 256, -1, dwDrawMode, 0);
+				D2GfxScaleDrawCel(&tCelContext, nLeft + nCol * 256, nY + (nRow + 1) * 256, -1, dwDrawMode, 0);
 			}
 		}
 		if (nRows >= 0)
@@ -240,7 +265,7 @@ BOOL __fastcall D2WinButtonDraw(D2WINBUTTON *ptBtnData)
 			for (nCol = 0; nCol < nCols; nCol++)
 			{
 				tCelContext.dwFrame = nCel + nRows * 4 + nCol;
-				D2gfxScaleDrawCel(&tCelContext, nLeft + nCol * 256, ptBtnData->nY, -1, dwDrawMode, 0);
+				D2GfxScaleDrawCel(&tCelContext, nLeft + nCol * 256, ptBtnData->nY, -1, dwDrawMode, 0);
 			}
 		}
 		if (ptBtnData->nHeight >= 35)
@@ -285,7 +310,7 @@ BOOL __fastcall D2WinButtonDraw(D2WINBUTTON *ptBtnData)
 					nHalf = 0;
 				nTextX = ptBtnData->nX + nHalf;
 				nTextY = ptBtnData->nY - (ptBtnData->nHeight - nFontHeight) / 3 * 2;
-				nHalf = (ptBtnData->nWidth - D2WinFontGetTextWidth((const WORD *)D2LangStrGetStringByIndex(ptBtnData->dwSecondStringId))) / 2;
+				nHalf = (ptBtnData->nWidth - D2WinFontGetTextWidth(StrGetStringByIndex(ptBtnData->dwSecondStringId))) / 2;
 				if (nHalf < 0)
 					nHalf = 0;
 				nSecondX = ptBtnData->nX + nHalf;
@@ -298,7 +323,7 @@ BOOL __fastcall D2WinButtonDraw(D2WINBUTTON *ptBtnData)
 					nSecondX -= 2;
 					nSecondY += 2;
 				}
-				D2WinFontDrawTextWithMode((const WORD *)D2LangStrGetStringByIndex(ptBtnData->dwSecondStringId), nSecondX, nSecondY, ptBtnData->dwColor, 0, 4);
+				D2WinFontDrawTextWithMode(StrGetStringByIndex(ptBtnData->dwSecondStringId), nSecondX, nSecondY, ptBtnData->dwColor, 0, 4);
 			}
 			D2WinFontDrawTextWithMode(ptBtnData->wszText, nTextX, nTextY, ptBtnData->dwColor, 0, 4);
 		}

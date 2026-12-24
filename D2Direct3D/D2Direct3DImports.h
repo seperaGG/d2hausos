@@ -2,37 +2,18 @@
 #define MATCH_D2DIRECT3D_IMPORTS_H
 
 #include <windows.h>
+#include "D2CMP.h"
+#include "D2sound.h"
+#include "Fog.h"
+#include "Storm.h"
 
 struct D2CELCONTEXT;
 struct D2CEL;
 struct D2CELSLOT;
 struct D2TILE;
 
-typedef void (__fastcall *PFNFREEHARDWARE)(D2CELSLOT *ptSlot);
-
-BOOL __stdcall SFileOpenFileEx(HANDLE hArchive, const char *pszName, DWORD dwFlags, HANDLE *phFile);
-BOOL __stdcall SRegLoadData(const char *pszKey, const char *pszValue, DWORD dwFlags, void *pData, DWORD dwBufferSize, DWORD *pdwDataSize);
-BOOL __stdcall SRegLoadString(const char *pszKey, const char *pszValue, DWORD dwFlags, char *pszBuffer, DWORD dwBufferChars);
-void __fastcall FogGammaBuildRamp(int nGammaValue, void *pGammaTable, double flPercentLinear, int nGammaTableEntrySize, int nEntries, int nMaxValue);
-DWORD __fastcall SafesockGetFileOption(void);
-void __fastcall D2SoundSmpSetMasterVolume(int nVolume);
-BYTE WINAPI PaletteFindNearest(const BYTE *pbPalette, DWORD dwEntries, int nColor0, int nColor1, int nColor2);
-void WINAPI CelContextDraw(D2CELCONTEXT *pCelContext, int nX, int nY, int nClipLeft, int nClipRight, BYTE *pDestSurface, int nSurfaceHeight, DWORD dwStride, const BYTE *pbColorMap, const BYTE *pbBlend, const BYTE *pbPreMap);
-void WINAPI CelContextDrawRows(D2CELCONTEXT *pCelContext, int nX, int nY, int nClipLeft, int nClipRight, BYTE *pDestSurface, int nSurfaceHeight, DWORD dwStride, const BYTE *pbColorMap, const BYTE *pbBlend, int nFromBottom, int nRows, const BYTE *pbPreMap);
-void WINAPI CelContextDrawShadow(D2CELCONTEXT *pCelContext, int nX, int nY, int nClipLeft, int nClipRight, BYTE *pDestSurface, int nSurfaceHeight, DWORD dwStride, const BYTE *pbTable, DWORD dwColor);
-DWORD WINAPI CelGetWidth(D2CEL *pCel);
-DWORD WINAPI CelGetHeight(D2CEL *pCel);
-int WINAPI CelGetOffsetX(D2CEL *pCel);
-int WINAPI CelGetOffsetY(D2CEL *pCel);
-D2CELSLOT *WINAPI CelGetSlot(D2CEL *ptCel);
-void WINAPI CelSetHardwareFree(PFNFREEHARDWARE pfnFree);
-void WINAPI FastCmpWarp(BYTE *pbSurface, int nPitch);
-void WINAPI TileLibrarySetHardwareFree(void(__fastcall *pfnFree)(D2TILE *ptTile));
-BOOL WINAPI SpriteCacheGetContextCel(D2CELCONTEXT *ptCelContext, BOOL fPoll, BOOL fAsyncAhead);
-
 extern "C"
 {
-	DWORD __stdcall D2CMPOrdinal10091(DWORD, DWORD, DWORD);
 	__declspec(dllimport) DWORD __stdcall SmackClose(DWORD);
 	__declspec(dllimport) DWORD __stdcall SmackDoFrame(DWORD);
 	__declspec(dllimport) DWORD __stdcall SmackNextFrame(DWORD);
@@ -40,9 +21,6 @@ extern "C"
 	__declspec(dllimport) DWORD __stdcall SmackToBuffer(DWORD, DWORD, DWORD, DWORD, DWORD, DWORD, DWORD);
 	__declspec(dllimport) DWORD __stdcall SmackWait(DWORD);
 }
-
-#define D2CMPTileCacheLoadTile(ptTile, dwUnused, dwUnused2) \
-	((BOOL)D2CMPOrdinal10091((DWORD)(ptTile), (DWORD)(dwUnused), (DWORD)(dwUnused2)))
 
 extern "C"
 {

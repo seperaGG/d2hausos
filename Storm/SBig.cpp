@@ -151,7 +151,7 @@ static const BYTE sgabBigRandMult[8] =
 	80, 70, 0, 0, 105, 144, 0, 0
 };
 
-extern void SBigSetCount(BIGBUFFER *ptArray, DWORD dwCount);   __inline void SBigSetCount(BIGBUFFER *ptArray, DWORD dwCount)
+static inline void SBigSetCount(BIGBUFFER *ptArray, DWORD dwCount)
 {
 	ptArray->SetCount(dwCount);
 }
@@ -179,7 +179,7 @@ static inline void SBigArrayCopyInline(BIGBUFFER *ptArray, DWORD dwCount, const 
 	ptArray->m_count = dwCount;
 }
 
-extern BOOL SBigIsEither(const BIGBUFFER *ptBig, const BIGBUFFER *ptA, const BIGBUFFER *ptB);   __inline BOOL SBigIsEither(const BIGBUFFER *ptBig, const BIGBUFFER *ptA, const BIGBUFFER *ptB)
+static inline BOOL SBigIsEither(const BIGBUFFER *ptBig, const BIGBUFFER *ptA, const BIGBUFFER *ptB)
 {
 	return ptBig == ptA || ptBig == ptB;
 }
@@ -345,13 +345,6 @@ void __fastcall SBigBufferSetZero(BIGBUFFER *ptBig);
 void __fastcall SBigBufferShl(BIGBUFFER *ptDest, const BIGBUFFER *ptSource, DWORD dwBits);
 void __fastcall SBigBufferShr(BIGBUFFER *ptDest, const BIGBUFFER *ptSource, DWORD dwBits);
 void __fastcall SBigBufferSubtract(BIGBUFFER *ptDest, const BIGBUFFER *ptA, const BIGBUFFER *ptB);
-
-DWORD __fastcall SBigTopWord(const DWORD *pdwData, DWORD dwCount)
-{
-	while (dwCount && !pdwData[dwCount - 1])
-		dwCount--;
-	return dwCount;
-}
 
 void __fastcall SBigBufferDiv(BIGBUFFER *ptQuot, BIGBUFFER *ptRem, BIGBUFFER *ptA, BIGBUFFER *ptB, BIGSTACK *ptStack)
 {
@@ -656,7 +649,7 @@ void __fastcall SBigBufferMulMod(BIGBUFFER *ptDest, BIGBUFFER *ptA, BIGBUFFER *p
 void __fastcall SBigBufferPowMod(BIGBUFFER *ptDest, BIGBUFFER *ptBase, BIGBUFFER *ptExponent, BIGBUFFER *ptMod, BIGSTACK *ptStack);
 void __fastcall SBigSetUnsigned(BIGBUFFER *ptBig, DWORD dwValue);
 
-extern DWORD SBigCopyLowBit(BIGBUFFER *ptDest, const BIGBUFFER *ptSource);   __inline DWORD SBigCopyLowBit(BIGBUFFER *ptDest, const BIGBUFFER *ptSource)
+static inline DWORD SBigCopyLowBit(BIGBUFFER *ptDest, const BIGBUFFER *ptSource)
 {
 	*ptDest = *ptSource;
 	return SBigLowBit(ptDest);

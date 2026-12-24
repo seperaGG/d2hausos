@@ -8,10 +8,10 @@ EXPORTS
     ?strcpy@Unicode@@SIPAU1@PAU1@PBU1@@Z
     ??_FUnicode@@QAEXXZ
     ?sprintf@Unicode@@SAXHPAU1@PBU1@ZZ
-    @D2LangOrdinal10004@4 @10004 NONAME
+    ?StrGetStringByIndex@@YIPAUUnicode@@G@Z @10004 NONAME
     ?strncpy@Unicode@@SIPAU1@PAU1@PBU1@H@Z
-    @D2LangOrdinal10003@4 @10003 NONAME
-    D2LangOrdinal10007 @10007 NONAME
+    ?StrGetStringByKey@@YIPAUUnicode@@PBD@Z @10003 NONAME
+    ?StrGetUseLanguage@@YI?AW4ELANGUAGE@@XZ @10007 NONAME
     ?strnicmp@Unicode@@SIHPBU1@0I@Z
     ?isLineBreak@Unicode@@SIHPBU1@I@Z
     ??0Unicode@@QAE@G@Z DATA

@@ -21,7 +21,7 @@ BOOL __fastcall GameValidateDisconnect(DWORD dwClientId);
 GAME *__fastcall GameLockByClient(DWORD dwClientId);
 void __fastcall GameUnlock(GAME *ptGame);
 GAME *__fastcall GameLockByHandle(DWORD dwGame);
-BOOL __fastcall GameReturnTrue(DWORD dwClientId);
+BOOL __fastcall GameCanReceiveSave(DWORD dwClientId);
 void __fastcall GameSendGameList(DWORD dwClientId);
 BOOL __fastcall GameReceiveDataChunk(DWORD dwClientId, SRVPACKET *ptPacket);
 

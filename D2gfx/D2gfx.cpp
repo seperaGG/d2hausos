@@ -1,7 +1,7 @@
 #define D2_THIS_FILE "C:\\Projects\\Diablo2\\Source\\D2Gfx\\Src\\D2gfx.cpp"
 #include <stdio.h>
 #include "D2gfx.h"
-#include "D2Macros.h"
+#include "Macros.h"
 #include "D2gfxMisc.h"
 
 D2GFXOPTIONS gtGfxOptions = { FALSE, TRUE, FALSE, 155, TRUE, TRUE };
@@ -68,7 +68,7 @@ DWORD __stdcall D2GfxInit(HINSTANCE hInstance, WNDPROC pfnWndProc, int nDisplayT
 	gtGfxSystem.dwWindowed = dwWindowed;
 	if (!sgcpszRendererDlls[nDisplayType])
 	{
-		FogErrorManagerLog("Unsupported video mode - %d", nDisplayType);
+		ErrorManagerLog("Unsupported video mode - %d", nDisplayType);
 		return 0;
 	}
 	ghLib = LoadLibraryA(sgcpszRendererDlls[nDisplayType]);
@@ -101,7 +101,7 @@ DWORD __stdcall D2GfxInit(HINSTANCE hInstance, WNDPROC pfnWndProc, int nDisplayT
 
 static void __cdecl D2GfxAtExit(void)
 {
-	WindowShowAppBars();
+	D2GfxWindowShowAppBars();
 }
 
 BOOL __stdcall D2GfxReturnFalse(DWORD dwUnused1, DWORD dwUnused2, DWORD dwUnused3)

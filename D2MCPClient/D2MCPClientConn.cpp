@@ -86,7 +86,7 @@ static DWORD D2MCPConnectThread(void)
 	return 0;
 }
 
-void __cdecl D2MCPClose(void)
+void __stdcall D2MCPClose(void)
 {
 	if (gtMCP.ptSocket)
 	{

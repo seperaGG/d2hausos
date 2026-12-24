@@ -246,12 +246,12 @@ void ListBoxImplementation::DrawThumb(void)
 	tCelContext.hCelFile = sghListboxSlider;
 	tCelContext.dwDirection = 0;
 	tCelContext.dwFrame = 16;
-	D2gfxScaleDrawCel(&tCelContext, nX, nY + nFrom * 12, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, nX, nY + nFrom * 12, -1, 5, 0);
 	tCelContext.dwFrame = 14;
 	for (i = nFrom; i < nTo; i++)
-		D2gfxScaleDrawCel(&tCelContext, nX, nY + (i + 1) * 12, -1, 5, 0);
+		D2GfxScaleDrawCel(&tCelContext, nX, nY + (i + 1) * 12, -1, 5, 0);
 	tCelContext.dwFrame = 15;
-	D2gfxScaleDrawCel(&tCelContext, nX, nY + (i + 1) * 12, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, nX, nY + (i + 1) * 12, -1, 5, 0);
 	nThumbFirst = nFrom;
 	nThumbLast = nTo;
 }
@@ -300,7 +300,7 @@ inline int ListBoxImplementation::DrawTrack(D2CELCONTEXT *ptCelContext)
 	for (i = 0; i < nTrackPieces; i++)
 	{
 		ptCelContext->dwFrame = 13;
-		D2gfxScaleDrawCel(ptCelContext, nSliderX, nSliderY + (i + 1) * 12, -1, 5, 0);
+		D2GfxScaleDrawCel(ptCelContext, nSliderX, nSliderY + (i + 1) * 12, -1, 5, 0);
 	}
 	return i;
 }
@@ -345,10 +345,10 @@ void ListBoxImplementation::Draw(void)
 	tCelContext.hCelFile = sghListboxSlider;
 	tCelContext.dwDirection = 0;
 	tCelContext.dwFrame = dwUpHeld ? 11 : 9;
-	D2gfxScaleDrawCel(&tCelContext, nSliderX, nSliderY, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, nSliderX, nSliderY, -1, 5, 0);
 	i = DrawTrack(&tCelContext);
 	tCelContext.dwFrame = dwDownHeld ? 10 : 8;
-	D2gfxScaleDrawCel(&tCelContext, nSliderX, nSliderY + i * 12, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, nSliderX, nSliderY + i * 12, -1, 5, 0);
 	nTexts = 0;
 	nShown = LinesShown();
 	nLinesDrawn = 0;
@@ -566,7 +566,7 @@ DWORD ListBoxImplementation::OnMouseWheel(_PARAMS *ptMsg)
 	}
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 	return 1;
 }
 
@@ -741,7 +741,7 @@ DWORD ListBoxImplementation::OnChar(_PARAMS *ptMsg)
 	{
 		ptMsg->dwHandled = 1;
 		ptMsg->dwResult = 0;
-		StormSMsgBreakHandlerChain(ptMsg);
+		SMsgBreakHandlerChain(ptMsg);
 		if (dwFramesDrawn >= 2)
 		{
 			if (nSelectedIndex != -1 && ptMsg->dwWParam == 13)

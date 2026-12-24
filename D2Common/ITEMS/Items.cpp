@@ -21,7 +21,7 @@ struct RUNEWORDSTBLDESC
 typedef struct RUNEWORDSTBLDESC RUNEWORDSTBLDESC;
 
 extern "C" void __stdcall FogOrdinal10131(DWORD);
-#define FogBitManipByteAlign(ptBuffer) FogOrdinal10131((DWORD)(ptBuffer))
+#define BitBufferByteAlign(ptBuffer) FogOrdinal10131((DWORD)(ptBuffer))
 
 const DWORD sgcadwItemSkillStats[] = { 107, 108, 109, 181, 182, 183, 184, 185, 186, 187 };
 const DWORD sgcadwItemSkillTabStats[] = { 188, 189, 190, 191, 192, 193 };
@@ -42,7 +42,7 @@ void __stdcall ITEMSCreateItemData(DWORD dwPool, HUNIT hItem)
 	if (!hItem || UnitGetType(hItem) != UNIT_ITEM)
 	{
 #line 614
-		FogErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSDataInit. From FILE: %s  LINE: %d", D2_THIS_FILE, __LINE__);
+		ErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSDataInit. From FILE: %s  LINE: %d", D2_THIS_FILE, __LINE__);
 #line 615
 		D2ASSERT(hItem);
 #line 616
@@ -63,7 +63,7 @@ void __stdcall ITEMSFreeItemData(DWORD dwPool, HUNIT hItem)
 	if (!hItem || UnitGetType(hItem) != UNIT_ITEM)
 	{
 #line 635
-		FogErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSDataRelease. From FILE: %s  LINE: %d", D2_THIS_FILE, __LINE__);
+		ErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSDataRelease. From FILE: %s  LINE: %d", D2_THIS_FILE, __LINE__);
 #line 636
 		D2ASSERT(hItem);
 #line 637
@@ -226,7 +226,7 @@ BYTE __stdcall ITEMSGetCategory(HUNIT hItem)
 	if (!hItem || UnitGetType(hItem) != UNIT_ITEM)
 	{
 #line 871
-		FogErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSDataGetBodyLocation. From FILE: %s  LINE: %d", D2_THIS_FILE, __LINE__);
+		ErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSDataGetBodyLocation. From FILE: %s  LINE: %d", D2_THIS_FILE, __LINE__);
 		return 0;
 	}
 	ptItemData = (PTITEMDATA)hItem->uTypeData;
@@ -256,7 +256,7 @@ struct D2SEED * __stdcall ITEMSGetItemSeed(HUNIT hItem)
 	if (!hItem || UnitGetType(hItem) != UNIT_ITEM)
 	{
 #line 902
-		FogErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSDataGetHRand. From FILE: %s  LINE: %d", D2_THIS_FILE, __LINE__);
+		ErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSDataGetHRand. From FILE: %s  LINE: %d", D2_THIS_FILE, __LINE__);
 		return NULL;
 	}
 	ptItemData = (PTITEMDATA)hItem->uTypeData;
@@ -483,7 +483,7 @@ DWORD __stdcall ITEMSDataTestFlagsDebug(HUNIT hItem, DWORD dwMask, int nLine, co
 
 	if (!hItem || UnitGetType(hItem) != UNIT_ITEM)
 	{
-		FogErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSDataTestFlags. From FILE: %s  LINE: %d", pszFile, nLine);
+		ErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSDataTestFlags. From FILE: %s  LINE: %d", pszFile, nLine);
 		return 0;
 	}
 	ptItemData = (PTITEMDATA)hItem->uTypeData;
@@ -530,7 +530,7 @@ DWORD __stdcall ITEMSDataTestCmdFlags(HUNIT hItem, DWORD dwMask)
 	if (!hItem || UnitGetType(hItem) != UNIT_ITEM)
 	{
 #line 1159
-		FogErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSDataTestCmdFlags. From FILE: %s  LINE: %d", D2_THIS_FILE, __LINE__);
+		ErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSDataTestCmdFlags. From FILE: %s  LINE: %d", D2_THIS_FILE, __LINE__);
 		return 0;
 	}
 	ptItemData = (PTITEMDATA)hItem->uTypeData;
@@ -637,7 +637,7 @@ DWORD __stdcall ITEMSGetLevelId(HUNIT hItem)
 	if (!hItem || UnitGetType(hItem) != UNIT_ITEM)
 	{
 #line 1261
-		FogErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSDataGetLevelId. From FILE: %s  LINE: %d", D2_THIS_FILE, __LINE__);
+		ErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSDataGetLevelId. From FILE: %s  LINE: %d", D2_THIS_FILE, __LINE__);
 		return -1;
 	}
 	ptItemData = (PTITEMDATA)hItem->uTypeData;
@@ -671,7 +671,7 @@ BYTE __stdcall ITEMSDataGetPage(HUNIT hItem)
 	if (!hItem || UnitGetType(hItem) != UNIT_ITEM)
 	{
 #line 1294
-		FogErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSDataGetPage. From FILE: %s  LINE: %d", D2_THIS_FILE, __LINE__);
+		ErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSDataGetPage. From FILE: %s  LINE: %d", D2_THIS_FILE, __LINE__);
 		return 255;
 	}
 	ptItemData = (PTITEMDATA)hItem->uTypeData;
@@ -980,7 +980,7 @@ DWORD __stdcall ITEMSTestRepairable(HUNIT hItem)
 	if (!hItem || UnitGetType(hItem) != UNIT_ITEM)
 	{
 #line 1501
-		FogErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSCanBeRepaired. From FILE: %s  LINE: %d", D2_THIS_FILE, __LINE__);
+		ErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSCanBeRepaired. From FILE: %s  LINE: %d", D2_THIS_FILE, __LINE__);
 		return 0;
 	}
 	if (!ITEMSDataTestFlags(hItem, 16))
@@ -1230,7 +1230,7 @@ void __stdcall ITEMSGetTypeInvWidthHeight(HUNIT hItem, BYTE *pbInvWidth, BYTE *p
 	if (!hItem || UnitGetType(hItem) != UNIT_ITEM)
 	{
 #line 1954
-		FogErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSGetItemDimensions. From FILE: %s  LINE: %d", D2_THIS_FILE, __LINE__);
+		ErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSGetItemDimensions. From FILE: %s  LINE: %d", D2_THIS_FILE, __LINE__);
 		return;
 	}
 	ptStats = (PTITEMTYPEDATA)ItemTblsGetItemStats(hItem->dwClassId);
@@ -1248,7 +1248,7 @@ void __stdcall ITEMSGetTypeBodyLocs(HUNIT hItem, BYTE *pbBodyLoc1, BYTE *pbBodyL
 	if (!hItem || UnitGetType(hItem) != UNIT_ITEM)
 	{
 #line 1977
-		FogErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSGetBodyLocs. From FILE: %s  LINE: %d", D2_THIS_FILE, __LINE__);
+		ErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSGetBodyLocs. From FILE: %s  LINE: %d", D2_THIS_FILE, __LINE__);
 		return;
 	}
 	ptItemTypesTbl = ItemTblsGetItemTypeDesc();
@@ -1256,7 +1256,7 @@ void __stdcall ITEMSGetTypeBodyLocs(HUNIT hItem, BYTE *pbBodyLoc1, BYTE *pbBodyL
 	if (eType >= ptItemTypesTbl->nSize)
 	{
 #line 1987
-		FogErrorManagerLog("would have crashed again at line %d file %s\n", __LINE__, D2_THIS_FILE);
+		ErrorManagerLog("would have crashed again at line %d file %s\n", __LINE__, D2_THIS_FILE);
 		return;
 	}
 	*pbBodyLoc1 = ptItemTypesTbl->ptItemTypeStats[eType].bodyloc1;
@@ -1604,7 +1604,7 @@ DWORD __stdcall ITEMSTestTypeBodyLocEqual(HUNIT hItem, DWORD dwValue)
 	if (!hItem || UnitGetType(hItem) != UNIT_ITEM)
 	{
 #line 2462
-		FogErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSCheckBodyLocation. From FILE: %s  LINE: %d", D2_THIS_FILE, __LINE__);
+		ErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSCheckBodyLocation. From FILE: %s  LINE: %d", D2_THIS_FILE, __LINE__);
 		return FALSE;
 	}
 	bBodyLoc1 = 0;
@@ -1801,7 +1801,7 @@ DWORD __stdcall ITEMSGetTypeUseable(HUNIT hItem)
 	if (!hItem || UnitGetType(hItem) != UNIT_ITEM)
 	{
 #line 2731
-		FogErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSIsUseable. From FILE: %s  LINE: %d", D2_THIS_FILE, __LINE__);
+		ErrorManagerLog(" ----- JONM NOTE: Would have crashed, see code at ITEMSIsUseable. From FILE: %s  LINE: %d", D2_THIS_FILE, __LINE__);
 		return 0;
 	}
 	ptItemStats = (PTITEMTYPEDATA)ItemTblsGetItemStats(hItem->dwClassId);
@@ -2892,7 +2892,7 @@ BOOL __stdcall ITEMSIsAByIndex(DWORD dwItemClassIndex, int nType)
 		if (eType >= ptItemTypesTbl->nSize)
 		{
 #line 4421
-			FogErrorManagerLog("Invalid item type at line %d of file %s", __LINE__, D2_THIS_FILE);
+			ErrorManagerLog("Invalid item type at line %d of file %s", __LINE__, D2_THIS_FILE);
 			return FALSE;
 		}
 		if (ptItemTypes[eType].equiv1)
@@ -3917,31 +3917,31 @@ BOOL __stdcall ITEMSUnpackBrief(BYTE *pbBuffer, int nSize, BOOL fSave, ITEMBRIEF
 	DWORD dwFlags;
 
 	nSocketed = 0;
-	FogBitManipInitBuffer(&tBuffer, pbBuffer, nSize);
-	if (fSave && FogBitManipReadSigned(&tBuffer, 16) != ITEMPACK_TAG)
+	BitManipInitBuffer(&tBuffer, pbBuffer, nSize);
+	if (fSave && BitManipReadSigned(&tBuffer, 16) != ITEMPACK_TAG)
 		return FALSE;
-	dwFlags = FogBitManipReadUnsigned(&tBuffer, 32);
+	dwFlags = BitManipReadUnsigned(&tBuffer, 32);
 	ptBrief->dwFlags = dwFlags;
-	FogBitManipReadUnsigned(&tBuffer, 10);
-	ptBrief->bMode = (BYTE)FogBitManipReadUnsigned(&tBuffer, 3);
+	BitManipReadUnsigned(&tBuffer, 10);
+	ptBrief->bMode = (BYTE)BitManipReadUnsigned(&tBuffer, 3);
 	if (ptBrief->bMode != 3 && ptBrief->bMode != 5)
 	{
-		ptBrief->bCategory = (BYTE)FogBitManipReadUnsigned(&tBuffer, 4);
-		ptBrief->wX = (WORD)FogBitManipReadUnsigned(&tBuffer, 4);
-		ptBrief->wY = (WORD)FogBitManipReadUnsigned(&tBuffer, 4);
-		ptBrief->bPage = (BYTE)FogBitManipReadUnsigned(&tBuffer, 3) - 1;
+		ptBrief->bCategory = (BYTE)BitManipReadUnsigned(&tBuffer, 4);
+		ptBrief->wX = (WORD)BitManipReadUnsigned(&tBuffer, 4);
+		ptBrief->wY = (WORD)BitManipReadUnsigned(&tBuffer, 4);
+		ptBrief->bPage = (BYTE)BitManipReadUnsigned(&tBuffer, 3) - 1;
 	}
 	else
 	{
-		ptBrief->wX = (WORD)FogBitManipReadUnsigned(&tBuffer, 16);
-		ptBrief->wY = (WORD)FogBitManipReadUnsigned(&tBuffer, 16);
+		ptBrief->wX = (WORD)BitManipReadUnsigned(&tBuffer, 16);
+		ptBrief->wY = (WORD)BitManipReadUnsigned(&tBuffer, 16);
 	}
 	if (dwFlags & 65536)
 		ptBrief->nClassId = ItemTblsFindItemIndexByCode(ITEMPACK_EAR_CODE);
 	else
-		ptBrief->nClassId = ItemTblsFindItemIndexByCode(FogBitManipReadUnsigned(&tBuffer, 32));
+		ptBrief->nClassId = ItemTblsFindItemIndexByCode(BitManipReadUnsigned(&tBuffer, 32));
 	if (!(dwFlags & 35651584))
-		nSocketed = FogBitManipReadUnsigned(&tBuffer, 3);
+		nSocketed = BitManipReadUnsigned(&tBuffer, 3);
 	ptBrief->nSocketed = nSocketed;
 	return TRUE;
 }
@@ -3957,10 +3957,10 @@ int __stdcall ITEMSUnpackItem(HUNIT hItem, BYTE *pbBuffer, int nSize, BOOL fSave
 	int i;
 
 	fBrief = FALSE;
-	FogBitManipInitBuffer(&tBuffer, pbBuffer, nSize);
-	if (fSave && FogBitManipReadSigned(&tBuffer, 16) != ITEMPACK_TAG)
+	BitManipInitBuffer(&tBuffer, pbBuffer, nSize);
+	if (fSave && BitManipReadSigned(&tBuffer, 16) != ITEMPACK_TAG)
 		return 0;
-	dwFlags = FogBitManipReadUnsigned(&tBuffer, 32);
+	dwFlags = BitManipReadUnsigned(&tBuffer, 32);
 	if (ITEMSMaskFlags(dwFlags, 33554432))
 	{
 		fBrief = TRUE;
@@ -3987,7 +3987,7 @@ int __stdcall ITEMSUnpackItem(HUNIT hItem, BYTE *pbBuffer, int nSize, BOOL fSave
 	}
 	else if (!ITEMSUnpackFull(hItem, &tBuffer, fSave, fBrief, pnSocketed, dwVersion))
 		return 0;
-	return FogBitManipGetBytesUsed(&tBuffer);
+	return BitManipGetBytesUsed(&tBuffer);
 }
 
 static BOOL ITEMSUnpackShort(HUNIT hItem, BITBUFFER *ptBuffer, BOOL fSave, DWORD dwVersion)
@@ -3997,36 +3997,36 @@ static BOOL ITEMSUnpackShort(HUNIT hItem, BITBUFFER *ptBuffer, BOOL fSave, DWORD
 	DWORD dwLow, dwHigh;
 	char *pszName;
 
-	ITEMSDataSetVersion(hItem, (WORD)FogBitManipReadUnsigned(ptBuffer, 10));
-	dwMode = FogBitManipReadUnsigned(ptBuffer, 3);
+	ITEMSDataSetVersion(hItem, (WORD)BitManipReadUnsigned(ptBuffer, 10));
+	dwMode = BitManipReadUnsigned(ptBuffer, 3);
 	if (dwMode != 3 && dwMode != 5)
 	{
-		ITEMSSetCategory(hItem, (BYTE)FogBitManipReadUnsigned(ptBuffer, 4));
-		UnitSetX(hItem, FogBitManipReadUnsigned(ptBuffer, 4));
-		UnitSetY(hItem, FogBitManipReadUnsigned(ptBuffer, 4));
-		ITEMSDataSetPage(hItem, (BYTE)FogBitManipReadUnsigned(ptBuffer, 3) - 1);
+		ITEMSSetCategory(hItem, (BYTE)BitManipReadUnsigned(ptBuffer, 4));
+		UnitSetX(hItem, BitManipReadUnsigned(ptBuffer, 4));
+		UnitSetY(hItem, BitManipReadUnsigned(ptBuffer, 4));
+		ITEMSDataSetPage(hItem, (BYTE)BitManipReadUnsigned(ptBuffer, 3) - 1);
 	}
 	else
 	{
-		UnitSetX(hItem, FogBitManipReadUnsigned(ptBuffer, 16));
-		UnitSetY(hItem, FogBitManipReadUnsigned(ptBuffer, 16));
+		UnitSetX(hItem, BitManipReadUnsigned(ptBuffer, 16));
+		UnitSetY(hItem, BitManipReadUnsigned(ptBuffer, 16));
 	}
 	UnitSetMode(hItem, dwMode);
 	if (ITEMSDataGetFlags(hItem) & 65536)
 	{
 		pszName = ITEMSGetNameBuffer(hItem);
-		ITEMSDataSetUniqueOrSetRow(hItem, FogBitManipReadUnsigned(ptBuffer, 3));
-		ITEMSDataSetEarLevel(hItem, (BYTE)FogBitManipReadUnsigned(ptBuffer, 7));
+		ITEMSDataSetUniqueOrSetRow(hItem, BitManipReadUnsigned(ptBuffer, 3));
+		ITEMSDataSetEarLevel(hItem, (BYTE)BitManipReadUnsigned(ptBuffer, 7));
 		do
-			*pszName = (char)FogBitManipReadUnsigned(ptBuffer, 7);
+			*pszName = (char)BitManipReadUnsigned(ptBuffer, 7);
 		while (*pszName++);
 	}
 	else
 	{
-		dwCode = FogBitManipReadUnsigned(ptBuffer, 32);
+		dwCode = BitManipReadUnsigned(ptBuffer, 32);
 		hItem->dwClassId = ItemTblsFindItemIndexByCode(dwCode);
 		if (ITEMSIsA(hItem, 4))
-			StatsUnitSetValue(hItem, 14, FogBitManipReadUnsigned(ptBuffer, 1) ? FogBitManipReadUnsigned(ptBuffer, 32) : FogBitManipReadUnsigned(ptBuffer, 12));
+			StatsUnitSetValue(hItem, 14, BitManipReadUnsigned(ptBuffer, 1) ? BitManipReadUnsigned(ptBuffer, 32) : BitManipReadUnsigned(ptBuffer, 12));
 		if (ITEMSIsA(hItem, 22))
 		{
 			if (dwCode == scdwTownScrollCode)
@@ -4035,10 +4035,10 @@ static BOOL ITEMSUnpackShort(HUNIT hItem, BITBUFFER *ptBuffer, BOOL fSave, DWORD
 				ITEMSDataSetMagicSuffixAt(hItem, 1, 0);
 		}
 	}
-	if (fSave && dwVersion > 86 && FogBitManipReadUnsigned(ptBuffer, 1))
+	if (fSave && dwVersion > 86 && BitManipReadUnsigned(ptBuffer, 1))
 	{
-		dwLow = FogBitManipReadUnsigned(ptBuffer, 32);
-		dwHigh = FogBitManipReadUnsigned(ptBuffer, 32);
+		dwLow = BitManipReadUnsigned(ptBuffer, 32);
+		dwHigh = BitManipReadUnsigned(ptBuffer, 32);
 		ITEMSDataSetRealmData(hItem, dwLow, dwHigh);
 	}
 	hItem->dwInitSeed = 0;
@@ -4069,40 +4069,40 @@ static BOOL ITEMSUnpackFull(HUNIT hItem, BITBUFFER *ptBuffer, BOOL fSave, BOOL f
 	int nAutoFirst;
 	int nAffix;
 
-	ITEMSDataSetVersion(hItem, (WORD)FogBitManipReadUnsigned(ptBuffer, 10));
-	dwMode = FogBitManipReadUnsigned(ptBuffer, 3);
+	ITEMSDataSetVersion(hItem, (WORD)BitManipReadUnsigned(ptBuffer, 10));
+	dwMode = BitManipReadUnsigned(ptBuffer, 3);
 	if (dwMode != 3 && dwMode != 5)
 	{
-		ITEMSSetCategory(hItem, (BYTE)FogBitManipReadUnsigned(ptBuffer, 4));
-		UnitSetX(hItem, FogBitManipReadUnsigned(ptBuffer, 4));
-		UnitSetY(hItem, FogBitManipReadUnsigned(ptBuffer, 4));
-		ITEMSDataSetPage(hItem, (BYTE)FogBitManipReadUnsigned(ptBuffer, 3) - 1);
+		ITEMSSetCategory(hItem, (BYTE)BitManipReadUnsigned(ptBuffer, 4));
+		UnitSetX(hItem, BitManipReadUnsigned(ptBuffer, 4));
+		UnitSetY(hItem, BitManipReadUnsigned(ptBuffer, 4));
+		ITEMSDataSetPage(hItem, (BYTE)BitManipReadUnsigned(ptBuffer, 3) - 1);
 	}
 	else
 	{
-		UnitSetX(hItem, FogBitManipReadUnsigned(ptBuffer, 16));
-		UnitSetY(hItem, FogBitManipReadUnsigned(ptBuffer, 16));
+		UnitSetX(hItem, BitManipReadUnsigned(ptBuffer, 16));
+		UnitSetY(hItem, BitManipReadUnsigned(ptBuffer, 16));
 	}
 	UnitSetMode(hItem, dwMode);
-	hItem->dwClassId = ItemTblsFindItemIndexByCode(FogBitManipReadUnsigned(ptBuffer, 32));
+	hItem->dwClassId = ItemTblsFindItemIndexByCode(BitManipReadUnsigned(ptBuffer, 32));
 	if (fBrief)
 	{
 		ITEMSSetLevelId(hItem, 1);
 		ITEMSDataSetModType(hItem, 1);
 		return TRUE;
 	}
-	nSocketed = FogBitManipReadUnsigned(ptBuffer, 3);
+	nSocketed = BitManipReadUnsigned(ptBuffer, 3);
 	if (pnSocketed)
 		*pnSocketed = nSocketed;
 	if (fSave)
 	{
-		hItem->dwInitSeed = FogBitManipReadUnsigned(ptBuffer, 32);
+		hItem->dwInitSeed = BitManipReadUnsigned(ptBuffer, 32);
 		SeedSet((struct D2SEED *)&hItem->tSeed, hItem->dwInitSeed);
 	}
-	ITEMSSetLevelId(hItem, FogBitManipReadUnsigned(ptBuffer, 7));
-	ITEMSDataSetModType(hItem, FogBitManipReadUnsigned(ptBuffer, 4));
-	if (FogBitManipReadUnsigned(ptBuffer, 1))
-		ITEMSDataSetGfxIndex(hItem, (BYTE)FogBitManipReadUnsigned(ptBuffer, 3));
+	ITEMSSetLevelId(hItem, BitManipReadUnsigned(ptBuffer, 7));
+	ITEMSDataSetModType(hItem, BitManipReadUnsigned(ptBuffer, 4));
+	if (BitManipReadUnsigned(ptBuffer, 1))
+		ITEMSDataSetGfxIndex(hItem, (BYTE)BitManipReadUnsigned(ptBuffer, 3));
 	ptAffixTbl = ItemTblsGetMagicAffixDesc();
 	nPrefixFirst = ptAffixTbl->ptPrefixes - ptAffixTbl->ptItemMods;
 	nAutoFirst = ptAffixTbl->ptAutoMagic - ptAffixTbl->ptItemMods;
@@ -4132,9 +4132,9 @@ static BOOL ITEMSUnpackFull(HUNIT hItem, BITBUFFER *ptBuffer, BOOL fSave, BOOL f
 		nAutoFirst -= 1440;
 		break;
 	}
-	if (FogBitManipReadUnsigned(ptBuffer, 1))
+	if (BitManipReadUnsigned(ptBuffer, 1))
 	{
-		nAffix = FogBitManipReadUnsigned(ptBuffer, 11);
+		nAffix = BitManipReadUnsigned(ptBuffer, 11);
 		if (nAffix >= 0)
 			nAffix += nAutoFirst;
 		if (dwVersion <= 88)
@@ -4146,7 +4146,7 @@ static BOOL ITEMSUnpackFull(HUNIT hItem, BITBUFFER *ptBuffer, BOOL fSave, BOOL f
 	switch (ITEMSDataGetModType(hItem))
 	{
 	case 1:
-		ITEMSDataSetUniqueOrSetRow(hItem, FogBitManipReadUnsigned(ptBuffer, 3));
+		ITEMSDataSetUniqueOrSetRow(hItem, BitManipReadUnsigned(ptBuffer, 3));
 		break;
 	case 2:
 		switch (ITEMSGetTypeNoCheck(hItem->dwClassId))
@@ -4154,41 +4154,41 @@ static BOOL ITEMSUnpackFull(HUNIT hItem, BITBUFFER *ptBuffer, BOOL fSave, BOOL f
 		case 13:
 			if (fSave || (ITEMSDataGetFlags(hItem) & 16))
 			{
-				if (FogBitManipReadUnsigned(ptBuffer, 1))
+				if (BitManipReadUnsigned(ptBuffer, 1))
 				{
-					nAffix = FogBitManipReadUnsigned(ptBuffer, 11);
+					nAffix = BitManipReadUnsigned(ptBuffer, 11);
 					if (nAffix >= 0)
 						nAffix += nPrefixFirst;
 					ITEMSDataSetMagicPrefixAt(hItem, nAffix, 0);
 				}
 				else
-					ITEMSDataSetMagicSuffixAt(hItem, FogBitManipReadUnsigned(ptBuffer, 11), 0);
+					ITEMSDataSetMagicSuffixAt(hItem, BitManipReadUnsigned(ptBuffer, 11), 0);
 			}
 			break;
 		case 40:
-			ITEMSDataSetUniqueOrSetRow(hItem, FogBitManipReadUnsigned(ptBuffer, 10));
+			ITEMSDataSetUniqueOrSetRow(hItem, BitManipReadUnsigned(ptBuffer, 10));
 			break;
 		case 18:
 		case 22:
-			ITEMSDataSetMagicSuffixAt(hItem, FogBitManipReadUnsigned(ptBuffer, 5), 0);
+			ITEMSDataSetMagicSuffixAt(hItem, BitManipReadUnsigned(ptBuffer, 5), 0);
 			break;
 		}
 		break;
 	case 3:
-		ITEMSDataSetUniqueOrSetRow(hItem, FogBitManipReadUnsigned(ptBuffer, 3));
+		ITEMSDataSetUniqueOrSetRow(hItem, BitManipReadUnsigned(ptBuffer, 3));
 		break;
 	case 6:
 	case 8:
 		if (fSave || (ITEMSDataGetFlags(hItem) & 16))
 		{
-			ITEMSDataSetRarePrefix(hItem, FogBitManipReadUnsigned(ptBuffer, 8) - 1);
-			ITEMSDataSetRareSuffix(hItem, FogBitManipReadUnsigned(ptBuffer, 8) - 1);
+			ITEMSDataSetRarePrefix(hItem, BitManipReadUnsigned(ptBuffer, 8) - 1);
+			ITEMSDataSetRareSuffix(hItem, BitManipReadUnsigned(ptBuffer, 8) - 1);
 		}
 		for (i = 0; i < 3; i++)
 		{
-			if (FogBitManipReadUnsigned(ptBuffer, 1))
+			if (BitManipReadUnsigned(ptBuffer, 1))
 			{
-				nAffix = FogBitManipReadUnsigned(ptBuffer, 11);
+				nAffix = BitManipReadUnsigned(ptBuffer, 11);
 				if (nAffix >= 0)
 					nAffix += nPrefixFirst;
 				if (nAffix >= 0)
@@ -4196,8 +4196,8 @@ static BOOL ITEMSUnpackFull(HUNIT hItem, BITBUFFER *ptBuffer, BOOL fSave, BOOL f
 			}
 			else
 				ITEMSDataSetMagicPrefixAt(hItem, (DWORD)-1, i);
-			if (FogBitManipReadUnsigned(ptBuffer, 1))
-				ITEMSDataSetMagicSuffixAt(hItem, FogBitManipReadUnsigned(ptBuffer, 11), i);
+			if (BitManipReadUnsigned(ptBuffer, 1))
+				ITEMSDataSetMagicSuffixAt(hItem, BitManipReadUnsigned(ptBuffer, 11), i);
 			else
 				ITEMSDataSetMagicSuffixAt(hItem, (DWORD)-1, i);
 		}
@@ -4205,20 +4205,20 @@ static BOOL ITEMSUnpackFull(HUNIT hItem, BITBUFFER *ptBuffer, BOOL fSave, BOOL f
 	case 4:
 		if (fSave || (ITEMSDataGetFlags(hItem) & 16))
 		{
-			nAffix = FogBitManipReadUnsigned(ptBuffer, 11) - 1;
+			nAffix = BitManipReadUnsigned(ptBuffer, 11) - 1;
 			if (nAffix >= 0)
 				nAffix += nPrefixFirst;
 			else
 				nAffix = -1;
 			ITEMSDataSetMagicPrefixAt(hItem, nAffix, 0);
-			ITEMSDataSetMagicSuffixAt(hItem, FogBitManipReadUnsigned(ptBuffer, 11) - 1, 0);
+			ITEMSDataSetMagicSuffixAt(hItem, BitManipReadUnsigned(ptBuffer, 11) - 1, 0);
 		}
 		break;
 	case 5:
 	case 7:
 		if (fSave || (ITEMSDataGetFlags(hItem) & 16))
 		{
-			nValue = FogBitManipReadUnsigned(ptBuffer, 12);
+			nValue = BitManipReadUnsigned(ptBuffer, 12);
 			if (nValue < 0)
 				nValue = -1;
 			ITEMSDataSetUniqueOrSetRow(hItem, nValue);
@@ -4226,36 +4226,36 @@ static BOOL ITEMSUnpackFull(HUNIT hItem, BITBUFFER *ptBuffer, BOOL fSave, BOOL f
 		break;
 	default:
 #line 6129
-		FogErrorManagerWarn("Invalid mod type.", D2_THIS_FILE, __LINE__);
+		ErrorManagerWarn("Invalid mod type.", D2_THIS_FILE, __LINE__);
 		break;
 	}
 	if (ITEMSDataGetFlags(hItem) & 65536)
 	{
 		pszName = ITEMSGetNameBuffer(hItem);
-		ITEMSDataSetUniqueOrSetRow(hItem, FogBitManipReadUnsigned(ptBuffer, 3));
-		ITEMSDataSetEarLevel(hItem, (BYTE)FogBitManipReadUnsigned(ptBuffer, 7));
+		ITEMSDataSetUniqueOrSetRow(hItem, BitManipReadUnsigned(ptBuffer, 3));
+		ITEMSDataSetEarLevel(hItem, (BYTE)BitManipReadUnsigned(ptBuffer, 7));
 		do
-			*pszName = (char)FogBitManipReadUnsigned(ptBuffer, 7);
+			*pszName = (char)BitManipReadUnsigned(ptBuffer, 7);
 		while (*pszName++);
 	}
 	else if (ITEMSDataGetFlags(hItem) & 16777216)
 	{
 		pszName = ITEMSGetNameBuffer(hItem);
 		do
-			*pszName = (char)FogBitManipReadUnsigned(ptBuffer, 7);
+			*pszName = (char)BitManipReadUnsigned(ptBuffer, 7);
 		while (*pszName++);
 	}
-	if (fSave && dwVersion > 86 && FogBitManipReadUnsigned(ptBuffer, 1))
+	if (fSave && dwVersion > 86 && BitManipReadUnsigned(ptBuffer, 1))
 	{
-		dwLow = FogBitManipReadUnsigned(ptBuffer, 32);
-		dwHigh = FogBitManipReadUnsigned(ptBuffer, 32);
+		dwLow = BitManipReadUnsigned(ptBuffer, 32);
+		dwHigh = BitManipReadUnsigned(ptBuffer, 32);
 		ITEMSDataSetRealmData(hItem, dwLow, dwHigh);
 	}
 	if (ITEMSIsA(hItem, 50))
 	{
 		ptStatCost = ItemTblsGetItemStatCost(31);
 		nBits = ptStatCost->save_bits;
-		nValue = FogBitManipReadUnsigned(ptBuffer, nBits) - ptStatCost->save_add;
+		nValue = BitManipReadUnsigned(ptBuffer, nBits) - ptStatCost->save_add;
 		StatsUnitSetValue(hItem, 31, nValue);
 		ptItemStats = ItemTblsGetItemStats(hItem->dwClassId);
 #line 6186
@@ -4264,13 +4264,13 @@ static BOOL ITEMSUnpackFull(HUNIT hItem, BITBUFFER *ptBuffer, BOOL fSave, BOOL f
 		StatsUnitSetValue(hItem, 67, -ptItemStats->speed);
 		ptStatCost = ItemTblsGetItemStatCost(73);
 		nBits = ptStatCost->save_bits;
-		nValue = FogBitManipReadUnsigned(ptBuffer, nBits) - ptStatCost->save_add;
+		nValue = BitManipReadUnsigned(ptBuffer, nBits) - ptStatCost->save_add;
 		StatsUnitSetValue(hItem, 73, nValue);
 		if (nValue)
 		{
 			ptStatCost = ItemTblsGetItemStatCost(72);
 			nBits = ptStatCost->save_bits;
-			nValue = FogBitManipReadUnsigned(ptBuffer, nBits) - ptStatCost->save_add;
+			nValue = BitManipReadUnsigned(ptBuffer, nBits) - ptStatCost->save_add;
 			StatsUnitSetValue(hItem, 72, nValue);
 		}
 	}
@@ -4310,24 +4310,24 @@ static BOOL ITEMSUnpackFull(HUNIT hItem, BITBUFFER *ptBuffer, BOOL fSave, BOOL f
 		}
 		ptStatCost = ItemTblsGetItemStatCost(73);
 		nBits = ptStatCost->save_bits;
-		nValue = FogBitManipReadUnsigned(ptBuffer, nBits) - ptStatCost->save_add;
+		nValue = BitManipReadUnsigned(ptBuffer, nBits) - ptStatCost->save_add;
 		StatsUnitSetValue(hItem, 73, nValue);
 		if (nValue)
 		{
 			ptStatCost = ItemTblsGetItemStatCost(72);
 			nBits = ptStatCost->save_bits;
-			nValue = FogBitManipReadUnsigned(ptBuffer, nBits) - ptStatCost->save_add;
+			nValue = BitManipReadUnsigned(ptBuffer, nBits) - ptStatCost->save_add;
 			StatsUnitSetValue(hItem, 72, nValue);
 		}
 	}
 	else if (ITEMSIsA(hItem, 4))
-		StatsUnitSetValue(hItem, 14, FogBitManipReadUnsigned(ptBuffer, 1) ? FogBitManipReadUnsigned(ptBuffer, 32) : FogBitManipReadUnsigned(ptBuffer, 12));
+		StatsUnitSetValue(hItem, 14, BitManipReadUnsigned(ptBuffer, 1) ? BitManipReadUnsigned(ptBuffer, 32) : BitManipReadUnsigned(ptBuffer, 12));
 	if (ITEMSGetTypeStackable(hItem))
-		StatsUnitSetValue(hItem, 70, dwVersion <= 80 ? FogBitManipReadUnsigned(ptBuffer, 8) : FogBitManipReadUnsigned(ptBuffer, 9));
+		StatsUnitSetValue(hItem, 70, dwVersion <= 80 ? BitManipReadUnsigned(ptBuffer, 8) : BitManipReadUnsigned(ptBuffer, 9));
 	if (ITEMSDataGetFlags(hItem) & 2048)
 	{
 		nBits = ItemTblsGetItemStatCost(194)->save_bits;
-		ITEMSSetGemSockets(hItem, FogBitManipReadUnsigned(ptBuffer, nBits));
+		ITEMSSetGemSockets(hItem, BitManipReadUnsigned(ptBuffer, nBits));
 	}
 	if (fSave || (ITEMSDataGetFlags(hItem) & 16))
 	{
@@ -4336,7 +4336,7 @@ static BOOL ITEMSUnpackFull(HUNIT hItem, BITBUFFER *ptBuffer, BOOL fSave, BOOL f
 		if (dwVersion > 84 && ITEMSDataGetModType(hItem) == 5)
 		{
 			nLists = 5;
-			dwLists = FogBitManipReadUnsigned(ptBuffer, 5);
+			dwLists = BitManipReadUnsigned(ptBuffer, 5);
 		}
 		for (i = -1; i < nLists; i++)
 		{
@@ -4345,7 +4345,7 @@ static BOOL ITEMSUnpackFull(HUNIT hItem, BITBUFFER *ptBuffer, BOOL fSave, BOOL f
 				continue;
 			while (TRUE)
 			{
-				nStat = FogBitManipReadUnsigned(ptBuffer, 9);
+				nStat = BitManipReadUnsigned(ptBuffer, 9);
 				if (nStat == 511 || nStat >= ITEMPACK_STATS)
 					break;
 				if (ptList == NULL)
@@ -4375,100 +4375,100 @@ static BOOL ITEMSUnpackFull(HUNIT hItem, BITBUFFER *ptBuffer, BOOL fSave, BOOL f
 				{
 				case 3:
 					nBits = ptStatCost->save_bits;
-					nValue = FogBitManipReadUnsigned(ptBuffer, nBits) - ptStatCost->save_add;
+					nValue = BitManipReadUnsigned(ptBuffer, nBits) - ptStatCost->save_add;
 					StatsListSetValueB(ptList, nStat, nValue);
 					if (dwVersion <= 85)
 					{
 						ptStatCost = ItemTblsGetItemStatCost(7);
 						nBits = ptStatCost->save_bits;
-						nValue = FogBitManipReadUnsigned(ptBuffer, nBits) - ptStatCost->save_add;
+						nValue = BitManipReadUnsigned(ptBuffer, nBits) - ptStatCost->save_add;
 						StatsListSetValueB(ptList, 7, nValue << 8);
 					}
 					break;
 				case 1:
 					nBits = ptStatCost->save_bits;
-					nValue = FogBitManipReadUnsigned(ptBuffer, nBits) - ptStatCost->save_add;
+					nValue = BitManipReadUnsigned(ptBuffer, nBits) - ptStatCost->save_add;
 					StatsListSetValueB(ptList, nStat, nValue);
 					if (dwVersion <= 85)
 					{
 						ptStatCost = ItemTblsGetItemStatCost(9);
 						nBits = ptStatCost->save_bits;
-						nValue = FogBitManipReadUnsigned(ptBuffer, nBits) - ptStatCost->save_add;
+						nValue = BitManipReadUnsigned(ptBuffer, nBits) - ptStatCost->save_add;
 						StatsListSetValueB(ptList, 9, nValue);
 					}
 					break;
 				case 17:
 					nBits = ptStatCost->save_bits;
-					nValue = FogBitManipReadUnsigned(ptBuffer, nBits) - ptStatCost->save_add;
+					nValue = BitManipReadUnsigned(ptBuffer, nBits) - ptStatCost->save_add;
 					StatsListSetValueB(ptList, nStat, nValue);
 					ptStatCost = ItemTblsGetItemStatCost(18);
 					nBits = ptStatCost->save_bits;
-					nValue = FogBitManipReadUnsigned(ptBuffer, nBits) - ptStatCost->save_add;
+					nValue = BitManipReadUnsigned(ptBuffer, nBits) - ptStatCost->save_add;
 					StatsListSetValueB(ptList, 18, nValue);
 					break;
 				case 48:
 					nBits = ptStatCost->save_bits;
 					if (dwVersion <= 81)
 						nBits = 6;
-					nValue = FogBitManipReadUnsigned(ptBuffer, nBits) - ptStatCost->save_add;
+					nValue = BitManipReadUnsigned(ptBuffer, nBits) - ptStatCost->save_add;
 					StatsListSetValueB(ptList, nStat, nValue);
 					ptStatCost = ItemTblsGetItemStatCost(49);
 					nBits = ptStatCost->save_bits;
 					if (dwVersion <= 81)
 						nBits = 7;
-					nValue = FogBitManipReadUnsigned(ptBuffer, nBits) - ptStatCost->save_add;
+					nValue = BitManipReadUnsigned(ptBuffer, nBits) - ptStatCost->save_add;
 					StatsListSetValueB(ptList, 49, nValue);
 					break;
 				case 50:
 					nBits = ptStatCost->save_bits;
-					nValue = FogBitManipReadUnsigned(ptBuffer, nBits) - ptStatCost->save_add;
+					nValue = BitManipReadUnsigned(ptBuffer, nBits) - ptStatCost->save_add;
 					StatsListSetValueB(ptList, nStat, nValue);
 					ptStatCost = ItemTblsGetItemStatCost(51);
 					nBits = ptStatCost->save_bits;
 					if (dwVersion <= 81)
 						nBits = 7;
-					nValue = FogBitManipReadUnsigned(ptBuffer, nBits) - ptStatCost->save_add;
+					nValue = BitManipReadUnsigned(ptBuffer, nBits) - ptStatCost->save_add;
 					StatsListSetValueB(ptList, 51, nValue);
 					break;
 				case 52:
 					nBits = ptStatCost->save_bits;
-					nValue = FogBitManipReadUnsigned(ptBuffer, nBits) - ptStatCost->save_add;
+					nValue = BitManipReadUnsigned(ptBuffer, nBits) - ptStatCost->save_add;
 					StatsListSetValueB(ptList, nStat, nValue);
 					ptStatCost = ItemTblsGetItemStatCost(53);
 					nBits = ptStatCost->save_bits;
-					nValue = FogBitManipReadUnsigned(ptBuffer, nBits) - ptStatCost->save_add;
+					nValue = BitManipReadUnsigned(ptBuffer, nBits) - ptStatCost->save_add;
 					StatsListSetValueB(ptList, 53, nValue);
 					break;
 				case 54:
 					nBits = ptStatCost->save_bits;
-					nValue = FogBitManipReadUnsigned(ptBuffer, nBits) - ptStatCost->save_add;
+					nValue = BitManipReadUnsigned(ptBuffer, nBits) - ptStatCost->save_add;
 					StatsListSetValueB(ptList, nStat, nValue);
 					ptStatCost = ItemTblsGetItemStatCost(55);
 					nBits = ptStatCost->save_bits;
 					if (dwVersion <= 81)
 						nBits = 7;
-					nValue = FogBitManipReadUnsigned(ptBuffer, nBits) - ptStatCost->save_add;
+					nValue = BitManipReadUnsigned(ptBuffer, nBits) - ptStatCost->save_add;
 					StatsListSetValueB(ptList, 55, nValue);
 					ptStatCost = ItemTblsGetItemStatCost(56);
 					nBits = ptStatCost->save_bits;
-					nValue = FogBitManipReadUnsigned(ptBuffer, nBits) - ptStatCost->save_add;
+					nValue = BitManipReadUnsigned(ptBuffer, nBits) - ptStatCost->save_add;
 					StatsListSetValueB(ptList, 56, nValue);
 					break;
 				case 57:
 					nBits = ptStatCost->save_bits;
 					if (dwVersion <= 81)
 						nBits = 7;
-					nValue = FogBitManipReadUnsigned(ptBuffer, nBits) - ptStatCost->save_add;
+					nValue = BitManipReadUnsigned(ptBuffer, nBits) - ptStatCost->save_add;
 					StatsListSetValueB(ptList, nStat, nValue);
 					ptStatCost = ItemTblsGetItemStatCost(58);
 					nBits = ptStatCost->save_bits;
 					if (dwVersion <= 81)
 						nBits = 8;
-					nValue = FogBitManipReadUnsigned(ptBuffer, nBits) - ptStatCost->save_add;
+					nValue = BitManipReadUnsigned(ptBuffer, nBits) - ptStatCost->save_add;
 					StatsListSetValueB(ptList, 58, nValue);
 					ptStatCost = ItemTblsGetItemStatCost(59);
 					nBits = ptStatCost->save_bits;
-					nValue = FogBitManipReadUnsigned(ptBuffer, nBits) - ptStatCost->save_add;
+					nValue = BitManipReadUnsigned(ptBuffer, nBits) - ptStatCost->save_add;
 					StatsListSetValueB(ptList, 59, nValue);
 					break;
 				default:
@@ -4517,7 +4517,7 @@ static BOOL ITEMSUnpackFull(HUNIT hItem, BITBUFFER *ptBuffer, BOOL fSave, BOOL f
 						nStat = 105;
 						break;
 					}
-					nValue = (FogBitManipReadUnsigned(ptBuffer, nBits) - ptStatCost->save_add) << ptStatCost->valshift;
+					nValue = (BitManipReadUnsigned(ptBuffer, nBits) - ptStatCost->save_add) << ptStatCost->valshift;
 					StatsListSetValueB(ptList, nStat, nValue);
 					break;
 				}
@@ -4533,9 +4533,9 @@ int __stdcall ITEMSPackItem(HUNIT hItem, BYTE *pbBuffer, int nSize, BOOL fSave, 
 {
 	BITBUFFER tBuffer;
 
-	FogBitManipInitBuffer(&tBuffer, pbBuffer, nSize);
+	BitManipInitBuffer(&tBuffer, pbBuffer, nSize);
 	ITEMSPackItemBits(hItem, &tBuffer, fSave, fSocketed, fBrief);
-	return FogBitManipGetBytesUsed(&tBuffer);
+	return BitManipGetBytesUsed(&tBuffer);
 }
 
 static void ITEMSWriteBits(BITBUFFER *ptBuffer, int nValue, int nBits);
@@ -4610,7 +4610,7 @@ static int ITEMSPackItemBits(HUNIT hItem, BITBUFFER *ptBuffer, BOOL fSave, BOOL 
 	PTINVLISTNODE ptNode;
 	HUNIT hSocketed;
 
-	FogBitManipGetBytesUsed(ptBuffer);
+	BitManipGetBytesUsed(ptBuffer);
 	dwFlags = ITEMSDataGetFlags(hItem);
 	dwFlags &= ~524288;
 	dwFlags |= 8388608;
@@ -4619,10 +4619,10 @@ static int ITEMSPackItemBits(HUNIT hItem, BITBUFFER *ptBuffer, BOOL fSave, BOOL 
 	if (fBrief)
 		ITEMSSetOrClearFlags(&dwFlags, 33554432, TRUE);
 	if (fSave)
-		FogBitManipWrite(ptBuffer, ITEMPACK_TAG, 16);
+		BitManipWrite(ptBuffer, ITEMPACK_TAG, 16);
 	else if (!(dwFlags & 16))
 		dwFlags &= ~2048;
-	FogBitManipWrite(ptBuffer, dwFlags, 32);
+	BitManipWrite(ptBuffer, dwFlags, 32);
 	if (dwFlags & 2097152)
 		ITEMSPackShort(hItem, ptBuffer, fSave);
 	else
@@ -4632,11 +4632,11 @@ static int ITEMSPackItemBits(HUNIT hItem, BITBUFFER *ptBuffer, BOOL fSave, BOOL 
 		for (ptNode = (PTINVLISTNODE)INVENTORYGetCategoryListHead((PTINVENTORY)hItem->ptInventory); ptNode != NULL; ptNode = INVENTORYNodeGetNext(ptNode))
 		{
 			hSocketed = INVENTORYNodeGetKeyA(ptNode);
-			FogBitManipByteAlign(ptBuffer);
+			BitBufferByteAlign(ptBuffer);
 			ITEMSPackItemBits(hSocketed, ptBuffer, fSave, fSocketed, FALSE);
 		}
 	}
-	return FogBitManipGetBytesUsed(ptBuffer);
+	return BitManipGetBytesUsed(ptBuffer);
 }
 
 static void ITEMSWriteBits(BITBUFFER *ptBuffer, int nValue, int nBits)
@@ -4648,7 +4648,7 @@ static void ITEMSWriteBits(BITBUFFER *ptBuffer, int nValue, int nBits)
 		nMax = (1 << nBits) - 1;
 		nValue = ITEMSClamp(nValue, 0, nMax);
 	}
-	FogBitManipWrite(ptBuffer, nValue, nBits);
+	BitManipWrite(ptBuffer, nValue, nBits);
 }
 
 static int ITEMSCountSocketed(HUNIT hItem)
@@ -4703,13 +4703,13 @@ static void ITEMSPackFull(HUNIT hItem, BITBUFFER *ptBuffer, BOOL fSave, BOOL fBr
 	}
 	if (fBrief)
 	{
-		FogBitManipWrite(ptBuffer, ITEMSGetNormalCode(hItem), 32);
+		BitManipWrite(ptBuffer, ITEMSGetNormalCode(hItem), 32);
 		return;
 	}
-	FogBitManipWrite(ptBuffer, ITEMSGetTypeCode(hItem), 32);
+	BitManipWrite(ptBuffer, ITEMSGetTypeCode(hItem), 32);
 	ITEMSWriteBits(ptBuffer, ITEMSCountSocketed(hItem), 3);
 	if (fSave)
-		FogBitManipWrite(ptBuffer, hItem->dwInitSeed, 32);
+		BitManipWrite(ptBuffer, hItem->dwInitSeed, 32);
 	ITEMSWriteBits(ptBuffer, ITEMSMin(ITEMSGetLevelId(hItem), 99), 7);
 	ITEMSWriteBits(ptBuffer, ITEMSDataGetModType(hItem), 4);
 	ITEMSWriteBits(ptBuffer, ITEMSGetVarInvGfx(hItem) != 0, 1);
@@ -4822,12 +4822,12 @@ static void ITEMSPackFull(HUNIT hItem, BITBUFFER *ptBuffer, BOOL fSave, BOOL fBr
 			nRow = ITEMSDataGetUniqueOrSetRow(hItem);
 			if (nRow < 0)
 				nRow = 4095;
-			FogBitManipWrite(ptBuffer, ITEMSClamp(nRow, 0, 4095), 12);
+			BitManipWrite(ptBuffer, ITEMSClamp(nRow, 0, 4095), 12);
 		}
 		break;
 	default:
 #line 6900
-		FogErrorManagerWarn("Invalid mod type.", D2_THIS_FILE, __LINE__);
+		ErrorManagerWarn("Invalid mod type.", D2_THIS_FILE, __LINE__);
 		break;
 	}
 	if (ITEMSDataGetFlags(hItem) & 65536)

@@ -1,6 +1,6 @@
 #include "Bnclient.h"
-#include "FogImports.h"
-#include "StormImports.h"
+#include "Fog.h"
+#include "Storm.h"
 #include "BnConnect.h"
 
 static DWORD sgdwLoginResult = 255;
@@ -381,7 +381,7 @@ BOOL __fastcall BnConnectOnCDKeyReply(BYTE *pbData, DWORD dwLength)
 		break;
 	case 4:
 		BnMessQueueForceReason(6);
-		StormSStrCopy(sgszCDKeyText, pbData + sizeof(DWORD), sizeof(sgszCDKeyText));
+		SStrCopy(sgszCDKeyText, (const char *)pbData + sizeof(DWORD), sizeof(sgszCDKeyText));
 		BnMessQueueSetInfo(sgszCDKeyText);
 		break;
 	}

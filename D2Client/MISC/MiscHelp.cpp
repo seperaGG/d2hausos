@@ -70,8 +70,8 @@ void __fastcall HelpDrawBackground(void)
 
 #define HELP_LINE(nX, nY1, nY2) \
 	{ \
-		D2gfxScaleDrawLine(nX, nY1, nX, nY2, 255, 255); \
-		D2gfxScaleDrawLine((nX) + 1, nY1, (nX) + 1, nY2, 255, 255); \
+		D2GfxScaleDrawLine(nX, nY1, nX, nY2, 255, 255); \
+		D2GfxScaleDrawLine((nX) + 1, nY1, (nX) + 1, nY2, 255, 255); \
 	}
 
 void __fastcall HelpDrawBorder(void);
@@ -89,19 +89,19 @@ static void __fastcall HelpDrawBorder800(void)
 	tCelContext.hCelFile = sghHelpBorder;
 	tCelContext.dwDirection = 0;
 	tCelContext.dwFrame = 0;
-	D2gfxScaleDrawCel(&tCelContext, 0, 256, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 0, 256, -1, 5, 0);
 	tCelContext.dwFrame = 1;
-	D2gfxScaleDrawCel(&tCelContext, 0, 512, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 0, 512, -1, 5, 0);
 	tCelContext.dwFrame = 2;
-	D2gfxScaleDrawCel(&tCelContext, 66, 20, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 66, 20, -1, 5, 0);
 	tCelContext.dwFrame = 3;
-	D2gfxScaleDrawCel(&tCelContext, 322, 20, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 322, 20, -1, 5, 0);
 	tCelContext.dwFrame = 4;
-	D2gfxScaleDrawCel(&tCelContext, 535, 256, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 535, 256, -1, 5, 0);
 	tCelContext.dwFrame = 5;
-	D2gfxScaleDrawCel(&tCelContext, 780, 256, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 780, 256, -1, 5, 0);
 	tCelContext.dwFrame = 6;
-	D2gfxScaleDrawCel(&tCelContext, 780, 512, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 780, 512, -1, 5, 0);
 }
 
 static void __fastcall HelpDrawWhiteBullets800(void)
@@ -112,27 +112,27 @@ static void __fastcall HelpDrawWhiteBullets800(void)
 	tCelContext.hCelFile = sghHelpWhiteBullet;
 	tCelContext.dwDirection = 0;
 	tCelContext.dwFrame = 0;
-	D2gfxScaleDrawCel(&tCelContext, 55, 535, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 55, 535, -1, 5, 0);
 	HELP_LINE(58, 486, 532);
-	D2gfxScaleDrawCel(&tCelContext, 130, 564, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 130, 564, -1, 5, 0);
 	HELP_LINE(133, 445, 561);
-	D2gfxScaleDrawCel(&tCelContext, 217, 575, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 217, 575, -1, 5, 0);
 	HELP_LINE(220, 375, 572);
-	D2gfxScaleDrawCel(&tCelContext, 260, 585, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 260, 585, -1, 5, 0);
 	HELP_LINE(263, 526, 582);
-	D2gfxScaleDrawCel(&tCelContext, 310, 585, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 310, 585, -1, 5, 0);
 	HELP_LINE(313, 486, 582);
-	D2gfxScaleDrawCel(&tCelContext, 365, 565, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 365, 565, -1, 5, 0);
 	HELP_LINE(368, 525, 562);
-	D2gfxScaleDrawCel(&tCelContext, 445, 540, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 445, 540, -1, 5, 0);
 	HELP_LINE(448, 451, 537);
-	D2gfxScaleDrawCel(&tCelContext, 530, 569, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 530, 569, -1, 5, 0);
 	HELP_LINE(533, 525, 566);
-	D2gfxScaleDrawCel(&tCelContext, 572, 575, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 572, 575, -1, 5, 0);
 	HELP_LINE(575, 375, 572);
-	D2gfxScaleDrawCel(&tCelContext, 670, 564, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 670, 564, -1, 5, 0);
 	HELP_LINE(673, 445, 561);
-	D2gfxScaleDrawCel(&tCelContext, 740, 535, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 740, 535, -1, 5, 0);
 	HELP_LINE(743, 486, 532);
 }
 
@@ -169,21 +169,21 @@ void __fastcall HelpDrawBorder(void)
 	tCelContext.hCelFile = sghHelpBorder;
 	tCelContext.dwDirection = 0;
 	tCelContext.dwFrame = 0;
-	D2gfxScaleDrawCel(&tCelContext, 0, 256, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 0, 256, -1, 5, 0);
 	tCelContext.dwFrame = 1;
-	D2gfxScaleDrawCel(&tCelContext, 256, 256, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 256, 256, -1, 5, 0);
 	tCelContext.dwFrame = 2;
-	D2gfxScaleDrawCel(&tCelContext, 0, gnScreenHeight - 48, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 0, gnScreenHeight - 48, -1, 5, 0);
 	tCelContext.dwFrame = 3;
-	D2gfxScaleDrawCel(&tCelContext, 256, gnScreenHeight - 48, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 256, gnScreenHeight - 48, -1, 5, 0);
 	tCelContext.dwFrame = 4;
-	D2gfxScaleDrawCel(&tCelContext, 320, 256, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 320, 256, -1, 5, 0);
 	tCelContext.dwFrame = 5;
-	D2gfxScaleDrawCel(&tCelContext, 576, 256, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 576, 256, -1, 5, 0);
 	tCelContext.dwFrame = 6;
-	D2gfxScaleDrawCel(&tCelContext, 320, gnScreenHeight - 48, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 320, gnScreenHeight - 48, -1, 5, 0);
 	tCelContext.dwFrame = 7;
-	D2gfxScaleDrawCel(&tCelContext, 576, gnScreenHeight - 48, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 576, gnScreenHeight - 48, -1, 5, 0);
 }
 
 void __fastcall HelpDrawYellowBullets(void)
@@ -199,7 +199,7 @@ void __fastcall HelpDrawYellowBullets(void)
 	nY = 73;
 	for (i = 8; i; i--)
 	{
-		D2gfxScaleDrawCel(&tCelContext, 104, nY, -1, 5, 0);
+		D2GfxScaleDrawCel(&tCelContext, 104, nY, -1, 5, 0);
 		nY += 20;
 	}
 }
@@ -212,23 +212,23 @@ void __fastcall HelpDrawWhiteBullets(void)
 	tCelContext.hCelFile = sghHelpWhiteBullet;
 	tCelContext.dwDirection = 0;
 	tCelContext.dwFrame = 0;
-	D2gfxScaleDrawCel(&tCelContext, 51, 414, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 51, 414, -1, 5, 0);
 	HELP_LINE(54, 365, 411);
-	D2gfxScaleDrawCel(&tCelContext, 127, 444, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 127, 444, -1, 5, 0);
 	HELP_LINE(130, 325, 441);
-	D2gfxScaleDrawCel(&tCelContext, 178, 464, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 178, 464, -1, 5, 0);
 	HELP_LINE(181, 405, 461);
-	D2gfxScaleDrawCel(&tCelContext, 227, 464, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 227, 464, -1, 5, 0);
 	HELP_LINE(230, 365, 461);
-	D2gfxScaleDrawCel(&tCelContext, 284, 445, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 284, 445, -1, 5, 0);
 	HELP_LINE(287, 405, 442);
-	D2gfxScaleDrawCel(&tCelContext, 350, 415, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 350, 415, -1, 5, 0);
 	HELP_LINE(353, 325, 411);
-	D2gfxScaleDrawCel(&tCelContext, 445, 450, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 445, 450, -1, 5, 0);
 	HELP_LINE(448, 405, 446);
-	D2gfxScaleDrawCel(&tCelContext, 503, 445, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 503, 445, -1, 5, 0);
 	HELP_LINE(506, 325, 441);
-	D2gfxScaleDrawCel(&tCelContext, 582, 415, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 582, 415, -1, 5, 0);
 	HELP_LINE(585, 365, 411);
 }
 
@@ -342,9 +342,9 @@ void __fastcall HelpDrawCloseButton(void)
 	tCelContext.dwDirection = 0;
 	tCelContext.dwFrame = (sgfHelpClose != 0) + 10;
 	if (D2GfxGetResolution() == 2)
-		D2gfxScaleDrawCel(&tCelContext, 685, 56, -1, 5, 0);
+		D2GfxScaleDrawCel(&tCelContext, 685, 56, -1, 5, 0);
 	else
-		D2gfxScaleDrawCel(&tCelContext, 525, 56, -1, 5, 0);
+		D2GfxScaleDrawCel(&tCelContext, 525, 56, -1, 5, 0);
 }
 
 void __fastcall HelpFreePictures(void)
@@ -378,7 +378,7 @@ void __stdcall HelpOnLButtonDown(_PARAMS *ptMsg)
 			sgfHelpClose = TRUE;
 			ptMsg->dwHandled = 1;
 			ptMsg->dwResult = 0;
-			StormSMsgBreakHandlerChain(ptMsg);
+			SMsgBreakHandlerChain(ptMsg);
 			return;
 		}
 	}
@@ -387,13 +387,13 @@ void __stdcall HelpOnLButtonDown(_PARAMS *ptMsg)
 		sgfHelpClose = TRUE;
 		ptMsg->dwHandled = 1;
 		ptMsg->dwResult = 0;
-		StormSMsgBreakHandlerChain(ptMsg);
+		SMsgBreakHandlerChain(ptMsg);
 		return;
 	}
 	GameButtonsClear();
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 void __stdcall HelpOnLButtonUp(_PARAMS *ptMsg)
@@ -411,7 +411,7 @@ void __stdcall HelpOnLButtonUp(_PARAMS *ptMsg)
 				HelpCloseMenu();
 				ptMsg->dwHandled = 1;
 				ptMsg->dwResult = 0;
-				StormSMsgBreakHandlerChain(ptMsg);
+				SMsgBreakHandlerChain(ptMsg);
 				return;
 			}
 		}
@@ -421,7 +421,7 @@ void __stdcall HelpOnLButtonUp(_PARAMS *ptMsg)
 			HelpCloseMenu();
 			ptMsg->dwHandled = 1;
 			ptMsg->dwResult = 0;
-			StormSMsgBreakHandlerChain(ptMsg);
+			SMsgBreakHandlerChain(ptMsg);
 			return;
 		}
 	}
@@ -429,7 +429,7 @@ void __stdcall HelpOnLButtonUp(_PARAMS *ptMsg)
 	GameButtonsClear();
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 void __stdcall HelpOnKeyClose(_PARAMS *ptMsg)
@@ -464,7 +464,7 @@ void __fastcall HelpDrawHint(void)
 		return;
 	}
 	sgfHelpHintOff = FALSE;
-	if (StormSRegLoadValue("Diablo II", "Help Menu", 1, &dwHelp) && dwHelp)
+	if (SRegLoadValue("Diablo II", "Help Menu", 1, &dwHelp) && dwHelp)
 	{
 		UIChangeState(34, 1, 0);
 		return;
@@ -492,10 +492,10 @@ void __fastcall HelpDrawHint(void)
 	tCelContext.dwDirection = 0;
 	tCelContext.hCelFile = sghLevelSocket;
 	tCelContext.dwFrame = 0;
-	D2gfxScaleDrawCel(&tCelContext, gnScreenWidth - 75, gnScreenHeight - 160, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, gnScreenWidth - 75, gnScreenHeight - 160, -1, 5, 0);
 	tCelContext.hCelFile = sghLevelButton;
 	tCelContext.dwFrame = sgfHelpHintHeld != 0;
-	D2gfxScaleDrawCel(&tCelContext, gnScreenWidth - 72, gnScreenHeight - 164, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, gnScreenWidth - 72, gnScreenHeight - 164, -1, 5, 0);
 }
 
 static __inline BOOL HelpCursorOnHint(int nLeft, int nBottom)
@@ -513,7 +513,7 @@ void __stdcall HelpHintOnLButtonDown(_PARAMS *ptMsg)
 		sgfHelpHintHeld = TRUE;
 		ptMsg->dwHandled = 1;
 		ptMsg->dwResult = 0;
-		StormSMsgBreakHandlerChain(ptMsg);
+		SMsgBreakHandlerChain(ptMsg);
 	}
 }
 
@@ -523,10 +523,10 @@ void __stdcall HelpHintOnLButtonUp(_PARAMS *ptMsg)
 	{
 		UIChangeState(34, 1, 0);
 		UIChangeState(33, 2, 0);
-		StormSRegSaveValue("Diablo II", "Help Menu", 1, 1);
+		SRegSaveValue("Diablo II", "Help Menu", 1, 1);
 		sgfHelpHintHeld = FALSE;
 		ptMsg->dwHandled = 1;
 		ptMsg->dwResult = 0;
-		StormSMsgBreakHandlerChain(ptMsg);
+		SMsgBreakHandlerChain(ptMsg);
 	}
 }

@@ -1,7 +1,7 @@
 #define D2_THIS_FILE "C:\\Projects\\Diablo2\\Source\\D2Game\\Player\\PlrIntro.cpp"
 #include "../D2game.h"
 #include "D2Macros.h"
-#include "FogImports.h"
+#include "Fog.imports.h"
 
 struct PLRINTRONPC
 {
@@ -9,7 +9,6 @@ struct PLRINTRONPC
 	int		nBit;
 };
 static PLRINTRONPC sgatPlrIntroNpcs[35] =
-#line 12
 {
 	{ 575, 0 }, { 147, 1 }, { 148, 2 }, { 150, 3 }, { 155, 4 }, { 154, 5 },
 	{ 265, 6 }, { 175, 7 }, { 176, 8 }, { 177, 9 }, { 178, 10 }, { 202, 11 },
@@ -17,7 +16,6 @@ static PLRINTRONPC sgatPlrIntroNpcs[35] =
 	{ 245, 18 }, { 246, 19 }, { 251, 20 }, { 252, 21 }, { 253, 22 }, { 254, 23 },
 	{ 255, 24 }, { 256, 25 }, { 257, 26 }, { 264, 27 }, { 297, 28 }, { 511, 29 },
 	{ 512, 30 }, { 513, 31 }, { 514, 32 }, { 515, 33 }, { 520, 34 },
-#line 18
 };
 static int sgnPlrIntroNpcs = 35;
 
@@ -35,32 +33,32 @@ __inline int PlrIntroGetBit(int nClass)
 void __fastcall PlrIntroSetMet(UNIT *hUnit, GAME *ptGame, int nClass)
 {
 	PLRINTRO *ptIntro;
-	ptIntro = ((PLRINFO *)D2CommonUnitGetPlrInfo(hUnit))->ptIntro[ptGame->bDifficultyLevel];
-	FogBitManipSetBit(ptIntro->ptBits0->pbData, PlrIntroGetBit(nClass));
+	ptIntro = ((PLRINFO *)UnitGetPlrInfo(hUnit))->ptIntro[ptGame->bDifficultyLevel];
+	BitManipSetBit(ptIntro->ptBits0->pbData, PlrIntroGetBit(nClass));
 }
 
 DWORD __fastcall PlrIntroTestMet(UNIT *hUnit, GAME *ptGame, int nClass)
 {
 	PLRINTRO *ptIntro;
-	ptIntro = ((PLRINFO *)D2CommonUnitGetPlrInfo(hUnit))->ptIntro[ptGame->bDifficultyLevel];
-	return FogBitManipTestBit(ptIntro->ptBits0->pbData, PlrIntroGetBit(nClass));
+	ptIntro = ((PLRINFO *)UnitGetPlrInfo(hUnit))->ptIntro[ptGame->bDifficultyLevel];
+	return BitManipTestBit(ptIntro->ptBits0->pbData, PlrIntroGetBit(nClass));
 }
 
 void __fastcall PlrIntroSetIntroduced(PLRINTRO *ptIntro, int nClass)
 {
-	FogBitManipSetBit(ptIntro->ptBits1->pbData, PlrIntroGetBit(nClass));
+	BitManipSetBit(ptIntro->ptBits1->pbData, PlrIntroGetBit(nClass));
 }
 
 DWORD __fastcall PlrIntroTestIntroduced(PLRINTRO *ptIntro, int nClass)
 {
-	return FogBitManipTestBit(ptIntro->ptBits1->pbData, PlrIntroGetBit(nClass));
+	return BitManipTestBit(ptIntro->ptBits1->pbData, PlrIntroGetBit(nClass));
 }
 
 void __fastcall PlrIntroClearIntroduced(GAME *ptGame, UNIT *hUnit, int nClass)
 {
 	PLRINTRO *ptIntro;
-	ptIntro = ((PLRINFO *)D2CommonUnitGetPlrInfo(hUnit))->ptIntro[ptGame->bDifficultyLevel];
-	FogBitManipClearBit(ptIntro->ptBits1->pbData, PlrIntroGetBit(nClass));
+	ptIntro = ((PLRINFO *)UnitGetPlrInfo(hUnit))->ptIntro[ptGame->bDifficultyLevel];
+	BitManipClearBit(ptIntro->ptBits1->pbData, PlrIntroGetBit(nClass));
 }
 
 void __fastcall PlrIntroGetMetBits(PLRINTRO *ptIntro, DWORD *pdwBits)
@@ -96,14 +94,14 @@ PLRINTRO * __fastcall PlrIntroNew(GAME *ptGame)
 #line 197
 	pdwData = (DWORD *)D2ALLOCPOOL(ptGame->pMemPool, 8);
 	memset(pdwData, 0, 8);
-	FogBitManipInitBuffer(ptBits, pdwData, 8);
+	BitManipInitBuffer(ptBits, (BYTE *)pdwData, 8);
 	ptIntro->ptBits0 = ptBits;
 #line 202
 	ptBits = (BITBUFFER *)D2ALLOCPOOL(ptGame->pMemPool, sizeof(BITBUFFER));
 #line 203
 	pdwData = (DWORD *)D2ALLOCPOOL(ptGame->pMemPool, 8);
 	memset(pdwData, 0, 8);
-	FogBitManipInitBuffer(ptBits, pdwData, 8);
+	BitManipInitBuffer(ptBits, (BYTE *)pdwData, 8);
 	ptIntro->ptBits1 = ptBits;
 	return ptIntro;
 }

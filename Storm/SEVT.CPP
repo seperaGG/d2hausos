@@ -79,8 +79,7 @@ BOOL __stdcall SEvtBreakHandlerChain(void *pData)
 	BREAKCMD *ptBreak;
 
 	sgEvtCrit.Enter();
-	ptBreak = new (0, 0) BREAKCMD;
-	sgtEvtBreakRecs.LinkNode(ptBreak, LINK_BEFORE, NULL);
+	ptBreak = sgtEvtBreakRecs.NewNode(LINK_BEFORE, 0, 0);
 	ptBreak->pData = pData;
 	sgEvtCrit.Leave();
 	return TRUE;

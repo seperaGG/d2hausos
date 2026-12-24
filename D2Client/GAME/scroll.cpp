@@ -130,7 +130,7 @@ void __fastcall ScrollCalcGamePosition(int *pnX, int *pnY)
 	}
 	nX += sgnScrollX - sgnScrollSplit;
 	nY += sgnScrollY;
-	D2CommonEnvScreenToTilePair(&nX, &nY);
+	EnvScreenToTilePair(&nX, &nY);
 	*pnX = nX;
 	*pnY = nY;
 }
@@ -157,14 +157,14 @@ void __fastcall ScrollDrawRoomUnits(GAMEROOM *hRoom)
 	{
 		for (ptUnit = hRoom->ptUnitFirst; ptUnit; ptUnit = ptUnit->ptRoomNext)
 		{
-			nX = (int)D2CommonUnitGetScreenX(ptUnit) - sgnScrollX;
-			nY = (int)D2CommonUnitGetScreenY(ptUnit) - sgnScrollY;
-			D2gfxScaleFillSpan(nX, nY, nX + 4, nY + 4, 255, 5);
+			nX = (int)UnitGetScreenX(ptUnit) - sgnScrollX;
+			nY = (int)UnitGetScreenY(ptUnit) - sgnScrollY;
+			D2GfxScaleFillSpan(nX, nY, nX + 4, nY + 4, 255, 5);
 			if (ptUnit->eType != 5)
 				continue;
 			for (ptNode = (SCROLLTILENODE *)ptUnit->uGfx.hGFX; ptNode; ptNode = ptNode->ptNext)
 			{
-				D2gfxScaleDrawLine(((int)D2CommonUnitGetScreenX(ptUnit) - sgnScrollX), ((int)D2CommonUnitGetScreenY(ptUnit) - sgnScrollY), ptNode->nX - sgnScrollX, ptNode->nY - sgnScrollY, 255, 255);
+				D2GfxScaleDrawLine(((int)UnitGetScreenX(ptUnit) - sgnScrollX), ((int)UnitGetScreenY(ptUnit) - sgnScrollY), ptNode->nX - sgnScrollX, ptNode->nY - sgnScrollY, 255, 255);
 			}
 		}
 	}
@@ -178,7 +178,7 @@ void __fastcall ScrollDrawSquare(int nX, int nY, DWORD dwArg)
 	tRect.right = nX - sgnScrollX + 16;
 	tRect.top = nY - sgnScrollY;
 	tRect.bottom = nY - sgnScrollY + 16;
-	D2gfxScaleDrawDiamond(&tRect, dwArg);
+	D2GfxScaleDrawDiamond(&tRect, dwArg);
 }
 
 static void ScrollDrawWarp(UNIT *ptUnit)
@@ -188,28 +188,28 @@ static void ScrollDrawWarp(UNIT *ptUnit)
 	int nX, nY;
 	int nLeft, nTop, nRight, nBottom;
 
-	hPathRoom = D2CommonUnitGetPathRoom(ptUnit);
-	ptWarp = (LVLWARPTXT *)D2CommonDungeonRoomGetUnitWarpDef(hPathRoom, ptUnit);
+	hPathRoom = UnitGetPathRoom(ptUnit);
+	ptWarp = (LVLWARPTXT *)DungeonRoomGetUnitWarpDef(hPathRoom, ptUnit);
 	if (!ptWarp)
 		return;
 	nX = (int)D2CommonUnitGetX(ptUnit);
 	nY = (int)D2CommonUnitGetY(ptUnit);
-	D2CommonDungeonCalcSubtileToScreen(&nX, &nY);
+	DungeonCalcSubtileToScreen(&nX, &nY);
 	nLeft = ptWarp->SelectX - sgnScrollX + nX;
 	nTop = ptWarp->SelectY - sgnScrollY + nY;
 	nRight = ptWarp->SelectDX + nLeft;
 	nBottom = ptWarp->SelectDY + nTop;
-	D2gfxScaleDrawLine(nLeft, nTop, nLeft, nBottom, 255, 255);
-	D2gfxScaleDrawLine(nLeft, nTop, nRight, nTop, 255, 255);
-	D2gfxScaleDrawLine(nLeft, nBottom, nRight, nBottom, 255, 255);
-	D2gfxScaleDrawLine(nRight, nTop, nRight, nBottom, 255, 255);
+	D2GfxScaleDrawLine(nLeft, nTop, nLeft, nBottom, 255, 255);
+	D2GfxScaleDrawLine(nLeft, nTop, nRight, nTop, 255, 255);
+	D2GfxScaleDrawLine(nLeft, nBottom, nRight, nBottom, 255, 255);
+	D2GfxScaleDrawLine(nRight, nTop, nRight, nBottom, 255, 255);
 	nX++;
 	ScrollDrawSquare(nX, nY, 255);
 	nX = (int)D2CommonUnitGetX(ptUnit);
 	nY = (int)D2CommonUnitGetY(ptUnit);
 	nX += ptWarp->ExitWalkX;
 	nY += ptWarp->ExitWalkY;
-	D2CommonDungeonCalcSubtileToScreen(&nX, &nY);
+	DungeonCalcSubtileToScreen(&nX, &nY);
 	nX++;
 	ScrollDrawSquare(nX, nY, 45);
 }
@@ -248,8 +248,8 @@ void __fastcall ScrollUpdatePosition(void)
 	else if (sgnScrollMode == 3)
 		sgn101348a8 = 0;
 	ptUnit = UnitGetPlayer();
-	nX = D2CommonUnitGetScreenX(ptUnit);
-	nY = D2CommonUnitGetScreenY(ptUnit);
+	nX = UnitGetScreenX(ptUnit);
+	nY = UnitGetScreenY(ptUnit);
 	sgnScrollX = nX - gnScreenWidth / 2;
 	sgnScrollY = nY - gnScreenHeight / 2 + 16;
 	if (ViewGetShake(&nShakeX, &nShakeY))
@@ -271,9 +271,9 @@ void __fastcall ScrollDrawRoomLogic(void)
 	ptUnit = UnitGetControlUnit();
 	nX = (int)D2CommonUnitGetX(ptUnit);
 	nY = (int)D2CommonUnitGetY(ptUnit);
-	hRoom = (GAMEROOM *)D2CommonUnitGetPathRoom(ptUnit);
-	nLogic = D2CommonDungeonGetLogicValue(hRoom, nX, nY);
-	ScaleDrawText(10, 55, "Logical Room->%d", nLogic);
+	hRoom = (GAMEROOM *)UnitGetPathRoom(ptUnit);
+	nLogic = DungeonGetLogicValue(hRoom, nX, nY);
+	D2GfxScaleDrawText(10, 55, "Logical Room->%d", nLogic);
 	ScrollDrawLogicValues(hRoom, nLogic);
 	ScrollDrawWallsAndLogic(hRoom, nLogic);
 }
@@ -290,14 +290,14 @@ void __fastcall ScrollDrawLogicValues(GAMEROOM *hRoom, int nLogic)
 	{
 		for (nX = atCoords[0].nX + 3; nX < atCoords[0].nWidth + atCoords[0].nX + 5; nX += 5)
 		{
-			nValue = D2CommonDungeonGetLogicValue(hRoom, nX, nY);
+			nValue = DungeonGetLogicValue(hRoom, nX, nY);
 			nAtX = nX;
 			nAtY = nY;
-			D2CommonDungeonCalcSubtileToScreen(&nAtX, &nAtY);
+			DungeonCalcSubtileToScreen(&nAtX, &nAtY);
 			ScrollDrawSquare(nAtX, nAtY, 70);
 			nAtX += -7 - sgnScrollX;
 			nAtY -= sgnScrollY;
-			ScaleDrawText(nAtX, nAtY, "%d", nValue);
+			D2GfxScaleDrawText(nAtX, nAtY, "%d", nValue);
 		}
 	}
 }
@@ -322,7 +322,7 @@ void __fastcall ScrollDrawWallsAndLogic(GAMEROOM *hRoom, int nLogic)
 			continue;
 		nX = (ptWallTiles->nX + atCoords[1].nX) * 5 + 3;
 		nY = (ptWallTiles->nY + atCoords[1].nY) * 5 + 3;
-		D2CommonDungeonCalcSubtileToScreen(&nX, &nY);
+		DungeonCalcSubtileToScreen(&nX, &nY);
 		if (ptWallTiles->nOrientation == 15)
 			continue;
 		if ((ptWallTiles->dwFlags & 114688) != 16384)
@@ -335,11 +335,11 @@ void __fastcall ScrollDrawWallsAndLogic(GAMEROOM *hRoom, int nLogic)
 			ScrollDrawSquare(nX, nY, 255);
 		nX += -7 - sgnScrollX;
 		nY -= sgnScrollY;
-		ScaleDrawText(nX, nY, "%d", ptWallTiles->ptLogicNode->nLogic);
+		D2GfxScaleDrawText(nX, nY, "%d", ptWallTiles->ptLogicNode->nLogic);
 	}
 	if (hRoom != (GAMEROOM *)UnitGetControlRoom())
 		return;
-	for (ptNode = (DRLGLOGICNODE *)D2CommonDungeonRoomGetLogicList(hRoom); ptNode; ptNode = ptNode->ptNext)
+	for (ptNode = (DRLGLOGICNODE *)DungeonRoomGetLogicList(hRoom); ptNode; ptNode = ptNode->ptNext)
 	{
 		int anX[4], anY[4];
 
@@ -349,21 +349,21 @@ void __fastcall ScrollDrawWallsAndLogic(GAMEROOM *hRoom, int nLogic)
 		anY[1] = anY[3] = ptNode->nBottom;
 		for (i = 0; i < 4; i++)
 		{
-			D2CommonDungeonCalcTileToScreen(&anX[i], &anY[i]);
+			DungeonCalcTileToScreen(&anX[i], &anY[i]);
 			anX[i] -= sgnScrollX;
 			anY[i] -= sgnScrollY;
 		}
 		if (hRoom == (GAMEROOM *)UnitGetControlRoom())
 		{
-			D2gfxScaleDrawLine(anX[0], anY[0], anX[0], anY[0] + 16, 120, 255);
-			D2gfxScaleDrawLine(anX[1], anY[1], anX[1] + 16, anY[1], 120, 255);
-			D2gfxScaleDrawLine(anX[2], anY[2], anX[2] - 16, anY[2], 120, 255);
-			D2gfxScaleDrawLine(anX[3], anY[3], anX[3], anY[3] - 16, 120, 255);
+			D2GfxScaleDrawLine(anX[0], anY[0], anX[0], anY[0] + 16, 120, 255);
+			D2GfxScaleDrawLine(anX[1], anY[1], anX[1] + 16, anY[1], 120, 255);
+			D2GfxScaleDrawLine(anX[2], anY[2], anX[2] - 16, anY[2], 120, 255);
+			D2GfxScaleDrawLine(anX[3], anY[3], anX[3], anY[3] - 16, 120, 255);
 		}
-		D2gfxScaleDrawLine(anX[0], anY[0], anX[1], anY[1], 120, 255);
-		D2gfxScaleDrawLine(anX[0], anY[0], anX[2], anY[2], 120, 255);
-		D2gfxScaleDrawLine(anX[1], anY[1], anX[3], anY[3], 120, 255);
-		D2gfxScaleDrawLine(anX[2], anY[2], anX[3], anY[3], 120, 255);
+		D2GfxScaleDrawLine(anX[0], anY[0], anX[1], anY[1], 120, 255);
+		D2GfxScaleDrawLine(anX[0], anY[0], anX[2], anY[2], 120, 255);
+		D2GfxScaleDrawLine(anX[1], anY[1], anX[3], anY[3], 120, 255);
+		D2GfxScaleDrawLine(anX[2], anY[2], anX[3], anY[3], 120, 255);
 	}
 }
 

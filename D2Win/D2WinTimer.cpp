@@ -1,6 +1,6 @@
 #define D2_THIS_FILE "C:\\Projects\\Diablo2\\Source\\D2Win\\Src\\D2WinTimer.cpp"
 #include "D2Win.h"
-#include "D2Macros.h"
+#include "Macros.h"
 
 static DWORD sgdwNextTick;
 
@@ -28,20 +28,29 @@ D2WINTIMER *__fastcall TimerCreate(int nDelay, PFNWINMSG pfnCallback)
 	return ptTimerData;
 }
 
-DWORD __fastcall D2WinTimerDestroy(D2WINTIMER *ptTimerData)
+DWORD __fastcall D2WinTimerDestroy(void *hChild)
 {
+	D2WINTIMER *ptTimerData;
+
+	ptTimerData = (D2WINTIMER *)hChild;
 	return D2WinMainFreeChild(ptTimerData);
 }
 
-void __fastcall D2WinTimerDisableKey(D2WINTIMER *ptTimerData)
+void __fastcall D2WinTimerDisableKey(void *hChild)
 {
+	D2WINTIMER *ptTimerData;
+
+	ptTimerData = (D2WINTIMER *)hChild;
 #line 59
 	D2ASSERT(ptTimerData->eType == D2WIN_TIMER);
 	ptTimerData->pfnKey = NULL;
 }
 
-void __fastcall D2WinTimerSetPeriodic(D2WINTIMER *ptTimerData)
+void __fastcall D2WinTimerSetPeriodic(void *hChild)
 {
+	D2WINTIMER *ptTimerData;
+
+	ptTimerData = (D2WINTIMER *)hChild;
 #line 69
 	D2ASSERT(ptTimerData->eType == D2WIN_TIMER);
 	ptTimerData->pfnUpdate = (PFNWINCONTROL)TimerUpdatePeriodic;

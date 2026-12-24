@@ -3,7 +3,7 @@
 
 #include "../D2game.h"
 
-BOOL __fastcall ObjectThemeNone(GAME *ptGame, GAMEROOM *hRoom, GAMERECT *ptRect);
+BOOL __fastcall MissModeHitNone(GAME *ptGame, GAMEROOM *hRoom, GAMERECT *ptRect);
 void __fastcall ObjectPopulateRoom(GAME *ptGame, GAMEROOM *hRoom);
 void __fastcall ObjectFreeAll(GAME *ptGame);
 BYTE __fastcall ObjectRegenerateMax(MISSOBJECTSTXT *ptTypeData);

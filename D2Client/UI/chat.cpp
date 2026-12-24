@@ -71,7 +71,7 @@ void __stdcall ChatOnImeComposition(_PARAMS *ptMsg)
 	DWORD dwSize;
 
 	memset(szComposition, 0, sizeof(szComposition));
-	hImc = ImmGetContext(D2gfxWindowGetHandle());
+	hImc = ImmGetContext(D2GfxWindowGetHandle());
 	if (hImc)
 	{
 		Unicode wszText[32];
@@ -128,11 +128,11 @@ void __stdcall ChatOnImeComposition(_PARAMS *ptMsg)
 				}
 			}
 		}
-		ImmReleaseContext(D2gfxWindowGetHandle(), hImc);
+		ImmReleaseContext(D2GfxWindowGetHandle(), hImc);
 	}
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 void __stdcall ChatOnImeStartComposition(_PARAMS *ptMsg)
@@ -144,7 +144,7 @@ void __stdcall ChatOnImeStartComposition(_PARAMS *ptMsg)
 		sgnChatImeMode = 4;
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 void __stdcall ChatOnImeEndComposition(_PARAMS *ptMsg)
@@ -156,7 +156,7 @@ void __stdcall ChatOnImeEndComposition(_PARAMS *ptMsg)
 		sgbChatComposing = 0;
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 static __inline void ChatLoadCandidates(HIMC hImc)
@@ -190,8 +190,8 @@ void __stdcall ChatOnImeNotify(_PARAMS *ptMsg)
 
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
-	hImc = ImmGetContext(D2gfxWindowGetHandle());
+	SMsgBreakHandlerChain(ptMsg);
+	hImc = ImmGetContext(D2GfxWindowGetHandle());
 	if (!hImc)
 		return;
 	switch (ptMsg->dwWParam)
@@ -275,7 +275,7 @@ void __stdcall ChatOnImeNotify(_PARAMS *ptMsg)
 		ptMsg->dwResult = 0;
 		break;
 	}
-	ImmReleaseContext(D2gfxWindowGetHandle(), hImc);
+	ImmReleaseContext(D2GfxWindowGetHandle(), hImc);
 }
 
 void __stdcall ChatOnImeIgnore(_PARAMS *ptMsg)
@@ -291,8 +291,8 @@ void __fastcall ChatRegister(void)
 	WORD wLanguage;
 	HIMC hImc;
 
-	WndProcRegister(D2gfxWindowGetHandle(), sgatChatHandlers, 4);
-	sgnChatLanguage = D2LangStrGetUseLanguage();
+	WndProcRegister(D2GfxWindowGetHandle(), sgatChatHandlers, 4);
+	sgnChatLanguage = StrGetUseLanguage();
 	if (sgnChatLanguage == 6 || sgnChatLanguage == 9 || sgnChatLanguage == 7 || sgnChatLanguage == 12)
 	{
 	sgbChatIme = 0;
@@ -305,7 +305,7 @@ void __fastcall ChatRegister(void)
 	else if (!ImmIsIME(GetKeyboardLayout(0)))
 		return;
 	wLanguage = GetSystemDefaultLangID();
-	hImc = ImmGetContext(D2gfxWindowGetHandle());
+	hImc = ImmGetContext(D2GfxWindowGetHandle());
 	if (hImc)
 	{
 	sgwszChatIme[0] = 0;
@@ -316,7 +316,7 @@ void __fastcall ChatRegister(void)
 		if (wLanguage != 1041)
 			break;
 		sgbChatIme = 1;
-		WndProcRegister(D2gfxWindowGetHandle(), sgatChatImeHandlers, 7);
+		WndProcRegister(D2GfxWindowGetHandle(), sgatChatImeHandlers, 7);
 		if (ImmSetOpenStatus(hImc, TRUE))
 		{
 			sgbChatComposing = 1;
@@ -347,19 +347,19 @@ void __fastcall ChatRegister(void)
 			sgnChatImeMode = 0;
 			sgbChatIme = 1;
 		}
-		WndProcRegister(D2gfxWindowGetHandle(), sgatChatImeHandlers, 7);
+		WndProcRegister(D2GfxWindowGetHandle(), sgatChatImeHandlers, 7);
 		break;
 	case 9:
 		sgbChatComposing = 0;
 		sgbChatIme = 1;
 		if (!ImmIsIME(GetKeyboardLayout(0)))
-			ImmSimulateHotKey(D2gfxWindowGetHandle(), IME_THOTKEY_IME_NONIME_TOGGLE);
+			ImmSimulateHotKey(D2GfxWindowGetHandle(), IME_THOTKEY_IME_NONIME_TOGGLE);
 		ImmSetOpenStatus(hImc, TRUE);
 		sgnChatImeMode = 4;
-		WndProcRegister(D2gfxWindowGetHandle(), sgatChatImeHandlers, 7);
+		WndProcRegister(D2GfxWindowGetHandle(), sgatChatImeHandlers, 7);
 		break;
 	}
-	ImmReleaseContext(D2gfxWindowGetHandle(), hImc);
+	ImmReleaseContext(D2GfxWindowGetHandle(), hImc);
 	}
 	}
 }
@@ -370,11 +370,11 @@ void __fastcall ChatUnregister(void)
 	DWORD dwSentence;
 	HIMC hImc;
 
-	WndProcUnregister(D2gfxWindowGetHandle(), sgatChatHandlers, 4);
+	WndProcUnregister(D2GfxWindowGetHandle(), sgatChatHandlers, 4);
 	if (!sgbChatIme)
 		return;
-	WndProcUnregister(D2gfxWindowGetHandle(), sgatChatImeHandlers, 7);
-	hImc = ImmGetContext(D2gfxWindowGetHandle());
+	WndProcUnregister(D2GfxWindowGetHandle(), sgatChatImeHandlers, 7);
+	hImc = ImmGetContext(D2GfxWindowGetHandle());
 	if (hImc)
 	{
 		ImmSetOpenStatus(hImc, FALSE);
@@ -383,7 +383,7 @@ void __fastcall ChatUnregister(void)
 			ImmGetConversionStatus(hImc, &dwConversion, &dwSentence);
 			ImmSetConversionStatus(hImc, 0, dwSentence);
 		}
-		ImmReleaseContext(D2gfxWindowGetHandle(), hImc);
+		ImmReleaseContext(D2GfxWindowGetHandle(), hImc);
 	}
 	sgwszChatResult[0] = 0;
 	sgwszChatIme[0] = 0;
@@ -620,7 +620,7 @@ void __stdcall ChatOnHistoryKey(_PARAMS *ptMsg)
 {
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 	if (ptMsg->dwLParam & 1073741824)
 		return;
 	switch (ptMsg->dwWParam)
@@ -640,7 +640,7 @@ static __inline void ChatMsgDone(_PARAMS *ptMsg)
 {
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 BYTE ChatTestAnsi(const Unicode *pwszText)
@@ -833,31 +833,31 @@ static BOOL __fastcall ChatFindPrefix(char **ppszText, BYTE *pbType, char *pszNa
 	pszCur = szCopy;
 	*pszName = 0;
 	strncpy(szCopy, *ppszText, 256);
-	nLength = (int)StormSStrLen(pszCur);
+	nLength = (int)SStrLen(pszCur);
 	if (!GameGetGameType())
 		return FALSE;
 	for (i = 0; i < 5; i++)
 	{
-		nPrefix = (int)StormSStrLen(sgatChatCommands[i].pszName);
+		nPrefix = (int)SStrLen(sgatChatCommands[i].pszName);
 		if (sgatChatCommands[i].wKind == 3)
 		{
-			if (nLength >= nPrefix && !StormSStrCmpI(pszCur, sgatChatCommands[i].pszName, nPrefix))
+			if (nLength >= nPrefix && !SStrCmpI(pszCur, sgatChatCommands[i].pszName, nPrefix))
 			{
 				*pbType = (BYTE)sgatChatCommands[i].wKind;
 				return TRUE;
 			}
 		}
-		else if (nLength > nPrefix && !StormSStrCmpI(pszCur, sgatChatCommands[i].pszName, nPrefix) && pszCur[nPrefix])
+		else if (nLength > nPrefix && !SStrCmpI(pszCur, sgatChatCommands[i].pszName, nPrefix) && pszCur[nPrefix])
 		{
 			pszCur += nPrefix;
 			if (sgatChatCommands[i].dwNameFollows)
 			{
-				StormSStrTokenize(&pszCur, szWord, 256, " ", 0);
+				SStrTokenize(&pszCur, szWord, 256, " ", 0);
 				if (strlen(pszCur) == 0)
 					return FALSE;
 				if (strlen(szWord) >= 16)
 					return FALSE;
-				StormSStrCopy(pszName, szWord, 2147483647);
+				SStrCopy(pszName, szWord, 2147483647);
 				*ppszText += strlen(szWord) + nPrefix + 1;
 			}
 			else
@@ -890,7 +890,7 @@ static __inline const char *ChatGetAccount(const char *pszName)
 {
 	const char *pszAccount;
 
-	pszAccount = StormSStrChr(pszName, '*');
+	pszAccount = SStrChr(pszName, '*');
 	if (pszAccount && pszAccount[1])
 		return pszAccount + 1;
 	return pszName;
@@ -930,17 +930,17 @@ BOOL __fastcall ChatReceiveBattleNetEvent(void)
 		case 10:
 		case 23:
 			if (tEvent.szName[0] == '*')
-				StormSStrCopy(szName, tEvent.szName, 2147483647);
+				SStrCopy(szName, tEvent.szName, 2147483647);
 			else
 			{
-				pszAccount = StormSStrChr(tEvent.szName, '*');
+				pszAccount = SStrChr(tEvent.szName, '*');
 				if (pszAccount)
 				{
 					memcpy(szName, tEvent.szName, pszAccount - tEvent.szName);
 					szName[pszAccount - tEvent.szName] = 0;
 				}
 				else
-					StormSStrCopy(szName, tEvent.szName, 2147483647);
+					SStrCopy(szName, tEvent.szName, 2147483647);
 			}
 			if (szName[0] && (szName[0] != '*' || strcmp(ChatGetAccount(szName), ChatGetAccount(tEvent.szName))))
 				sprintf(szLine, "%s (*%s)", szName, ChatGetAccount(tEvent.szName));

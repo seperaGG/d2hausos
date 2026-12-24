@@ -1,15 +1,15 @@
 LIBRARY Fog
 EXPORTS
-    FogOrdinal10029 @10029 NONAME
-    FogOrdinal10023 @10023 NONAME
-    @FogOrdinal10043@16 @10043 NONAME
-    @FogOrdinal10042@16 @10042 NONAME
-    @FogOrdinal10103@4 @10103 NONAME
-    @FogOrdinal10102@8 @10102 NONAME
-    FogOrdinal10026 @10026 NONAME
-    @FogOrdinal10105@8 @10105 NONAME
-    @FogOrdinal10106@16 @10106 NONAME
-    @FogOrdinal10104@28 @10104 NONAME
+    ErrorManagerLog @10029 NONAME
+    ErrorManagerAssert @10023 NONAME
+    @ErrorManagerFree@16 @10043 NONAME
+    @ErrorManagerAlloc@16 @10042 NONAME
+    @SafesockCloseStormFile@4 @10103 NONAME
+    @SafesockOpenStormFile@8 @10102 NONAME
+    ErrorManagerError @10026 NONAME
+    @SafesockGetStormFileSize@8 @10105 NONAME
+    @SafesockSetStormFilePointer@16 @10106 NONAME
+    @SafesockReadStormFile@28 @10104 NONAME
     gcsCriticalSectionTimer DATA
     gfTimeCriticalSections DATA
     gqwCriticalSectionTimer DATA

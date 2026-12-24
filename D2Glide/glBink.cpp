@@ -1,8 +1,8 @@
 #define D2_THIS_FILE "C:\\Projects\\Diablo2\\Source\\D2Glide\\Src\\glBink.cpp"
 #include "glCore.h"
-#include "StormImports.h"
+#include "Storm.h"
 #include "D2GlideImports.h"
-#include "D2Macros.h"
+#include "Macros.h"
 
 struct BINK
 {
@@ -15,7 +15,7 @@ struct BINK
 static DWORD sgnBinkX = 0;
 static DWORD sgnBinkY = 0;
 static BINK *sgptBink = 0;
-static DWORD PLACEHOLDER_UnreferencedData_1001d7dc = 0;
+static DWORD sgdwBinkUnread = 0;
 static DWORD sgdwBinkSurfaceType = 0;
 static BOOL sgfBinkStop = 0;
 static DWORD sgdwBinkSkipTick = 0;
@@ -40,7 +40,7 @@ void __fastcall GlidePlayBinkFile(const char *pszFileName, int nMode, void(__std
 		dwQuality = 5;
 	SFileOpenFileEx(0, pszFileName, dwQuality, &hFile);
 	if (!hFile)
-		FogErrorManagerLog("GlidePlayBinkFile: *** Couldn't load Bink movie \"%s\".", pszFileName);
+		ErrorManagerLog("GlidePlayBinkFile: *** Couldn't load Bink movie \"%s\".", pszFileName);
 	else
 	{
 		dwFlags = 8388608;
@@ -61,7 +61,7 @@ void __fastcall GlidePlayBinkFile(const char *pszFileName, int nMode, void(__std
 		sgptBink = (BINK *)BinkOpen((DWORD)hFile, dwFlags);
 		if (!sgptBink)
 		{
-			FogErrorManagerLog("BinkOpen failed on '%'.", pszFileName);
+			ErrorManagerLog("BinkOpen failed on '%'.", pszFileName);
 			CloseHandle(hFile);
 		}
 		else

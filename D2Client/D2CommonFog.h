@@ -191,38 +191,38 @@ extern "C"
 	ErrorManagerInit((pszAppName), (pfnCallback))
 #endif
 
-#ifndef FogErrorManagerAssert
-#define FogErrorManagerAssert(pszExpression, pszFile, nLine) \
+#ifndef ErrorManagerAssert
+#define ErrorManagerAssert(pszExpression, pszFile, nLine) \
 	FogOrdinal10023((DWORD)(pszExpression), (DWORD)(pszFile), (DWORD)(nLine))
 #endif
 
-#ifndef FogErrorManagerHalt
-#define FogErrorManagerHalt(pszMessage, pszFile, nLine) \
+#ifndef ErrorManagerHalt
+#define ErrorManagerHalt(pszMessage, pszFile, nLine) \
 	FogOrdinal10024((const char *)(pszMessage), (const char *)(pszFile), (int)(nLine))
 #endif
 
-#ifndef FogErrorManagerWarn
-#define FogErrorManagerWarn(pszMessage, pszFile, nLine) \
+#ifndef ErrorManagerWarn
+#define ErrorManagerWarn(pszMessage, pszFile, nLine) \
 	FogOrdinal10025((DWORD)(pszMessage), (DWORD)(pszFile), (DWORD)(nLine))
 #endif
 
-#ifndef FogErrorManagerError
-#define FogErrorManagerError(nLevel, pszMessage, pszFile, nLine) \
+#ifndef ErrorManagerError
+#define ErrorManagerError(nLevel, pszMessage, pszFile, nLine) \
 	FogOrdinal10026((DWORD)(nLevel), (DWORD)(pszMessage), (DWORD)(pszFile), (DWORD)(nLine))
 #endif
 
-#ifndef FogErrorManagerLog
-#define FogErrorManagerLog \
+#ifndef ErrorManagerLog
+#define ErrorManagerLog \
 	FogOrdinal10029
 #endif
 
-#ifndef FogErrorManagerAlloc
-#define FogErrorManagerAlloc(nSize, pszFile, nLine, nUnused) \
+#ifndef ErrorManagerAlloc
+#define ErrorManagerAlloc(nSize, pszFile, nLine, nUnused) \
 	((void *)FogOrdinal10042((DWORD)(nSize), (DWORD)(pszFile), (DWORD)(nLine), (DWORD)(nUnused)))
 #endif
 
-#ifndef FogErrorManagerFree
-#define FogErrorManagerFree(pMemory, pszFile, nLine, nUnused) \
+#ifndef ErrorManagerFree
+#define ErrorManagerFree(pMemory, pszFile, nLine, nUnused) \
 	((BOOL)FogOrdinal10043((DWORD)(pMemory), (DWORD)(pszFile), (DWORD)(nLine), (DWORD)(nUnused)))
 #endif
 
@@ -246,8 +246,8 @@ extern "C"
 	AsyncDataInit((DWORD)(fEnable), 0)
 #endif
 
-#ifndef FogAsyncDataLoad
-#define FogAsyncDataLoad(pPool, pszFile, fAsync, dwOffset, nSize, pbBuffer, pCallback, nPriority, pszSrcFile, nSrcLine) \
+#ifndef AsyncDataLoad
+#define AsyncDataLoad(pPool, pszFile, fAsync, dwOffset, nSize, pbBuffer, pCallback, nPriority, pszSrcFile, nSrcLine) \
 	((void *)FogOrdinal10091((DWORD)(pPool), (DWORD)(pszFile), (DWORD)(fAsync), (DWORD)(dwOffset),                      \
 		(DWORD)(nSize), (DWORD)(pbBuffer), (DWORD)(pCallback), (DWORD)(nPriority), (DWORD)(pszSrcFile), (DWORD)(nSrcLine)))
 #endif
@@ -267,76 +267,76 @@ extern "C"
 	AsyncDataGetSize((ptAsyncData), 0)
 #endif
 
-#undef FogAsyncDataFree
-#define FogAsyncDataFree(ptAsyncData) \
+#undef AsyncDataFree
+#define AsyncDataFree(ptAsyncData) \
 	((D2THISCALL *)(ptAsyncData))->FogOrdinal10097()
 
-#ifndef FogSafesockOpenStormFile
-#define FogSafesockOpenStormFile(dwFileName, dwFileHandleOut) \
+#ifndef SafesockOpenStormFile
+#define SafesockOpenStormFile(dwFileName, dwFileHandleOut) \
 	FogOrdinal10102((DWORD)(dwFileName), (DWORD)(dwFileHandleOut))
 #endif
 
-#ifndef FogSafesockCloseStormFile
-#define FogSafesockCloseStormFile(dwArg) \
+#ifndef SafesockCloseStormFile
+#define SafesockCloseStormFile(dwArg) \
 	FogOrdinal10103((DWORD)(dwArg))
 #endif
 
-#ifndef FogSafesockReadStormFile
-#define FogSafesockReadStormFile(dwFile, dwBuffer, dwBytes, dwBytesReadOut, dwOverlapped, dwCallback, dwUnused) \
+#ifndef SafesockReadStormFile
+#define SafesockReadStormFile(dwFile, dwBuffer, dwBytes, dwBytesReadOut, dwOverlapped, dwCallback, dwUnused) \
 	FogOrdinal10104((DWORD)(dwFile), (DWORD)(dwBuffer), (DWORD)(dwBytes), (DWORD)(dwBytesReadOut),              \
 		(DWORD)(dwOverlapped), (DWORD)(dwCallback), (DWORD)(dwUnused))
 #endif
 
-#ifndef FogSafesockGetStormFileSize
-#define FogSafesockGetStormFileSize(dwFile, dwFileSizeHighOut) \
+#ifndef SafesockGetStormFileSize
+#define SafesockGetStormFileSize(dwFile, dwFileSizeHighOut) \
 	FogOrdinal10105((DWORD)(dwFile), (DWORD)(dwFileSizeHighOut))
 #endif
 
-#ifndef FogSafesockSetStormFilePointer
-#define FogSafesockSetStormFilePointer(dwFile, dwDistance, dwDistanceHighOut, dwMethod) \
+#ifndef SafesockSetStormFilePointer
+#define SafesockSetStormFilePointer(dwFile, dwDistance, dwDistanceHighOut, dwMethod) \
 	FogOrdinal10106((DWORD)(dwFile), (DWORD)(dwDistance), (DWORD)(dwDistanceHighOut), (DWORD)(dwMethod))
 #endif
 
-#ifndef FogSafesockCloseHandle
-#define FogSafesockCloseHandle(hObject) \
+#ifndef SafesockCloseHandle
+#define SafesockCloseHandle(hObject) \
 	((BOOL)FogOrdinal10109((DWORD)(hObject)))
 #endif
 
-#ifndef FogSafesockReadFile
-#define FogSafesockReadFile(hFile, lpBuffer, dwToRead, lpdwRead, lpOverlapped)                      \
+#ifndef SafesockReadFile
+#define SafesockReadFile(hFile, lpBuffer, dwToRead, lpdwRead, lpOverlapped)                      \
 	((BOOL)FogOrdinal10110((DWORD)(hFile), (DWORD)(lpBuffer), (DWORD)(dwToRead), (DWORD)(lpdwRead), \
 		(DWORD)(lpOverlapped)))
 #endif
 
-#ifndef FogSafesockWriteFile
-#define FogSafesockWriteFile(hFile, lpBuffer, dwToWrite, lpdwWritten, lpOverlapped)                     \
+#ifndef SafesockWriteFile
+#define SafesockWriteFile(hFile, lpBuffer, dwToWrite, lpdwWritten, lpOverlapped)                     \
 	((BOOL)FogOrdinal10111((DWORD)(hFile), (DWORD)(lpBuffer), (DWORD)(dwToWrite), (DWORD)(lpdwWritten), \
 		(DWORD)(lpOverlapped)))
 #endif
 
-#ifndef FogSafesockSetFilePointer
-#define FogSafesockSetFilePointer(hFile, lDistance, plDistanceHigh, dwMoveMethod) \
+#ifndef SafesockSetFilePointer
+#define SafesockSetFilePointer(hFile, lDistance, plDistanceHigh, dwMoveMethod) \
 	FogOrdinal10112((DWORD)(hFile), (DWORD)(lDistance), (DWORD)(plDistanceHigh), (DWORD)(dwMoveMethod))
 #endif
 
-#ifndef FogSafesockGetSavePath
-#define FogSafesockGetSavePath(pszPath, dwSize) \
+#ifndef SafesockGetSavePath
+#define SafesockGetSavePath(pszPath, dwSize) \
 	((BOOL)FogOrdinal10115((DWORD)(pszPath), (DWORD)(dwSize)))
 #endif
 
-#ifndef FogMemPoolSystemInit
-#define FogMemPoolSystemInit(pptPoolSystem, pszName, nLargestSize, nMaxPoolBlocks)                   \
+#ifndef MemPoolSystemInit
+#define MemPoolSystemInit(pptPoolSystem, pszName, nLargestSize, nMaxPoolBlocks)                   \
 	((DWORD(__cdecl *)(void *, const char *, DWORD, DWORD))FogOrdinal10142)((void *)(pptPoolSystem), \
 		(pszName), (DWORD)(nLargestSize), (DWORD)(nMaxPoolBlocks))
 #endif
 
-#ifndef FogMemPoolSystemDestroy
-#define FogMemPoolSystemDestroy(ptPoolSystem) \
+#ifndef MemPoolSystemDestroy
+#define MemPoolSystemDestroy(ptPoolSystem) \
 	FogOrdinal10143((DWORD)(ptPoolSystem))
 #endif
 
-#ifndef FogMemPoolSystemDisable
-#define FogMemPoolSystemDisable(ptPoolSystem, fDisable) \
+#ifndef MemPoolSystemDisable
+#define MemPoolSystemDisable(ptPoolSystem, fDisable) \
 	FogOrdinal10145((DWORD)(ptPoolSystem), (DWORD)(fDisable))
 #endif
 
@@ -345,34 +345,22 @@ extern "C"
 	FogOrdinal10113Old106()
 #endif
 
-#ifndef FogQServerGetAddressString
-#define FogQServerGetAddressString(ptServer, hSocket, pszAddress) \
-	QServerGetAddressString((ptServer), (DWORD)(hSocket), (pszAddress))
-#endif
 
-#ifndef FogQServerDisconnect
-#define FogQServerDisconnect(ptServer, hSocket) \
-	QSHackList((ptServer), (DWORD)(hSocket))
-#endif
 
 #ifndef FogQServerDisconnectAddress
 #define FogQServerDisconnectAddress(ptServer, dwAddress) \
 	QSHackListIP((ptServer), (DWORD)(dwAddress))
 #endif
 
-#ifndef FogQServerClose
-#define FogQServerClose(ptServer, hSocket) \
-	QServerClose((ptServer), (DWORD)(hSocket))
-#endif
 
-#ifndef FogErrorManagerPoolAlloc
-#define FogErrorManagerPoolAlloc(pPool, nSize, pszFile, nLine, nUnused)                        \
+#ifndef ErrorManagerPoolAlloc
+#define ErrorManagerPoolAlloc(pPool, nSize, pszFile, nLine, nUnused)                        \
 	((void *)FogOrdinal10045((DWORD)(pPool), (DWORD)(nSize), (DWORD)(pszFile), (DWORD)(nLine), \
 		(DWORD)(nUnused)))
 #endif
 
-#ifndef FogErrorManagerPoolFree
-#define FogErrorManagerPoolFree(pPool, pMemory, pszFile, nLine, nUnused)                       \
+#ifndef ErrorManagerPoolFree
+#define ErrorManagerPoolFree(pPool, pMemory, pszFile, nLine, nUnused)                       \
 	((BOOL)FogOrdinal10046((DWORD)(pPool), (DWORD)(pMemory), (DWORD)(pszFile), (DWORD)(nLine), \
 		(DWORD)(nUnused)))
 #endif
@@ -388,101 +376,101 @@ extern "C"
 		(DWORD)(pdwTotalPageFile))
 #endif
 
-#ifndef FogSafesockCleanupRaw
-#define FogSafesockCleanupRaw FogOrdinal10002
+#ifndef SafesockCleanupRaw
+#define SafesockCleanupRaw FogOrdinal10002
 #endif
-#ifndef FogErrorManagerAssertRaw
-#define FogErrorManagerAssertRaw FogOrdinal10023
+#ifndef ErrorManagerAssertRaw
+#define ErrorManagerAssertRaw FogOrdinal10023
 #endif
-#ifndef FogErrorManagerHaltRaw
-#define FogErrorManagerHaltRaw FogOrdinal10024
+#ifndef ErrorManagerHaltRaw
+#define ErrorManagerHaltRaw FogOrdinal10024
 #endif
-#ifndef FogErrorManagerWarnRaw
-#define FogErrorManagerWarnRaw FogOrdinal10025
+#ifndef ErrorManagerWarnRaw
+#define ErrorManagerWarnRaw FogOrdinal10025
 #endif
-#ifndef FogErrorManagerErrorRaw
-#define FogErrorManagerErrorRaw FogOrdinal10026
+#ifndef ErrorManagerErrorRaw
+#define ErrorManagerErrorRaw FogOrdinal10026
 #endif
-#ifndef FogErrorManagerLogRaw
-#define FogErrorManagerLogRaw FogOrdinal10029
+#ifndef ErrorManagerLogRaw
+#define ErrorManagerLogRaw FogOrdinal10029
 #endif
-#ifndef FogErrorManagerAllocRaw
-#define FogErrorManagerAllocRaw FogOrdinal10042
+#ifndef ErrorManagerAllocRaw
+#define ErrorManagerAllocRaw FogOrdinal10042
 #endif
-#ifndef FogErrorManagerFreeRaw
-#define FogErrorManagerFreeRaw FogOrdinal10043
+#ifndef ErrorManagerFreeRaw
+#define ErrorManagerFreeRaw FogOrdinal10043
 #endif
-#ifndef FogMemGetTickCountRaw
-#define FogMemGetTickCountRaw FogOrdinal10059
+#ifndef MemGetTickCountRaw
+#define MemGetTickCountRaw FogOrdinal10059
 #endif
-#ifndef FogPERFORMANCE_ACCUMULATOR
-#define FogPERFORMANCE_ACCUMULATOR FogOrdinal10228
+#ifndef PERFORMANCE_ACCUMULATOR
+#define PERFORMANCE_ACCUMULATOR FogOrdinal10228
 #endif
-#ifndef FogDataArraysFreeElementRaw
-#define FogDataArraysFreeElementRaw FogOrdinal10065
+#ifndef DataArraysFreeElementRaw
+#define DataArraysFreeElementRaw FogOrdinal10065
 #endif
-#ifndef FogAsyncDataLoadRaw
-#define FogAsyncDataLoadRaw FogOrdinal10091
+#ifndef AsyncDataLoadRaw
+#define AsyncDataLoadRaw FogOrdinal10091
 #endif
-#ifndef FogAsyncDataFreeRaw
-#define FogAsyncDataFreeRaw FogOrdinal10097
+#ifndef AsyncDataFreeRaw
+#define AsyncDataFreeRaw FogOrdinal10097
 #endif
-#ifndef FogSafesockOpenStormFileRaw
-#define FogSafesockOpenStormFileRaw FogOrdinal10102
+#ifndef SafesockOpenStormFileRaw
+#define SafesockOpenStormFileRaw FogOrdinal10102
 #endif
-#ifndef FogSafesockCloseStormFileRaw
-#define FogSafesockCloseStormFileRaw FogOrdinal10103
+#ifndef SafesockCloseStormFileRaw
+#define SafesockCloseStormFileRaw FogOrdinal10103
 #endif
-#ifndef FogSafesockReadStormFileRaw
-#define FogSafesockReadStormFileRaw FogOrdinal10104
+#ifndef SafesockReadStormFileRaw
+#define SafesockReadStormFileRaw FogOrdinal10104
 #endif
-#ifndef FogSafesockGetStormFileSizeRaw
-#define FogSafesockGetStormFileSizeRaw FogOrdinal10105
+#ifndef SafesockGetStormFileSizeRaw
+#define SafesockGetStormFileSizeRaw FogOrdinal10105
 #endif
-#ifndef FogSafesockSetStormFilePointerRaw
-#define FogSafesockSetStormFilePointerRaw FogOrdinal10106
+#ifndef SafesockSetStormFilePointerRaw
+#define SafesockSetStormFilePointerRaw FogOrdinal10106
 #endif
-#ifndef FogSafesockCloseHandleRaw
-#define FogSafesockCloseHandleRaw FogOrdinal10109
+#ifndef SafesockCloseHandleRaw
+#define SafesockCloseHandleRaw FogOrdinal10109
 #endif
-#ifndef FogSafesockReadFileRaw
-#define FogSafesockReadFileRaw FogOrdinal10110
+#ifndef SafesockReadFileRaw
+#define SafesockReadFileRaw FogOrdinal10110
 #endif
-#ifndef FogSafesockWriteFileRaw
-#define FogSafesockWriteFileRaw FogOrdinal10111
+#ifndef SafesockWriteFileRaw
+#define SafesockWriteFileRaw FogOrdinal10111
 #endif
-#ifndef FogSafesockSetFilePointerRaw
-#define FogSafesockSetFilePointerRaw FogOrdinal10112
+#ifndef SafesockSetFilePointerRaw
+#define SafesockSetFilePointerRaw FogOrdinal10112
 #endif
-#ifndef FogSafesockGetSavePathRaw
-#define FogSafesockGetSavePathRaw FogOrdinal10115
+#ifndef SafesockGetSavePathRaw
+#define SafesockGetSavePathRaw FogOrdinal10115
 #endif
-#ifndef FogPERFORMANCE_ACCUMULATOR_INDEX
-#define FogPERFORMANCE_ACCUMULATOR_INDEX FogOrdinal10229
+#ifndef PERFORMANCE_ACCUMULATOR_INDEX
+#define PERFORMANCE_ACCUMULATOR_INDEX FogOrdinal10229
 #endif
-#ifndef FogPERFORMANCE_FREQUENCY_TICKS_PER_MICROSEC
-#define FogPERFORMANCE_FREQUENCY_TICKS_PER_MICROSEC FogOrdinal10230
+#ifndef PERFORMANCE_FREQUENCY_TICKS_PER_MICROSEC
+#define PERFORMANCE_FREQUENCY_TICKS_PER_MICROSEC FogOrdinal10230
 #endif
-#ifndef FogMemPoolSystemInitRaw
-#define FogMemPoolSystemInitRaw FogOrdinal10142
+#ifndef MemPoolSystemInitRaw
+#define MemPoolSystemInitRaw FogOrdinal10142
 #endif
-#ifndef FogMemPoolSystemDestroyRaw
-#define FogMemPoolSystemDestroyRaw FogOrdinal10143
+#ifndef MemPoolSystemDestroyRaw
+#define MemPoolSystemDestroyRaw FogOrdinal10143
 #endif
-#ifndef FogMemPoolSystemDisableRaw
-#define FogMemPoolSystemDisableRaw FogOrdinal10145
+#ifndef MemPoolSystemDisableRaw
+#define MemPoolSystemDisableRaw FogOrdinal10145
 #endif
 #ifndef FogMemNothingRaw
 #define FogMemNothingRaw FogOrdinal10113Old106
 #endif
-#ifndef FogPERFORMANCE_FREQUENCY_TICKS_PER_MILLISEC
-#define FogPERFORMANCE_FREQUENCY_TICKS_PER_MILLISEC FogOrdinal10231
+#ifndef PERFORMANCE_FREQUENCY_TICKS_PER_MILLISEC
+#define PERFORMANCE_FREQUENCY_TICKS_PER_MILLISEC FogOrdinal10231
 #endif
-#ifndef FogErrorManagerPoolAllocRaw
-#define FogErrorManagerPoolAllocRaw FogOrdinal10045
+#ifndef ErrorManagerPoolAllocRaw
+#define ErrorManagerPoolAllocRaw FogOrdinal10045
 #endif
-#ifndef FogErrorManagerPoolFreeRaw
-#define FogErrorManagerPoolFreeRaw FogOrdinal10046
+#ifndef ErrorManagerPoolFreeRaw
+#define ErrorManagerPoolFreeRaw FogOrdinal10046
 #endif
 #ifndef FoggdwBitMasks
 #define FoggdwBitMasks gdwBitMasks

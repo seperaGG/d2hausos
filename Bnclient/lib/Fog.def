@@ -1,22 +1,22 @@
 LIBRARY Fog
 EXPORTS
-    ?SafesockSend@@YIHPAUSAFESOCK@@PBDH@Z @10007 NONAME
-    ?SafesockSetNonBlocking@@YIHPAUSAFESOCK@@K@Z @10017 NONAME
-    ?SafesockGetPeerName@@YIHPAUSAFESOCK@@PAUsockaddr@@PAH@Z @10012 NONAME
-    ?SafesockClose@@YIXPAUSAFESOCK@@@Z @10005 NONAME
-    FogOrdinal10023 @10023 NONAME
-    ?SafesockConnectWithFlags@@YIPAUSAFESOCK@@PBDGP6GKPAX@Z10K@Z @10004 NONAME
-    ?SafesockStartup@@YIHXZ @10001 NONAME
-    ?SafesockRecv@@YIHPAUSAFESOCK@@PADH@Z @10006 NONAME
-    ?SafesockCanRead@@YIHPAUSAFESOCK@@@Z @10008 NONAME
-    ?SafesockCloseHandle@@YIHPAX@Z @10109 NONAME
-    ?SafesockWriteFile@@YIHPAXPBXKPAKPAU_OVERLAPPED@@@Z @10111 NONAME
-    ?SafesockCreateFile@@YIPAXPBDKKPAU_SECURITY_ATTRIBUTES@@KKPAX@Z @10107 NONAME
-    @FogOrdinal10043@16 @10043 NONAME
-    @FogOrdinal10042@16 @10042 NONAME
-    ?SafesockSetFilePointer@@YIKPAXJPAJK@Z @10112 NONAME
-    ?SafesockCloseSocket@@YIHI@Z @10000 NONAME
-    FogOrdinal10029 @10029 NONAME
+    @SafesockSend@12 @10007 NONAME
+    @SafesockSetNonBlocking@8 @10017 NONAME
+    @SafesockGetPeerName@12 @10012 NONAME
+    @SafesockClose@4 @10005 NONAME
+    ErrorManagerAssert @10023 NONAME
+    @SafesockConnectWithFlags@24 @10004 NONAME
+    @SafesockStartup@0 @10001 NONAME
+    @SafesockRecv@12 @10006 NONAME
+    @SafesockCanRead@4 @10008 NONAME
+    @SafesockCloseHandle@4 @10109 NONAME
+    @SafesockWriteFile@20 @10111 NONAME
+    @SafesockCreateFile@28 @10107 NONAME
+    @ErrorManagerFree@16 @10043 NONAME
+    @ErrorManagerAlloc@16 @10042 NONAME
+    @SafesockSetFilePointer@16 @10112 NONAME
+    @SafesockCloseSocket@4 @10000 NONAME
+    ErrorManagerLog @10029 NONAME
     PERFORMANCE_ACCUMULATOR DATA
     PERFORMANCE_ACCUMULATOR_INDEX DATA
     PERFORMANCE_FREQUENCY_TICKS_PER_MICROSEC DATA

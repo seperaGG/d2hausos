@@ -1,8 +1,8 @@
 #define D2_THIS_FILE "C:\\Projects\\Diablo2\\Source\\D2Direct3D\\Src\\d3dSmack.cpp"
 #include "d3dCaches.h"
-#include "StormImports.h"
+#include "Storm.h"
 #include "D2Direct3DImports.h"
-#include "D2Macros.h"
+#include "Macros.h"
 
 BOOL __stdcall SFileLoadFileFrom(HANDLE hArchive, const char *pszName, void **ppBuffer, DWORD *pdwSize, DWORD dwExtra, DWORD dwFlags, LPOVERLAPPED ptOverlapped);
 BOOL __stdcall SBmpDecodeImage(DWORD dwType, const BYTE *pbData, DWORD dwSize, PALETTEENTRY *pPalette, BYTE *pbDest, DWORD dwDestSize, DWORD *pdwWidth, DWORD *pdwHeight, DWORD *pdwBitDepth);
@@ -167,7 +167,7 @@ void __fastcall D3DSmackOpen(const char *pszFileName, D3DSMACKVIDEO *ptVideo, BY
 		{
 			fDecoded = SBmpDecodeImage(2, pbData, dwSize, atPalette, abPicture, D3D_PICTURE_WIDTH * D3D_PICTURE_HEIGHT, &dwWidth, &dwHeight, &dwBitDepth);
 #line 218
-			StormSMemFree(pbData, D2_THIS_FILE, __LINE__, 0);
+			SMemFree(pbData, D2_THIS_FILE, __LINE__, 0);
 			if (fDecoded && dwWidth == D3D_PICTURE_WIDTH && dwHeight == D3D_PICTURE_HEIGHT && dwBitDepth == 8)
 			{
 				for (y = 0; y < D3D_PICTURE_HEIGHT; y++)

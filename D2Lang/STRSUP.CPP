@@ -3,9 +3,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "D2Macros.h"
-#include "StormImports.h"
-#include "FogImports.h"
+#include "Macros.h"
+#include "Storm.h"
+#include "Fog.h"
 #include <stdarg.h>
 
 int __fastcall Unicode::strcmp(const Unicode *pszStr1, const Unicode *pszStr2)
@@ -262,12 +262,8 @@ void __cdecl Unicode::sprintf(int nMax, Unicode *pszDst, const Unicode *pszForma
 			pszDst->wUnit = 0;
 			return;
 		}
-		D2_OPAQUE(puCurrent);
-		if (!puCurrent)
-		{
 #line 255
-			D2ASSERT(puCurrent);
-		}
+		D2ASSERT(puCurrent);
 		switch (tSpec)
 		{
 		case 'd':
@@ -321,7 +317,7 @@ void __cdecl Unicode::sprintf(int nMax, Unicode *pszDst, const Unicode *pszForma
 			return;
 		default:
 #line 326
-			FogErrorManagerHalt("Unknown format specifier in Unicode::sprintf", D2_THIS_FILE, __LINE__);
+			ErrorManagerHalt("Unknown format specifier in Unicode::sprintf", D2_THIS_FILE, __LINE__);
 			exit(-1);
 		}
 		pszFormat += 2;

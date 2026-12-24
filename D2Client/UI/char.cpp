@@ -162,7 +162,7 @@ static inline void UICharDrawHitHint(int nCursorX, int nCursorY, int nHitLeft, i
 		nY = CHAR_Y(sgatCharHitHints[nHint].nTitleY);
 		D2WinFontDrawText((const WORD *)D2LangStrGetStringByIndex(4159), nX, nY, 0, 0);
 		nClass = SelectGetMonsterClass();
-		ptStats = (MONSTATS *)D2CommonMonsterTblsGetStats(nClass);
+		ptStats = (MONSTATS *)MonsterTblsGetStats(nClass);
 #line 237
 		D2ASSERT(ptStats);
 		Unicode::sprintf(128, wszHint, (const Unicode *)D2LangStrGetStringByIndex(10103), ptStats->awName, nHit);
@@ -186,8 +186,8 @@ static inline void UICharDrawBeHitHint(int nCursorX, int nCursorY, int nBeHit)
 	if (nCursorX >= CHAR_X(173) && nCursorX <= CHAR_X(311) && nCursorY >= CHAR_Y(194) && nCursorY <= CHAR_Y(213))
 	{
 		ptPlayer = UnitGetPlayer();
-		nBlock = D2CommonUnitCalcBlockChance(ptPlayer);
-		ptStats = (MONSTATS *)D2CommonMonsterTblsGetStats(SelectGetLiveMonsterClass());
+		nBlock = UnitCalcBlockChance(ptPlayer);
+		ptStats = (MONSTATS *)MonsterTblsGetStats(SelectGetLiveMonsterClass());
 #line 272
 		D2ASSERT(ptStats);
 		if (nBlock)
@@ -210,12 +210,12 @@ static inline int UICharCalcChanceToBeHit(void)
 
 	ptUnit = UnitGetPlayer();
 	nBeHit = 100;
-	nDefence = D2CommonUnitCalcArmorClassWithBonus(ptUnit);
-	nDefence += D2CommonStatsUnitGetValue(ptUnit, 33);
+	nDefence = UnitCalcArmorClassWithBonus(ptUnit);
+	nDefence += StatsUnitGetValue(ptUnit, 33);
 	nDifficultyLevel = GameGetDifficulty();
 #line 373
 	D2ASSERT(nDifficultyLevel < NUM_DIFFICULTY_LEVELS);
-	ptStats = (MONSTATS *)D2CommonMonsterTblsGetStats(SelectGetLiveMonsterClass());
+	ptStats = (MONSTATS *)MonsterTblsGetStats(SelectGetLiveMonsterClass());
 #line 378
 	D2ASSERT(ptStats);
 	nToHit = ptStats->A1ToHit[nDifficultyLevel];
@@ -237,7 +237,7 @@ static inline int UICharCalcChanceToBeHit(void)
 	if (nToHit || nDefence)
 		nBeHit = nToHit * 100 / (nToHit + nDefence);
 	nMonsterLevel = ptStats->Level[nDifficultyLevel];
-	nBeHit = nBeHit * nMonsterLevel * 2 / (D2CommonStatsUnitGetValue(ptUnit, 12) + nMonsterLevel);
+	nBeHit = nBeHit * nMonsterLevel * 2 / (StatsUnitGetValue(ptUnit, 12) + nMonsterLevel);
 	return nBeHit;
 }
 
@@ -282,23 +282,23 @@ void __fastcall UICharDraw(void)
 	tCelContext.hCelFile = sghPanelInvChar;
 	tCelContext.dwDirection = 0;
 	tCelContext.dwFrame = 0;
-	D2gfxScaleDrawCel(&tCelContext, gnUiPanelX, CHAR_Y(256), -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, gnUiPanelX, CHAR_Y(256), -1, 5, 0);
 	tCelContext.dwFrame = 1;
-	D2gfxScaleDrawCel(&tCelContext, CHAR_X(256), CHAR_Y(256), -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, CHAR_X(256), CHAR_Y(256), -1, 5, 0);
 	tCelContext.dwFrame = 2;
-	D2gfxScaleDrawCel(&tCelContext, gnUiPanelX, CHAR_Y(432), -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, gnUiPanelX, CHAR_Y(432), -1, 5, 0);
 	tCelContext.dwFrame = 3;
-	D2gfxScaleDrawCel(&tCelContext, CHAR_X(256), CHAR_Y(432), -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, CHAR_X(256), CHAR_Y(432), -1, 5, 0);
 	nCursorX = (int)CursorGetX();
 	nCursorY = (int)CursorGetY();
 	Unicode wszUnused[50];
 	if (nCursorX >= CHAR_X(128) && nCursorX <= CHAR_X(160) && nCursorY >= CHAR_Y(388) && nCursorY <= CHAR_Y(420))
 		D2WinFontSetHoverText(D2LangStrGetStringByIndex(4144), CHAR_X(143), CHAR_Y(385), 0, 1);
-	if (D2CommonStatsUnitGetBaseValue(ptPlayer, 4))
+	if (StatsUnitGetBaseValue(ptPlayer, 4))
 	{ char szPoints[10];
 		tCelContext.hCelFile = sghPanelSkillPoints;
 		tCelContext.dwFrame = 0;
-		D2gfxScaleDrawCel(&tCelContext, CHAR_X(3), CHAR_Y(364), -1, 5, 0);
+		D2GfxScaleDrawCel(&tCelContext, CHAR_X(3), CHAR_Y(364), -1, 5, 0);
 		Unicode wszPoints[10];
 
 		D2WinFontSet(6);
@@ -306,12 +306,12 @@ void __fastcall UICharDraw(void)
 		UICharDrawTextCentered(CHAR_X(11), CHAR_Y(355), CHAR_X(88), pwszText, 1);
 		pwszText = (const WORD *)D2LangStrGetStringByIndex(4076);
 		UICharDrawTextCentered(CHAR_X(11), CHAR_Y(363), CHAR_X(88), pwszText, 1);
-		wsprintfA(szPoints, "%i", D2CommonStatsUnitGetBaseValue(ptPlayer, 4));
+		wsprintfA(szPoints, "%i", StatsUnitGetBaseValue(ptPlayer, 4));
 		D2WinFontSet(1);
 		D2LangUnicodewin2Unicode(wszPoints, szPoints, 9);
 		UICharDrawTextCentered(CHAR_X(92), CHAR_Y(360), CHAR_X(127), (WORD *)wszPoints, 0);
 	}
-	if (D2CommonStatsUnitGetBaseValue(ptPlayer, 4))
+	if (StatsUnitGetBaseValue(ptPlayer, 4))
 	{
 		for (i = 0; i < 4; i++)
 		{
@@ -319,10 +319,10 @@ void __fastcall UICharDraw(void)
 			nX = CHAR_X(sgatCharStatButtons[i].nX);
 			nY = CHAR_Y(sgatCharStatButtons[i].nY);
 			tCelContext.dwFrame = 0;
-			D2gfxScaleDrawCel(&tCelContext, nX + 5, nY + 5, -1, 5, 0);
+			D2GfxScaleDrawCel(&tCelContext, nX + 5, nY + 5, -1, 5, 0);
 			tCelContext.hCelFile = sghLevelButton;
 			tCelContext.dwFrame = sgatCharStatButtons[i].fPressed != 0;
-			D2gfxScaleDrawCel(&tCelContext, nX + 8, nY + 1, -1, 5, 0);
+			D2GfxScaleDrawCel(&tCelContext, nX + 8, nY + 1, -1, 5, 0);
 		}
 	}
 	D2WinFontSet(6);
@@ -353,12 +353,12 @@ void __fastcall UICharDraw(void)
 	D2WinFontSet(1);
 	tCelContext.hCelFile = UILoadBuySellFile();
 	tCelContext.dwFrame = (sgdwChar1013bb68 != 0) + 10;
-	D2gfxScaleDrawCel(&tCelContext, CHAR_X(128), CHAR_Y(420), -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, CHAR_X(128), CHAR_Y(420), -1, 5, 0);
 	Unicode wszNumber[128];
 
 	if (ptPlayer->eType == 0)
 	{
-		pwszText = (const WORD *)D2CommonDataTblsGetCharStats(ptPlayer->dwClassId);
+		pwszText = (const WORD *)DataTblsGetCharStats(ptPlayer->dwClassId);
 		UICharDrawTextCentered(CHAR_X(193), CHAR_Y(25), CHAR_X(310), pwszText, 0);
 		pszName = RosterGetPlayerName(ptPlayer);
 		nLength = strlen(pszName);
@@ -379,11 +379,11 @@ void __fastcall UICharDraw(void)
 		fSmall = FALSE;
 		fDrawn = FALSE;
 		dwValue = (sgatCharStats[i].dwUseTotalValue == 1 ? D2CommonOrdinal10519 : D2CommonOrdinal10521)((DWORD)ptPlayer, (DWORD)sgatCharStats[i].dwStat);
-		dwBase = D2CommonStatsUnitGetBaseValue(ptPlayer, sgatCharStats[i].dwStat);
+		dwBase = StatsUnitGetBaseValue(ptPlayer, sgatCharStats[i].dwStat);
 		switch (sgatCharStats[i].dwStat)
 		{
 		case 7:
-			dwValue = D2CommonStatsUnitCalcMaxHp(ptPlayer);
+			dwValue = StatsUnitCalcMaxHp(ptPlayer);
 		case 6:
 			if (dwValue != dwBase)
 				dwColor = 3;
@@ -398,7 +398,7 @@ void __fastcall UICharDraw(void)
 			fSmall = TRUE;
 			break;
 		case 9:
-			dwValue = D2CommonStatsUnitCalcMaxMana(ptPlayer);
+			dwValue = StatsUnitCalcMaxMana(ptPlayer);
 		case 8:
 			if (dwValue != dwBase)
 				dwColor = 3;
@@ -407,8 +407,8 @@ void __fastcall UICharDraw(void)
 			fSmall = TRUE;
 			break;
 		case 11:
-			dwValue = D2CommonStatsUnitCalcMaxStamina(ptPlayer);
-			if (D2CommonStatsUnitGetBonusValue(ptPlayer, 162) || D2CommonStatsUnitGetBonusValue(ptPlayer, 11))
+			dwValue = StatsUnitCalcMaxStamina(ptPlayer);
+			if (StatsUnitGetBonusValue(ptPlayer, 162) || StatsUnitGetBonusValue(ptPlayer, 11))
 				dwColor = 3;
 			dwValue >>= 8;
 			wsprintfA(szNumber, "%ld", dwValue);
@@ -424,40 +424,40 @@ void __fastcall UICharDraw(void)
 		case 41:
 		case 43:
 		case 45:
-			pnPenalty = (int *)D2CommonDataTblsGetDifficultyLevel(GameGetDifficulty());
+			pnPenalty = (int *)DataTblsGetDifficultyLevel(GameGetDifficulty());
 			nMaxResist = 0;
 			switch (sgatCharStats[i].dwStat)
 			{
 			case 37:
-				nMaxResist = D2CommonStatsUnitGetValue(ptPlayer, 38);
+				nMaxResist = StatsUnitGetValue(ptPlayer, 38);
 				break;
 			case 39:
-				if (D2CommonStatsUnitTestFireResistRaised(ptPlayer))
+				if (StatsUnitTestFireResistRaised(ptPlayer))
 					dwColor = 3;
-				if (D2CommonStatsUnitTestFireResistLowered(ptPlayer))
+				if (StatsUnitTestFireResistLowered(ptPlayer))
 					dwColor = 1;
-				nMaxResist = D2CommonStatsUnitGetValue(ptPlayer, 40);
+				nMaxResist = StatsUnitGetValue(ptPlayer, 40);
 				break;
 			case 41:
-				if (D2CommonStatsUnitTestLightResistRaised(ptPlayer))
+				if (StatsUnitTestLightResistRaised(ptPlayer))
 					dwColor = 3;
-				if (D2CommonStatsUnitTestLightResistLowered(ptPlayer))
+				if (StatsUnitTestLightResistLowered(ptPlayer))
 					dwColor = 1;
-				nMaxResist = D2CommonStatsUnitGetValue(ptPlayer, 42);
+				nMaxResist = StatsUnitGetValue(ptPlayer, 42);
 				break;
 			case 43:
-				if (D2CommonStatsUnitTestColdResistRaised(ptPlayer))
+				if (StatsUnitTestColdResistRaised(ptPlayer))
 					dwColor = 3;
-				if (D2CommonStatsUnitTestColdResistLowered(ptPlayer))
+				if (StatsUnitTestColdResistLowered(ptPlayer))
 					dwColor = 1;
-				nMaxResist = D2CommonStatsUnitGetValue(ptPlayer, 44);
+				nMaxResist = StatsUnitGetValue(ptPlayer, 44);
 				break;
 			case 45:
-				if (D2CommonStatsUnitTestPoisonResistRaised(ptPlayer))
+				if (StatsUnitTestPoisonResistRaised(ptPlayer))
 					dwColor = 3;
-				if (D2CommonStatsUnitTestPoisonResistLowered(ptPlayer))
+				if (StatsUnitTestPoisonResistLowered(ptPlayer))
 					dwColor = 1;
-				nMaxResist = D2CommonStatsUnitGetValue(ptPlayer, 46);
+				nMaxResist = StatsUnitGetValue(ptPlayer, 46);
 				break;
 			}
 			nResist = (int)dwValue;
@@ -484,23 +484,23 @@ void __fastcall UICharDraw(void)
 			wsprintfA(szNumber, "%ld", nResist);
 			break;
 		case 31:
-			dwValue = D2CommonUnitCalcArmorClassWithBonus(ptPlayer);
-			if (D2CommonStatsUnitTestArmorClassRaised(ptPlayer))
+			dwValue = UnitCalcArmorClassWithBonus(ptPlayer);
+			if (StatsUnitTestArmorClassRaised(ptPlayer))
 				dwColor = 3;
 			dwInventory = ptPlayer->ptInventory;
-			if (D2CommonINVENTORYFindShieldInHands(dwInventory, 0) && D2CommonStatsGetState(ptPlayer, 101))
+			if (INVENTORYFindShieldInHands(dwInventory, 0) && StatsGetState(ptPlayer, 101))
 				dwColor = 3;
-			if (D2CommonStatsUnitTestArmorClassLowered(ptPlayer))
+			if (StatsUnitTestArmorClassLowered(ptPlayer))
 				dwColor = 1;
 			wsprintfA(szNumber, "%ld", dwValue);
-			if (D2LangStrGetUseLanguage() == 6)
+			if (StrGetUseLanguage() == 6)
 				fSmall = TRUE;
 			break;
 		case 30:
-			dwLevel = D2CommonStatsUnitGetBaseValue(ptPlayer, 12);
+			dwLevel = StatsUnitGetBaseValue(ptPlayer, 12);
 			dwClass = ptPlayer->dwClassId;
-			if (dwLevel != (DWORD)D2CommonDataTblsGetMaxLevel(dwClass))
-				dwValue = D2CommonDataTblsGetExperience(dwClass, dwLevel);
+			if (dwLevel != (DWORD)DataTblsGetMaxLevel(dwClass))
+				dwValue = DataTblsGetExperience(dwClass, dwLevel);
 		case 13:
 			StrFormatUnsigned(wszNumber, dwValue, 128);
 			UICharDrawTextCentered(CHAR_X(sgatCharStats[i].nLeft), CHAR_Y(sgatCharStats[i].nY), CHAR_X(sgatCharStats[i].nRight), (WORD *)wszNumber, 0);
@@ -542,7 +542,7 @@ static inline int UICharClassToHit(UNIT *ptPlayer, int nToHit)
 
 	if (ptPlayer->eType == 0)
 	{
-		ptStats = (CHARSTATSTXT *)D2CommonDataTblsGetCharStats(ptPlayer->dwClassId);
+		ptStats = (CHARSTATSTXT *)DataTblsGetCharStats(ptPlayer->dwClassId);
 #line 294
 		D2ASSERT(ptStats);
 		nToHit += ptStats->ToHitFactor;
@@ -568,7 +568,7 @@ static int __fastcall UICharCalcChanceToHit(int nToHit)
 #line 318
 	D2ASSERT(nDifficultyLevel < NUM_DIFFICULTY_LEVELS);
 	nClass = SelectGetMonsterClass();
-	ptStats = (MONSTATS *)D2CommonMonsterTblsGetStats(nClass);
+	ptStats = (MONSTATS *)MonsterTblsGetStats(nClass);
 #line 323
 	D2ASSERT(ptStats);
 	nDefence = ptStats->AC[nDifficultyLevel];
@@ -585,7 +585,7 @@ static int __fastcall UICharCalcChanceToHit(int nToHit)
 	}
 	if (nToHit || nDefence)
 		nChance = nToHit * 100 / (nToHit + nDefence);
-	nLevel = D2CommonStatsUnitGetValue(ptPlayer, 12);
+	nLevel = StatsUnitGetValue(ptPlayer, 12);
 	nChance = nChance * nLevel * 2 / (nLevel + ptStats->Level[nDifficultyLevel]);
 	if (nChance < 5)
 		return 5;
@@ -609,7 +609,7 @@ static __inline void UICharOnClickOutside(_PARAMS *ptMsg)
 		if (CursorGetState() == 6)
 			UISendCursorItemBack();
 		ptMsg->dwHandled = 1;
-		StormSMsgBreakHandlerChain(ptMsg);
+		SMsgBreakHandlerChain(ptMsg);
 		return;
 	}
 	ptMsg->dwHandled = 0;
@@ -630,7 +630,7 @@ void __stdcall UICharOnLButtonDown(_PARAMS *ptMsg)
 		ptMsg->dwHandled = 1;
 		ptMsg->dwResult = 0;
 		SoundInstCreateOrReuse(4, NULL, 0, 0, 0);
-		StormSMsgBreakHandlerChain(ptMsg);
+		SMsgBreakHandlerChain(ptMsg);
 		return;
 	}
 	if (!CHAR_OVER_SHEET(nX, nY))
@@ -639,7 +639,7 @@ void __stdcall UICharOnLButtonDown(_PARAMS *ptMsg)
 		return;
 	}
 	t60 = UnitGetPlayer();
-	if (D2CommonStatsUnitGetBaseValue(t60, 4))
+	if (StatsUnitGetBaseValue(t60, 4))
 	{
 		i = 0; while (i < 4)
 		{
@@ -649,13 +649,13 @@ void __stdcall UICharOnLButtonDown(_PARAMS *ptMsg)
 				ptMsg->dwHandled = 1;
 				ptMsg->dwResult = 0;
 				SoundInstCreateOrReuse(5, NULL, 0, 0, 0);
-				StormSMsgBreakHandlerChain(ptMsg);
+				SMsgBreakHandlerChain(ptMsg);
 				return; }
 			i++;
 		} }
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 void __stdcall UICharOnLButtonUp(_PARAMS *ptMsg)
@@ -682,7 +682,7 @@ void __stdcall UICharOnLButtonUp(_PARAMS *ptMsg)
 		return;
 	}
 	ptPlayer = UnitGetPlayer();
-	if (D2CommonStatsUnitGetBaseValue(ptPlayer, 4))
+	if (StatsUnitGetBaseValue(ptPlayer, 4))
 	{
 		for (i = 0; i < 4; i++)
 		{
@@ -690,14 +690,14 @@ void __stdcall UICharOnLButtonUp(_PARAMS *ptMsg)
 			if (CHAR_OVER_BUTTON(&sgatCharStatButtons[i], nX, nY))
 			{
 
-				nPoints = D2CommonStatsUnitGetValue(ptPlayer, 4);
+				nPoints = StatsUnitGetValue(ptPlayer, 4);
 				nCount = GetKeyState(VK_SHIFT) >= 0 ? 1 : nPoints;
 				for (nPoints = nCount; nPoints > 0; nPoints--)
 					MsgSendCommandWord(58, sgatCharStatButtons[i].wStat);
 				GameButtonsClear();
 				ptMsg->dwHandled = 1;
 				ptMsg->dwResult = 0;
-				StormSMsgBreakHandlerChain(ptMsg);
+				SMsgBreakHandlerChain(ptMsg);
 				return;
 			}
 		}
@@ -705,7 +705,7 @@ void __stdcall UICharOnLButtonUp(_PARAMS *ptMsg)
 	GameButtonsClear();
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 void __fastcall UICharClearNumberBoxUp(void)

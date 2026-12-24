@@ -2,6 +2,7 @@
 #define MATCH_D2MCPCLIENT_IMPORTS_H
 
 #include <windows.h>
+#include "Fog.h"
 
 struct D2QSSOCKET;
 struct SAFESOCK;
@@ -21,9 +22,5 @@ void __stdcall D2QSSocketStart(D2QSSOCKET *pSocket);
 void __stdcall D2QSSocketStop(D2QSSOCKET *pSocket);
 void __stdcall D2QSSocketSetDispatcher(D2QSSOCKET *pSocket, D2QSDISPATCH fpDispatcher, void *pContext);
 SAFESOCK *__stdcall D2QSSocketGetConnection(D2QSSOCKET *pSocket);
-
-extern "C" DWORD __stdcall StormOrdinal506(DWORD);
-#define StormSStrLen(pszString) \
-	StormOrdinal506((DWORD)(pszString))
 
 #endif

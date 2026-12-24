@@ -1,9 +1,9 @@
 LIBRARY Storm
 EXPORTS
-    StormOrdinal401@16 @401 NONAME
-    StormOrdinal403@16 @403 NONAME
-    StormOrdinal252@4 @252 NONAME
-    StormOrdinal253@4 @253 NONAME
-    StormOrdinal266@16 @266 NONAME
-    StormOrdinal267@8 @267 NONAME
-    StormOrdinal269@20 @269 NONAME
+    SMemAlloc@16 @401 NONAME
+    SMemFree@16 @403 NONAME
+    SFileCloseArchive@4 @252 NONAME
+    SFileCloseFile@4 @253 NONAME
+    SFileOpenArchive@16 @266 NONAME
+    SFileOpenFile@8 @267 NONAME
+    SFileReadFile@20 @269 NONAME

@@ -1,6 +1,6 @@
 #define D2_THIS_FILE "C:\\Projects\\Diablo2\\Source\\D2Win\\Src\\D2WinSmack.cpp"
 #include "D2Win.h"
-#include "D2Macros.h"
+#include "Macros.h"
 
 static char sgszSmackFile[260] = {0};
 static BYTE sgbSmackFlag = 0;
@@ -38,30 +38,39 @@ D2WINSMACK *__fastcall D2WinSmackCreate(int nX, int nY, int nWidth, int nHeight,
 	return ptData;
 }
 
-BOOL __stdcall D2WinSmackOpen(D2WINSMACK *ptData, const char *pszFile, BYTE bFlag)
+BOOL __stdcall D2WinSmackOpen(void *hChild, const char *pszFile, BYTE bFlag)
 {
+	D2WINSMACK *ptData;
+
+	ptData = (D2WINSMACK *)hChild;
 #line 81
 	D2ASSERT(ptData->eType == D2WIN_SMACK);
 	strncpy(ptData->szFile, pszFile, sizeof(ptData->szFile));
-	D2gfxWindowCloseSmack(&ptData->tView);
-	D2gfxWindowOpenSmack(ptData->szFile, &ptData->tView, bFlag);
+	D2GfxWindowCloseSmack(&ptData->tView);
+	D2GfxWindowOpenSmack(ptData->szFile, &ptData->tView, bFlag);
 	strncpy(sgszSmackFile, pszFile, sizeof(sgszSmackFile));
 	sgbSmackFlag = bFlag;
 	return TRUE;
 }
 
-BOOL __stdcall D2WinSmackClose(D2WINSMACK *ptData)
+BOOL __stdcall D2WinSmackClose(void *hChild)
 {
+	D2WINSMACK *ptData;
+
+	ptData = (D2WINSMACK *)hChild;
 #line 100
 	D2ASSERT(ptData->eType == D2WIN_SMACK);
-	D2gfxWindowCloseSmack(&ptData->tView);
+	D2GfxWindowCloseSmack(&ptData->tView);
 	if (!sgfSmackReopen)
 		DeleteFileA(ptData->szFile);
 	return TRUE;
 }
 
-BOOL __stdcall D2WinSmackSetPos(D2WINSMACK *ptData, int nX, int nY)
+BOOL __stdcall D2WinSmackSetPos(void *hChild, int nX, int nY)
 {
+	D2WINSMACK *ptData;
+
+	ptData = (D2WINSMACK *)hChild;
 #line 121
 	D2ASSERT(ptData->eType == D2WIN_SMACK);
 	ptData->nX = nX;
@@ -71,11 +80,14 @@ BOOL __stdcall D2WinSmackSetPos(D2WINSMACK *ptData, int nX, int nY)
 	return TRUE;
 }
 
-DWORD __fastcall D2WinSmackDestroy(D2WINSMACK *ptData)
+DWORD __fastcall D2WinSmackDestroy(void *hChild)
 {
+	D2WINSMACK *ptData;
+
+	ptData = (D2WINSMACK *)hChild;
 #line 138
 	D2ASSERT(ptData->eType == D2WIN_SMACK);
-	D2gfxWindowCloseSmack(&ptData->tView);
+	D2GfxWindowCloseSmack(&ptData->tView);
 	if (!sgfSmackReopen)
 		DeleteFileA(ptData->szFile);
 	return D2WinMainFreeChild(ptData);
@@ -101,16 +113,15 @@ BOOL __fastcall D2WinSmackDraw(D2WINSMACK *ptData)
 		{
 			pszFile = sgszSmackFile;
 			bFlag = sgbSmackFlag;
-			D2_OPAQUE(pszFile);
 			strncpy(ptData->szFile, pszFile, sizeof(ptData->szFile));
-			D2gfxWindowCloseSmack(&ptData->tView);
-			D2gfxWindowOpenSmack(ptData->szFile, &ptData->tView, bFlag);
+			D2GfxWindowCloseSmack(&ptData->tView);
+			D2GfxWindowOpenSmack(ptData->szFile, &ptData->tView, bFlag);
 			strncpy(sgszSmackFile, pszFile, sizeof(sgszSmackFile));
 			sgbSmackFlag = bFlag;
 		}
 		sgfSmackReopen = FALSE;
 	}
-	D2gfxWindowDrawSmackFrame(&ptData->tView);
+	D2GfxWindowDrawSmackFrame(&ptData->tView);
 	return TRUE;
 }
 

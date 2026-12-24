@@ -9,9 +9,8 @@ typedef int(__fastcall *PFNPLRMODEDO)(GAME *ptGame, UNIT *hPlayer);
 typedef void(__fastcall *PFNPLRMODEEVENT)(GAME *ptGame, UNIT *hPlayer);
 
 void __fastcall PlrModeStartNeutral(GAME *ptGame, UNIT *hPlayer, int nMode, int nX, int nY);
-int __fastcall PlrModeUpdateNone(GAME *ptGame, UNIT *hPlayer);
+int __fastcall PlrModeUpdateDead(GAME *ptGame, UNIT *hPlayer);
 void __fastcall PlrModeStartMoveToUnit(GAME *ptGame, UNIT *hPlayer, int nMode, UNIT *hTarget);
-void __fastcall PlrModeStartMove(GAME *ptGame, UNIT *hPlayer, int nMode);
 void __fastcall PlrModeStartMoveTo(GAME *ptGame, UNIT *hPlayer, int nMode, int nX, int nY);
 int __fastcall PlrModeUpdateMove(GAME *ptGame, UNIT *hPlayer);
 UNIT *__fastcall PlrModeCreateCorpse(GAME *ptGame, UNIT *hPlayer, int nX, int nY, GAMEROOM *hRoom);
@@ -34,12 +33,13 @@ void __fastcall PlrModeEventRegenerate(GAME *ptGame, UNIT *hPlayer);
 void __fastcall PlrModeEventEndMode(GAME *ptGame, UNIT *hPlayer);
 void __fastcall PlrModeEventUpdateMode(GAME *ptGame, UNIT *hPlayer);
 void __fastcall PlrModeSendUnit(GAME *ptGame, UNIT *hUnit, CLIENT *ptClient, BOOL fNoItems);
-void __fastcall PlrModeStartXY(GAME *ptGame, UNIT *hPlayer, void *ptSkill, int nMode, int nX, int nY, BOOL fForce);
+void __fastcall PlrModeStartXY(GAME *ptGame, UNIT *hPlayer, SKILL *ptSkill, int nMode, int nX, int nY, BOOL fForce);
 BOOL __fastcall PlrModeCanStart(UNIT *hPlayer, int nMode);
-void __fastcall PlrModeStartID(GAME *ptGame, UNIT *hPlayer, void *ptSkill, int nMode, DWORD dwType, DWORD dwId, BOOL fForce);
-void __fastcall PlrModeEventChat(GAME *ptGame, UNIT *hPlayer);
+void __fastcall PlrModeStartID(GAME *ptGame, UNIT *hPlayer, SKILL *ptSkill, int nMode, DWORD dwType, DWORD dwId, BOOL fForce);
+void __fastcall PlrModeEventChatEnd(GAME *ptGame, UNIT *hPlayer);
 void __fastcall PlrModeEventPeriodic(GAME *ptGame, UNIT *hPlayer);
 void __fastcall PlrModeEvent(GAME *ptGame, UNIT *hPlayer, int eEventType);
 void __fastcall PlrModeLogHack(const char *pszDesc, const char *pszFile, int nLine);
 
+void __fastcall PlrModeStartMove(GAME *ptGame, UNIT *hPlayer, int nMode);
 #endif

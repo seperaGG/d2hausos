@@ -583,8 +583,8 @@ int __fastcall PathMiscOnKnockbackServer(PTPATHINFO ptPathInfo)
 }
 
 typedef float (__stdcall *PFNFOGANGLE)(DWORD nAngle);
-#define FogCosine	((PFNFOGANGLE)FogD2QSSocketCosineRaw)
-#define FogSine		((PFNFOGANGLE)FogD2QSSocketSineRaw)
+#define FogCosine	((PFNFOGANGLE)D2QSSocketCosineRaw)
+#define FogSine		((PFNFOGANGLE)D2QSSocketSineRaw)
 
 void __fastcall PathMiscMissileE(PTPATH ptPath, D2SEED *ptSeed)
 {

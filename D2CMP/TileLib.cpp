@@ -1,16 +1,16 @@
 #define D2_THIS_FILE "C:\\Projects\\Diablo2\\Source\\D2CMP\\Src\\TileLib.cpp"
 #include "D2Cmp.h"
 
-#include "D2Macros.h"
+#include "Macros.h"
 
 #define MAX_TILEPROJECT 32
 
-void WINAPI TileLibrarySetHardwareFree(void(__fastcall *pfnFree)(D2TILE *ptTile))
+void WINAPI D2CMPTileLibrarySetHardwareFree(void(__fastcall *pfnFree)(D2TILE *ptTile))
 {
 	TileCacheSetHardwareFree(pfnFree);
 }
 
-void WINAPI TileLibraryAddProject(D2FINDTILEKEY ***ptTileLibrary, const char *szName)
+void WINAPI D2CMPTileLibraryAddProject(D2FINDTILEKEY ***ptTileLibrary, const char *szName)
 {
 	int ii;
 
@@ -22,7 +22,7 @@ void WINAPI TileLibraryAddProject(D2FINDTILEKEY ***ptTileLibrary, const char *sz
 	{
 		if (!ptTileLibrary[ii])
 		{
-			TileProjectsGet(&ptTileLibrary[ii], szName);
+			D2CMPTileProjectsGet(&ptTileLibrary[ii], szName);
 			break;
 		}
 	}
@@ -50,7 +50,7 @@ void WINAPI TileLibraryRemoveProject(D2FINDTILEKEY ***ptTileLibrary, D2TILEPROJE
 	}
 }
 
-int WINAPI TileLibraryFindTiles(D2FINDTILEKEY ***ptTileLibrary, DWORD dwValue1, DWORD dwValue2, DWORD dwValue3, D2TILE **pptTiles, int nMax)
+int WINAPI D2CMPTileLibraryFindTiles(D2FINDTILEKEY ***ptTileLibrary, DWORD dwValue1, DWORD dwValue2, DWORD dwValue3, D2TILE **pptTiles, int nMax)
 {
 	int nLeft;
 	int nFound;
@@ -74,84 +74,84 @@ int WINAPI TileLibraryFindTiles(D2FINDTILEKEY ***ptTileLibrary, DWORD dwValue1, 
 	return nMax - nLeft;
 }
 
-DWORD WINAPI TileGetBaseTile(D2TILE *hTile)
+DWORD WINAPI D2CMPTileGetBaseTile(D2TILE *hTile)
 {
 #line 120
 	D2WARN(hTile);
 	return hTile->dwOrientation;
 }
 
-DWORD WINAPI TileGetStyle(D2TILE *hTile)
+DWORD WINAPI D2CMPTileGetStyle(D2TILE *hTile)
 {
 #line 121
 	D2WARN(hTile);
 	return hTile->dwStyle;
 }
 
-DWORD WINAPI TileGetFlags(D2TILE *hTile)
+DWORD WINAPI D2CMPTileGetFlags(D2TILE *hTile)
 {
 #line 122
 	D2WARN(hTile);
 	return hTile->wFlags;
 }
 
-DWORD WINAPI TileGetWidth(D2TILE *hTile)
+DWORD WINAPI D2CMPTileGetWidth(D2TILE *hTile)
 {
 #line 123
 	D2WARN(hTile);
 	return hTile->dwWidth;
 }
 
-DWORD WINAPI TileGetRarity(D2TILE *hTile)
+DWORD WINAPI D2CMPTileGetRarity(D2TILE *hTile)
 {
 #line 124
 	D2WARN(hTile);
 	return hTile->dwRarity;
 }
 
-DWORD WINAPI TileGetSequence(D2TILE *hTile)
+DWORD WINAPI D2CMPTileGetSequence(D2TILE *hTile)
 {
 #line 125
 	D2WARN(hTile);
 	return hTile->dwSequence;
 }
 
-DWORD WINAPI TileGetFirstDword(D2TILE *hTile)
+DWORD WINAPI D2CMPTileGetFirstDword(D2TILE *hTile)
 {
 #line 126
 	D2WARN(hTile);
 	return hTile->field_00;
 }
 
-DWORD WINAPI TileGetHeight(D2TILE *hTile)
+DWORD WINAPI D2CMPTileGetHeight(D2TILE *hTile)
 {
 #line 127
 	D2WARN(hTile);
 	return hTile->dwHeight;
 }
 
-BYTE *WINAPI TileGetCollisionMask(D2TILE *hTile)
+BYTE *WINAPI D2CMPTileGetCollisionMask(D2TILE *hTile)
 {
 #line 128
 	D2WARN(hTile);
 	return hTile->abCollisionMask;
 }
 
-DWORD WINAPI TileGetFifthDword(D2TILE *hTile)
+DWORD WINAPI D2CMPTileGetFifthDword(D2TILE *hTile)
 {
 #line 129
 	D2WARN(hTile);
 	return hTile->field_10;
 }
 
-WORD WINAPI TileGetYOffset(D2TILE *hTile)
+WORD WINAPI D2CMPTileGetYOffset(D2TILE *hTile)
 {
 #line 130
 	D2WARN(hTile);
 	return hTile->wYOffset;
 }
 
-char *WINAPI TileGetProjectName(D2TILE *hTile)
+char *WINAPI D2CMPTileGetProjectName(D2TILE *hTile)
 {
 #line 131
 	D2WARN(hTile);

@@ -1,6 +1,6 @@
 #define D2_THIS_FILE "C:\\Projects\\Diablo2\\Source\\D2CMP\\Src\\DrwCntxt.cpp"
 #include "D2Cmp.h"
-#include "D2Macros.h"
+#include "Macros.h"
 
 DWORD WINAPI DrawContextIdentity(DWORD dwValue)
 {

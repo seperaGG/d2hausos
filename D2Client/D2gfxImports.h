@@ -28,18 +28,18 @@
 	((BOOL)((DWORD(__fastcall *)(void))D2gfxOrdinal10016)())
 #endif
 
-#ifndef D2gfxWindowUpdateMinimized
-#define D2gfxWindowUpdateMinimized() \
+#ifndef D2GfxWindowUpdateMinimized
+#define D2GfxWindowUpdateMinimized() \
 	((BOOL)D2gfxOrdinal10026())
 #endif
 
-#ifndef D2gfxWindowGetHandle
-#define D2gfxWindowGetHandle() \
+#ifndef D2GfxWindowGetHandle
+#define D2GfxWindowGetHandle() \
 	((HWND)D2gfxOrdinal10027())
 #endif
 
-#ifndef D2gfxWindowPlayCutscene
-#define D2gfxWindowPlayCutscene(dwFileName, dwMode, dwTickProc) \
+#ifndef D2GfxWindowPlayCutscene
+#define D2GfxWindowPlayCutscene(dwFileName, dwMode, dwTickProc) \
 	D2gfxOrdinal10034((DWORD)(dwFileName), (DWORD)(dwMode), (DWORD)(dwTickProc))
 #endif
 
@@ -58,113 +58,113 @@
 	((BOOL)((DWORD(__fastcall *)(void))D2gfxOrdinal10045)())
 #endif
 
-#ifndef D2gfxScaleDrawDiamond
-#define D2gfxScaleDrawDiamond(dwRect, bColor) \
+#ifndef D2GfxScaleDrawDiamond
+#define D2GfxScaleDrawDiamond(dwRect, bColor) \
 	D2gfxOrdinal10051((DWORD)(dwRect), (DWORD)(bColor))
 #endif
 
-#ifndef D2gfxScaleFillSpan
-#define D2gfxScaleFillSpan(dwX1, dwY1, dwX2, dwY2, dwColor, dwMode)                                \
+#ifndef D2GfxScaleFillSpan
+#define D2GfxScaleFillSpan(dwX1, dwY1, dwX2, dwY2, dwColor, dwMode)                                \
 	D2gfxOrdinal10055((DWORD)(dwX1), (DWORD)(dwY1), (DWORD)(dwX2), (DWORD)(dwY2), (BYTE)(dwColor), \
 		(DWORD)(dwMode))
 #endif
 
-#ifndef D2gfxScaleDrawLine
-#define D2gfxScaleDrawLine(dwX1, dwY1, dwX2, dwY2, dwColor, dwAlpha)                               \
+#ifndef D2GfxScaleDrawLine
+#define D2GfxScaleDrawLine(dwX1, dwY1, dwX2, dwY2, dwColor, dwAlpha)                               \
 	D2gfxOrdinal10057((DWORD)(dwX1), (DWORD)(dwY1), (DWORD)(dwX2), (DWORD)(dwY2), (BYTE)(dwColor), \
 		(BYTE)(dwAlpha))
 #endif
 
-#ifndef D2gfxScaleClearBackBuffer
-#define D2gfxScaleClearBackBuffer(dwArg) \
+#ifndef D2GfxScaleClearBackBuffer
+#define D2GfxScaleClearBackBuffer(dwArg) \
 	D2gfxOrdinal10058((DWORD)(dwArg))
 #endif
 
-#ifndef D2gfxScaleApply
-#define D2gfxScaleApply() \
+#ifndef D2GfxScaleApply
+#define D2GfxScaleApply() \
 	D2gfxOrdinal10059()
 #endif
 
-#ifndef D2gfxScaleGet
-#define D2gfxScaleGet() \
+#ifndef D2GfxScaleGet
+#define D2GfxScaleGet() \
 	((int)((DWORD(__fastcall *)(void))D2gfxOrdinal10060)())
 #endif
 
-#ifndef D2gfxScaleReset
-#define D2gfxScaleReset() \
+#ifndef D2GfxScaleReset
+#define D2GfxScaleReset() \
 	D2gfxOrdinal10061()
 #endif
 
-#ifndef D2gfxScaleSetPerspectiveCenter
-#define D2gfxScaleSetPerspectiveCenter(nX, nY) \
+#ifndef D2GfxScaleSetPerspectiveCenter
+#define D2GfxScaleSetPerspectiveCenter(nX, nY) \
 	D2gfxOrdinal10064((DWORD)(nX), (DWORD)(nY))
 #endif
 
-#ifndef D2gfxScaleTestPerspectiveRange
-#define D2gfxScaleTestPerspectiveRange(nX, nY) \
+#ifndef D2GfxScaleTestPerspectiveRange
+#define D2GfxScaleTestPerspectiveRange(nX, nY) \
 	((BOOL)D2gfxOrdinal10065((DWORD)(nX), (DWORD)(nY)))
 #endif
 
-#ifndef D2gfxScaleProjectPoint
-#define D2gfxScaleProjectPoint(dwX, dwY, dwZ, dwScreenX, dwScreenY) \
+#ifndef D2GfxScaleProjectPoint
+#define D2GfxScaleProjectPoint(dwX, dwY, dwZ, dwScreenX, dwScreenY) \
 	D2gfxOrdinal10066((DWORD)(dwX), (DWORD)(dwY), (DWORD)(dwZ), (DWORD)(dwScreenX), (DWORD)(dwScreenY))
 #endif
 
-#ifndef D2gfxScaleProjectPointDepth
-#define D2gfxScaleProjectPointDepth(dwX, dwY, dwZ, dwScreenX, dwScreenY, dwFar)                         \
+#ifndef D2GfxScaleProjectPointDepth
+#define D2GfxScaleProjectPointDepth(dwX, dwY, dwZ, dwScreenX, dwScreenY, dwFar)                         \
 	D2gfxOrdinal10067((DWORD)(dwX), (DWORD)(dwY), (DWORD)(dwZ), (DWORD)(dwScreenX), (DWORD)(dwScreenY), \
 		(DWORD)(dwFar))
 #endif
 
-#ifndef D2gfxScaleSetDebugLightGrid
-#define D2gfxScaleSetDebugLightGrid(dwPalette, dwGrid, dwLightX, dwLightY) \
+#ifndef D2GfxScaleSetDebugLightGrid
+#define D2GfxScaleSetDebugLightGrid(dwPalette, dwGrid, dwLightX, dwLightY) \
 	D2gfxOrdinal10070((DWORD)(dwPalette), (DWORD)(dwGrid), (DWORD)(dwLightX), (DWORD)(dwLightY))
 #endif
 
-#ifndef D2gfxScaleDrawCelPerspective
-#define D2gfxScaleDrawCelPerspective(dwCelContext, dwX, dwY, dwColor, dwMode, dwBoundary, dwPreMap)         \
+#ifndef D2GfxScaleDrawCelPerspective
+#define D2GfxScaleDrawCelPerspective(dwCelContext, dwX, dwY, dwColor, dwMode, dwBoundary, dwPreMap)         \
 	D2gfxOrdinal10071((DWORD)(dwCelContext), (DWORD)(dwX), (DWORD)(dwY), (DWORD)(dwColor), (DWORD)(dwMode), \
 		(DWORD)(dwBoundary), (DWORD)(dwPreMap))
 #endif
 
-#ifndef D2gfxScaleDrawCel
-#define D2gfxScaleDrawCel(dwCelContext, dwX, dwY, dwColor, dwMode, dwPreMap)                            \
+#ifndef D2GfxScaleDrawCel
+#define D2GfxScaleDrawCel(dwCelContext, dwX, dwY, dwColor, dwMode, dwPreMap)                            \
 	D2gfxOrdinal10072((DWORD)(dwCelContext), (int)(dwX), (int)(dwY), (DWORD)(dwColor), (DWORD)(dwMode), \
 		(DWORD)(dwPreMap))
 #endif
 
-#ifndef D2gfxScaleDrawCelPalette
-#define D2gfxScaleDrawCelPalette(dwCelContext, dwX, dwY, dwColor, dwMode, dwPaletteIndex)                   \
+#ifndef D2GfxScaleDrawCelPalette
+#define D2GfxScaleDrawCelPalette(dwCelContext, dwX, dwY, dwColor, dwMode, dwPaletteIndex)                   \
 	D2gfxOrdinal10073((DWORD)(dwCelContext), (DWORD)(dwX), (DWORD)(dwY), (DWORD)(dwColor), (DWORD)(dwMode), \
 		(DWORD)(dwPaletteIndex))
 #endif
 
-#ifndef D2gfxWindowDrawCelOutline
-#define D2gfxWindowDrawCelOutline(dwCelContext, dwX, dwY, dwColor) \
+#ifndef D2GfxWindowDrawCelOutline
+#define D2GfxWindowDrawCelOutline(dwCelContext, dwX, dwY, dwColor) \
 	D2gfxOrdinal10076((DWORD)(dwCelContext), (DWORD)(dwX), (DWORD)(dwY), (BYTE)(dwColor))
 #endif
 
-#ifndef D2gfxScaleDrawTile
-#define D2gfxScaleDrawTile(dwTile, dwVertices, dwX, dwY, dwTileX, dwTileY, dwAlpha, dwBoundaryMode,       \
+#ifndef D2GfxScaleDrawTile
+#define D2GfxScaleDrawTile(dwTile, dwVertices, dwX, dwY, dwTileX, dwTileY, dwAlpha, dwBoundaryMode,       \
 	dwFilter)                                                                                             \
 	D2gfxOrdinal10079((DWORD)(dwTile), (DWORD)(dwVertices), (DWORD)(dwX), (DWORD)(dwY), (DWORD)(dwTileX), \
 		(DWORD)(dwTileY), (BYTE)(dwAlpha), (DWORD)(dwBoundaryMode), (DWORD)(dwFilter))
 #endif
 
-#ifndef D2gfxWindowDrawWallOpaque
-#define D2gfxWindowDrawWallOpaque(dwTile, dwX, dwY, dwLight, dwBoundaryMode)         \
+#ifndef D2GfxWindowDrawWallOpaque
+#define D2GfxWindowDrawWallOpaque(dwTile, dwX, dwY, dwLight, dwBoundaryMode)         \
 	D2gfxOrdinal10080((DWORD)(dwTile), (DWORD)(dwX), (DWORD)(dwY), (DWORD)(dwLight), \
 		(DWORD)(dwBoundaryMode))
 #endif
 
-#ifndef D2gfxWindowDrawWallAlpha
-#define D2gfxWindowDrawWallAlpha(dwTile, dwX, dwY, dwLight, dwBoundaryMode, dwAlpha) \
+#ifndef D2GfxWindowDrawWallAlpha
+#define D2GfxWindowDrawWallAlpha(dwTile, dwX, dwY, dwLight, dwBoundaryMode, dwAlpha) \
 	D2gfxOrdinal10081((DWORD)(dwTile), (DWORD)(dwX), (DWORD)(dwY), (DWORD)(dwLight), \
 		(DWORD)(dwBoundaryMode), (BYTE)(dwAlpha))
 #endif
 
-#ifndef D2gfxWindowDrawWallOneLight
-#define D2gfxWindowDrawWallOneLight(dwTile, dwX, dwY, dwLight, dwBoundaryMode)       \
+#ifndef D2GfxWindowDrawWallOneLight
+#define D2GfxWindowDrawWallOneLight(dwTile, dwX, dwY, dwLight, dwBoundaryMode)       \
 	D2gfxOrdinal10082((DWORD)(dwTile), (DWORD)(dwX), (DWORD)(dwY), (DWORD)(dwLight), \
 		(DWORD)(dwBoundaryMode))
 #endif
@@ -184,14 +184,14 @@
 #ifndef D2GfxGetFlatLightingRaw
 #define D2GfxGetFlatLightingRaw D2gfxOrdinal10016
 #endif
-#ifndef D2gfxWindowUpdateMinimizedRaw
-#define D2gfxWindowUpdateMinimizedRaw D2gfxOrdinal10026
+#ifndef D2GfxWindowUpdateMinimizedRaw
+#define D2GfxWindowUpdateMinimizedRaw D2gfxOrdinal10026
 #endif
-#ifndef D2gfxWindowGetHandleRaw
-#define D2gfxWindowGetHandleRaw D2gfxOrdinal10027
+#ifndef D2GfxWindowGetHandleRaw
+#define D2GfxWindowGetHandleRaw D2gfxOrdinal10027
 #endif
-#ifndef D2gfxWindowPlayCutsceneRaw
-#define D2gfxWindowPlayCutsceneRaw D2gfxOrdinal10034
+#ifndef D2GfxWindowPlayCutsceneRaw
+#define D2GfxWindowPlayCutsceneRaw D2gfxOrdinal10034
 #endif
 #ifndef D2GfxBeginFrameRaw
 #define D2GfxBeginFrameRaw D2gfxOrdinal10044
@@ -199,65 +199,65 @@
 #ifndef D2GfxEndFrameAndPresentRaw
 #define D2GfxEndFrameAndPresentRaw D2gfxOrdinal10045
 #endif
-#ifndef D2gfxScaleDrawDiamondRaw
-#define D2gfxScaleDrawDiamondRaw D2gfxOrdinal10051
+#ifndef D2GfxScaleDrawDiamondRaw
+#define D2GfxScaleDrawDiamondRaw D2gfxOrdinal10051
 #endif
-#ifndef D2gfxScaleFillSpanRaw
-#define D2gfxScaleFillSpanRaw D2gfxOrdinal10055
+#ifndef D2GfxScaleFillSpanRaw
+#define D2GfxScaleFillSpanRaw D2gfxOrdinal10055
 #endif
-#ifndef D2gfxScaleDrawLineRaw
-#define D2gfxScaleDrawLineRaw D2gfxOrdinal10057
+#ifndef D2GfxScaleDrawLineRaw
+#define D2GfxScaleDrawLineRaw D2gfxOrdinal10057
 #endif
-#ifndef D2gfxScaleClearBackBufferRaw
-#define D2gfxScaleClearBackBufferRaw D2gfxOrdinal10058
+#ifndef D2GfxScaleClearBackBufferRaw
+#define D2GfxScaleClearBackBufferRaw D2gfxOrdinal10058
 #endif
-#ifndef D2gfxScaleApplyRaw
-#define D2gfxScaleApplyRaw D2gfxOrdinal10059
+#ifndef D2GfxScaleApplyRaw
+#define D2GfxScaleApplyRaw D2gfxOrdinal10059
 #endif
-#ifndef D2gfxScaleGetRaw
-#define D2gfxScaleGetRaw D2gfxOrdinal10060
+#ifndef D2GfxScaleGetRaw
+#define D2GfxScaleGetRaw D2gfxOrdinal10060
 #endif
-#ifndef D2gfxScaleResetRaw
-#define D2gfxScaleResetRaw D2gfxOrdinal10061
+#ifndef D2GfxScaleResetRaw
+#define D2GfxScaleResetRaw D2gfxOrdinal10061
 #endif
-#ifndef D2gfxScaleSetPerspectiveCenterRaw
-#define D2gfxScaleSetPerspectiveCenterRaw D2gfxOrdinal10064
+#ifndef D2GfxScaleSetPerspectiveCenterRaw
+#define D2GfxScaleSetPerspectiveCenterRaw D2gfxOrdinal10064
 #endif
-#ifndef D2gfxScaleTestPerspectiveRangeRaw
-#define D2gfxScaleTestPerspectiveRangeRaw D2gfxOrdinal10065
+#ifndef D2GfxScaleTestPerspectiveRangeRaw
+#define D2GfxScaleTestPerspectiveRangeRaw D2gfxOrdinal10065
 #endif
-#ifndef D2gfxScaleProjectPointRaw
-#define D2gfxScaleProjectPointRaw D2gfxOrdinal10066
+#ifndef D2GfxScaleProjectPointRaw
+#define D2GfxScaleProjectPointRaw D2gfxOrdinal10066
 #endif
-#ifndef D2gfxScaleProjectPointDepthRaw
-#define D2gfxScaleProjectPointDepthRaw D2gfxOrdinal10067
+#ifndef D2GfxScaleProjectPointDepthRaw
+#define D2GfxScaleProjectPointDepthRaw D2gfxOrdinal10067
 #endif
-#ifndef D2gfxScaleSetDebugLightGridRaw
-#define D2gfxScaleSetDebugLightGridRaw D2gfxOrdinal10070
+#ifndef D2GfxScaleSetDebugLightGridRaw
+#define D2GfxScaleSetDebugLightGridRaw D2gfxOrdinal10070
 #endif
-#ifndef D2gfxScaleDrawCelPerspectiveRaw
-#define D2gfxScaleDrawCelPerspectiveRaw D2gfxOrdinal10071
+#ifndef D2GfxScaleDrawCelPerspectiveRaw
+#define D2GfxScaleDrawCelPerspectiveRaw D2gfxOrdinal10071
 #endif
-#ifndef D2gfxScaleDrawCelRaw
-#define D2gfxScaleDrawCelRaw D2gfxOrdinal10072
+#ifndef D2GfxScaleDrawCelRaw
+#define D2GfxScaleDrawCelRaw D2gfxOrdinal10072
 #endif
-#ifndef D2gfxScaleDrawCelPaletteRaw
-#define D2gfxScaleDrawCelPaletteRaw D2gfxOrdinal10073
+#ifndef D2GfxScaleDrawCelPaletteRaw
+#define D2GfxScaleDrawCelPaletteRaw D2gfxOrdinal10073
 #endif
-#ifndef D2gfxWindowDrawCelOutlineRaw
-#define D2gfxWindowDrawCelOutlineRaw D2gfxOrdinal10076
+#ifndef D2GfxWindowDrawCelOutlineRaw
+#define D2GfxWindowDrawCelOutlineRaw D2gfxOrdinal10076
 #endif
-#ifndef D2gfxScaleDrawTileRaw
-#define D2gfxScaleDrawTileRaw D2gfxOrdinal10079
+#ifndef D2GfxScaleDrawTileRaw
+#define D2GfxScaleDrawTileRaw D2gfxOrdinal10079
 #endif
-#ifndef D2gfxWindowDrawWallOpaqueRaw
-#define D2gfxWindowDrawWallOpaqueRaw D2gfxOrdinal10080
+#ifndef D2GfxWindowDrawWallOpaqueRaw
+#define D2GfxWindowDrawWallOpaqueRaw D2gfxOrdinal10080
 #endif
-#ifndef D2gfxWindowDrawWallAlphaRaw
-#define D2gfxWindowDrawWallAlphaRaw D2gfxOrdinal10081
+#ifndef D2GfxWindowDrawWallAlphaRaw
+#define D2GfxWindowDrawWallAlphaRaw D2gfxOrdinal10081
 #endif
-#ifndef D2gfxWindowDrawWallOneLightRaw
-#define D2gfxWindowDrawWallOneLightRaw D2gfxOrdinal10082
+#ifndef D2GfxWindowDrawWallOneLightRaw
+#define D2GfxWindowDrawWallOneLightRaw D2gfxOrdinal10082
 #endif
 
 #endif

@@ -2531,7 +2531,7 @@ BOOL __stdcall SkillsAddListRange(HUNIT hUnit, int *pnMin, int *pnMax, BOOL fThi
 	if (ptList == NULL)
 		return FALSE;
 	ptType = (PTSKILLTYPEINFO)DataTblsGetSkill(SKILL_ENCHANT);
-	nLevel = (int)StatsListGetValueB(ptList, 165);
+	nLevel = (int)StatsListGetValueA(ptList, 165);
 	nBonus = SkillsCalcELevDamage(SKILL_ENCHANT, nLevel);
 	nMin = ptType->EMin + nBonus;
 	nMax = ptType->EMax + nBonus;

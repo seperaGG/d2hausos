@@ -1,6 +1,6 @@
 #define D2_THIS_FILE "C:\\Projects\\Diablo2\\Source\\D2CMP\\Src\\Count.cpp"
 #include "D2Cmp.h"
-#include "D2Macros.h"
+#include "Macros.h"
 
 static __inline int CountSameBody(const BYTE *pSrc, const BYTE *pEnd, int nMax, int *pnAtEnd, int *pnRestSame)
 {

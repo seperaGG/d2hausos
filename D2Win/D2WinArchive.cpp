@@ -1,11 +1,13 @@
 #define D2_THIS_FILE "C:\\Projects\\Diablo2\\Source\\D2Win\\Src\\D2WinArchive.cpp"
 #include "D2Win.h"
-#include "D2Macros.h"
+#include "D2CMP.h"
+#include "Macros.h"
 #include "Archive.h"
 
 extern char *const gpszD2WinDll;
 
-struct D2WINCONFIG
+/* the game's start parameters (Game.h of D2Launch); D2Win reads one of them */
+struct INIT_PARAMS
 {
 	BYTE unobserved_00[524];
 	BOOL (*pfnIsExpansion)(void);
@@ -31,13 +33,13 @@ HCELFILE __fastcall D2WinArchiveLoadCel(const char *pszName, DWORD eType)
 {
 	HCELFILE hCelFile;
 	char szPath[MAX_PATH];
-	void *pFile;
+	HCELFILE hFile;
 
 	strcpy(szPath, pszName);
 	strcat(szPath, D2CMPSpriteCacheGetExtension(eType));
 #line 65
-	pFile = ArchiveAllocBufferAndRead(NULL, szPath, NULL, D2_THIS_FILE, __LINE__);
-	D2CMPCelFileLoadSerialized(pFile, &hCelFile, D2_THIS_FILE, __LINE__, -1, 0);
+	hFile = (HCELFILE)ArchiveAllocBufferAndRead(NULL, szPath, NULL, D2_THIS_FILE, __LINE__);
+	D2CMPCelFileLoadSerialized(hFile, &hCelFile, D2_THIS_FILE, __LINE__, -1, 0);
 	return hCelFile;
 }
 
@@ -45,13 +47,13 @@ HCELFILE __fastcall D2WinArchiveLoadCelWithSize(const char *pszName, DWORD *pdwS
 {
 	HCELFILE hCelFile;
 	char szPath[MAX_PATH];
-	void *pFile;
+	HCELFILE hFile;
 
 	strcpy(szPath, pszName);
 	strcat(szPath, D2CMPSpriteCacheGetExtension(eType));
 #line 82
-	pFile = ArchiveAllocBufferAndRead(NULL, szPath, pdwSize, D2_THIS_FILE, __LINE__);
-	D2CMPCelFileLoadSerialized(pFile, &hCelFile, D2_THIS_FILE, __LINE__, -1, 0);
+	hFile = (HCELFILE)ArchiveAllocBufferAndRead(NULL, szPath, pdwSize, D2_THIS_FILE, __LINE__);
+	D2CMPCelFileLoadSerialized(hFile, &hCelFile, D2_THIS_FILE, __LINE__, -1, 0);
 	return hCelFile;
 }
 
@@ -65,19 +67,19 @@ void __fastcall D2WinArchiveFreeCel(HCELFILE hCelFile)
 	}
 }
 
-BOOL __fastcall D2WinArchiveAskExpansionDisc(void)
+BOOL __cdecl D2WinArchiveAskExpansionDisc(void)
 {
-	return MessageBoxA(D2gfxWindowGetHandle(), "Insert Expansion Disc", "Diablo II", MB_OKCANCEL | MB_ICONEXCLAMATION) == IDOK;
+	return MessageBoxA(D2GfxWindowGetHandle(), "Insert Expansion Disc", "Diablo II", MB_OKCANCEL | MB_ICONEXCLAMATION) == IDOK;
 }
 
-BOOL __fastcall D2WinArchiveAskPlayDisc(void)
+BOOL __cdecl D2WinArchiveAskPlayDisc(void)
 {
-	return MessageBoxA(D2gfxWindowGetHandle(), "Insert Play Disc", "Diablo II", MB_OKCANCEL | MB_ICONEXCLAMATION) == IDOK;
+	return MessageBoxA(D2GfxWindowGetHandle(), "Insert Play Disc", "Diablo II", MB_OKCANCEL | MB_ICONEXCLAMATION) == IDOK;
 }
 
-BOOL __fastcall D2WinArchiveAskCinematicsDisc(void)
+BOOL __cdecl D2WinArchiveAskCinematicsDisc(void)
 {
-	return MessageBoxA(D2gfxWindowGetHandle(), "Insert Cinematics Disc", "Diablo II", MB_OKCANCEL | MB_ICONEXCLAMATION) == IDOK;
+	return MessageBoxA(D2GfxWindowGetHandle(), "Insert Cinematics Disc", "Diablo II", MB_OKCANCEL | MB_ICONEXCLAMATION) == IDOK;
 }
 
 BOOL __fastcall D2WinArchiveOpenInstalled(void)
@@ -89,7 +91,7 @@ BOOL __fastcall D2WinArchiveOpenInstalled(void)
 	sghArchiveKoreanFixup = ArchiveOpen(gpszD2WinDll, "d2kfixup.mpq", "D2KOREANFIXUP", NULL, FALSE, NULL, 1000);
 	sghArchivePatch = ArchiveOpen(gpszD2WinDll, "patch_d2.mpq", "PATCH_D2", NULL, FALSE, NULL, 5000);
 	sghArchiveExpansion = ArchiveOpen(gpszD2WinDll, "d2exp.mpq", "D2EXPANSION", NULL, FALSE, NULL, 3000);
-	if (!FogSafesockGetFileOption())
+	if (!SafesockGetFileOption())
 	{
 		if (!sghArchiveData || !sghArchiveSfx || !sghArchiveSpeech)
 			return FALSE;
@@ -153,27 +155,27 @@ BOOL __fastcall D2WinArchiveNeedPlayDisc(void)
 {
 	char szPath[MAX_PATH];
 
-	FogSafesockGetInstallPath(szPath, MAX_PATH);
-	StormSStrAppend(szPath, "d2char.mpq", MAX_PATH);
+	SafesockGetInstallPath(szPath, MAX_PATH);
+	SStrAppend(szPath, "d2char.mpq", MAX_PATH);
 	if (GetFileAttributesA(szPath) != (DWORD)-1)
 		return FALSE;
-	StormSStrCopy(szPath, "d2char.mpq", MAX_PATH);
+	SStrCopy(szPath, "d2char.mpq", MAX_PATH);
 	if (GetFileAttributesA(szPath) != (DWORD)-1)
 		return FALSE;
-	return !FogSafesockGetFileOption();
+	return !SafesockGetFileOption();
 }
 
-BOOL __fastcall D2WinArchiveOpenPlayDisc(BOOL (*pfnRetry)(void), BOOL (*pfnExpansionRetry)(void), BOOL fCdRom, D2WINCONFIG *ptConfig)
+BOOL __fastcall D2WinArchiveOpenPlayDisc(BOOL (__cdecl *pfnRetry)(void), BOOL (__cdecl *pfnExpansionRetry)(void), BOOL fCdRom, INIT_PARAMS *ptParams)
 {
 	BOOL fOpen;
 
-	if (FogSafesockGetFileOption())
+	if (SafesockGetFileOption())
 	{
 		pfnRetry = NULL;
 		pfnExpansionRetry = NULL;
 	}
 	sghArchiveExpansionVideo = NULL;
-	if (FogIsExpansion() && (!ptConfig || ptConfig->pfnIsExpansion()))
+	if (FogIsExpansion() && (!ptParams || ptParams->pfnIsExpansion()))
 	{
 		sghArchiveChar = ArchiveOpen(gpszD2WinDll, "d2char.mpq", "D2CHAR", NULL, FALSE, pfnRetry, 1000);
 		sghArchiveMusic = ArchiveOpen(gpszD2WinDll, "d2music.mpq", "D2MUSIC", NULL, FALSE, pfnRetry, 1000);
@@ -198,9 +200,9 @@ BOOL __fastcall D2WinArchiveOpenPlayDisc(BOOL (*pfnRetry)(void), BOOL (*pfnExpan
 	return TRUE;
 }
 
-BOOL __fastcall D2WinArchiveOpenCinematicsDisc(BOOL (*pfnRetry)(void), BOOL fCdRom, BOOL fExpansion)
+BOOL __fastcall D2WinArchiveOpenCinematicsDisc(BOOL (__cdecl *pfnRetry)(void), BOOL fCdRom, BOOL fExpansion)
 {
-	if (FogSafesockGetFileOption())
+	if (SafesockGetFileOption())
 		pfnRetry = NULL;
 	if (fExpansion)
 	{

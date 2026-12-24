@@ -2,7 +2,7 @@
 #include "FogLocal.h"
 #include <stdio.h>
 #include <string.h>
-#include "StormImports.h"
+#include "Storm.h"
 #include "FogLocalSafesock.h"
 #include "FogStormTpl.h"
 #include "D2Macros.h"
@@ -77,7 +77,7 @@ static __inline void LogManagerCreateLogDir(char *pszDir)
 	pszDir[0] = 0;
 	if (ErrorManagerGetModuleDir(pszDir, MAX_PATH))
 	{
-		StormSStrAppend(pszDir, "\\", MAX_PATH);
+		SStrAppend(pszDir, "\\", MAX_PATH);
 		SafesockCreateDirectories(pszDir);
 	}
 }
@@ -87,7 +87,7 @@ void __fastcall LogManagerSetLogName(const char *pszName)
 	char szDir[MAX_PATH];
 
 	LogManagerCreateLogDir(szDir);
-	StormSStrPrintf(sgszLogPath, MAX_PATH, "%s%s", szDir, pszName);
+	SStrPrintf(sgszLogPath, MAX_PATH, "%s%s", szDir, pszName);
 }
 
 static __inline void LogManagerCloseLog(const char *pszLog)
@@ -112,7 +112,7 @@ static __inline FILE *LogManagerOpenDated(const char *pszLog, const char *pszMod
 	char szPath[MAX_PATH];
 
 	GetLocalTime(&tTime);
-	StormSStrPrintf(szPath, MAX_PATH, "%s%s%02d%02d%02d.txt", sgszLogPath, pszLog, tTime.wYear % 100, tTime.wMonth, tTime.wDay);
+	SStrPrintf(szPath, MAX_PATH, "%s%s%02d%02d%02d.txt", sgszLogPath, pszLog, tTime.wYear % 100, tTime.wMonth, tTime.wDay);
 	return fopen(szPath, pszMode);
 }
 
@@ -216,13 +216,13 @@ void __cdecl ErrorManagerLogHex(const char *pszLog, const char *pszPrefix, const
 
 	if (sgfStopThread || !s_Initialized)
 		return;
-	nLength = StormSStrLen(pszPrefix);
+	nLength = SStrLen(pszPrefix);
 	sgtQueueLock.Enter(TRUE);
 	ptMessage = sgtMessages.NewNode(0, nLength + 1, 0);
 	sgtQueueLock.Leave(TRUE);
-	StormSStrCopy(ptMessage->m_szText, pszPrefix, 2147483647);
+	SStrCopy(ptMessage->m_szText, pszPrefix, 2147483647);
 	ptMessage->m_nLength = nLength + 1;
-	StormSStrCopy(ptMessage->m_szLog, pszLog, sizeof(ptMessage->m_szLog));
+	SStrCopy(ptMessage->m_szLog, pszLog, sizeof(ptMessage->m_szLog));
 	GetLocalTime(&ptMessage->m_tTime);
 	ptMessage->m_fTimestamp = TRUE;
 	ptMessage->m_pbData = (const BYTE *)pData;
@@ -316,7 +316,7 @@ static DWORD WINAPI LogManagerThread(LPVOID pParam)
 				{
 					if (ptMessage->m_fTimestamp)
 						fprintf(pFile, "%02d:%02d:%02d.%03d  ", ptMessage->m_tTime.wHour, ptMessage->m_tTime.wMinute, ptMessage->m_tTime.wSecond, ptMessage->m_tTime.wMilliseconds);
-					fwrite(ptMessage->m_szText, StormSStrLen(ptMessage->m_szText), 1, pFile);
+					fwrite(ptMessage->m_szText, SStrLen(ptMessage->m_szText), 1, pFile);
 					sgdwLogUsed[nSlot] = GetTickCount();
 				}
 			}
@@ -348,16 +348,16 @@ static void __fastcall LogManagerQueue(const char *pszLog, BOOL fTimestamp, BOOL
 		return;
 	_vsnprintf(szText, sizeof(szText), pszFormat, pArgs);
 	szText[sizeof(szText) - 1] = 0;
-	nLength = StormSStrLen(szText);
+	nLength = SStrLen(szText);
 	sgtQueueLock.Enter(TRUE);
 	ptMessage = sgtMessages.NewNode(0, nLength + 1, 0);
 	sgtQueueLock.Leave(TRUE);
 	pszEnd = ptMessage->m_szText;
-	pszEnd += StormSStrCopy(pszEnd, szText, 2147483647);
+	pszEnd += SStrCopy(pszEnd, szText, 2147483647);
 	if (fNewline == TRUE)
-		StormSStrCopy(pszEnd, "\n", 2147483647);
+		SStrCopy(pszEnd, "\n", 2147483647);
 	ptMessage->m_nLength = nLength + 1;
-	StormSStrCopy(ptMessage->m_szLog, pszLog, sizeof(ptMessage->m_szLog));
+	SStrCopy(ptMessage->m_szLog, pszLog, sizeof(ptMessage->m_szLog));
 	GetLocalTime(&ptMessage->m_tTime);
 	ptMessage->m_fTimestamp = fTimestamp == TRUE;
 	ptMessage->m_pbData = NULL;
@@ -409,7 +409,7 @@ static FILE *__fastcall ErrorManagerOpenLog(const char *pszLog, int *pnSlot)
 		}
 		strcpy(sgszLogNames[i], pszLog);
 		GetLocalTime(&tTime);
-		StormSStrPrintf(szPath, MAX_PATH, "%s%s%02d%02d%02d.txt", sgszLogPath, pszLog, tTime.wYear % 100, tTime.wMonth, tTime.wDay);
+		SStrPrintf(szPath, MAX_PATH, "%s%s%02d%02d%02d.txt", sgszLogPath, pszLog, tTime.wYear % 100, tTime.wMonth, tTime.wDay);
 		pFile = fopen(szPath, "a");
 		sgpLogFile[i] = pFile;
 		sgdwLogCreateTick[i] = dwNow;
@@ -420,7 +420,7 @@ static FILE *__fastcall ErrorManagerOpenLog(const char *pszLog, int *pnSlot)
 	return pFile;
 }
 
-void __fastcall LogManagerWriteHex(Message *ptMessage)
+void __fastcall LogManagerWriteHex(Message *printMsg)
 {
 	SYSTEMTIME tTime;
 	char szTime[32];
@@ -437,32 +437,32 @@ void __fastcall LogManagerWriteHex(Message *ptMessage)
 	BYTE c;
 	int nSlot;
 
-	pFile = ErrorManagerOpenLog(ptMessage->m_szLog, &nSlot);
+	pFile = ErrorManagerOpenLog(printMsg->m_szLog, &nSlot);
 	if (!pFile)
 		return;
 	GetLocalTime(&tTime);
-	StormSStrPrintf(szTime, sizeof(szTime), "%02d:%02d:%02d.%03d  ", tTime.wHour, tTime.wMinute, tTime.wSecond, tTime.wMilliseconds);
-	StormSStrCopy(szBlank, "              ", sizeof(szBlank));
-	pbData = ptMessage->m_pbData;
-	nBytes = ptMessage->m_nBytes;
+	SStrPrintf(szTime, sizeof(szTime), "%02d:%02d:%02d.%03d  ", tTime.wHour, tTime.wMinute, tTime.wSecond, tTime.wMilliseconds);
+	SStrCopy(szBlank, "              ", sizeof(szBlank));
+	pbData = printMsg->m_pbData;
+	nBytes = printMsg->m_nBytes;
 	fFirst = TRUE;
 	while (nBytes > 0)
 	{
-		fprintf(pFile, ptMessage->m_fRelative ? "%s%s%04X:" : "%s%s%08X:", fFirst ? szTime : szBlank, ptMessage->m_szText, ptMessage->m_fRelative ? pbData - ptMessage->m_pbData : (INT_PTR)pbData);
+		fprintf(pFile, printMsg->m_fRelative ? "%s%s%04X:" : "%s%s%08X:", fFirst ? szTime : szBlank, printMsg->m_szText, printMsg->m_fRelative ? pbData - printMsg->m_pbData : (INT_PTR)pbData);
 		fFirst = FALSE;
 		nLine = (int)nBytes < 16 ? nBytes : 16;
 		szLine[0] = 0;
 		if (IsBadReadPtr(pbData, nLine))
-			StormSStrCopy(szLine, "<unreadable>", 2147483647);
+			SStrCopy(szLine, "<unreadable>", 2147483647);
 		else
 		{
 			for (i = 0; i < nLine; i++)
 			{
 				nLength = strlen(szLine);
-				StormSStrPrintf(szLine + nLength, sizeof(szLine) - nLength, (i & 3) ? "%02X" : " %02X", pbData[i]);
+				SStrPrintf(szLine + nLength, sizeof(szLine) - nLength, (i & 3) ? "%02X" : " %02X", pbData[i]);
 			}
 			for (j = (16 - nLine) * 9 / 4 + 2; j; j--)
-				StormSStrAppend(szLine, " ", sizeof(szLine));
+				SStrAppend(szLine, " ", sizeof(szLine));
 			nLength = strlen(szLine);
 			for (i = 0; i < nLine; i++)
 			{
@@ -499,7 +499,7 @@ void __fastcall LogManagerRotateLogs(void)
 	{
 		sgdwLogRotateTick = GetTickCount();
 		LogManagerCreateLogDir(szDir);
-		StormSStrPrintf(szPath, MAX_PATH, "%sforklogs", szDir);
+		SStrPrintf(szPath, MAX_PATH, "%sforklogs", szDir);
 		if (GetFileAttributesA(szPath) != (DWORD)-1)
 		{
 			fFork = TRUE;
@@ -520,17 +520,17 @@ void __fastcall LogManagerRotateLogs(void)
 	if (fFork)
 	{
 		GetLocalTime(&tTime);
-		StormSStrPrintf(szPath, MAX_PATH, "%ss%02d%02d%02d-%02d%02d", szDir, tTime.wYear % 100, tTime.wMonth, tTime.wDay, tTime.wHour, tTime.wMinute);
+		SStrPrintf(szPath, MAX_PATH, "%ss%02d%02d%02d-%02d%02d", szDir, tTime.wYear % 100, tTime.wMonth, tTime.wDay, tTime.wHour, tTime.wMinute);
 		if (CreateDirectoryA(szPath, NULL))
 		{
-			StormSStrPrintf(szMask, MAX_PATH, "%sd2*.txt", szDir);
+			SStrPrintf(szMask, MAX_PATH, "%sd2*.txt", szDir);
 			hFind = FindFirstFileA(szMask, &tFind);
 			if (hFind != INVALID_HANDLE_VALUE)
 			{
 				do
 				{
-					StormSStrPrintf(szFrom, MAX_PATH, "%s%s", szDir, tFind.cFileName);
-					StormSStrPrintf(szTo, MAX_PATH, "%s\\%s", szPath, tFind.cFileName);
+					SStrPrintf(szFrom, MAX_PATH, "%s%s", szDir, tFind.cFileName);
+					SStrPrintf(szTo, MAX_PATH, "%s\\%s", szPath, tFind.cFileName);
 					MoveFileA(szFrom, szTo);
 				} while (FindNextFileA(hFind, &tFind));
 				FindClose(hFind);
@@ -560,13 +560,13 @@ void __fastcall LogManagerCleanLogs(void)
 	GetLocalTime(&tTime);
 	SystemTimeToFileTime(&tTime, &tNow);
 	LogManagerCreateLogDir(szDir);
-	StormSStrPrintf(szMask, MAX_PATH, "%sd2*.txt", szDir);
+	SStrPrintf(szMask, MAX_PATH, "%sd2*.txt", szDir);
 	hFind = FindFirstFileA(szMask, &tFind);
 	if (hFind != INVALID_HANDLE_VALUE)
 	{
 		do
 		{
-			StormSStrPrintf(szPath, MAX_PATH, "%s%s", szDir, tFind.cFileName);
+			SStrPrintf(szPath, MAX_PATH, "%s%s", szDir, tFind.cFileName);
 			CleanBackupFile(&tNow, szPath);
 		} while (FindNextFileA(hFind, &tFind));
 		FindClose(hFind);
@@ -582,7 +582,7 @@ void __fastcall CleanBackupFile(const FILETIME *ptNow, const char *pszPath)
 	SYSTEMTIME tTime;
 	int nOffset;
 
-	nOffset = StormSStrLen(pszPath) - 10;
+	nOffset = SStrLen(pszPath) - 10;
 	if (nOffset <= 0)
 		return;
 	sscanf(pszPath + nOffset, "%2d%2d%2d", &nYear, &nMonth, &nDay);

@@ -1,5 +1,5 @@
 #include "Bnclient.h"
-#include "StormImports.h"
+#include "Storm.h"
 
 #define BNETLOG_FILE		"BnetLog.txt"
 

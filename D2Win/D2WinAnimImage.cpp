@@ -1,6 +1,7 @@
 #define D2_THIS_FILE "C:\\Projects\\Diablo2\\Source\\D2Win\\D2WinAnimImage.cpp"
 #include "D2Win.h"
-#include "D2Macros.h"
+#include "D2CMP.h"
+#include "Macros.h"
 
 static BOOL __fastcall D2WinAnimImageHitTest(D2WINANIMIMAGE *ptAnim);
 BOOL __fastcall D2WinAnimImageDraw(D2WINANIMIMAGE *ptAnim);
@@ -45,20 +46,29 @@ D2WINANIMIMAGE * __fastcall D2WinAnimImageCreate(int nX, int nY, int nWidth, int
 	return ptAnim;
 }
 
-DWORD __fastcall D2WinAnimImageDestroy(D2WINANIMIMAGE *ptAnim)
+DWORD __fastcall D2WinAnimImageDestroy(void *hChild)
 {
+	D2WINANIMIMAGE *ptAnim;
+
+	ptAnim = (D2WINANIMIMAGE *)hChild;
 	return D2WinMainFreeChild(ptAnim);
 }
 
-int __fastcall D2WinAnimImageGetState(D2WINANIMIMAGE *ptAnim)
+int __fastcall D2WinAnimImageGetState(void *hChild)
 {
+	D2WINANIMIMAGE *ptAnim;
+
+	ptAnim = (D2WINANIMIMAGE *)hChild;
 #line 80
 	D2ASSERT(ptAnim->eType == D2WIN_IMAGE);
 	return ptAnim->eState;
 }
 
-BOOL __fastcall D2WinAnimImageDeselect(D2WINANIMIMAGE *ptAnim)
+BOOL __fastcall D2WinAnimImageDeselect(void *hChild)
 {
+	D2WINANIMIMAGE *ptAnim;
+
+	ptAnim = (D2WINANIMIMAGE *)hChild;
 #line 92
 	D2ASSERT(ptAnim->eType == D2WIN_IMAGE);
 	if (ptAnim->eState == ANIMSTATE_SELECTED)
@@ -215,13 +225,13 @@ BOOL __fastcall D2WinAnimImageDraw(D2WINANIMIMAGE *ptAnim)
 		{
 			tCelContext.dwFrame = ptAnim->nFrame;
 			tCelContext.hCelFile = hCelFile;
-			D2gfxScaleDrawCel(&tCelContext, nX, nY, -1, dwDrawMode, 0);
+			D2GfxScaleDrawCel(&tCelContext, nX, nY, -1, dwDrawMode, 0);
 		}
 		if (hCelFile2)
 		{
 			tCelContext.hCelFile = hCelFile2;
 			tCelContext.dwFrame = ptAnim->nFrame;
-			D2gfxScaleDrawCel(&tCelContext, nX, nY, -1, dwDrawMode2, 0);
+			D2GfxScaleDrawCel(&tCelContext, nX, nY, -1, dwDrawMode2, 0);
 		}
 		if (nSpeed && nFrames > 1 && ptAnim->fAnimate)
 		{
@@ -272,8 +282,11 @@ static BOOL __stdcall D2WinAnimImageMouseDown(_PARAMS *ptMsg)
 	return fResult;
 }
 
-BOOL __stdcall D2WinAnimImageSetAnimate(D2WINANIMIMAGE *ptAnim, BOOL fAnimate)
+BOOL __stdcall D2WinAnimImageSetAnimate(void *hChild, BOOL fAnimate)
 {
+	D2WINANIMIMAGE *ptAnim;
+
+	ptAnim = (D2WINANIMIMAGE *)hChild;
 #line 387
 	D2ASSERT(ptAnim->eType == D2WIN_IMAGE);
 	ptAnim->fAnimate = fAnimate;

@@ -25,1040 +25,1020 @@ UNITSNDHITCLASS sgatHitClassSounds[NUM_EHITCLASSES] =
 	{ 0, 0 },
 };
 
-static struct
-{
-	UNITSNDMONSTER atUnitSndMonsters[139];
-	UNITSNDOBJECT atUnitSndObjects[121];
-	UNITSNDOBJECT *aptUnitSndObjects[578];
-	UNITSNDMONSTER *aptUnitSndMonsters[NUM_MONSTERCLASS];
-	DWORD adwUnitSndPlayers[84];
-	UNITSNDPLAYER *aptUnitSndPlayers[NUM_PLAYERCLASS];
-	UNITSNDLEVELSONG atUnitSndLevelSongs[14];
-	UNITSNDLEVELSONG *aptUnitSndLevelSongs[15];
-} sgtUnitSndTableBlock =
+static UNITSNDMONSTER sgatUnitSndMonsters[139] =
 {
 	{
-		{
-			439, 304, 0, 5, 70, 180, 439, 304, 0, 5, 70, 180, 443, 447, 2, 1, 0, 0, 0, 0,
-			0, 2874, 2, 0, 100, 0, 150, 0, 4629,
-		},
-		{
-			504, 255, 0, 4, 100, 180, 504, 255, 0, 4, 100, 180, 509, 515, 2, 1, 0, 0, 0, 0,
-			2768, 0, 2, 0, 100, 520, 150,
-		},
-		{
-			532, 0, 0, 0, 100, 255, 552, 0, 0, 0, 100, 255, 537, 543, 2, 1, 0, 549, 0, 0,
-			0, 1155, 2, 0, 100, 0, 150,
-		},
-		{
-			572, 292, 0, 7, 70, 190, 572, 268, 0, 5, 70, 190, 577, 581, 2, 1, 0, 0, 0, 0,
-			2720, 0, 2, 0, 100, 585, 150,
-		},
-		{
-			555, 0, 0, 0, 100, 255, 571, 0, 0, 0, 100, 255, 559, 563, 2, 1, 0, 0, 0, 0,
-			2816, 0, 2, 0, 100, 567, 150,
-		},
-		{
-			0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 613, 617, 2, 1, 618, 0, 0, 0,
-			2768, 0, 2, 0, 100, 0, 150, 0, 4634,
-		},
-		{
-			622, 0, 0, 0, 100, 255, 622, 0, 0, 0, 100, 255, 626, 633, 0, 0, 644, 0, 0, 0,
-			2720, 638, 2, 0, 100, 0, 150,
-		},
-		{
-			0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 1774, 2455, 0, 0, 1802, 0, 0, 0,
-			0, 0, 0, 0, 100, 0, 150,
-		},
-		{
-			0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 668, 0, 0, 0, 0, 0, 0,
-			0, 0, 0, 0, 100, 0, 150, 667,
-		},
-		{
-			670, 268, 5, 7, 70, 180, 670, 268, 5, 7, 70, 180, 676, 682, 2, 1, 0, 0, 0, 0,
-			2768, 0, 2, 0, 100, 687, 150,
-		},
-		{
-			670, 292, 5, 7, 70, 180, 670, 292, 5, 7, 70, 180, 676, 682, 2, 1, 0, 0, 0, 0,
-			2768, 0, 2, 0, 100, 687, 150,
-		},
-		{
-			0, 314, 0, 0, 100, 255, 0, 314, 0, 0, 100, 255, 676, 682, 2, 1, 0, 0, 0, 0,
-			2768, 0, 2, 0, 100, 687, 150,
-		},
-		{
-			693, 268, 5, 7, 70, 180, 693, 268, 5, 7, 70, 180, 698, 703, 2, 1, 0, 0, 0, 0,
-			2768, 0, 2, 0, 100, 0, 150, 0, 4636,
-		},
-		{
-			733, 304, 0, 6, 100, 120, 733, 304, 0, 10, 100, 120, 739, 745, 2, 0, 0, 0, 754, 766,
-			2816, 0, 2, 0, 100, 748, 150,
-		},
-		{
-			0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 756, 2, 1, 0, 0, 0, 0,
-			0, 0, 2, 0, 100, 0, 150,
-		},
-		{
-			0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 2878, 1170, 2, 1, 0, 0, 0, 0,
-			2768, 0, 2, 0, 100, 0, 150, 1166,
-		},
-		{
-			876, 304, 0, 5, 100, 120, 876, 304, 0, 5, 100, 120, 881, 885, 2, 1, 0, 0, 0, 0,
-			0, 886, 1, 6, 100, 0, 150, 0, 4640,
-		},
-		{
-			1819, 1825, 2, 4, 100, 255, 1819, 1825, 2, 4, 100, 255, 1836, 1842, 2, 1, 0, 0, 0, 0,
-			2720, 0, 3, 0, 100, 1848, 150,
-		},
-		{
-			890, 251, 0, 5, 60, 160, 890, 251, 0, 5, 60, 160, 895, 900, 2, 1, 939, 913, 0, 0,
-			2720, 0, 2, 0, 100, 907, 300, 0, 0, 917,
-		},
-		{
-			922, 251, 3, 7, 70, 160, 922, 251, 3, 7, 70, 160, 926, 930, 2, 1, 938, 0, 0, 0,
-			2720, 0, 2, 0, 100, 934, 300,
-		},
-		{
-			941, 0, 0, 0, 100, 255, 941, 0, 0, 0, 100, 255, 945, 949, 2, 1, 0, 0, 0, 0,
-			0, 0, 0, 0, 100, 0, 150, 962,
-		},
-		{
-			980, 0, 0, 0, 100, 255, 980, 0, 0, 0, 100, 255, 986, 991, 2, 1, 0, 0, 0, 0,
-			0, 2864, 1, 0, 100, 996, 150,
-		},
-		{
-			0, 0, 0, 10, 100, 255, 0, 0, 0, 10, 100, 255, 388, 1022, 1, 1, 0, 0, 0, 0,
-			0, 0, 0, 0, 100, 0, 150,
-		},
-		{
-			1025, 268, 5, 8, 70, 190, 1025, 268, 5, 8, 70, 190, 1029, 1033, 2, 1, 0, 0, 0, 0,
-			2768, 0, 2, 0, 100, 0, 150,
-		},
-		{
-			1096, 280, 0, 4, 100, 190, 1128, 0, 0, 0, 100, 255, 1101, 1107, 2, 1, 1118, 1122, 1123, 0,
-			2816, 2868, 2, 0, 100, 1112, 150,
-		},
-		{
-			1143, 251, 0, 5, 70, 120, 1143, 251, 0, 5, 70, 120, 1147, 1151, 2, 1, 0, 0, 0, 0,
-			0, 1155, 2, 0, 100, 0, 150,
-		},
-		{
-			0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 1163, 2, 1, 1160, 0, 0, 0,
-			0, 0, 0, 0, 100, 0, 150, 1159,
-		},
-		{
-			0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 1170, 2, 1, 0, 1166, 0, 0,
-			0, 0, 0, 0, 100, 0, 150, 2574,
-		},
-		{
-			1201, 0, 0, 0, 100, 255, 1201, 0, 0, 0, 100, 255, 1205, 1209, 2, 1, 0, 0, 0, 0,
-			2768, 0, 2, 0, 100, 0, 150, 0, 4642,
-		},
-		{
-			0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 1212, 2, 1, 0, 0, 0, 0,
-			0, 0, 2, 0, 100, 0, 150, 1211,
-		},
-		{
-			1215, 251, 0, 5, 70, 120, 1215, 251, 0, 5, 70, 120, 1225, 1229, 2, 1, 1215, 0, 0, 0,
-			2720, 0, 2, 0, 100, 1234, 300,
-		},
-		{
-			1253, 0, 0, 0, 100, 255, 1253, 0, 0, 0, 100, 255, 0, 1257, 0, 0, 0, 0, 0, 0,
-			0, 0, 2, 0, 100, 0, 150,
-		},
-		{
-			1262, 274, 6, 8, 80, 180, 1262, 274, 6, 8, 80, 180, 1268, 1274, 2, 1, 0, 0, 0, 0,
-			2816, 0, 2, 0, 100, 1279, 150,
-		},
-		{
-			1284, 0, 0, 0, 100, 255, 1284, 0, 0, 0, 100, 255, 1288, 1292, 2, 1, 0, 0, 0, 0,
-			0, 0, 2, 0, 100, 0, 150, 1293, 4644,
-		},
-		{
-			1336, 274, 0, 6, 100, 190, 1336, 274, 0, 6, 100, 190, 1342, 1346, 2, 1, 0, 0, 0, 0,
-			2768, 0, 2, 0, 100, 1351, 150,
-		},
-		{
-			1356, 0, 0, 0, 100, 255, 1356, 0, 0, 0, 100, 255, 1366, 1371, 2, 1, 1361, 0, 0, 0,
-			0, 0, 0, 0, 100, 0, 150, 1375,
-		},
-		{
-			1376, 0, 0, 0, 100, 255, 1376, 0, 0, 0, 100, 255, 1382, 1387, 2, 1, 0, 0, 0, 0,
-			2720, 0, 2, 0, 100, 1391, 300,
-		},
-		{
-			0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 1394, 2, 1, 2545, 0, 0, 0,
-			0, 0, 0, 0, 100, 0, 150,
-		},
-		{
-			0, 268, 0, 6, 100, 190, 0, 268, 0, 6, 100, 190, 1774, 1781, 0, 0, 1802, 0, 0, 0,
-			2720, 1792, 2, 0, 100, 0, 150,
-		},
-		{
-			0, 1798, 0, 0, 100, 255, 0, 1798, 0, 0, 100, 255, 1774, 1781, 0, 0, 1802, 0, 0, 0,
-			2720, 1792, 2, 0, 100, 0, 150,
-		},
-		{
-			1433, 262, 0, 12, 60, 160, 1433, 262, 0, 12, 60, 160, 1437, 1441, 2, 1, 0, 0, 0, 0,
-			2768, 0, 2, 0, 100, 1445, 150,
-		},
-		{
-			0, 0, 0, 10, 100, 255, 0, 0, 0, 10, 100, 255, 1437, 1441, 2, 1, 0, 0, 0, 0,
-			2768, 0, 2, 0, 100, 1445, 150,
-		},
-		{
-			1450, 274, 0, 4, 80, 120, 1450, 274, 0, 4, 80, 120, 1456, 1461, 2, 1, 0, 0, 0, 0,
-			2816, 2871, 2, 0, 100, 1466, 150,
-		},
-		{
-			1492, 251, 0, 5, 60, 160, 1492, 251, 0, 5, 60, 160, 1498, 1504, 2, 1, 939, 0, 0, 0,
-			2720, 0, 2, 0, 100, 1510, 600,
-		},
-		{
-			1516, 0, 0, 0, 100, 100, 1516, 0, 0, 0, 100, 100, 1498, 1504, 2, 1, 939, 0, 0, 0,
-			2720, 0, 2, 0, 100, 0, 150,
-		},
-		{
-			1543, 0, 0, 5, 60, 255, 1543, 0, 0, 5, 60, 255, 1526, 1531, 2, 1, 938, 0, 0, 0,
-			2720, 0, 2, 0, 100, 1537, 300,
-		},
-		{
-			1096, 280, 0, 4, 100, 190, 1128, 0, 0, 0, 100, 255, 1101, 1107, 2, 1, 1118, 1122, 1123, 0,
-			2816, 2868, 2, 0, 100, 1112, 150, 0, 4646,
-		},
-		{
-			1582, 0, 0, 0, 100, 255, 1582, 0, 3, 0, 100, 255, 1587, 1591, 2, 1, 0, 0, 0, 0,
-			0, 0, 0, 0, 100, 1595, 150,
-		},
-		{
-			1609, 0, 0, 0, 100, 255, 1609, 0, 0, 0, 100, 255, 1615, 1621, 2, 1, 0, 0, 0, 0,
-			0, 0, 0, 0, 100, 1625, 150,
-		},
-		{
-			1636, 0, 0, 0, 100, 255, 1636, 0, 0, 0, 100, 255, 1642, 1648, 2, 1, 0, 0, 0, 0,
-			0, 0, 0, 0, 100, 1654, 150,
-		},
-		{
-			0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 1660, 2, 1, 0, 0, 0, 0,
-			0, 0, 0, 0, 100, 1664, 150,
-		},
-		{
-			0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 1615, 1672, 2, 1, 0, 0, 0, 0,
-			0, 0, 0, 0, 100, 0, 150,
-		},
-		{
-			1683, 268, 0, 5, 100, 190, 1683, 268, 0, 5, 100, 190, 1689, 1694, 2, 1, 0, 0, 0, 0,
-			2768, 0, 2, 0, 100, 1699, 150,
-		},
-		{
-			1705, 0, 10, 0, 100, 255, 1705, 0, 10, 0, 100, 255, 1709, 1713, 2, 1, 0, 0, 0, 0,
-			0, 0, 0, 0, 100, 0, 150, 1721,
-		},
-		{
-			1728, 0, 0, 0, 100, 255, 1722, 0, 3, 0, 100, 255, 1734, 1740, 2, 1, 0, 0, 0, 0,
-			0, 0, 0, 0, 100, 1746, 150,
-		},
-		{
-			0, 268, 0, 6, 100, 190, 0, 268, 0, 6, 100, 190, 1774, 1781, 0, 0, 1802, 0, 0, 0,
-			2720, 1786, 2, 0, 100, 0, 150,
-		},
-		{
-			0, 314, 0, 4, 100, 255, 0, 314, 0, 4, 100, 255, 1774, 1781, 0, 0, 1802, 0, 0, 0,
-			2720, 1786, 2, 0, 100, 0, 150,
-		},
-		{
-			0, 1798, 0, 0, 100, 255, 0, 1798, 0, 0, 100, 255, 1774, 1781, 0, 0, 1802, 0, 0, 0,
-			2720, 1786, 2, 0, 100, 0, 150,
-		},
-		{
-			1806, 280, 0, 2, 80, 170, 1806, 280, 0, 2, 80, 170, 1812, 1816, 2, 1, 0, 0, 0, 0,
-			2816, 0, 2, 0, 100, 1817, 150, 0, 4648,
-		},
-		{
-			0, 0, 0, 7, 100, 190, 0, 0, 0, 7, 100, 190, 0, 0, 0, 0, 0, 0, 0, 0,
-			0, 0, 0, 0, 100, 0, 150, 2577,
-		},
-		{
-			1806, 280, 0, 2, 80, 170, 1806, 280, 0, 2, 80, 170, 1812, 1816, 2, 1, 0, 0, 0, 0,
-			2816, 0, 2, 0, 100, 1817, 150,
-		},
-		{
-			1854, 0, 0, 0, 100, 255, 1866, 0, 0, 0, 100, 255, 1858, 1862, 5, 4, 0, 0, 0, 0,
-			0, 0, 0, 0, 100, 1870, 150,
-		},
-		{
-			0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 2587, 2, 1, 0, 0, 0, 0,
-			0, 0, 0, 0, 100, 0, 150,
-		},
-		{
-			0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 1899, 1903, 2, 1, 0, 0, 0, 0,
-			2768, 0, 2, 0, 100, 0, 150, 0, 4650,
-		},
-		{
-			1904, 0, 0, 4, 100, 255, 1904, 0, 0, 4, 100, 255, 1908, 1908, 2, 1, 0, 0, 0, 0,
-			0, 0, 0, 0, 100, 0, 150, 1913,
-		},
-		{
-			1914, 0, 0, 0, 100, 255, 1914, 0, 0, 0, 100, 255, 1919, 1923, 2, 1, 0, 0, 0, 0,
-			0, 0, 0, 0, 100, 0, 150,
-		},
-		{
-			1933, 0, 0, 0, 100, 255, 1933, 0, 0, 0, 100, 255, 1938, 1943, 2, 1, 0, 0, 0, 0,
-			0, 0, 0, 0, 100, 1948, 150,
-		},
-		{
-			1957, 274, 0, 3, 80, 120, 1957, 274, 0, 7, 80, 120, 1961, 1965, 2, 1, 0, 0, 0, 0,
-			2816, 2871, 2, 0, 100, 1969, 300,
-		},
-		{
-			1972, 0, 6, 0, 100, 255, 1972, 0, 6, 0, 100, 255, 1977, 1986, 2, 1, 0, 0, 0, 0,
-			0, 0, 0, 0, 100, 1990, 150,
-		},
-		{
-			1972, 0, 6, 0, 100, 255, 1972, 0, 6, 0, 100, 255, 1977, 1981, 2, 1, 0, 0, 0, 0,
-			0, 0, 0, 0, 100, 1990, 150,
-		},
-		{
-			0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 1994, 2, 1, 0, 0, 0, 0,
-			0, 0, 0, 0, 100, 0, 150,
-		},
-		{
-			1997, 268, 4, 8, 90, 120, 1997, 268, 4, 8, 90, 120, 2001, 2005, 2, 1, 0, 0, 0, 0,
-			2816, 0, 2, 0, 100, 2009, 150,
-		},
-		{
-			2267, 292, 4, 8, 100, 255, 2267, 292, 4, 8, 100, 255, 2271, 2276, 2, 1, 0, 0, 0, 0,
-			2768, 0, 2, 0, 100, 0, 150, 2266,
-		},
-		{
-			2013, 0, 0, 0, 100, 255, 2013, 0, 0, 0, 100, 255, 2017, 2021, 2, 1, 2030, 0, 0, 0,
-			0, 0, 0, 0, 100, 2026, 150,
-		},
-		{
-			2031, 0, 8, 0, 100, 255, 2031, 0, 8, 0, 100, 255, 2036, 2041, 2, 1, 0, 0, 0, 0,
-			2720, 2046, 2, 0, 15, 0, 150,
-		},
-		{
-			2051, 268, 0, 7, 100, 190, 2051, 268, 0, 7, 100, 190, 2056, 2061, 2, 1, 2070, 0, 0, 0,
-			0, 2864, 2, 3, 100, 2065, 150,
-		},
-		{
-			2074, 0, 0, 0, 100, 255, 2074, 0, 0, 0, 100, 255, 2079, 2085, 2, 1, 0, 0, 0, 0,
-			0, 2095, 1, 0, 100, 2090, 300,
-		},
-		{
-			2101, 0, 0, 0, 100, 255, 2101, 0, 0, 0, 100, 255, 2105, 2109, 2, 1, 2113, 2117, 0, 0,
-			0, 0, 0, 0, 100, 0, 150, 2121,
-		},
-		{
-			2122, 0, 0, 0, 100, 255, 2122, 0, 0, 0, 100, 255, 2127, 2133, 2, 1, 0, 0, 0, 0,
-			0, 0, 0, 0, 100, 2137, 150,
-		},
-		{
-			2142, 255, 0, 3, 60, 180, 2142, 255, 0, 6, 60, 180, 2146, 2150, 2, 1, 0, 0, 0, 0,
-			2816, 0, 2, 0, 100, 2154, 150,
-		},
-		{
-			2158, 268, 0, 5, 80, 160, 2158, 268, 0, 5, 80, 160, 2162, 2166, 2, 1, 0, 0, 0, 0,
-			2768, 0, 2, 0, 100, 2170, 150,
-		},
-		{
-			2187, 268, 0, 5, 80, 160, 2187, 268, 0, 5, 80, 160, 2179, 2183, 2, 1, 2174, 0, 0, 0,
-			2768, 2199, 2, 0, 10, 2199, 300,
-		},
-		{
-			2187, 268, 0, 7, 80, 160, 2187, 268, 0, 3, 80, 160, 2191, 2195, 2, 1, 0, 0, 0, 0,
-			2768, 0, 2, 0, 100, 2199, 300,
-		},
-		{
-			2203, 0, 0, 0, 100, 255, 2203, 0, 0, 0, 100, 255, 2209, 2215, 2, 1, 2227, 0, 0, 0,
-			2720, 0, 2, 0, 100, 2219, 300,
-		},
-		{
-			2203, 0, 0, 0, 100, 255, 2203, 0, 0, 0, 100, 255, 2209, 2215, 2, 1, 2227, 0, 0, 0,
-			2720, 0, 2, 0, 100, 2224, 300,
-		},
-		{
-			0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 593, 2, 1, 0, 0, 0, 0,
-			0, 0, 2, 0, 100, 0, 150,
-		},
-		{
-			0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 1243, 2, 1, 1248, 1239, 0, 0,
-			0, 0, 2, 0, 100, 0, 150, 1252,
-		},
-		{
-			0, 292, 4, 8, 100, 255, 0, 292, 4, 8, 100, 255, 2312, 2308, 2, 1, 0, 0, 0, 2317,
-			2768, 0, 2, 0, 100, 0, 150,
-		},
-		{
-			768, 286, 0, 5, 80, 180, 768, 274, 0, 6, 80, 170, 779, 0, 2, 1, 784, 0, 0, 0,
-			2816, 2868, 2, 0, 100, 774, 1800,
-		},
-		{
-			816, 0, 3, 0, 100, 255, 816, 0, 3, 0, 100, 255, 0, 821, 2, 1, 0, 0, 0, 0,
-			0, 1155, 2, 0, 100, 0, 150,
-		},
-		{
-			0, 0, 3, 0, 100, 255, 0, 0, 3, 0, 100, 255, 0, 810, 2, 1, 813, 0, 0, 0,
-			0, 0, 2, 0, 100, 0, 150,
-		},
-		{
-			822, 286, 6, 3, 100, 255, 822, 286, 6, 3, 100, 255, 833, 784, 2, 1, 0, 0, 0, 0,
-			2720, 0, 2, 0, 100, 828, 1600,
-		},
-		{
-			457, 0, 0, 0, 100, 255, 458, 0, 2, 0, 100, 255, 468, 463, 2, 0, 475, 477, 476, 0,
-			2816, 2874, 2, 0, 100, 0, 150, 0, 4631,
-		},
-		{
-			457, 0, 0, 0, 100, 255, 458, 0, 2, 0, 100, 255, 468, 463, 2, 0, 475, 477, 476, 0,
-			2816, 2874, 2, 0, 100, 0, 150, 0, 4633,
-		},
-		{
-			480, 292, 2, 5, 100, 255, 480, 304, 2, 4, 100, 255, 488, 484, 2, 0, 0, 0, 0, 0,
-			2816, 0, 2, 0, 100, 0, 150,
-		},
-		{
-			0, 268, 0, 5, 100, 255, 0, 268, 0, 5, 60, 255, 2902, 2907, 2, 0, 0, 0, 0, 0,
-			0, 0, 2, 0, 100, 0, 150,
-		},
-		{
-			492, 0, 0, 0, 100, 255, 0, 0, 0, 5, 60, 255, 388, 496, 2, 0, 500, 0, 0, 0,
-			0, 0, 2, 0, 100, 0, 150,
-		},
-		{
-			0, 0, 0, 4, 95, 255, 0, 0, 0, 6, 95, 255, 0, 529, 2, 0, 0, 0, 0, 0,
-			0, 0, 2, 0, 100, 0, 150,
-		},
-		{
-			597, 304, 0, 4, 95, 255, 597, 304, 0, 6, 95, 255, 601, 605, 2, 0, 0, 0, 0, 0,
-			2816, 2871, 2, 0, 100, 1279, 150,
-		},
-		{
-			655, 0, 0, 0, 100, 255, 0, 0, 0, 5, 60, 255, 656, 661, 2, 0, 0, 0, 0, 0,
-			0, 0, 2, 0, 100, 0, 150,
-		},
-		{
-			706, 274, 0, 3, 80, 190, 730, 0, 5, 0, 100, 190, 711, 716, 0, 0, 0, 0, 0, 0,
-			2768, 0, 1, 0, 100, 720, 90,
-		},
-		{
-			0, 0, 0, 4, 95, 255, 0, 0, 0, 6, 95, 255, 0, 1139, 2, 0, 0, 0, 0, 0,
-			0, 0, 2, 0, 100, 0, 150, 2576,
-		},
-		{
-			999, 274, 0, 6, 100, 190, 0, 0, 0, 6, 100, 190, 1003, 0, 0, 0, 0, 0, 0, 0,
-			2816, 0, 1, 0, 100, 1013, 150,
-		},
-		{
-			0, 0, 0, 4, 95, 255, 0, 0, 0, 6, 95, 255, 388, 1139, 1, 0, 0, 0, 0, 0,
-			0, 0, 2, 0, 100, 0, 150,
-		},
-		{
-			1178, 0, 0, 4, 100, 190, 0, 0, 0, 0, 100, 255, 1179, 1183, 1, 1, 1174, 0, 0, 0,
-			2720, 0, 2, 0, 100, 1190, 90,
-		},
-		{
-			1298, 274, 7, 3, 100, 190, 1298, 274, 7, 3, 100, 190, 1302, 0, 2, 1, 0, 0, 0, 0,
-			2816, 0, 2, 0, 100, 1324, 150,
-		},
-		{
-			0, 268, 0, 6, 100, 190, 0, 268, 0, 6, 100, 190, 0, 0, 0, 0, 0, 0, 0, 0,
-			0, 0, 1, 0, 100, 0, 150, 0, 4652,
-		},
-		{
-			1395, 280, 0, 4, 100, 190, 1416, 1420, 0, 9, 100, 255, 1400, 1405, 2, 1, 1429, 1425, 0, 0,
-			2816, 2868, 2, 0, 100, 1411, 150,
-		},
-		{
-			1470, 251, 0, 4, 100, 190, 0, 0, 0, 0, 100, 255, 1479, 1475, 2, 1, 1485, 1491, 0, 0,
-			0, 0, 0, 0, 0, 1486, 150,
-		},
-		{
-			1549, 274, 0, 2, 80, 255, 1549, 280, 0, 2, 100, 255, 1556, 1563, 2, 1, 1570, 0, 0, 0,
-			2768, 0, 2, 0, 100, 1574, 300,
-		},
-		{
-			1749, 286, 0, 5, 100, 190, 1749, 0, 0, 0, 100, 255, 1759, 1764, 1, 1, 1749, 0, 0, 0,
-			2816, 2871, 2, 0, 100, 1769, 150,
-		},
-		{
-			1874, 0, 3, 12, 100, 190, 1874, 0, 3, 12, 100, 190, 1879, 1884, 2, 1, 0, 1889, 0, 0,
-			0, 1155, 2, 0, 30, 0, 150,
-		},
-		{
-			0, 0, 3, 12, 100, 190, 0, 0, 3, 12, 100, 190, 1302, 1163, 2, 1, 1320, 0, 0, 0,
-			2816, 1332, 2, 0, 30, 0, 150,
-		},
-		{
-			857, 255, 5, 5, 85, 150, 857, 255, 5, 5, 85, 150, 870, 0, 2, 1, 0, 0, 866, 0,
-			2816, 0, 2, 0, 100, 861, 150,
-		},
-		{
-			838, 274, 5, 4, 80, 120, 838, 274, 6, 4, 80, 120, 851, 0, 2, 1, 0, 0, 847, 0,
-			2816, 2868, 2, 0, 100, 842, 150,
-		},
-		{
-			0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 2712, 0, 0, 0, 0, 0, 0,
-			0, 0, 0, 0, 100, 0, 150,
-		},
-		{
-			0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 0, 0, 0, 0,
-			0, 0, 0, 0, 100, 2682, 600,
-		},
-		{
-			0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 2688, 0, 0, 0, 0, 0, 0,
-			0, 0, 0, 0, 100, 0, 150,
-		},
-		{
-			0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 2692, 0, 0, 0,
-			0, 0, 0, 0, 100, 0, 150,
-		},
-		{
-			0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 0, 0, 0, 0,
-			0, 0, 0, 0, 100, 2698, 150,
-		},
-		{
-			0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 2708, 0, 0, 0, 0, 0, 0,
-			0, 0, 0, 0, 100, 0, 150,
-		},
-		{
-			0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 2712, 0, 0, 0, 0, 0, 0,
-			0, 0, 0, 0, 100, 0, 150,
-		},
-		{
-			0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 2716, 0, 0, 0, 0, 0, 0,
-			0, 0, 0, 0, 100, 0, 150,
-		},
-		{
-			0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 666, 0, 0, 0,
-			2768, 0, 2, 0, 100, 0, 150,
-		},
-		{
-			0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 705, 2, 1, 0, 0, 0, 0,
-			2816, 0, 2, 0, 100, 0, 150,
-		},
-		{
-			0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 767, 0, 0, 0,
-			2768, 0, 2, 0, 100, 0, 150,
-		},
-		{
-			0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 940, 0, 0, 0,
-			2768, 0, 2, 0, 100, 0, 150,
-		},
-		{
-			0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 1142, 1214, 0, 0,
-			2768, 0, 2, 0, 100, 0, 150,
-		},
-		{
-			0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 1213, 1214, 0, 0,
-			2768, 0, 2, 0, 100, 0, 150,
-		},
-		{
-			0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 0, 0, 0, 0,
-			2720, 0, 2, 0, 100, 0, 150,
-		},
-		{
-			0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 0, 0, 0, 0,
-			2768, 0, 2, 0, 100, 0, 150,
-		},
-		{
-			0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 0, 0, 0, 0,
-			2816, 0, 2, 0, 100, 0, 150,
-		},
-		{
-			0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 1603, 1607, 0, 0, 0, 0, 0, 0,
-			2768, 0, 2, 0, 100, 0, 150,
-		},
-		{
-			0, 292, 0, 8, 100, 255, 0, 292, 0, 8, 100, 255, 1132, 1136, 0, 0, 0, 0, 0, 0,
-			2768, 0, 2, 0, 100, 0, 150,
-		},
-		{
-			1040, 0, 0, 0, 100, 255, 1040, 0, 0, 0, 100, 255, 1044, 1048, 0, 0, 1049, 0, 0, 0,
-			2816, 1050, 2, 0, 100, 0, 150,
-		},
-		{
-			1054, 0, 0, 0, 100, 255, 1054, 0, 0, 0, 100, 255, 1058, 1062, 0, 0, 1063, 0, 0, 0,
-			2816, 1064, 2, 0, 100, 0, 150,
-		},
-		{
-			1068, 0, 0, 0, 100, 255, 1068, 0, 0, 0, 100, 255, 1072, 1076, 0, 0, 1077, 0, 0, 0,
-			2816, 1078, 2, 0, 100, 0, 150, 2574,
-		},
-		{
-			1082, 0, 0, 0, 100, 255, 1082, 0, 0, 0, 100, 255, 1086, 1090, 0, 0, 1091, 0, 0, 0,
-			2816, 1092, 2, 0, 100, 0, 150,
-		},
-		{
-			0, 286, 0, 5, 100, 255, 0, 286, 0, 5, 100, 255, 1194, 1198, 0, 0, 0, 0, 0, 0,
-			2768, 0, 2, 0, 100, 0, 150,
-		},
+		439, 304, 0, 5, 70, 180, 439, 304, 0, 5, 70, 180, 443, 447, 2, 1, 0, 0, 0, 0,
+		0, 2874, 2, 0, 100, 0, 150, 0, 4629,
 	},
 	{
-		{ { 0 }, 2532, 8 },
-		{ { 0, 0, 2533 } },
-		{ { 0, 2645 } },
-		{ { 0, 2623 } },
-		{ { 0, 2534 } },
-		{ { 0, 0, 0, 525 } },
-		{ { 0, 0, 0, 526 } },
-		{ { 0, 0, 0, 528 } },
-		{ { 0, 2535 } },
-		{ { 0, 2540 } },
-		{ { 0, 2548 } },
-		{ { 0, 2570 } },
-		{ { 0, 2622 } },
-		{ { 0 }, 2541, 8 },
-		{ { 0 }, 2574, 1, 2574, 2 },
-		{ { 0, 0, 2542 } },
-		{ { 0, 0, 2552 } },
-		{ { 0 }, 2574, 8 },
-		{ { 0 }, 2544, 8 },
-		{ { 0 }, 2574, 2 },
-		{ { 0 }, 2574 },
-		{ { 0, 413, 414, 415, 416, 417 } },
-		{ { 0, 0, 0, 0, 0, 0, 418 } },
-		{ { 0, 4 } },
-		{ { 0, 2545 } },
-		{ { 0, 2546 } },
-		{ { 0, 2546 } },
-		{ { 0, 2547 } },
-		{ { 0, 2548 } },
-		{ { 0, 2600 } },
-		{ { 0, 0, 2547 } },
-		{ { 0, 2548 } },
-		{ { 0, 2549 } },
-		{ { 0, 2552 } },
-		{ { 0, 2554 } },
-		{ { 0, 407 } },
-		{ { 0, 2555 } },
-		{ { 0, 2556 }, 2557, 2 },
-		{ { 2569, 2568 } },
-		{ { 0, 2558 } },
-		{ { 2560, 0, 2559 } },
-		{ { 0, 2561 }, 2562, 2 },
-		{ { 2564, 0, 2563 } },
-		{ { 0, 2565, 0, 2565 } },
-		{ { 0, 2566, 0, 2566 } },
-		{ { 2567, 2567 } },
-		{ { 2569, 0, 2568 } },
-		{ { 0, 2601 } },
-		{ { 0, 2570 } },
-		{ { 0, 2571 }, 2572 },
-		{ { 0 }, 2576, 8 },
-		{ { 0, 2579 } },
-		{ { 0, 2622 } },
-		{ { 0 }, 2583, 8 },
-		{ { 0, 2635 } },
-		{ { 0 }, 2573, 8 },
-		{ { 0, 2584, 0, 2585 } },
-		{ { 0 }, 2586, 1, 2586, 2 },
-		{ { 0, 2590 } },
-		{ { 0, 2645 } },
-		{ { 0, 2593 } },
-		{ { 0 }, 2575, 8 },
-		{ { 0, 34 } },
-		{ { 0, 1786 } },
-		{ { 0 }, 45, 8 },
-		{ { 0, 2601 } },
-		{ { 0, 0, 2594 } },
-		{ { 0, 2543 } },
-		{ { 0 }, 667, 8 },
-		{ { 0, 2596 } },
-		{ { 0 }, 2599, 8 },
-		{ { 0, 2600 } },
-		{ { 0, 2603 } },
-		{ { 0, 2604 } },
-		{ { 0, 2605 } },
-		{ { 0, 2606 } },
-		{ { 0, 2607 } },
-		{ { 0, 2608 } },
-		{ { 0, 2609 } },
-		{ { 0, 2610 }, 2611 },
-		{ { 0, 2579 } },
-		{ { 0, 2612 } },
-		{ { 0, 2617 } },
-		{ { 0, 2618 } },
-		{ { 0, 2619 } },
-		{ { 0, 2620 } },
-		{ { 0, 2621 } },
-		{ { 0, 2622 } },
-		{ { 0, 2623 } },
-		{ { 0, 2624 } },
-		{ { 0, 2625 } },
-		{ { 0, 2626 } },
-		{ { 0, 2627 } },
-		{ { 0, 1981, 0, 0, 0, 1981 } },
-		{ { 0, 2628 } },
-		{ { 0, 2629 } },
-		{ { 0, 2630 }, 45, 2 },
-		{ { 0 }, 2631, 8 },
-		{ { 0, 2632 } },
-		{ { 0 }, 2578, 8 },
-		{ { 0, 2633 } },
-		{ { 0, 2636 } },
-		{ { 0, 2534 } },
-		{ { 0, 0, 46 }, 49, 1 },
-		{ { 0, 2642 } },
-		{ { 0, 0, 2643 } },
-		{ { 0, 2644, 2644 } },
-		{ { 0, 2662 } },
-		{ { 0, 0, 0, 30 }, 2555, 4 },
-		{ { 0, 2650 } },
-		{ { 0 }, 2661, 1, 2661, 2 },
-		{ { 0, 2651 } },
-		{ { 0, 2652 } },
-		{ { 0, 2653 } },
-		{ { 0 }, 2654, 1 },
-		{ { 0, 2658 } },
-		{ { 0, 2659 } },
-		{ { 0, 2663 } },
-		{ { 0, 2655 } },
-		{ { 0 }, 2656, 1, 2656 },
-		{ { 0, 2657, 0, 0, 0, 2657 } },
+		504, 255, 0, 4, 100, 180, 504, 255, 0, 4, 100, 180, 509, 515, 2, 1, 0, 0, 0, 0,
+		2768, 0, 2, 0, 100, 520, 150,
 	},
 	{
-		NULL, (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17832), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20184), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17832),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21528), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18120), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18120), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 16776),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21384), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21528), NULL, (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 16872),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 19320), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18696), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18696), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18888),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18888), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17784), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17784), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17784),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17784), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17784), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17784), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18600),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18600), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18600), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 19368), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18504),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 19560), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17496), NULL, NULL,
-		NULL, NULL, NULL, NULL,
-		NULL, (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21432), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21432), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17352),
-		NULL, NULL, NULL, NULL,
-		NULL, NULL, (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 16776), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18600),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21432), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21432), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17832), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17832),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21528), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17832), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18312), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18312),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18312), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18264), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18264), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21480),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21480), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17736), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18888), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18888),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18888), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20040), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20040), NULL,
-		NULL, NULL, NULL, NULL,
-		NULL, NULL, (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18888), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18888),
-		NULL, (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136), NULL, (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17832),
-		NULL, NULL, (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17304), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20184),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20184), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17976),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17976), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17832), NULL, (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18840),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18840), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21528), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21528),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20232), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18840), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18840),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18552), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21432), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21432), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 19224),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 16728), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 16728), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21720), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21720),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 19848), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 16920), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21768),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 16968), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21768), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17016), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21768),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20472), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21432), NULL, (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21672),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136), NULL, NULL, (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20280),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20328), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20712), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20568), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20808),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20760), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18744), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21768), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21624),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21768), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20280), NULL, NULL,
-		NULL, (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21768), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21768), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17976),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17880), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17880), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21528), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21528),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17976), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21672), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17880), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17976),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17976), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21288), NULL, NULL,
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 19752), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18552), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18312), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21240),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21672), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21672), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18312), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21240),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 19080), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 19080), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 19080), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20280),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 19704), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18312),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21192), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21192),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17880), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17880), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18264), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17400),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17400), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17976), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18168), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17880),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20184), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20856), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20904), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20952),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21000), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21672), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20184), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20184),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21336), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21384), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20616), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20616),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 19272), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20184), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17880), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20184),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20184), NULL, (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21048),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21096), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20856), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18840),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17064), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17064), NULL, NULL,
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17544), NULL, NULL, NULL,
-		NULL, NULL, NULL, NULL,
-		NULL, NULL, (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20712), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18216),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18216), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20568), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20280), NULL,
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18792), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18792), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18792), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20280),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20328), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20664), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18792), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18792),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21672), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21672), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17592),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17976), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17880), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17880), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17880),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 19992), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17640), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 19992), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17112),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17112), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18360), NULL,
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 19416), NULL, NULL, NULL,
-		NULL, NULL, NULL, (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20520),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20376), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 19272), NULL, NULL,
-		NULL, NULL, (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 19464), NULL,
-		NULL, NULL, (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18312), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18312),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18312), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21432), NULL, (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20184), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20184),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136), NULL, (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21432),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17832), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21432), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21432), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21432),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21672), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17112), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18696), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18696),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18696), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18696), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18888), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18888),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21432), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21432), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18456), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20280),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20280), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20184),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21336), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21336), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21336), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 16680),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 16680), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 16680), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 16680), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 16680),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 16680), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 16680), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18312), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18312),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18312), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18312), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18312), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21480), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21768), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21672),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21672), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20184), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18312), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21432),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21432), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17976), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17976), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17976),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17976), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17976), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17976), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17976),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17976), NULL, NULL, NULL,
-		NULL, (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 19896), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18648), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17496), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17496), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17496),
-		NULL, NULL, NULL, NULL,
-		NULL, NULL, (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18168), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18168),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18168), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21384), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 19608), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 19608),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20088), NULL, (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18984), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18312),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 19032), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17832), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20616), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 19800),
-		NULL, (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21144), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21432), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17976),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20568), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20520), NULL, (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17976),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 19656), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21480), NULL, NULL,
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21144), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21144), NULL, (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21144),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21144), NULL, (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20616), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17976),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17976), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17976), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17976), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17976),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18408), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18408), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18408), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18408),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18408), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17976), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21672), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 19128),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17496), NULL, (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21672), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17496),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 19944), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17976), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17976), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17976),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17496), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21432), NULL, (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21432),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21432), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17880), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 22440), NULL, (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 22344), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 22344),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 22296), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 22008), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 22008), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21768), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21672), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18072), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 22296),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18072), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18072), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17496), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21432),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21432), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21432), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21432), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17496),
-		NULL, NULL, NULL, (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21528),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21528), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21528), NULL, NULL,
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 22104), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21816), NULL, (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 22392),
-		NULL, NULL, (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21576), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18024),
-		NULL, NULL, NULL, NULL,
-		NULL, NULL, NULL, (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17256),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17160), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21528),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21528), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21528), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21528), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21528),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136), NULL, (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21864), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21864),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21864), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 18312), NULL, (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21432), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21432), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21432), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17832), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17832), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17832),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21432), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21432), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21768), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21672), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21672), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21768), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 22440), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17976), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17976), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17928), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17976), NULL, NULL,
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 22056), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136), NULL, (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21672),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21768), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21432), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21432),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 19176), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 19176), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 19512), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21768),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20136), NULL,
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17832), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17832), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17832), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21432),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21432), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17832), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17832), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17832),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17832), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17832), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17832), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 19512),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21432), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21432), NULL, (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21672),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 22200), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20088), NULL, NULL,
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 20088), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 22248), NULL, (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21912),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21720), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21720), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 16728), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 16728),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21432), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 17496), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21432), NULL,
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 22248), NULL, NULL, (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21432),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 19080), NULL, NULL, (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21960),
-		(UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 22152), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21480), (UNITSNDOBJECT *)((BYTE *)&sgtUnitSndTableBlock + 21480), NULL,
-		NULL, NULL, NULL, NULL,
-		NULL, NULL, NULL, NULL,
-		NULL, NULL,
+		532, 0, 0, 0, 100, 255, 552, 0, 0, 0, 100, 255, 537, 543, 2, 1, 0, 549, 0, 0,
+		0, 1155, 2, 0, 100, 0, 150,
 	},
 	{
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6600), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6600), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6600), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6600),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6600), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 9960), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 9960), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 9960),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 9960), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 9960), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 480), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 480),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 480), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 480), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 480), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 3000),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 3000), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 3000), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 3000), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 2160),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 2160), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 2160), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 2160), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 2160),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 9480), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 9480), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 9480), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 9480),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 9480), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6240), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6240), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6240),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6240), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6240), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6480), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6480),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6480), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6480), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 9360), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 9360),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 9360), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 9360), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 9360), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 1080),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 1080), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 1080), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 1080), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 1080),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 120), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 120), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 120), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 120),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 120), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 2760), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 2760), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 2760),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 2760), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 2760), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 2280), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 2280),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 2280), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 2280), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 2280), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 7320),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 7320), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 7320), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 7320), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 7320),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 5760), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 5760), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 5760), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 5760),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 5760), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6480), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6480), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6480),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6480), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6480), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 3600), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 3600),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 3600), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 3600), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 3600), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 4800),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 4800), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 4800), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 4800), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 7680),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 7680), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 7680), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 7680), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 360),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 360), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 360), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 360), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 360),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 4320), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 4320), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 4320), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 4320),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 4320), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 2880), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 2880), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 2880),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 2880), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 2880), NULL, NULL,
-		NULL, NULL, (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 9120), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 9120),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 9120), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 9120), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 4200), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 4200),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 4200), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 4200), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 9240), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 9240),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 9240), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 9240), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 2040), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 2040),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 2040), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 2040), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 2040), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 8040),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 8040), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 8040), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 8040), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 8760),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 8760), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 8760), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 8760), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 8760),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 240), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 240), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 240), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 240),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 240), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 5160), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 5160), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 5160),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 5160), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 5160), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15600), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15600),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15480), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 14160), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15600), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 14520),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15840), NULL, (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 14760), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15600),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 0), NULL, NULL, (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 13920),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 1320), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 1320), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 1320), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 1320),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 1320), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 1200), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 1200), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 1200),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 1200), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 1200), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6720), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6720),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6720), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6720), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6720), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15600),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15600), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15000), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15120), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 14280),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 5880), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 5880), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 5880), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 5880),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 5880), NULL, (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 5040), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 5040),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 5040), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 5040), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6000), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6000),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6000), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6000), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6000), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15600),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15480), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15480), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15600), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15600),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15600), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15600), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15600), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15600),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15600), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15600), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 3120), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 3120),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 3120), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 3120), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15600), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 1920),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 720), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 720), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 720), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 720),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 720), NULL, NULL, NULL,
-		NULL, NULL, NULL, NULL,
-		NULL, NULL, NULL, (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 14040),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 4440), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 5520), NULL, NULL,
-		NULL, NULL, (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6360), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 9840),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 9840), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 9840), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 9720), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 9720),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 9720), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 9720), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 3960), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 1560),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15600), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15600), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15600), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 2520),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 2520), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 2520), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 7560), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15600),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15600), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15600), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15600), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15600),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 3360), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15240), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 7800), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 7800),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 7800), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 7920), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 7920), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 7920),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15600), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15600), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15840), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 600),
-		NULL, (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 14040), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15840), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15840),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15840), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 2640), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6840), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6840),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6840), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6840), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 5400), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 5400),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 5400), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 5400), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 5400), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 14400),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6120), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6120), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6120), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6120),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6120), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 16200), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 16080), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 16440),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 16320), NULL, (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15600), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 120),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15480), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15600), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 9000), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 9000),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 9000), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 8880), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 8880), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 8880),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 2400), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 2400), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 2400), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 5640),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 5640), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 5640), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 8520), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 8520),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 8520), NULL, NULL, NULL,
-		NULL, NULL, NULL, NULL,
-		NULL, (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 7080), NULL, NULL,
-		NULL, NULL, NULL, (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6720),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6720), NULL, NULL, (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 16560),
-		NULL, NULL, NULL, NULL,
-		NULL, NULL, (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15960), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 14640),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 1680), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 1680), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 1680), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 1680),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 840), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 9600), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 9600), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 9600),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 8400), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 8400), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 8400), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 3240),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 3240), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 3240), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6600), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6480),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 1800), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 8640), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15600), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 16560),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 3840), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 3840), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 3840), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 4560),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 4680), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 9960), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 960), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15600),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 14880), NULL, NULL, (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 3720),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 8400), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 4920), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 4920), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 4920),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 4920), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 16560), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 16560), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6840),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6840), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6840), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6840), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6840),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6840), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6840), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6840), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6840),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6840), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6840), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6840), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 4080),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 7440), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 7440), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 4920), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 4920),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 5280), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 5280), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 5280), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 5280),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 5280), NULL, (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 6960), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 8160),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 8280), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15360), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 3480), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 5160),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15600), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 7200), NULL, (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 10320),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 10320), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 10200), NULL, NULL,
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 10320), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 10440), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 10440), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 10680),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 10920), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 10920), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 10800), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 10800),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 10800), NULL, NULL, NULL,
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 10560), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 3000), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 13560), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 13680),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 11640), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 11640), NULL, (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 12360),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 13080), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 13080), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 13080), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 13080),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 13080), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 13200), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 13200), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 13200),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 13200), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 13200), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 9480), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 9480),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 9480), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 9480), NULL, NULL,
-		NULL, (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 12600), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 12600), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 12600),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 12600), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 12600), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 12600), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 12600),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 12600), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 13440), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 13440), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 13440),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 13440), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 13440), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 13440), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 13440),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 13440), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 13320), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 13320), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 13320),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 13320), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 13320), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 13320), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 13320),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 13320), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 13320), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 13320), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 12840),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 12840), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 12840), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 12840), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 12840),
-		NULL, NULL, NULL, NULL,
-		NULL, NULL, NULL, NULL,
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 12480), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 12480), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 12480), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 12480),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 12480), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 11880), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 11880), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 11880),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 11880), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 12240), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 12240), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 12240),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 12240), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 12240), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 11760), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 11760),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 11760), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 11760), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 11760), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15600),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15600), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15600), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15600), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15600),
-		NULL, NULL, NULL, NULL,
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15600), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15600), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15960), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15960),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 2640), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 2640), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 12720), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15600),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 12120), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 12000), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 12000), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 12000),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 12000), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 12000), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15600), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15960),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15960), NULL, NULL, NULL,
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 11400), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 11400), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 11400), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 11040),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 11160), NULL, (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 12960), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 12960),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 12960), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 12960), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 12960), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 8880),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 8880), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 8880), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 8880), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 8880),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 13800), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 9600), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 3840), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 11040),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15960), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 15960), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 11520), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 11520),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 11520), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 11520), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 11520), NULL,
-		NULL, NULL, (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 11040), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 11280),
-		(UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 11280), (UNITSNDMONSTER *)((BYTE *)&sgtUnitSndTableBlock + 11280), NULL,
+		572, 292, 0, 7, 70, 190, 572, 268, 0, 5, 70, 190, 577, 581, 2, 1, 0, 0, 0, 0,
+		2720, 0, 2, 0, 100, 585, 150,
 	},
 	{
-		0, 2878, 2883, 2953, 2957, 2955, 2934, 2936, 2959, 2937, 2961, 2768,
-		0, 2902, 2907, 3031, 3035, 3033, 3012, 3014, 3037, 3015, 3039, 2816,
-		0, 2894, 2899, 3109, 3113, 3111, 3090, 3092, 3115, 3093, 3117, 2720,
-		0, 2886, 2891, 3187, 3191, 3189, 3168, 3170, 3193, 3171, 3195, 2768,
-		0, 2910, 2915, 3265, 3269, 3267, 3246, 3248, 3271, 3249, 3273, 2720,
-		0, 2918, 2923, 3343, 3347, 3345, 3324, 3326, 3349, 3327, 3351, 2720,
-		0, 2926, 2931, 3421, 3425, 3423, 3402, 3404, 3427, 3405, 3429, 2720,
+		555, 0, 0, 0, 100, 255, 571, 0, 0, 0, 100, 255, 559, 563, 2, 1, 0, 0, 0, 0,
+		2816, 0, 2, 0, 100, 567, 150,
 	},
 	{
-		(UNITSNDPLAYER *)((BYTE *)&sgtUnitSndTableBlock + 27104), (UNITSNDPLAYER *)((BYTE *)&sgtUnitSndTableBlock + 27296), (UNITSNDPLAYER *)((BYTE *)&sgtUnitSndTableBlock + 27200), (UNITSNDPLAYER *)((BYTE *)&sgtUnitSndTableBlock + 27248),
-		(UNITSNDPLAYER *)((BYTE *)&sgtUnitSndTableBlock + 27152), (UNITSNDPLAYER *)((BYTE *)&sgtUnitSndTableBlock + 27392), (UNITSNDPLAYER *)((BYTE *)&sgtUnitSndTableBlock + 27344),
+		0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 613, 617, 2, 1, 618, 0, 0, 0,
+		2768, 0, 2, 0, 100, 0, 150, 0, 4634,
 	},
 	{
-		{ { 17 }, 2, 37 },
-		{ { 34, 35, 36, 37 }, 6, 39 },
-		{ { 8, 9, 10, 11, 12, 13, 14, 15, 16 }, 1, 40 },
-		{ { 29, 30, 31 }, 6, 41 },
-		{ { 26, 27 }, 3, 42 },
-		{ { 20, 21, 22, 23, 24, 25 }, 5, 43 },
-		{ { 38 }, 6, 45 },
-		{ { 2, 3, 4, 5, 6, 7 }, 1, 46 },
-		{ { 74 }, 12, 54 },
-		{ { 58 }, 13, 55 },
-		{ { 110 }, 31, 75 },
-		{ { 120 }, 35, 77 },
-		{ { 121 }, 34, 76 },
-		{ { 132 }, 36, 78 },
+		622, 0, 0, 0, 100, 255, 622, 0, 0, 0, 100, 255, 626, 633, 0, 0, 644, 0, 0, 0,
+		2720, 638, 2, 0, 100, 0, 150,
 	},
 	{
-		(UNITSNDLEVELSONG *)((BYTE *)&sgtUnitSndTableBlock + 27464), (UNITSNDLEVELSONG *)((BYTE *)&sgtUnitSndTableBlock + 27512), (UNITSNDLEVELSONG *)((BYTE *)&sgtUnitSndTableBlock + 27560), (UNITSNDLEVELSONG *)((BYTE *)&sgtUnitSndTableBlock + 27608),
-		(UNITSNDLEVELSONG *)((BYTE *)&sgtUnitSndTableBlock + 27656), (UNITSNDLEVELSONG *)((BYTE *)&sgtUnitSndTableBlock + 27704), (UNITSNDLEVELSONG *)((BYTE *)&sgtUnitSndTableBlock + 27752), (UNITSNDLEVELSONG *)((BYTE *)&sgtUnitSndTableBlock + 27800),
-		(UNITSNDLEVELSONG *)((BYTE *)&sgtUnitSndTableBlock + 27848), (UNITSNDLEVELSONG *)((BYTE *)&sgtUnitSndTableBlock + 27896), (UNITSNDLEVELSONG *)((BYTE *)&sgtUnitSndTableBlock + 27944), (UNITSNDLEVELSONG *)((BYTE *)&sgtUnitSndTableBlock + 27992),
-		(UNITSNDLEVELSONG *)((BYTE *)&sgtUnitSndTableBlock + 28040), (UNITSNDLEVELSONG *)((BYTE *)&sgtUnitSndTableBlock + 28088), NULL,
+		0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 1774, 2455, 0, 0, 1802, 0, 0, 0,
+		0, 0, 0, 0, 100, 0, 150,
+	},
+	{
+		0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 668, 0, 0, 0, 0, 0, 0,
+		0, 0, 0, 0, 100, 0, 150, 667,
+	},
+	{
+		670, 268, 5, 7, 70, 180, 670, 268, 5, 7, 70, 180, 676, 682, 2, 1, 0, 0, 0, 0,
+		2768, 0, 2, 0, 100, 687, 150,
+	},
+	{
+		670, 292, 5, 7, 70, 180, 670, 292, 5, 7, 70, 180, 676, 682, 2, 1, 0, 0, 0, 0,
+		2768, 0, 2, 0, 100, 687, 150,
+	},
+	{
+		0, 314, 0, 0, 100, 255, 0, 314, 0, 0, 100, 255, 676, 682, 2, 1, 0, 0, 0, 0,
+		2768, 0, 2, 0, 100, 687, 150,
+	},
+	{
+		693, 268, 5, 7, 70, 180, 693, 268, 5, 7, 70, 180, 698, 703, 2, 1, 0, 0, 0, 0,
+		2768, 0, 2, 0, 100, 0, 150, 0, 4636,
+	},
+	{
+		733, 304, 0, 6, 100, 120, 733, 304, 0, 10, 100, 120, 739, 745, 2, 0, 0, 0, 754, 766,
+		2816, 0, 2, 0, 100, 748, 150,
+	},
+	{
+		0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 756, 2, 1, 0, 0, 0, 0,
+		0, 0, 2, 0, 100, 0, 150,
+	},
+	{
+		0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 2878, 1170, 2, 1, 0, 0, 0, 0,
+		2768, 0, 2, 0, 100, 0, 150, 1166,
+	},
+	{
+		876, 304, 0, 5, 100, 120, 876, 304, 0, 5, 100, 120, 881, 885, 2, 1, 0, 0, 0, 0,
+		0, 886, 1, 6, 100, 0, 150, 0, 4640,
+	},
+	{
+		1819, 1825, 2, 4, 100, 255, 1819, 1825, 2, 4, 100, 255, 1836, 1842, 2, 1, 0, 0, 0, 0,
+		2720, 0, 3, 0, 100, 1848, 150,
+	},
+	{
+		890, 251, 0, 5, 60, 160, 890, 251, 0, 5, 60, 160, 895, 900, 2, 1, 939, 913, 0, 0,
+		2720, 0, 2, 0, 100, 907, 300, 0, 0, 917,
+	},
+	{
+		922, 251, 3, 7, 70, 160, 922, 251, 3, 7, 70, 160, 926, 930, 2, 1, 938, 0, 0, 0,
+		2720, 0, 2, 0, 100, 934, 300,
+	},
+	{
+		941, 0, 0, 0, 100, 255, 941, 0, 0, 0, 100, 255, 945, 949, 2, 1, 0, 0, 0, 0,
+		0, 0, 0, 0, 100, 0, 150, 962,
+	},
+	{
+		980, 0, 0, 0, 100, 255, 980, 0, 0, 0, 100, 255, 986, 991, 2, 1, 0, 0, 0, 0,
+		0, 2864, 1, 0, 100, 996, 150,
+	},
+	{
+		0, 0, 0, 10, 100, 255, 0, 0, 0, 10, 100, 255, 388, 1022, 1, 1, 0, 0, 0, 0,
+		0, 0, 0, 0, 100, 0, 150,
+	},
+	{
+		1025, 268, 5, 8, 70, 190, 1025, 268, 5, 8, 70, 190, 1029, 1033, 2, 1, 0, 0, 0, 0,
+		2768, 0, 2, 0, 100, 0, 150,
+	},
+	{
+		1096, 280, 0, 4, 100, 190, 1128, 0, 0, 0, 100, 255, 1101, 1107, 2, 1, 1118, 1122, 1123, 0,
+		2816, 2868, 2, 0, 100, 1112, 150,
+	},
+	{
+		1143, 251, 0, 5, 70, 120, 1143, 251, 0, 5, 70, 120, 1147, 1151, 2, 1, 0, 0, 0, 0,
+		0, 1155, 2, 0, 100, 0, 150,
+	},
+	{
+		0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 1163, 2, 1, 1160, 0, 0, 0,
+		0, 0, 0, 0, 100, 0, 150, 1159,
+	},
+	{
+		0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 1170, 2, 1, 0, 1166, 0, 0,
+		0, 0, 0, 0, 100, 0, 150, 2574,
+	},
+	{
+		1201, 0, 0, 0, 100, 255, 1201, 0, 0, 0, 100, 255, 1205, 1209, 2, 1, 0, 0, 0, 0,
+		2768, 0, 2, 0, 100, 0, 150, 0, 4642,
+	},
+	{
+		0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 1212, 2, 1, 0, 0, 0, 0,
+		0, 0, 2, 0, 100, 0, 150, 1211,
+	},
+	{
+		1215, 251, 0, 5, 70, 120, 1215, 251, 0, 5, 70, 120, 1225, 1229, 2, 1, 1215, 0, 0, 0,
+		2720, 0, 2, 0, 100, 1234, 300,
+	},
+	{
+		1253, 0, 0, 0, 100, 255, 1253, 0, 0, 0, 100, 255, 0, 1257, 0, 0, 0, 0, 0, 0,
+		0, 0, 2, 0, 100, 0, 150,
+	},
+	{
+		1262, 274, 6, 8, 80, 180, 1262, 274, 6, 8, 80, 180, 1268, 1274, 2, 1, 0, 0, 0, 0,
+		2816, 0, 2, 0, 100, 1279, 150,
+	},
+	{
+		1284, 0, 0, 0, 100, 255, 1284, 0, 0, 0, 100, 255, 1288, 1292, 2, 1, 0, 0, 0, 0,
+		0, 0, 2, 0, 100, 0, 150, 1293, 4644,
+	},
+	{
+		1336, 274, 0, 6, 100, 190, 1336, 274, 0, 6, 100, 190, 1342, 1346, 2, 1, 0, 0, 0, 0,
+		2768, 0, 2, 0, 100, 1351, 150,
+	},
+	{
+		1356, 0, 0, 0, 100, 255, 1356, 0, 0, 0, 100, 255, 1366, 1371, 2, 1, 1361, 0, 0, 0,
+		0, 0, 0, 0, 100, 0, 150, 1375,
+	},
+	{
+		1376, 0, 0, 0, 100, 255, 1376, 0, 0, 0, 100, 255, 1382, 1387, 2, 1, 0, 0, 0, 0,
+		2720, 0, 2, 0, 100, 1391, 300,
+	},
+	{
+		0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 1394, 2, 1, 2545, 0, 0, 0,
+		0, 0, 0, 0, 100, 0, 150,
+	},
+	{
+		0, 268, 0, 6, 100, 190, 0, 268, 0, 6, 100, 190, 1774, 1781, 0, 0, 1802, 0, 0, 0,
+		2720, 1792, 2, 0, 100, 0, 150,
+	},
+	{
+		0, 1798, 0, 0, 100, 255, 0, 1798, 0, 0, 100, 255, 1774, 1781, 0, 0, 1802, 0, 0, 0,
+		2720, 1792, 2, 0, 100, 0, 150,
+	},
+	{
+		1433, 262, 0, 12, 60, 160, 1433, 262, 0, 12, 60, 160, 1437, 1441, 2, 1, 0, 0, 0, 0,
+		2768, 0, 2, 0, 100, 1445, 150,
+	},
+	{
+		0, 0, 0, 10, 100, 255, 0, 0, 0, 10, 100, 255, 1437, 1441, 2, 1, 0, 0, 0, 0,
+		2768, 0, 2, 0, 100, 1445, 150,
+	},
+	{
+		1450, 274, 0, 4, 80, 120, 1450, 274, 0, 4, 80, 120, 1456, 1461, 2, 1, 0, 0, 0, 0,
+		2816, 2871, 2, 0, 100, 1466, 150,
+	},
+	{
+		1492, 251, 0, 5, 60, 160, 1492, 251, 0, 5, 60, 160, 1498, 1504, 2, 1, 939, 0, 0, 0,
+		2720, 0, 2, 0, 100, 1510, 600,
+	},
+	{
+		1516, 0, 0, 0, 100, 100, 1516, 0, 0, 0, 100, 100, 1498, 1504, 2, 1, 939, 0, 0, 0,
+		2720, 0, 2, 0, 100, 0, 150,
+	},
+	{
+		1543, 0, 0, 5, 60, 255, 1543, 0, 0, 5, 60, 255, 1526, 1531, 2, 1, 938, 0, 0, 0,
+		2720, 0, 2, 0, 100, 1537, 300,
+	},
+	{
+		1096, 280, 0, 4, 100, 190, 1128, 0, 0, 0, 100, 255, 1101, 1107, 2, 1, 1118, 1122, 1123, 0,
+		2816, 2868, 2, 0, 100, 1112, 150, 0, 4646,
+	},
+	{
+		1582, 0, 0, 0, 100, 255, 1582, 0, 3, 0, 100, 255, 1587, 1591, 2, 1, 0, 0, 0, 0,
+		0, 0, 0, 0, 100, 1595, 150,
+	},
+	{
+		1609, 0, 0, 0, 100, 255, 1609, 0, 0, 0, 100, 255, 1615, 1621, 2, 1, 0, 0, 0, 0,
+		0, 0, 0, 0, 100, 1625, 150,
+	},
+	{
+		1636, 0, 0, 0, 100, 255, 1636, 0, 0, 0, 100, 255, 1642, 1648, 2, 1, 0, 0, 0, 0,
+		0, 0, 0, 0, 100, 1654, 150,
+	},
+	{
+		0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 1660, 2, 1, 0, 0, 0, 0,
+		0, 0, 0, 0, 100, 1664, 150,
+	},
+	{
+		0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 1615, 1672, 2, 1, 0, 0, 0, 0,
+		0, 0, 0, 0, 100, 0, 150,
+	},
+	{
+		1683, 268, 0, 5, 100, 190, 1683, 268, 0, 5, 100, 190, 1689, 1694, 2, 1, 0, 0, 0, 0,
+		2768, 0, 2, 0, 100, 1699, 150,
+	},
+	{
+		1705, 0, 10, 0, 100, 255, 1705, 0, 10, 0, 100, 255, 1709, 1713, 2, 1, 0, 0, 0, 0,
+		0, 0, 0, 0, 100, 0, 150, 1721,
+	},
+	{
+		1728, 0, 0, 0, 100, 255, 1722, 0, 3, 0, 100, 255, 1734, 1740, 2, 1, 0, 0, 0, 0,
+		0, 0, 0, 0, 100, 1746, 150,
+	},
+	{
+		0, 268, 0, 6, 100, 190, 0, 268, 0, 6, 100, 190, 1774, 1781, 0, 0, 1802, 0, 0, 0,
+		2720, 1786, 2, 0, 100, 0, 150,
+	},
+	{
+		0, 314, 0, 4, 100, 255, 0, 314, 0, 4, 100, 255, 1774, 1781, 0, 0, 1802, 0, 0, 0,
+		2720, 1786, 2, 0, 100, 0, 150,
+	},
+	{
+		0, 1798, 0, 0, 100, 255, 0, 1798, 0, 0, 100, 255, 1774, 1781, 0, 0, 1802, 0, 0, 0,
+		2720, 1786, 2, 0, 100, 0, 150,
+	},
+	{
+		1806, 280, 0, 2, 80, 170, 1806, 280, 0, 2, 80, 170, 1812, 1816, 2, 1, 0, 0, 0, 0,
+		2816, 0, 2, 0, 100, 1817, 150, 0, 4648,
+	},
+	{
+		0, 0, 0, 7, 100, 190, 0, 0, 0, 7, 100, 190, 0, 0, 0, 0, 0, 0, 0, 0,
+		0, 0, 0, 0, 100, 0, 150, 2577,
+	},
+	{
+		1806, 280, 0, 2, 80, 170, 1806, 280, 0, 2, 80, 170, 1812, 1816, 2, 1, 0, 0, 0, 0,
+		2816, 0, 2, 0, 100, 1817, 150,
+	},
+	{
+		1854, 0, 0, 0, 100, 255, 1866, 0, 0, 0, 100, 255, 1858, 1862, 5, 4, 0, 0, 0, 0,
+		0, 0, 0, 0, 100, 1870, 150,
+	},
+	{
+		0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 2587, 2, 1, 0, 0, 0, 0,
+		0, 0, 0, 0, 100, 0, 150,
+	},
+	{
+		0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 1899, 1903, 2, 1, 0, 0, 0, 0,
+		2768, 0, 2, 0, 100, 0, 150, 0, 4650,
+	},
+	{
+		1904, 0, 0, 4, 100, 255, 1904, 0, 0, 4, 100, 255, 1908, 1908, 2, 1, 0, 0, 0, 0,
+		0, 0, 0, 0, 100, 0, 150, 1913,
+	},
+	{
+		1914, 0, 0, 0, 100, 255, 1914, 0, 0, 0, 100, 255, 1919, 1923, 2, 1, 0, 0, 0, 0,
+		0, 0, 0, 0, 100, 0, 150,
+	},
+	{
+		1933, 0, 0, 0, 100, 255, 1933, 0, 0, 0, 100, 255, 1938, 1943, 2, 1, 0, 0, 0, 0,
+		0, 0, 0, 0, 100, 1948, 150,
+	},
+	{
+		1957, 274, 0, 3, 80, 120, 1957, 274, 0, 7, 80, 120, 1961, 1965, 2, 1, 0, 0, 0, 0,
+		2816, 2871, 2, 0, 100, 1969, 300,
+	},
+	{
+		1972, 0, 6, 0, 100, 255, 1972, 0, 6, 0, 100, 255, 1977, 1986, 2, 1, 0, 0, 0, 0,
+		0, 0, 0, 0, 100, 1990, 150,
+	},
+	{
+		1972, 0, 6, 0, 100, 255, 1972, 0, 6, 0, 100, 255, 1977, 1981, 2, 1, 0, 0, 0, 0,
+		0, 0, 0, 0, 100, 1990, 150,
+	},
+	{
+		0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 1994, 2, 1, 0, 0, 0, 0,
+		0, 0, 0, 0, 100, 0, 150,
+	},
+	{
+		1997, 268, 4, 8, 90, 120, 1997, 268, 4, 8, 90, 120, 2001, 2005, 2, 1, 0, 0, 0, 0,
+		2816, 0, 2, 0, 100, 2009, 150,
+	},
+	{
+		2267, 292, 4, 8, 100, 255, 2267, 292, 4, 8, 100, 255, 2271, 2276, 2, 1, 0, 0, 0, 0,
+		2768, 0, 2, 0, 100, 0, 150, 2266,
+	},
+	{
+		2013, 0, 0, 0, 100, 255, 2013, 0, 0, 0, 100, 255, 2017, 2021, 2, 1, 2030, 0, 0, 0,
+		0, 0, 0, 0, 100, 2026, 150,
+	},
+	{
+		2031, 0, 8, 0, 100, 255, 2031, 0, 8, 0, 100, 255, 2036, 2041, 2, 1, 0, 0, 0, 0,
+		2720, 2046, 2, 0, 15, 0, 150,
+	},
+	{
+		2051, 268, 0, 7, 100, 190, 2051, 268, 0, 7, 100, 190, 2056, 2061, 2, 1, 2070, 0, 0, 0,
+		0, 2864, 2, 3, 100, 2065, 150,
+	},
+	{
+		2074, 0, 0, 0, 100, 255, 2074, 0, 0, 0, 100, 255, 2079, 2085, 2, 1, 0, 0, 0, 0,
+		0, 2095, 1, 0, 100, 2090, 300,
+	},
+	{
+		2101, 0, 0, 0, 100, 255, 2101, 0, 0, 0, 100, 255, 2105, 2109, 2, 1, 2113, 2117, 0, 0,
+		0, 0, 0, 0, 100, 0, 150, 2121,
+	},
+	{
+		2122, 0, 0, 0, 100, 255, 2122, 0, 0, 0, 100, 255, 2127, 2133, 2, 1, 0, 0, 0, 0,
+		0, 0, 0, 0, 100, 2137, 150,
+	},
+	{
+		2142, 255, 0, 3, 60, 180, 2142, 255, 0, 6, 60, 180, 2146, 2150, 2, 1, 0, 0, 0, 0,
+		2816, 0, 2, 0, 100, 2154, 150,
+	},
+	{
+		2158, 268, 0, 5, 80, 160, 2158, 268, 0, 5, 80, 160, 2162, 2166, 2, 1, 0, 0, 0, 0,
+		2768, 0, 2, 0, 100, 2170, 150,
+	},
+	{
+		2187, 268, 0, 5, 80, 160, 2187, 268, 0, 5, 80, 160, 2179, 2183, 2, 1, 2174, 0, 0, 0,
+		2768, 2199, 2, 0, 10, 2199, 300,
+	},
+	{
+		2187, 268, 0, 7, 80, 160, 2187, 268, 0, 3, 80, 160, 2191, 2195, 2, 1, 0, 0, 0, 0,
+		2768, 0, 2, 0, 100, 2199, 300,
+	},
+	{
+		2203, 0, 0, 0, 100, 255, 2203, 0, 0, 0, 100, 255, 2209, 2215, 2, 1, 2227, 0, 0, 0,
+		2720, 0, 2, 0, 100, 2219, 300,
+	},
+	{
+		2203, 0, 0, 0, 100, 255, 2203, 0, 0, 0, 100, 255, 2209, 2215, 2, 1, 2227, 0, 0, 0,
+		2720, 0, 2, 0, 100, 2224, 300,
+	},
+	{
+		0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 593, 2, 1, 0, 0, 0, 0,
+		0, 0, 2, 0, 100, 0, 150,
+	},
+	{
+		0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 1243, 2, 1, 1248, 1239, 0, 0,
+		0, 0, 2, 0, 100, 0, 150, 1252,
+	},
+	{
+		0, 292, 4, 8, 100, 255, 0, 292, 4, 8, 100, 255, 2312, 2308, 2, 1, 0, 0, 0, 2317,
+		2768, 0, 2, 0, 100, 0, 150,
+	},
+	{
+		768, 286, 0, 5, 80, 180, 768, 274, 0, 6, 80, 170, 779, 0, 2, 1, 784, 0, 0, 0,
+		2816, 2868, 2, 0, 100, 774, 1800,
+	},
+	{
+		816, 0, 3, 0, 100, 255, 816, 0, 3, 0, 100, 255, 0, 821, 2, 1, 0, 0, 0, 0,
+		0, 1155, 2, 0, 100, 0, 150,
+	},
+	{
+		0, 0, 3, 0, 100, 255, 0, 0, 3, 0, 100, 255, 0, 810, 2, 1, 813, 0, 0, 0,
+		0, 0, 2, 0, 100, 0, 150,
+	},
+	{
+		822, 286, 6, 3, 100, 255, 822, 286, 6, 3, 100, 255, 833, 784, 2, 1, 0, 0, 0, 0,
+		2720, 0, 2, 0, 100, 828, 1600,
+	},
+	{
+		457, 0, 0, 0, 100, 255, 458, 0, 2, 0, 100, 255, 468, 463, 2, 0, 475, 477, 476, 0,
+		2816, 2874, 2, 0, 100, 0, 150, 0, 4631,
+	},
+	{
+		457, 0, 0, 0, 100, 255, 458, 0, 2, 0, 100, 255, 468, 463, 2, 0, 475, 477, 476, 0,
+		2816, 2874, 2, 0, 100, 0, 150, 0, 4633,
+	},
+	{
+		480, 292, 2, 5, 100, 255, 480, 304, 2, 4, 100, 255, 488, 484, 2, 0, 0, 0, 0, 0,
+		2816, 0, 2, 0, 100, 0, 150,
+	},
+	{
+		0, 268, 0, 5, 100, 255, 0, 268, 0, 5, 60, 255, 2902, 2907, 2, 0, 0, 0, 0, 0,
+		0, 0, 2, 0, 100, 0, 150,
+	},
+	{
+		492, 0, 0, 0, 100, 255, 0, 0, 0, 5, 60, 255, 388, 496, 2, 0, 500, 0, 0, 0,
+		0, 0, 2, 0, 100, 0, 150,
+	},
+	{
+		0, 0, 0, 4, 95, 255, 0, 0, 0, 6, 95, 255, 0, 529, 2, 0, 0, 0, 0, 0,
+		0, 0, 2, 0, 100, 0, 150,
+	},
+	{
+		597, 304, 0, 4, 95, 255, 597, 304, 0, 6, 95, 255, 601, 605, 2, 0, 0, 0, 0, 0,
+		2816, 2871, 2, 0, 100, 1279, 150,
+	},
+	{
+		655, 0, 0, 0, 100, 255, 0, 0, 0, 5, 60, 255, 656, 661, 2, 0, 0, 0, 0, 0,
+		0, 0, 2, 0, 100, 0, 150,
+	},
+	{
+		706, 274, 0, 3, 80, 190, 730, 0, 5, 0, 100, 190, 711, 716, 0, 0, 0, 0, 0, 0,
+		2768, 0, 1, 0, 100, 720, 90,
+	},
+	{
+		0, 0, 0, 4, 95, 255, 0, 0, 0, 6, 95, 255, 0, 1139, 2, 0, 0, 0, 0, 0,
+		0, 0, 2, 0, 100, 0, 150, 2576,
+	},
+	{
+		999, 274, 0, 6, 100, 190, 0, 0, 0, 6, 100, 190, 1003, 0, 0, 0, 0, 0, 0, 0,
+		2816, 0, 1, 0, 100, 1013, 150,
+	},
+	{
+		0, 0, 0, 4, 95, 255, 0, 0, 0, 6, 95, 255, 388, 1139, 1, 0, 0, 0, 0, 0,
+		0, 0, 2, 0, 100, 0, 150,
+	},
+	{
+		1178, 0, 0, 4, 100, 190, 0, 0, 0, 0, 100, 255, 1179, 1183, 1, 1, 1174, 0, 0, 0,
+		2720, 0, 2, 0, 100, 1190, 90,
+	},
+	{
+		1298, 274, 7, 3, 100, 190, 1298, 274, 7, 3, 100, 190, 1302, 0, 2, 1, 0, 0, 0, 0,
+		2816, 0, 2, 0, 100, 1324, 150,
+	},
+	{
+		0, 268, 0, 6, 100, 190, 0, 268, 0, 6, 100, 190, 0, 0, 0, 0, 0, 0, 0, 0,
+		0, 0, 1, 0, 100, 0, 150, 0, 4652,
+	},
+	{
+		1395, 280, 0, 4, 100, 190, 1416, 1420, 0, 9, 100, 255, 1400, 1405, 2, 1, 1429, 1425, 0, 0,
+		2816, 2868, 2, 0, 100, 1411, 150,
+	},
+	{
+		1470, 251, 0, 4, 100, 190, 0, 0, 0, 0, 100, 255, 1479, 1475, 2, 1, 1485, 1491, 0, 0,
+		0, 0, 0, 0, 0, 1486, 150,
+	},
+	{
+		1549, 274, 0, 2, 80, 255, 1549, 280, 0, 2, 100, 255, 1556, 1563, 2, 1, 1570, 0, 0, 0,
+		2768, 0, 2, 0, 100, 1574, 300,
+	},
+	{
+		1749, 286, 0, 5, 100, 190, 1749, 0, 0, 0, 100, 255, 1759, 1764, 1, 1, 1749, 0, 0, 0,
+		2816, 2871, 2, 0, 100, 1769, 150,
+	},
+	{
+		1874, 0, 3, 12, 100, 190, 1874, 0, 3, 12, 100, 190, 1879, 1884, 2, 1, 0, 1889, 0, 0,
+		0, 1155, 2, 0, 30, 0, 150,
+	},
+	{
+		0, 0, 3, 12, 100, 190, 0, 0, 3, 12, 100, 190, 1302, 1163, 2, 1, 1320, 0, 0, 0,
+		2816, 1332, 2, 0, 30, 0, 150,
+	},
+	{
+		857, 255, 5, 5, 85, 150, 857, 255, 5, 5, 85, 150, 870, 0, 2, 1, 0, 0, 866, 0,
+		2816, 0, 2, 0, 100, 861, 150,
+	},
+	{
+		838, 274, 5, 4, 80, 120, 838, 274, 6, 4, 80, 120, 851, 0, 2, 1, 0, 0, 847, 0,
+		2816, 2868, 2, 0, 100, 842, 150,
+	},
+	{
+		0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 2712, 0, 0, 0, 0, 0, 0,
+		0, 0, 0, 0, 100, 0, 150,
+	},
+	{
+		0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 0, 0, 0, 0,
+		0, 0, 0, 0, 100, 2682, 600,
+	},
+	{
+		0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 2688, 0, 0, 0, 0, 0, 0,
+		0, 0, 0, 0, 100, 0, 150,
+	},
+	{
+		0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 2692, 0, 0, 0,
+		0, 0, 0, 0, 100, 0, 150,
+	},
+	{
+		0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 0, 0, 0, 0,
+		0, 0, 0, 0, 100, 2698, 150,
+	},
+	{
+		0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 2708, 0, 0, 0, 0, 0, 0,
+		0, 0, 0, 0, 100, 0, 150,
+	},
+	{
+		0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 2712, 0, 0, 0, 0, 0, 0,
+		0, 0, 0, 0, 100, 0, 150,
+	},
+	{
+		0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 2716, 0, 0, 0, 0, 0, 0,
+		0, 0, 0, 0, 100, 0, 150,
+	},
+	{
+		0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 666, 0, 0, 0,
+		2768, 0, 2, 0, 100, 0, 150,
+	},
+	{
+		0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 705, 2, 1, 0, 0, 0, 0,
+		2816, 0, 2, 0, 100, 0, 150,
+	},
+	{
+		0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 767, 0, 0, 0,
+		2768, 0, 2, 0, 100, 0, 150,
+	},
+	{
+		0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 940, 0, 0, 0,
+		2768, 0, 2, 0, 100, 0, 150,
+	},
+	{
+		0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 1142, 1214, 0, 0,
+		2768, 0, 2, 0, 100, 0, 150,
+	},
+	{
+		0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 1213, 1214, 0, 0,
+		2768, 0, 2, 0, 100, 0, 150,
+	},
+	{
+		0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 0, 0, 0, 0,
+		2720, 0, 2, 0, 100, 0, 150,
+	},
+	{
+		0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 0, 0, 0, 0,
+		2768, 0, 2, 0, 100, 0, 150,
+	},
+	{
+		0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 0, 0, 0, 0,
+		2816, 0, 2, 0, 100, 0, 150,
+	},
+	{
+		0, 0, 0, 0, 100, 255, 0, 0, 0, 0, 100, 255, 1603, 1607, 0, 0, 0, 0, 0, 0,
+		2768, 0, 2, 0, 100, 0, 150,
+	},
+	{
+		0, 292, 0, 8, 100, 255, 0, 292, 0, 8, 100, 255, 1132, 1136, 0, 0, 0, 0, 0, 0,
+		2768, 0, 2, 0, 100, 0, 150,
+	},
+	{
+		1040, 0, 0, 0, 100, 255, 1040, 0, 0, 0, 100, 255, 1044, 1048, 0, 0, 1049, 0, 0, 0,
+		2816, 1050, 2, 0, 100, 0, 150,
+	},
+	{
+		1054, 0, 0, 0, 100, 255, 1054, 0, 0, 0, 100, 255, 1058, 1062, 0, 0, 1063, 0, 0, 0,
+		2816, 1064, 2, 0, 100, 0, 150,
+	},
+	{
+		1068, 0, 0, 0, 100, 255, 1068, 0, 0, 0, 100, 255, 1072, 1076, 0, 0, 1077, 0, 0, 0,
+		2816, 1078, 2, 0, 100, 0, 150, 2574,
+	},
+	{
+		1082, 0, 0, 0, 100, 255, 1082, 0, 0, 0, 100, 255, 1086, 1090, 0, 0, 1091, 0, 0, 0,
+		2816, 1092, 2, 0, 100, 0, 150,
+	},
+	{
+		0, 286, 0, 5, 100, 255, 0, 286, 0, 5, 100, 255, 1194, 1198, 0, 0, 0, 0, 0, 0,
+		2768, 0, 2, 0, 100, 0, 150,
 	},
 };
-typedef UNITSNDMONSTER T_sgatUnitSndMonsters[139];
-#define sgatUnitSndMonsters (*(T_sgatUnitSndMonsters *)((BYTE *)&sgtUnitSndTableBlock + 0))
-typedef UNITSNDOBJECT T_sgatUnitSndObjects[121];
-#define sgatUnitSndObjects (*(T_sgatUnitSndObjects *)((BYTE *)&sgtUnitSndTableBlock + 16680))
-typedef UNITSNDOBJECT *T_sgaptUnitSndObjects[578];
-#define sgaptUnitSndObjects (*(T_sgaptUnitSndObjects *)((BYTE *)&sgtUnitSndTableBlock + 22488))
-typedef UNITSNDMONSTER *T_sgaptUnitSndMonsters[NUM_MONSTERCLASS];
-#define sgaptUnitSndMonsters (*(T_sgaptUnitSndMonsters *)((BYTE *)&sgtUnitSndTableBlock + 24800))
-typedef UNITSNDPLAYER *T_sgaptUnitSndPlayers[NUM_PLAYERCLASS];
-#define sgaptUnitSndPlayers (*(T_sgaptUnitSndPlayers *)((BYTE *)&sgtUnitSndTableBlock + 27436))
-typedef UNITSNDLEVELSONG *T_sgaptUnitSndLevelSongs[15];
-#define sgaptUnitSndLevelSongs (*(T_sgaptUnitSndLevelSongs *)((BYTE *)&sgtUnitSndTableBlock + 28136))
+static UNITSNDOBJECT sgatUnitSndObjects[121] =
+{
+	{ { 0 }, 2532, 8 },
+	{ { 0, 0, 2533 } },
+	{ { 0, 2645 } },
+	{ { 0, 2623 } },
+	{ { 0, 2534 } },
+	{ { 0, 0, 0, 525 } },
+	{ { 0, 0, 0, 526 } },
+	{ { 0, 0, 0, 528 } },
+	{ { 0, 2535 } },
+	{ { 0, 2540 } },
+	{ { 0, 2548 } },
+	{ { 0, 2570 } },
+	{ { 0, 2622 } },
+	{ { 0 }, 2541, 8 },
+	{ { 0 }, 2574, 1, 2574, 2 },
+	{ { 0, 0, 2542 } },
+	{ { 0, 0, 2552 } },
+	{ { 0 }, 2574, 8 },
+	{ { 0 }, 2544, 8 },
+	{ { 0 }, 2574, 2 },
+	{ { 0 }, 2574 },
+	{ { 0, 413, 414, 415, 416, 417 } },
+	{ { 0, 0, 0, 0, 0, 0, 418 } },
+	{ { 0, 4 } },
+	{ { 0, 2545 } },
+	{ { 0, 2546 } },
+	{ { 0, 2546 } },
+	{ { 0, 2547 } },
+	{ { 0, 2548 } },
+	{ { 0, 2600 } },
+	{ { 0, 0, 2547 } },
+	{ { 0, 2548 } },
+	{ { 0, 2549 } },
+	{ { 0, 2552 } },
+	{ { 0, 2554 } },
+	{ { 0, 407 } },
+	{ { 0, 2555 } },
+	{ { 0, 2556 }, 2557, 2 },
+	{ { 2569, 2568 } },
+	{ { 0, 2558 } },
+	{ { 2560, 0, 2559 } },
+	{ { 0, 2561 }, 2562, 2 },
+	{ { 2564, 0, 2563 } },
+	{ { 0, 2565, 0, 2565 } },
+	{ { 0, 2566, 0, 2566 } },
+	{ { 2567, 2567 } },
+	{ { 2569, 0, 2568 } },
+	{ { 0, 2601 } },
+	{ { 0, 2570 } },
+	{ { 0, 2571 }, 2572 },
+	{ { 0 }, 2576, 8 },
+	{ { 0, 2579 } },
+	{ { 0, 2622 } },
+	{ { 0 }, 2583, 8 },
+	{ { 0, 2635 } },
+	{ { 0 }, 2573, 8 },
+	{ { 0, 2584, 0, 2585 } },
+	{ { 0 }, 2586, 1, 2586, 2 },
+	{ { 0, 2590 } },
+	{ { 0, 2645 } },
+	{ { 0, 2593 } },
+	{ { 0 }, 2575, 8 },
+	{ { 0, 34 } },
+	{ { 0, 1786 } },
+	{ { 0 }, 45, 8 },
+	{ { 0, 2601 } },
+	{ { 0, 0, 2594 } },
+	{ { 0, 2543 } },
+	{ { 0 }, 667, 8 },
+	{ { 0, 2596 } },
+	{ { 0 }, 2599, 8 },
+	{ { 0, 2600 } },
+	{ { 0, 2603 } },
+	{ { 0, 2604 } },
+	{ { 0, 2605 } },
+	{ { 0, 2606 } },
+	{ { 0, 2607 } },
+	{ { 0, 2608 } },
+	{ { 0, 2609 } },
+	{ { 0, 2610 }, 2611 },
+	{ { 0, 2579 } },
+	{ { 0, 2612 } },
+	{ { 0, 2617 } },
+	{ { 0, 2618 } },
+	{ { 0, 2619 } },
+	{ { 0, 2620 } },
+	{ { 0, 2621 } },
+	{ { 0, 2622 } },
+	{ { 0, 2623 } },
+	{ { 0, 2624 } },
+	{ { 0, 2625 } },
+	{ { 0, 2626 } },
+	{ { 0, 2627 } },
+	{ { 0, 1981, 0, 0, 0, 1981 } },
+	{ { 0, 2628 } },
+	{ { 0, 2629 } },
+	{ { 0, 2630 }, 45, 2 },
+	{ { 0 }, 2631, 8 },
+	{ { 0, 2632 } },
+	{ { 0 }, 2578, 8 },
+	{ { 0, 2633 } },
+	{ { 0, 2636 } },
+	{ { 0, 2534 } },
+	{ { 0, 0, 46 }, 49, 1 },
+	{ { 0, 2642 } },
+	{ { 0, 0, 2643 } },
+	{ { 0, 2644, 2644 } },
+	{ { 0, 2662 } },
+	{ { 0, 0, 0, 30 }, 2555, 4 },
+	{ { 0, 2650 } },
+	{ { 0 }, 2661, 1, 2661, 2 },
+	{ { 0, 2651 } },
+	{ { 0, 2652 } },
+	{ { 0, 2653 } },
+	{ { 0 }, 2654, 1 },
+	{ { 0, 2658 } },
+	{ { 0, 2659 } },
+	{ { 0, 2663 } },
+	{ { 0, 2655 } },
+	{ { 0 }, 2656, 1, 2656 },
+	{ { 0, 2657, 0, 0, 0, 2657 } },
+};
+static UNITSNDOBJECT *sgaptUnitSndObjects[578] =
+{
+	NULL, &sgatUnitSndObjects[24], &sgatUnitSndObjects[73], &sgatUnitSndObjects[24],
+	&sgatUnitSndObjects[101], &sgatUnitSndObjects[30], &sgatUnitSndObjects[30], &sgatUnitSndObjects[2],
+	&sgatUnitSndObjects[98], &sgatUnitSndObjects[101], NULL, &sgatUnitSndObjects[4],
+	&sgatUnitSndObjects[55], &sgatUnitSndObjects[42], &sgatUnitSndObjects[42], &sgatUnitSndObjects[46],
+	&sgatUnitSndObjects[46], &sgatUnitSndObjects[23], &sgatUnitSndObjects[23], &sgatUnitSndObjects[23],
+	&sgatUnitSndObjects[23], &sgatUnitSndObjects[23], &sgatUnitSndObjects[23], &sgatUnitSndObjects[40],
+	&sgatUnitSndObjects[40], &sgatUnitSndObjects[40], &sgatUnitSndObjects[56], &sgatUnitSndObjects[38],
+	&sgatUnitSndObjects[60], &sgatUnitSndObjects[17], NULL, NULL,
+	NULL, NULL, NULL, NULL,
+	NULL, &sgatUnitSndObjects[99], &sgatUnitSndObjects[99], &sgatUnitSndObjects[14],
+	NULL, NULL, NULL, NULL,
+	NULL, NULL, &sgatUnitSndObjects[2], &sgatUnitSndObjects[40],
+	&sgatUnitSndObjects[99], &sgatUnitSndObjects[99], &sgatUnitSndObjects[24], &sgatUnitSndObjects[24],
+	&sgatUnitSndObjects[101], &sgatUnitSndObjects[24], &sgatUnitSndObjects[34], &sgatUnitSndObjects[34],
+	&sgatUnitSndObjects[34], &sgatUnitSndObjects[33], &sgatUnitSndObjects[33], &sgatUnitSndObjects[100],
+	&sgatUnitSndObjects[100], &sgatUnitSndObjects[22], &sgatUnitSndObjects[46], &sgatUnitSndObjects[46],
+	&sgatUnitSndObjects[46], &sgatUnitSndObjects[70], &sgatUnitSndObjects[70], NULL,
+	NULL, NULL, NULL, NULL,
+	NULL, NULL, &sgatUnitSndObjects[46], &sgatUnitSndObjects[46],
+	NULL, &sgatUnitSndObjects[72], NULL, &sgatUnitSndObjects[24],
+	NULL, NULL, &sgatUnitSndObjects[13], &sgatUnitSndObjects[73],
+	&sgatUnitSndObjects[72], &sgatUnitSndObjects[72], &sgatUnitSndObjects[73], &sgatUnitSndObjects[27],
+	&sgatUnitSndObjects[27], &sgatUnitSndObjects[24], NULL, &sgatUnitSndObjects[45],
+	&sgatUnitSndObjects[45], &sgatUnitSndObjects[72], &sgatUnitSndObjects[101], &sgatUnitSndObjects[101],
+	&sgatUnitSndObjects[72], &sgatUnitSndObjects[74], &sgatUnitSndObjects[45], &sgatUnitSndObjects[45],
+	&sgatUnitSndObjects[39], &sgatUnitSndObjects[99], &sgatUnitSndObjects[99], &sgatUnitSndObjects[53],
+	&sgatUnitSndObjects[1], &sgatUnitSndObjects[1], &sgatUnitSndObjects[105], &sgatUnitSndObjects[105],
+	&sgatUnitSndObjects[66], &sgatUnitSndObjects[72], &sgatUnitSndObjects[5], &sgatUnitSndObjects[106],
+	&sgatUnitSndObjects[6], &sgatUnitSndObjects[106], &sgatUnitSndObjects[7], &sgatUnitSndObjects[106],
+	&sgatUnitSndObjects[79], &sgatUnitSndObjects[99], NULL, &sgatUnitSndObjects[104],
+	&sgatUnitSndObjects[72], NULL, NULL, &sgatUnitSndObjects[75],
+	&sgatUnitSndObjects[76], &sgatUnitSndObjects[84], &sgatUnitSndObjects[81], &sgatUnitSndObjects[86],
+	&sgatUnitSndObjects[85], &sgatUnitSndObjects[43], &sgatUnitSndObjects[106], &sgatUnitSndObjects[103],
+	&sgatUnitSndObjects[106], &sgatUnitSndObjects[75], NULL, NULL,
+	NULL, &sgatUnitSndObjects[106], &sgatUnitSndObjects[106], &sgatUnitSndObjects[27],
+	&sgatUnitSndObjects[25], &sgatUnitSndObjects[25], &sgatUnitSndObjects[101], &sgatUnitSndObjects[101],
+	&sgatUnitSndObjects[27], &sgatUnitSndObjects[104], &sgatUnitSndObjects[25], &sgatUnitSndObjects[27],
+	&sgatUnitSndObjects[27], &sgatUnitSndObjects[96], NULL, NULL,
+	&sgatUnitSndObjects[64], &sgatUnitSndObjects[39], &sgatUnitSndObjects[34], &sgatUnitSndObjects[95],
+	&sgatUnitSndObjects[104], &sgatUnitSndObjects[104], &sgatUnitSndObjects[34], &sgatUnitSndObjects[95],
+	&sgatUnitSndObjects[50], &sgatUnitSndObjects[50], &sgatUnitSndObjects[50], &sgatUnitSndObjects[75],
+	&sgatUnitSndObjects[72], &sgatUnitSndObjects[72], &sgatUnitSndObjects[72], &sgatUnitSndObjects[72],
+	&sgatUnitSndObjects[72], &sgatUnitSndObjects[63], &sgatUnitSndObjects[72], &sgatUnitSndObjects[34],
+	&sgatUnitSndObjects[72], &sgatUnitSndObjects[72], &sgatUnitSndObjects[94], &sgatUnitSndObjects[94],
+	&sgatUnitSndObjects[25], &sgatUnitSndObjects[25], &sgatUnitSndObjects[33], &sgatUnitSndObjects[15],
+	&sgatUnitSndObjects[15], &sgatUnitSndObjects[27], &sgatUnitSndObjects[31], &sgatUnitSndObjects[25],
+	&sgatUnitSndObjects[73], &sgatUnitSndObjects[87], &sgatUnitSndObjects[88], &sgatUnitSndObjects[89],
+	&sgatUnitSndObjects[90], &sgatUnitSndObjects[104], &sgatUnitSndObjects[73], &sgatUnitSndObjects[73],
+	&sgatUnitSndObjects[97], &sgatUnitSndObjects[98], &sgatUnitSndObjects[82], &sgatUnitSndObjects[82],
+	&sgatUnitSndObjects[54], &sgatUnitSndObjects[73], &sgatUnitSndObjects[25], &sgatUnitSndObjects[73],
+	&sgatUnitSndObjects[73], NULL, &sgatUnitSndObjects[72], &sgatUnitSndObjects[91],
+	&sgatUnitSndObjects[92], &sgatUnitSndObjects[87], &sgatUnitSndObjects[72], &sgatUnitSndObjects[45],
+	&sgatUnitSndObjects[8], &sgatUnitSndObjects[8], NULL, NULL,
+	&sgatUnitSndObjects[18], NULL, NULL, NULL,
+	NULL, NULL, NULL, NULL,
+	NULL, NULL, &sgatUnitSndObjects[84], &sgatUnitSndObjects[32],
+	&sgatUnitSndObjects[32], &sgatUnitSndObjects[81], &sgatUnitSndObjects[75], NULL,
+	&sgatUnitSndObjects[44], &sgatUnitSndObjects[44], &sgatUnitSndObjects[44], &sgatUnitSndObjects[75],
+	&sgatUnitSndObjects[76], &sgatUnitSndObjects[83], &sgatUnitSndObjects[44], &sgatUnitSndObjects[44],
+	&sgatUnitSndObjects[72], &sgatUnitSndObjects[104], &sgatUnitSndObjects[104], &sgatUnitSndObjects[19],
+	&sgatUnitSndObjects[27], &sgatUnitSndObjects[25], &sgatUnitSndObjects[25], &sgatUnitSndObjects[25],
+	&sgatUnitSndObjects[69], &sgatUnitSndObjects[20], &sgatUnitSndObjects[69], &sgatUnitSndObjects[9],
+	&sgatUnitSndObjects[9], &sgatUnitSndObjects[72], &sgatUnitSndObjects[35], NULL,
+	&sgatUnitSndObjects[57], NULL, NULL, NULL,
+	NULL, NULL, NULL, &sgatUnitSndObjects[80],
+	&sgatUnitSndObjects[77], &sgatUnitSndObjects[54], NULL, NULL,
+	NULL, NULL, &sgatUnitSndObjects[58], NULL,
+	NULL, NULL, &sgatUnitSndObjects[34], &sgatUnitSndObjects[34],
+	&sgatUnitSndObjects[34], &sgatUnitSndObjects[99], NULL, &sgatUnitSndObjects[72],
+	&sgatUnitSndObjects[72], &sgatUnitSndObjects[73], &sgatUnitSndObjects[72], &sgatUnitSndObjects[73],
+	&sgatUnitSndObjects[72], &sgatUnitSndObjects[72], NULL, &sgatUnitSndObjects[99],
+	&sgatUnitSndObjects[24], &sgatUnitSndObjects[99], &sgatUnitSndObjects[99], &sgatUnitSndObjects[99],
+	&sgatUnitSndObjects[104], &sgatUnitSndObjects[9], &sgatUnitSndObjects[42], &sgatUnitSndObjects[42],
+	&sgatUnitSndObjects[42], &sgatUnitSndObjects[42], &sgatUnitSndObjects[46], &sgatUnitSndObjects[46],
+	&sgatUnitSndObjects[99], &sgatUnitSndObjects[99], &sgatUnitSndObjects[37], &sgatUnitSndObjects[75],
+	&sgatUnitSndObjects[75], &sgatUnitSndObjects[72], &sgatUnitSndObjects[72], &sgatUnitSndObjects[73],
+	&sgatUnitSndObjects[97], &sgatUnitSndObjects[97], &sgatUnitSndObjects[97], &sgatUnitSndObjects[0],
+	&sgatUnitSndObjects[0], &sgatUnitSndObjects[0], &sgatUnitSndObjects[0], &sgatUnitSndObjects[0],
+	&sgatUnitSndObjects[0], &sgatUnitSndObjects[0], &sgatUnitSndObjects[34], &sgatUnitSndObjects[34],
+	&sgatUnitSndObjects[34], &sgatUnitSndObjects[34], &sgatUnitSndObjects[34], &sgatUnitSndObjects[72],
+	&sgatUnitSndObjects[72], &sgatUnitSndObjects[100], &sgatUnitSndObjects[106], &sgatUnitSndObjects[104],
+	&sgatUnitSndObjects[104], &sgatUnitSndObjects[73], &sgatUnitSndObjects[34], &sgatUnitSndObjects[99],
+	&sgatUnitSndObjects[99], &sgatUnitSndObjects[27], &sgatUnitSndObjects[27], &sgatUnitSndObjects[27],
+	&sgatUnitSndObjects[27], &sgatUnitSndObjects[27], &sgatUnitSndObjects[27], &sgatUnitSndObjects[27],
+	&sgatUnitSndObjects[27], NULL, NULL, NULL,
+	NULL, &sgatUnitSndObjects[67], &sgatUnitSndObjects[41], &sgatUnitSndObjects[72],
+	&sgatUnitSndObjects[72], &sgatUnitSndObjects[17], &sgatUnitSndObjects[17], &sgatUnitSndObjects[17],
+	NULL, NULL, NULL, NULL,
+	NULL, NULL, &sgatUnitSndObjects[31], &sgatUnitSndObjects[31],
+	&sgatUnitSndObjects[31], &sgatUnitSndObjects[98], &sgatUnitSndObjects[61], &sgatUnitSndObjects[61],
+	&sgatUnitSndObjects[71], NULL, &sgatUnitSndObjects[48], &sgatUnitSndObjects[34],
+	&sgatUnitSndObjects[49], &sgatUnitSndObjects[24], &sgatUnitSndObjects[82], &sgatUnitSndObjects[65],
+	NULL, &sgatUnitSndObjects[93], &sgatUnitSndObjects[99], &sgatUnitSndObjects[27],
+	&sgatUnitSndObjects[81], &sgatUnitSndObjects[80], NULL, &sgatUnitSndObjects[27],
+	&sgatUnitSndObjects[62], &sgatUnitSndObjects[100], NULL, NULL,
+	&sgatUnitSndObjects[93], &sgatUnitSndObjects[93], NULL, &sgatUnitSndObjects[93],
+	&sgatUnitSndObjects[93], NULL, &sgatUnitSndObjects[82], &sgatUnitSndObjects[27],
+	&sgatUnitSndObjects[27], &sgatUnitSndObjects[27], &sgatUnitSndObjects[27], &sgatUnitSndObjects[27],
+	&sgatUnitSndObjects[36], &sgatUnitSndObjects[36], &sgatUnitSndObjects[36], &sgatUnitSndObjects[36],
+	&sgatUnitSndObjects[36], &sgatUnitSndObjects[27], &sgatUnitSndObjects[104], &sgatUnitSndObjects[51],
+	&sgatUnitSndObjects[17], NULL, &sgatUnitSndObjects[104], &sgatUnitSndObjects[17],
+	&sgatUnitSndObjects[68], &sgatUnitSndObjects[27], &sgatUnitSndObjects[27], &sgatUnitSndObjects[27],
+	&sgatUnitSndObjects[17], &sgatUnitSndObjects[99], NULL, &sgatUnitSndObjects[99],
+	&sgatUnitSndObjects[99], &sgatUnitSndObjects[25], &sgatUnitSndObjects[72], &sgatUnitSndObjects[72],
+	&sgatUnitSndObjects[120], NULL, &sgatUnitSndObjects[118], &sgatUnitSndObjects[118],
+	&sgatUnitSndObjects[117], &sgatUnitSndObjects[72], &sgatUnitSndObjects[72], &sgatUnitSndObjects[72],
+	&sgatUnitSndObjects[111], &sgatUnitSndObjects[111], &sgatUnitSndObjects[106], &sgatUnitSndObjects[72],
+	&sgatUnitSndObjects[72], &sgatUnitSndObjects[104], &sgatUnitSndObjects[29], &sgatUnitSndObjects[117],
+	&sgatUnitSndObjects[29], &sgatUnitSndObjects[29], &sgatUnitSndObjects[17], &sgatUnitSndObjects[99],
+	&sgatUnitSndObjects[99], &sgatUnitSndObjects[99], &sgatUnitSndObjects[99], &sgatUnitSndObjects[17],
+	NULL, NULL, NULL, &sgatUnitSndObjects[101],
+	&sgatUnitSndObjects[101], &sgatUnitSndObjects[101], NULL, NULL,
+	&sgatUnitSndObjects[113], &sgatUnitSndObjects[107], NULL, &sgatUnitSndObjects[119],
+	NULL, NULL, &sgatUnitSndObjects[102], &sgatUnitSndObjects[28],
+	NULL, NULL, NULL, NULL,
+	NULL, NULL, NULL, &sgatUnitSndObjects[12],
+	&sgatUnitSndObjects[72], &sgatUnitSndObjects[72], &sgatUnitSndObjects[10], &sgatUnitSndObjects[101],
+	&sgatUnitSndObjects[101], &sgatUnitSndObjects[101], &sgatUnitSndObjects[101], &sgatUnitSndObjects[101],
+	&sgatUnitSndObjects[72], NULL, &sgatUnitSndObjects[108], &sgatUnitSndObjects[108],
+	&sgatUnitSndObjects[108], &sgatUnitSndObjects[34], NULL, &sgatUnitSndObjects[72],
+	&sgatUnitSndObjects[99], &sgatUnitSndObjects[99], &sgatUnitSndObjects[99], &sgatUnitSndObjects[72],
+	&sgatUnitSndObjects[72], &sgatUnitSndObjects[24], &sgatUnitSndObjects[24], &sgatUnitSndObjects[24],
+	&sgatUnitSndObjects[72], &sgatUnitSndObjects[99], &sgatUnitSndObjects[99], &sgatUnitSndObjects[72],
+	&sgatUnitSndObjects[72], &sgatUnitSndObjects[106], &sgatUnitSndObjects[104], &sgatUnitSndObjects[72],
+	&sgatUnitSndObjects[104], &sgatUnitSndObjects[72], &sgatUnitSndObjects[106], &sgatUnitSndObjects[72],
+	&sgatUnitSndObjects[120], &sgatUnitSndObjects[27], &sgatUnitSndObjects[27], &sgatUnitSndObjects[72],
+	&sgatUnitSndObjects[26], &sgatUnitSndObjects[27], NULL, NULL,
+	&sgatUnitSndObjects[112], &sgatUnitSndObjects[72], NULL, &sgatUnitSndObjects[104],
+	&sgatUnitSndObjects[72], &sgatUnitSndObjects[106], &sgatUnitSndObjects[99], &sgatUnitSndObjects[99],
+	&sgatUnitSndObjects[52], &sgatUnitSndObjects[52], &sgatUnitSndObjects[59], &sgatUnitSndObjects[106],
+	&sgatUnitSndObjects[72], &sgatUnitSndObjects[72], &sgatUnitSndObjects[72], NULL,
+	&sgatUnitSndObjects[24], &sgatUnitSndObjects[24], &sgatUnitSndObjects[24], &sgatUnitSndObjects[99],
+	&sgatUnitSndObjects[99], &sgatUnitSndObjects[24], &sgatUnitSndObjects[24], &sgatUnitSndObjects[24],
+	&sgatUnitSndObjects[24], &sgatUnitSndObjects[24], &sgatUnitSndObjects[24], &sgatUnitSndObjects[59],
+	&sgatUnitSndObjects[99], &sgatUnitSndObjects[99], NULL, &sgatUnitSndObjects[104],
+	&sgatUnitSndObjects[115], &sgatUnitSndObjects[71], NULL, NULL,
+	&sgatUnitSndObjects[71], &sgatUnitSndObjects[116], NULL, &sgatUnitSndObjects[109],
+	&sgatUnitSndObjects[105], &sgatUnitSndObjects[105], &sgatUnitSndObjects[1], &sgatUnitSndObjects[1],
+	&sgatUnitSndObjects[99], &sgatUnitSndObjects[17], &sgatUnitSndObjects[99], NULL,
+	&sgatUnitSndObjects[116], NULL, NULL, &sgatUnitSndObjects[99],
+	&sgatUnitSndObjects[50], NULL, NULL, &sgatUnitSndObjects[110],
+	&sgatUnitSndObjects[114], &sgatUnitSndObjects[100], &sgatUnitSndObjects[100], NULL,
+	NULL, NULL, NULL, NULL,
+	NULL, NULL, NULL, NULL,
+	NULL, NULL,
+};
+static UNITSNDMONSTER *sgaptUnitSndMonsters[NUM_MONSTERCLASS] =
+{
+	&sgatUnitSndMonsters[55], &sgatUnitSndMonsters[55], &sgatUnitSndMonsters[55], &sgatUnitSndMonsters[55],
+	&sgatUnitSndMonsters[55], &sgatUnitSndMonsters[83], &sgatUnitSndMonsters[83], &sgatUnitSndMonsters[83],
+	&sgatUnitSndMonsters[83], &sgatUnitSndMonsters[83], &sgatUnitSndMonsters[4], &sgatUnitSndMonsters[4],
+	&sgatUnitSndMonsters[4], &sgatUnitSndMonsters[4], &sgatUnitSndMonsters[4], &sgatUnitSndMonsters[25],
+	&sgatUnitSndMonsters[25], &sgatUnitSndMonsters[25], &sgatUnitSndMonsters[25], &sgatUnitSndMonsters[18],
+	&sgatUnitSndMonsters[18], &sgatUnitSndMonsters[18], &sgatUnitSndMonsters[18], &sgatUnitSndMonsters[18],
+	&sgatUnitSndMonsters[79], &sgatUnitSndMonsters[79], &sgatUnitSndMonsters[79], &sgatUnitSndMonsters[79],
+	&sgatUnitSndMonsters[79], &sgatUnitSndMonsters[52], &sgatUnitSndMonsters[52], &sgatUnitSndMonsters[52],
+	&sgatUnitSndMonsters[52], &sgatUnitSndMonsters[52], &sgatUnitSndMonsters[54], &sgatUnitSndMonsters[54],
+	&sgatUnitSndMonsters[54], &sgatUnitSndMonsters[54], &sgatUnitSndMonsters[78], &sgatUnitSndMonsters[78],
+	&sgatUnitSndMonsters[78], &sgatUnitSndMonsters[78], &sgatUnitSndMonsters[78], &sgatUnitSndMonsters[9],
+	&sgatUnitSndMonsters[9], &sgatUnitSndMonsters[9], &sgatUnitSndMonsters[9], &sgatUnitSndMonsters[9],
+	&sgatUnitSndMonsters[1], &sgatUnitSndMonsters[1], &sgatUnitSndMonsters[1], &sgatUnitSndMonsters[1],
+	&sgatUnitSndMonsters[1], &sgatUnitSndMonsters[23], &sgatUnitSndMonsters[23], &sgatUnitSndMonsters[23],
+	&sgatUnitSndMonsters[23], &sgatUnitSndMonsters[23], &sgatUnitSndMonsters[19], &sgatUnitSndMonsters[19],
+	&sgatUnitSndMonsters[19], &sgatUnitSndMonsters[19], &sgatUnitSndMonsters[19], &sgatUnitSndMonsters[61],
+	&sgatUnitSndMonsters[61], &sgatUnitSndMonsters[61], &sgatUnitSndMonsters[61], &sgatUnitSndMonsters[61],
+	&sgatUnitSndMonsters[48], &sgatUnitSndMonsters[48], &sgatUnitSndMonsters[48], &sgatUnitSndMonsters[48],
+	&sgatUnitSndMonsters[48], &sgatUnitSndMonsters[54], &sgatUnitSndMonsters[54], &sgatUnitSndMonsters[54],
+	&sgatUnitSndMonsters[54], &sgatUnitSndMonsters[54], &sgatUnitSndMonsters[30], &sgatUnitSndMonsters[30],
+	&sgatUnitSndMonsters[30], &sgatUnitSndMonsters[30], &sgatUnitSndMonsters[30], &sgatUnitSndMonsters[40],
+	&sgatUnitSndMonsters[40], &sgatUnitSndMonsters[40], &sgatUnitSndMonsters[40], &sgatUnitSndMonsters[64],
+	&sgatUnitSndMonsters[64], &sgatUnitSndMonsters[64], &sgatUnitSndMonsters[64], &sgatUnitSndMonsters[3],
+	&sgatUnitSndMonsters[3], &sgatUnitSndMonsters[3], &sgatUnitSndMonsters[3], &sgatUnitSndMonsters[3],
+	&sgatUnitSndMonsters[36], &sgatUnitSndMonsters[36], &sgatUnitSndMonsters[36], &sgatUnitSndMonsters[36],
+	&sgatUnitSndMonsters[36], &sgatUnitSndMonsters[24], &sgatUnitSndMonsters[24], &sgatUnitSndMonsters[24],
+	&sgatUnitSndMonsters[24], &sgatUnitSndMonsters[24], NULL, NULL,
+	NULL, NULL, &sgatUnitSndMonsters[76], &sgatUnitSndMonsters[76],
+	&sgatUnitSndMonsters[76], &sgatUnitSndMonsters[76], &sgatUnitSndMonsters[35], &sgatUnitSndMonsters[35],
+	&sgatUnitSndMonsters[35], &sgatUnitSndMonsters[35], &sgatUnitSndMonsters[77], &sgatUnitSndMonsters[77],
+	&sgatUnitSndMonsters[77], &sgatUnitSndMonsters[77], &sgatUnitSndMonsters[17], &sgatUnitSndMonsters[17],
+	&sgatUnitSndMonsters[17], &sgatUnitSndMonsters[17], &sgatUnitSndMonsters[17], &sgatUnitSndMonsters[67],
+	&sgatUnitSndMonsters[67], &sgatUnitSndMonsters[67], &sgatUnitSndMonsters[67], &sgatUnitSndMonsters[73],
+	&sgatUnitSndMonsters[73], &sgatUnitSndMonsters[73], &sgatUnitSndMonsters[73], &sgatUnitSndMonsters[73],
+	&sgatUnitSndMonsters[2], &sgatUnitSndMonsters[2], &sgatUnitSndMonsters[2], &sgatUnitSndMonsters[2],
+	&sgatUnitSndMonsters[2], &sgatUnitSndMonsters[43], &sgatUnitSndMonsters[43], &sgatUnitSndMonsters[43],
+	&sgatUnitSndMonsters[43], &sgatUnitSndMonsters[43], &sgatUnitSndMonsters[130], &sgatUnitSndMonsters[130],
+	&sgatUnitSndMonsters[129], &sgatUnitSndMonsters[118], &sgatUnitSndMonsters[130], &sgatUnitSndMonsters[121],
+	&sgatUnitSndMonsters[132], NULL, &sgatUnitSndMonsters[123], &sgatUnitSndMonsters[130],
+	&sgatUnitSndMonsters[0], NULL, NULL, &sgatUnitSndMonsters[116],
+	&sgatUnitSndMonsters[11], &sgatUnitSndMonsters[11], &sgatUnitSndMonsters[11], &sgatUnitSndMonsters[11],
+	&sgatUnitSndMonsters[11], &sgatUnitSndMonsters[10], &sgatUnitSndMonsters[10], &sgatUnitSndMonsters[10],
+	&sgatUnitSndMonsters[10], &sgatUnitSndMonsters[10], &sgatUnitSndMonsters[56], &sgatUnitSndMonsters[56],
+	&sgatUnitSndMonsters[56], &sgatUnitSndMonsters[56], &sgatUnitSndMonsters[56], &sgatUnitSndMonsters[130],
+	&sgatUnitSndMonsters[130], &sgatUnitSndMonsters[125], &sgatUnitSndMonsters[126], &sgatUnitSndMonsters[119],
+	&sgatUnitSndMonsters[49], &sgatUnitSndMonsters[49], &sgatUnitSndMonsters[49], &sgatUnitSndMonsters[49],
+	&sgatUnitSndMonsters[49], NULL, &sgatUnitSndMonsters[42], &sgatUnitSndMonsters[42],
+	&sgatUnitSndMonsters[42], &sgatUnitSndMonsters[42], &sgatUnitSndMonsters[50], &sgatUnitSndMonsters[50],
+	&sgatUnitSndMonsters[50], &sgatUnitSndMonsters[50], &sgatUnitSndMonsters[50], &sgatUnitSndMonsters[130],
+	&sgatUnitSndMonsters[129], &sgatUnitSndMonsters[129], &sgatUnitSndMonsters[130], &sgatUnitSndMonsters[130],
+	&sgatUnitSndMonsters[130], &sgatUnitSndMonsters[130], &sgatUnitSndMonsters[130], &sgatUnitSndMonsters[130],
+	&sgatUnitSndMonsters[130], &sgatUnitSndMonsters[130], &sgatUnitSndMonsters[26], &sgatUnitSndMonsters[26],
+	&sgatUnitSndMonsters[26], &sgatUnitSndMonsters[26], &sgatUnitSndMonsters[130], &sgatUnitSndMonsters[16],
+	&sgatUnitSndMonsters[6], &sgatUnitSndMonsters[6], &sgatUnitSndMonsters[6], &sgatUnitSndMonsters[6],
+	&sgatUnitSndMonsters[6], NULL, NULL, NULL,
+	NULL, NULL, NULL, NULL,
+	NULL, NULL, NULL, &sgatUnitSndMonsters[117],
+	&sgatUnitSndMonsters[37], &sgatUnitSndMonsters[46], NULL, NULL,
+	NULL, NULL, &sgatUnitSndMonsters[53], &sgatUnitSndMonsters[82],
+	&sgatUnitSndMonsters[82], &sgatUnitSndMonsters[82], &sgatUnitSndMonsters[81], &sgatUnitSndMonsters[81],
+	&sgatUnitSndMonsters[81], &sgatUnitSndMonsters[81], &sgatUnitSndMonsters[33], &sgatUnitSndMonsters[13],
+	&sgatUnitSndMonsters[130], &sgatUnitSndMonsters[130], &sgatUnitSndMonsters[130], &sgatUnitSndMonsters[21],
+	&sgatUnitSndMonsters[21], &sgatUnitSndMonsters[21], &sgatUnitSndMonsters[63], &sgatUnitSndMonsters[130],
+	&sgatUnitSndMonsters[130], &sgatUnitSndMonsters[130], &sgatUnitSndMonsters[130], &sgatUnitSndMonsters[130],
+	&sgatUnitSndMonsters[28], &sgatUnitSndMonsters[127], &sgatUnitSndMonsters[65], &sgatUnitSndMonsters[65],
+	&sgatUnitSndMonsters[65], &sgatUnitSndMonsters[66], &sgatUnitSndMonsters[66], &sgatUnitSndMonsters[66],
+	&sgatUnitSndMonsters[130], &sgatUnitSndMonsters[130], &sgatUnitSndMonsters[132], &sgatUnitSndMonsters[5],
+	NULL, &sgatUnitSndMonsters[117], &sgatUnitSndMonsters[132], &sgatUnitSndMonsters[132],
+	&sgatUnitSndMonsters[132], &sgatUnitSndMonsters[22], &sgatUnitSndMonsters[57], &sgatUnitSndMonsters[57],
+	&sgatUnitSndMonsters[57], &sgatUnitSndMonsters[57], &sgatUnitSndMonsters[45], &sgatUnitSndMonsters[45],
+	&sgatUnitSndMonsters[45], &sgatUnitSndMonsters[45], &sgatUnitSndMonsters[45], &sgatUnitSndMonsters[120],
+	&sgatUnitSndMonsters[51], &sgatUnitSndMonsters[51], &sgatUnitSndMonsters[51], &sgatUnitSndMonsters[51],
+	&sgatUnitSndMonsters[51], &sgatUnitSndMonsters[135], &sgatUnitSndMonsters[134], &sgatUnitSndMonsters[137],
+	&sgatUnitSndMonsters[136], NULL, &sgatUnitSndMonsters[130], &sgatUnitSndMonsters[1],
+	&sgatUnitSndMonsters[129], &sgatUnitSndMonsters[130], &sgatUnitSndMonsters[75], &sgatUnitSndMonsters[75],
+	&sgatUnitSndMonsters[75], &sgatUnitSndMonsters[74], &sgatUnitSndMonsters[74], &sgatUnitSndMonsters[74],
+	&sgatUnitSndMonsters[20], &sgatUnitSndMonsters[20], &sgatUnitSndMonsters[20], &sgatUnitSndMonsters[47],
+	&sgatUnitSndMonsters[47], &sgatUnitSndMonsters[47], &sgatUnitSndMonsters[71], &sgatUnitSndMonsters[71],
+	&sgatUnitSndMonsters[71], NULL, NULL, NULL,
+	NULL, NULL, NULL, NULL,
+	NULL, &sgatUnitSndMonsters[59], NULL, NULL,
+	NULL, NULL, NULL, &sgatUnitSndMonsters[56],
+	&sgatUnitSndMonsters[56], NULL, NULL, &sgatUnitSndMonsters[138],
+	NULL, NULL, NULL, NULL,
+	NULL, NULL, &sgatUnitSndMonsters[133], &sgatUnitSndMonsters[122],
+	&sgatUnitSndMonsters[14], &sgatUnitSndMonsters[14], &sgatUnitSndMonsters[14], &sgatUnitSndMonsters[14],
+	&sgatUnitSndMonsters[7], &sgatUnitSndMonsters[80], &sgatUnitSndMonsters[80], &sgatUnitSndMonsters[80],
+	&sgatUnitSndMonsters[70], &sgatUnitSndMonsters[70], &sgatUnitSndMonsters[70], &sgatUnitSndMonsters[27],
+	&sgatUnitSndMonsters[27], &sgatUnitSndMonsters[27], &sgatUnitSndMonsters[55], &sgatUnitSndMonsters[54],
+	&sgatUnitSndMonsters[15], &sgatUnitSndMonsters[72], &sgatUnitSndMonsters[130], &sgatUnitSndMonsters[138],
+	&sgatUnitSndMonsters[32], &sgatUnitSndMonsters[32], &sgatUnitSndMonsters[32], &sgatUnitSndMonsters[38],
+	&sgatUnitSndMonsters[39], &sgatUnitSndMonsters[83], &sgatUnitSndMonsters[8], &sgatUnitSndMonsters[130],
+	&sgatUnitSndMonsters[124], NULL, NULL, &sgatUnitSndMonsters[31],
+	&sgatUnitSndMonsters[70], &sgatUnitSndMonsters[41], &sgatUnitSndMonsters[41], &sgatUnitSndMonsters[41],
+	&sgatUnitSndMonsters[41], &sgatUnitSndMonsters[138], &sgatUnitSndMonsters[138], &sgatUnitSndMonsters[57],
+	&sgatUnitSndMonsters[57], &sgatUnitSndMonsters[57], &sgatUnitSndMonsters[57], &sgatUnitSndMonsters[57],
+	&sgatUnitSndMonsters[57], &sgatUnitSndMonsters[57], &sgatUnitSndMonsters[57], &sgatUnitSndMonsters[57],
+	&sgatUnitSndMonsters[57], &sgatUnitSndMonsters[57], &sgatUnitSndMonsters[57], &sgatUnitSndMonsters[34],
+	&sgatUnitSndMonsters[62], &sgatUnitSndMonsters[62], &sgatUnitSndMonsters[41], &sgatUnitSndMonsters[41],
+	&sgatUnitSndMonsters[44], &sgatUnitSndMonsters[44], &sgatUnitSndMonsters[44], &sgatUnitSndMonsters[44],
+	&sgatUnitSndMonsters[44], NULL, &sgatUnitSndMonsters[58], &sgatUnitSndMonsters[68],
+	&sgatUnitSndMonsters[69], &sgatUnitSndMonsters[128], &sgatUnitSndMonsters[29], &sgatUnitSndMonsters[43],
+	&sgatUnitSndMonsters[130], &sgatUnitSndMonsters[60], NULL, &sgatUnitSndMonsters[86],
+	&sgatUnitSndMonsters[86], &sgatUnitSndMonsters[85], NULL, NULL,
+	&sgatUnitSndMonsters[86], &sgatUnitSndMonsters[87], &sgatUnitSndMonsters[87], &sgatUnitSndMonsters[89],
+	&sgatUnitSndMonsters[91], &sgatUnitSndMonsters[91], &sgatUnitSndMonsters[90], &sgatUnitSndMonsters[90],
+	&sgatUnitSndMonsters[90], NULL, NULL, NULL,
+	&sgatUnitSndMonsters[88], &sgatUnitSndMonsters[25], &sgatUnitSndMonsters[113], &sgatUnitSndMonsters[114],
+	&sgatUnitSndMonsters[97], &sgatUnitSndMonsters[97], NULL, &sgatUnitSndMonsters[103],
+	&sgatUnitSndMonsters[109], &sgatUnitSndMonsters[109], &sgatUnitSndMonsters[109], &sgatUnitSndMonsters[109],
+	&sgatUnitSndMonsters[109], &sgatUnitSndMonsters[110], &sgatUnitSndMonsters[110], &sgatUnitSndMonsters[110],
+	&sgatUnitSndMonsters[110], &sgatUnitSndMonsters[110], &sgatUnitSndMonsters[79], &sgatUnitSndMonsters[79],
+	&sgatUnitSndMonsters[79], &sgatUnitSndMonsters[79], NULL, NULL,
+	NULL, &sgatUnitSndMonsters[105], &sgatUnitSndMonsters[105], &sgatUnitSndMonsters[105],
+	&sgatUnitSndMonsters[105], &sgatUnitSndMonsters[105], &sgatUnitSndMonsters[105], &sgatUnitSndMonsters[105],
+	&sgatUnitSndMonsters[105], &sgatUnitSndMonsters[112], &sgatUnitSndMonsters[112], &sgatUnitSndMonsters[112],
+	&sgatUnitSndMonsters[112], &sgatUnitSndMonsters[112], &sgatUnitSndMonsters[112], &sgatUnitSndMonsters[112],
+	&sgatUnitSndMonsters[112], &sgatUnitSndMonsters[111], &sgatUnitSndMonsters[111], &sgatUnitSndMonsters[111],
+	&sgatUnitSndMonsters[111], &sgatUnitSndMonsters[111], &sgatUnitSndMonsters[111], &sgatUnitSndMonsters[111],
+	&sgatUnitSndMonsters[111], &sgatUnitSndMonsters[111], &sgatUnitSndMonsters[111], &sgatUnitSndMonsters[107],
+	&sgatUnitSndMonsters[107], &sgatUnitSndMonsters[107], &sgatUnitSndMonsters[107], &sgatUnitSndMonsters[107],
+	NULL, NULL, NULL, NULL,
+	NULL, NULL, NULL, NULL,
+	&sgatUnitSndMonsters[104], &sgatUnitSndMonsters[104], &sgatUnitSndMonsters[104], &sgatUnitSndMonsters[104],
+	&sgatUnitSndMonsters[104], &sgatUnitSndMonsters[99], &sgatUnitSndMonsters[99], &sgatUnitSndMonsters[99],
+	&sgatUnitSndMonsters[99], &sgatUnitSndMonsters[102], &sgatUnitSndMonsters[102], &sgatUnitSndMonsters[102],
+	&sgatUnitSndMonsters[102], &sgatUnitSndMonsters[102], &sgatUnitSndMonsters[98], &sgatUnitSndMonsters[98],
+	&sgatUnitSndMonsters[98], &sgatUnitSndMonsters[98], &sgatUnitSndMonsters[98], &sgatUnitSndMonsters[130],
+	&sgatUnitSndMonsters[130], &sgatUnitSndMonsters[130], &sgatUnitSndMonsters[130], &sgatUnitSndMonsters[130],
+	NULL, NULL, NULL, NULL,
+	&sgatUnitSndMonsters[130], &sgatUnitSndMonsters[130], &sgatUnitSndMonsters[133], &sgatUnitSndMonsters[133],
+	&sgatUnitSndMonsters[22], &sgatUnitSndMonsters[22], &sgatUnitSndMonsters[106], &sgatUnitSndMonsters[130],
+	&sgatUnitSndMonsters[101], &sgatUnitSndMonsters[100], &sgatUnitSndMonsters[100], &sgatUnitSndMonsters[100],
+	&sgatUnitSndMonsters[100], &sgatUnitSndMonsters[100], &sgatUnitSndMonsters[130], &sgatUnitSndMonsters[133],
+	&sgatUnitSndMonsters[133], NULL, NULL, NULL,
+	&sgatUnitSndMonsters[95], &sgatUnitSndMonsters[95], &sgatUnitSndMonsters[95], &sgatUnitSndMonsters[92],
+	&sgatUnitSndMonsters[93], NULL, &sgatUnitSndMonsters[108], &sgatUnitSndMonsters[108],
+	&sgatUnitSndMonsters[108], &sgatUnitSndMonsters[108], &sgatUnitSndMonsters[108], &sgatUnitSndMonsters[74],
+	&sgatUnitSndMonsters[74], &sgatUnitSndMonsters[74], &sgatUnitSndMonsters[74], &sgatUnitSndMonsters[74],
+	&sgatUnitSndMonsters[115], &sgatUnitSndMonsters[80], &sgatUnitSndMonsters[32], &sgatUnitSndMonsters[92],
+	&sgatUnitSndMonsters[133], &sgatUnitSndMonsters[133], &sgatUnitSndMonsters[96], &sgatUnitSndMonsters[96],
+	&sgatUnitSndMonsters[96], &sgatUnitSndMonsters[96], &sgatUnitSndMonsters[96], NULL,
+	NULL, NULL, &sgatUnitSndMonsters[92], &sgatUnitSndMonsters[94],
+	&sgatUnitSndMonsters[94], &sgatUnitSndMonsters[94], NULL,
+};
+static UNITSNDPLAYER sgtUnitSndAmazon = { 2878, 2883, 2953, 2957, 2955, 2934, 2936, 2959, 2937, 2961, 2768 };
+static UNITSNDPLAYER sgtUnitSndBarbarian = { 2902, 2907, 3031, 3035, 3033, 3012, 3014, 3037, 3015, 3039, 2816 };
+static UNITSNDPLAYER sgtUnitSndNecromancer = { 2894, 2899, 3109, 3113, 3111, 3090, 3092, 3115, 3093, 3117, 2720 };
+static UNITSNDPLAYER sgtUnitSndPaladin = { 2886, 2891, 3187, 3191, 3189, 3168, 3170, 3193, 3171, 3195, 2768 };
+static UNITSNDPLAYER sgtUnitSndSorceress = { 2910, 2915, 3265, 3269, 3267, 3246, 3248, 3271, 3249, 3273, 2720 };
+static UNITSNDPLAYER sgtUnitSndAssassin = { 2918, 2923, 3343, 3347, 3345, 3324, 3326, 3349, 3327, 3351, 2720 };
+static UNITSNDPLAYER sgtUnitSndDruid = { 2926, 2931, 3421, 3425, 3423, 3402, 3404, 3427, 3405, 3429, 2720 };
+static UNITSNDPLAYER *sgaptUnitSndPlayers[NUM_PLAYERCLASS] =
+{
+	&sgtUnitSndAmazon, &sgtUnitSndSorceress, &sgtUnitSndNecromancer, &sgtUnitSndPaladin,
+	&sgtUnitSndBarbarian, &sgtUnitSndDruid, &sgtUnitSndAssassin,
+};
+static UNITSNDLEVELSONG sgatUnitSndLevelSongs[14] =
+{
+	{ { 17 }, 2, 37 },
+	{ { 34, 35, 36, 37 }, 6, 39 },
+	{ { 8, 9, 10, 11, 12, 13, 14, 15, 16 }, 1, 40 },
+	{ { 29, 30, 31 }, 6, 41 },
+	{ { 26, 27 }, 3, 42 },
+	{ { 20, 21, 22, 23, 24, 25 }, 5, 43 },
+	{ { 38 }, 6, 45 },
+	{ { 2, 3, 4, 5, 6, 7 }, 1, 46 },
+	{ { 74 }, 12, 54 },
+	{ { 58 }, 13, 55 },
+	{ { 110 }, 31, 75 },
+	{ { 120 }, 35, 77 },
+	{ { 121 }, 34, 76 },
+	{ { 132 }, 36, 78 },
+};
+static UNITSNDLEVELSONG *sgaptUnitSndLevelSongs[15] =
+{
+	&sgatUnitSndLevelSongs[0], &sgatUnitSndLevelSongs[1], &sgatUnitSndLevelSongs[2], &sgatUnitSndLevelSongs[3],
+	&sgatUnitSndLevelSongs[4], &sgatUnitSndLevelSongs[5], &sgatUnitSndLevelSongs[6], &sgatUnitSndLevelSongs[7],
+	&sgatUnitSndLevelSongs[8], &sgatUnitSndLevelSongs[9], &sgatUnitSndLevelSongs[10], &sgatUnitSndLevelSongs[11],
+	&sgatUnitSndLevelSongs[12], &sgatUnitSndLevelSongs[13], NULL,
+};
 int sganLevelSongPlayed[133] = {0};
 DWORD sgdwUnitSnd10145bec = 0;
 DWORD sgdwUnitSnd10145bf0 = 0;
@@ -1077,10 +1057,10 @@ static __inline DWORD UnitSndGetGfxClass(UNIT *ptUnit)
 {
 	DWORD eType = ptUnit->eType;
 	DWORD dwClass = ptUnit->dwClassId;
-	DWORD dwMode = D2CommonUnitGetAnimMode(ptUnit);
+	DWORD dwMode = UnitGetAnimMode(ptUnit);
 
 	if (eType == UNIT_PLAYER)
-		D2CommonSkillsClearFlagIfMatched(ptUnit, &eType, &dwClass, &dwMode);
+		SkillsClearFlagIfMatched(ptUnit, &eType, &dwClass, &dwMode);
 	return dwClass;
 }
 
@@ -1088,10 +1068,10 @@ static __inline DWORD UnitSndGetGfxType(UNIT *ptUnit)
 {
 	DWORD eType = ptUnit->eType;
 	DWORD dwClass = ptUnit->dwClassId;
-	DWORD dwMode = D2CommonUnitGetAnimMode(ptUnit);
+	DWORD dwMode = UnitGetAnimMode(ptUnit);
 
 	if (eType == UNIT_PLAYER)
-		D2CommonSkillsClearFlagIfMatched(ptUnit, &eType, &dwClass, &dwMode);
+		SkillsClearFlagIfMatched(ptUnit, &eType, &dwClass, &dwMode);
 	return eType;
 }
 
@@ -1099,10 +1079,10 @@ static __inline DWORD UnitSndGetGfxMode(UNIT *ptUnit)
 {
 	DWORD eType = ptUnit->eType;
 	DWORD dwClass = ptUnit->dwClassId;
-	DWORD dwMode = D2CommonUnitGetAnimMode(ptUnit);
+	DWORD dwMode = UnitGetAnimMode(ptUnit);
 
 	if (eType == UNIT_PLAYER)
-		D2CommonSkillsClearFlagIfMatched(ptUnit, &eType, &dwClass, &dwMode);
+		SkillsClearFlagIfMatched(ptUnit, &eType, &dwClass, &dwMode);
 	return dwMode;
 }
 
@@ -1186,7 +1166,7 @@ void __fastcall UnitSndChangeMode(UNIT *ptUnit, DWORD dwMode)
 {
 	FriendlyNothing();
 	ptUnit->dwFlags0 &= ~64;
-	if (D2CommonUnitSetMode(ptUnit, dwMode))
+	if (UnitSetMode(ptUnit, dwMode))
 	{
 		GfxUnitLoadSet(ptUnit, 0);
 		UnitSndAddHitOverlay(ptUnit, dwMode);
@@ -1198,7 +1178,7 @@ void __fastcall UnitSndChangeModeQuiet(UNIT *ptUnit, DWORD dwMode)
 {
 	FriendlyNothing();
 	ptUnit->dwFlags0 &= ~64;
-	if (D2CommonUnitSetMode(ptUnit, dwMode))
+	if (UnitSetMode(ptUnit, dwMode))
 		GfxUnitLoadSet(ptUnit, 0);
 }
 
@@ -1261,7 +1241,7 @@ void __fastcall UnitSndGetHitSounds(UNIT *ptUnit, DWORD dwHitClass, BOOL fHit, D
 		eType = UnitSndGetGfxType(ptUnit);
 		*pdwSound = 0;
 		*pdwSound2 = 0;
-		if (eType == UNIT_MONSTER && ((MONSTATS *)D2CommonMonsterTblsGetStats(UnitSndGetGfxClass(ptUnit)))->bIsCritter)
+		if (eType == UNIT_MONSTER && ((MONSTATS *)MonsterTblsGetStats(UnitSndGetGfxClass(ptUnit)))->bIsCritter)
 			return;
 		dwHigh = dwHitClass & 240;
 		switch (dwHitClass & 15)
@@ -1515,7 +1495,7 @@ int __fastcall UnitSndGetFloorKind(UNIT *ptUnit)
 		nKind = ptEnviron->nMaterial1;
 	nX = (int)D2CommonUnitGetX(ptUnit);
 	nY = (int)D2CommonUnitGetY(ptUnit);
-	hRoom = D2CommonUnitGetPathRoom(ptUnit);
+	hRoom = UnitGetPathRoom(ptUnit);
 	ptTile = UnitSndFindRoomTile(hRoom, nX, nY, &k, &nNear);
 	if (ptTile)
 	{
@@ -1622,7 +1602,7 @@ void __fastcall UnitSndUpdateFootsteps(UNIT *ptUnit)
 	dwMode = UnitSndGetGfxMode(ptUnit);
 	if (eType == UNIT_MONSTER)
 	{
-		dwBase = D2CommonMonsterUnitGetTypeLocalIndex(ptUnit);
+		dwBase = MonsterUnitGetTypeLocalIndex(ptUnit);
 		fSteps = FALSE;
 		if (dwMode == 2 || dwMode == 15)
 			fSteps = TRUE;
@@ -1633,7 +1613,7 @@ void __fastcall UnitSndUpdateFootsteps(UNIT *ptUnit)
 		if (!fSteps)
 			return;
 	}
-	nFrame = (int)ptUnit->nAnimPos;
+	nFrame = ptUnit->nAnimPos;
 	dwFrames = ptUnit->nAnimLength;
 	dwRate = ptUnit->nAnimRate;
 	if (!dwRate)
@@ -1792,7 +1772,7 @@ static DWORD UnitSndGetObjectSound(UNIT *ptUnit, int nMode)
 
 static __inline void UnitSndPlayGibbetSound(UNIT *ptUnit)
 {
-	if (D2CommonUnitGetProximityMetric(ptUnit, UnitGetPlayer()) < 20)
+	if (UnitGetProximityMetric(ptUnit, UnitGetPlayer()) < 20)
 	{
 		SoundInstCreateOrReuse(3671, ptUnit, 0, 0, 0);
 		ptUnit->field_a0 = GameGetFrameNumber();
@@ -1803,8 +1783,8 @@ static __inline BOOL UnitSndIsInTown(UNIT *ptUnit)
 {
 	DWORD hRoom;
 
-	hRoom = D2CommonUnitGetPathRoom(ptUnit);
-	return hRoom && D2CommonDungeonRoomIsTown(hRoom);
+	hRoom = UnitGetPathRoom(ptUnit);
+	return hRoom && DungeonRoomIsTown(hRoom);
 }
 
 static __inline BOOL UnitSndIsIdleMode(int nMode)
@@ -1870,7 +1850,7 @@ void __fastcall UnitSndUpdateModeSounds(UNIT *ptUnit)
 	}
 	else if (UnitSndGetGfxType(ptUnit) == UNIT_MONSTER)
 	{
-		dwBase = D2CommonMonsterUnitGetTypeLocalIndex(ptUnit);
+		dwBase = MonsterUnitGetTypeLocalIndex(ptUnit);
 		fIdle = FALSE;
 		if (UnitSndIsIdleMode(nMode))
 			fIdle = TRUE;
@@ -1916,7 +1896,7 @@ static UNITSNDMONSTER *__fastcall UnitSndGetMonsterRecord(UNIT *ptUnit)
 	ptRecord = sgaptUnitSndMonsters[eUnitClass];
 	if (ptRecord == &sgatUnitSndMonsters[83] && (MonsterIsUnique(ptUnit) || MonsterIsMinion(ptUnit)))
 		return &sgatUnitSndMonsters[84];
-	if (ptRecord == &sgatUnitSndMonsters[9] && MonsterIsSuperUnique(ptUnit) && !D2CommonDrlgGetActNum(0, D2CommonDungeonRoomGetLevelId(D2CommonUnitGetPathRoom(ptUnit))))
+	if (ptRecord == &sgatUnitSndMonsters[9] && MonsterIsSuperUnique(ptUnit) && !DrlgGetActNum(0, D2CommonDungeonRoomGetLevelId(UnitGetPathRoom(ptUnit))))
 		return &sgatUnitSndMonsters[12];
 	return ptRecord;
 }
@@ -2007,7 +1987,7 @@ void __fastcall UnitSndPlayHitSounds(UNIT *ptUnit, DWORD dwMode, BOOL fDelay)
 	eType = UnitSndGetGfxType(ptUnit);
 	if (eType == UNIT_PLAYER)
 	{
-		dwHitClass = D2CommonUnitGetStateByte(ptUnit);
+		dwHitClass = UnitGetStateByte(ptUnit);
 		dwSound = UnitSndGetHitClassSound(ptUnit, dwHitClass);
 		dwDelay = UnitSndCalcHitClassLength(ptUnit, dwHitClass);
 		if (!fDelay)
@@ -2119,7 +2099,7 @@ void __fastcall UnitSndPlayModeSounds(UNIT *ptUnit, DWORD dwMode, BOOL fMode)
 	if (eType != UNIT_MONSTER)
 		return;
 	ptRecord = UnitSndGetMonsterRecord(ptUnit);
-	hSkill = D2CommonUnitGetSkillThirdCached(ptUnit);
+	hSkill = UnitGetSkillThirdCached(ptUnit);
 	if (hSkill)
 		dwSkill = D2CommonSkillsGetNodeType(hSkill);
 	else
@@ -2236,7 +2216,7 @@ static void __fastcall UnitSndPlayDeathHitSounds(UNIT *ptUnit, DWORD dwMode)
 
 	eType = UnitSndGetGfxType(ptUnit);
 	dwHitClass = ptUnit->dwHitClass;
-	if (eType == UNIT_MONSTER && D2CommonStatsGetState(ptUnit, 146))
+	if (eType == UNIT_MONSTER && StatsGetState(ptUnit, 146))
 		return;
 	UnitSndGetHitSounds(ptUnit, dwHitClass, (BOOL)dwMode, &dwSound, &dwSound2);
 	hInst = SoundInstCreateOrReuse(dwSound, ptUnit, 0, 0, 0);
@@ -2696,7 +2676,7 @@ void __fastcall UnitSndPlayLevelSong(void)
 	BOOL fFound;
 
 	ptPlayer = UnitGetPlayer();
-	hRoom = D2CommonUnitGetPathRoom(ptPlayer);
+	hRoom = UnitGetPathRoom(ptPlayer);
 	if (!hRoom)
 		return;
 	eLevelId = (int)D2CommonDungeonRoomGetLevelId(hRoom);

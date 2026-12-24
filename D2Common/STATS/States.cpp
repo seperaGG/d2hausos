@@ -214,7 +214,6 @@ static BOOL __fastcall StatsTestStateInSet(int nShift, DWORD dwFlagBlock0, DWORD
 
 	nFlagBlock = nShift / 32;
 	dwMask <<= nShift % 32;
-	D2_OPAQUE(nFlagBlock);
 #line 1361
 	D2ASSERT(nFlagBlock < UNIT_STATE_BLOCKS);
 

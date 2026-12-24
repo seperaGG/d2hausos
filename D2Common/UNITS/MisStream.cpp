@@ -135,7 +135,7 @@ void __stdcall MisStreamUpdate(void *pGame, HUNIT hMissile, int nRange, int nSte
 	else if (ptStream->nUnits < nUnits)
 	{
 #line 151
-		ptStream->phUnits = (HUNIT *)FogErrorManagerPoolReallocRaw(hMissile->dwMemPool, (DWORD)ptStream->phUnits, nUnits * sizeof(HUNIT), (DWORD)D2_THIS_FILE, __LINE__, 0);
+		ptStream->phUnits = (HUNIT *)ErrorManagerPoolReallocRaw(hMissile->dwMemPool, (DWORD)ptStream->phUnits, nUnits * sizeof(HUNIT), (DWORD)D2_THIS_FILE, __LINE__, 0);
 	}
 	nSkip = nSteps / nNeeded;
 	nExtra = 0;

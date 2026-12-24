@@ -1,5 +1,5 @@
 #include "D2MCPClient.h"
-#include "StormImports.h"
+#include "Storm.h"
 
 #pragma pack(push, 1)
 struct D2MCPREPLYSTATUS
@@ -164,7 +164,7 @@ BOOL __fastcall D2MCPOnJoinGameReply(BYTE *pbMsg, DWORD dwLength)
 				D2MCPSetStatus(D2MCP_STATUS_NOGAME);
 			return TRUE;
 		}
-		StormSStrCopy(gtMCP.szGameAddress, SafesockAddressToString(dwAddress), sizeof(gtMCP.szGameAddress));
+		SStrCopy(gtMCP.szGameAddress, SafesockAddressToString(dwAddress), sizeof(gtMCP.szGameAddress));
 	}
 	return TRUE;
 }
@@ -346,7 +346,7 @@ BOOL __fastcall D2MCPOnAddressReply(BYTE *pbMsg, DWORD dwLength)
 		D2MCPSetAddressReply(TRUE);
 		return TRUE;
 	}
-	StormSStrCopy(gtMCP.szGameAddress, SafesockAddressToString(dwAddress), sizeof(gtMCP.szGameAddress));
+	SStrCopy(gtMCP.szGameAddress, SafesockAddressToString(dwAddress), sizeof(gtMCP.szGameAddress));
 	D2MCPSetAddressReply(TRUE);
 	return TRUE;
 }

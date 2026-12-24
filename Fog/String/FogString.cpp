@@ -2,7 +2,7 @@
 #include "../FogLocal.h"
 #include <ctype.h>
 #include "D2Macros.h"
-#include "StormImports.h"
+#include "Storm.h"
 #include "../FogLocalSafesock.h"
 
 void __stdcall FogStringCapitalize(char *pszString)
@@ -61,7 +61,7 @@ char * __fastcall ErrorManagerEscapeString(char *destbuf, const char *src, int d
 	D2ASSERT(destbuf != NULL);
 	if (!src)
 	{
-		StormSStrPrintf(destbuf, destsize, "<NULL>");
+		SStrPrintf(destbuf, destsize, "<NULL>");
 		return destbuf;
 	}
 	bytesleft = destsize - 1;

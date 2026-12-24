@@ -1,8 +1,8 @@
 #define D2_THIS_FILE "C:\\Projects\\Diablo2\\Source\\D2BNClient\\BNetGW.cpp"
 #define BNGATEWAYACCESS_API __declspec(dllexport)
 #include "Bnclient.h"
-#include "D2Macros.h"
-#include "StormImports.h"
+#include "Macros.h"
+#include "Storm.h"
 #include <stdlib.h>
 
 #define ENTRIES_PER_GATEWAY		3
@@ -126,14 +126,14 @@ void __stdcall BNGatewayAccess::Unload()
 	if (regionList)
 	{
 #line 184
-		StormSMemFree(regionList, D2_THIS_FILE, __LINE__, 0);
+		SMemFree(regionList, D2_THIS_FILE, __LINE__, 0);
 		regionList = NULL;
 		regionListSize = 0;
 	}
 	if (realmsList)
 	{
 #line 190
-		StormSMemFree(realmsList, D2_THIS_FILE, __LINE__, 0);
+		SMemFree(realmsList, D2_THIS_FILE, __LINE__, 0);
 		realmsList = NULL;
 	}
 }
@@ -197,7 +197,7 @@ char * __stdcall BNGatewayAccess::Realm(int nGateway)
 	p = realmsList;
 	while (*p)
 	{
-		if (!SStrCmpI(p, pszDns, 2147483647))
+		if (!SStrCmpI(p, pszDns, 0x7fffffff))
 			return p + SStrLen(p) + 1;
 		p += SStrLen(p) + 1;
 		if (*p)
@@ -228,11 +228,11 @@ void BNGatewayAccess::GetGatewayList(const char *pszValue)
 		return;
 	regionListSize = dwBytes;
 #line 328
-	regionList = (char *)StormSMemAlloc(dwBytes, D2_THIS_FILE, __LINE__, 0);
+	regionList = (char *)SMemAlloc(dwBytes, D2_THIS_FILE, __LINE__, 0);
 	if (!SRegLoadData("Configuration", pszValue, 130, regionList, regionListSize, 0))
 	{
 #line 336
-		StormSMemFree(regionList, D2_THIS_FILE, __LINE__, 0);
+		SMemFree(regionList, D2_THIS_FILE, __LINE__, 0);
 		regionList = NULL;
 		regionListSize = 0;
 	}
@@ -381,7 +381,7 @@ void __stdcall BNGatewayAccess::UpdateGatewaysFromIni(char *pszIni)
 		regionListVersion = dwVersion;
 		bufferlength = 2 * strlen(pszIni);
 #line 598
-		buffer = (char *)StormSMemAlloc(bufferlength, D2_THIS_FILE, __LINE__, 0);
+		buffer = (char *)SMemAlloc(bufferlength, D2_THIS_FILE, __LINE__, 0);
 		sprintf(buffer, "%d", dwVersion);
 		curr = buffer + SStrLen(buffer) + 1;
 		*curr++ = '0';
@@ -395,7 +395,7 @@ void __stdcall BNGatewayAccess::UpdateGatewaysFromIni(char *pszIni)
 			if (!pszLine)
 				break;
 			nLength = SkipToEOL(pszLine, pszEnd) - pszLine;
-			StormSStrCopy(curr, pszLine, nLength + 1);
+			SStrCopy(curr, pszLine, nLength + 1);
 			pszHost = curr;
 			pszServer = FindSection(pszIni, pszHost);
 			if (!pszServer)
@@ -405,24 +405,24 @@ void __stdcall BNGatewayAccess::UpdateGatewaysFromIni(char *pszIni)
 			if (pszValue)
 			{
 				nLength = SkipToEOL(pszValue, pszEnd) - pszValue;
-				StormSStrCopy(curr, pszValue, nLength + 1);
+				SStrCopy(curr, pszValue, nLength + 1);
 			}
 			else
 			{
 				nLength = 1;
-				StormSStrCopy(curr, "0", 2);
+				SStrCopy(curr, "0", 2);
 			}
 			curr += nLength + 1;
 			pszValue = FindKey(pszServer, "ENU");
 			if (pszValue)
 			{
 				nLength = SkipToEOL(pszValue, pszEnd) - pszValue;
-				StormSStrCopy(curr, pszValue, nLength + 1);
+				SStrCopy(curr, pszValue, nLength + 1);
 			}
 			else
 			{
 				nLength = strlen(pszHost);
-				StormSStrCopy(curr, pszHost, nLength + 1);
+				SStrCopy(curr, pszHost, nLength + 1);
 			}
 			curr += nLength + 1;
 		}

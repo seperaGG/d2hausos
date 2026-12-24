@@ -173,7 +173,6 @@ DWORD __stdcall WaypointTestField(WORD *pHistory, WORD wField)
 {
 #line 248
 	D2ASSERT(pHistory != NULL);
-D2_OPAQUE(sgNumAddress);
 #line 249
 	D2ASSERT(MAX_WAYPOINT_FIELDS == sgNumAddress);
 #line 252
@@ -185,7 +184,6 @@ void __stdcall WaypointSetField(WORD *pHistory, WORD wField)
 {
 #line 264
 	D2ASSERT(pHistory != NULL);
-D2_OPAQUE(sgNumAddress);
 #line 265
 	D2ASSERT(MAX_WAYPOINT_FIELDS == sgNumAddress);
 #line 268

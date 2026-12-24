@@ -1,11 +1,11 @@
 LIBRARY Fog
 EXPORTS
-    FogOrdinal10023 @10023 NONAME
-    FogOrdinal10029 @10029 NONAME
-    ?SafesockGetFileOption@@YIKXZ @10117 NONAME
-    @FogOrdinal10042@16 @10042 NONAME
-    @FogOrdinal10043@16 @10043 NONAME
-    ?FogGammaBuildRamp@@YIXHPAXNHHH@Z @10198 NONAME
+    ErrorManagerAssert @10023 NONAME
+    ErrorManagerLog @10029 NONAME
+    @SafesockGetFileOption@0 @10117 NONAME
+    @ErrorManagerAlloc@16 @10042 NONAME
+    @ErrorManagerFree@16 @10043 NONAME
+    @FogGammaBuildRamp@28 @10198 NONAME
     FogOrdinal10024 @10024 NONAME
     PERFORMANCE_ACCUMULATOR DATA
     PERFORMANCE_ACCUMULATOR_INDEX DATA

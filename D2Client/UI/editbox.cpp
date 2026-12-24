@@ -298,7 +298,7 @@ DWORD EditBoxImplementation::OnChar(_PARAMS *ptMsg)
 	{
 		ptMsg->dwHandled = 1;
 		ptMsg->dwResult = 0;
-		StormSMsgBreakHandlerChain(ptMsg);
+		SMsgBreakHandlerChain(ptMsg);
 		return 1;
 	}
 	bKey = (BYTE)ptMsg->dwWParam;
@@ -314,7 +314,7 @@ DWORD EditBoxImplementation::OnChar(_PARAMS *ptMsg)
 			pfnEditReturn();
 			ptMsg->dwHandled = 1;
 			ptMsg->dwResult = 0;
-			StormSMsgBreakHandlerChain(ptMsg);
+			SMsgBreakHandlerChain(ptMsg);
 			return 1;
 		}
 	}
@@ -334,7 +334,7 @@ DWORD EditBoxImplementation::OnChar(_PARAMS *ptMsg)
 			nCaretPos--;
 		ptMsg->dwHandled = 1;
 		ptMsg->dwResult = 0;
-		StormSMsgBreakHandlerChain(ptMsg);
+		SMsgBreakHandlerChain(ptMsg);
 		return 1;
 	}
 	if (bKey == 46)
@@ -348,7 +348,7 @@ DWORD EditBoxImplementation::OnChar(_PARAMS *ptMsg)
 		}
 		ptMsg->dwHandled = 1;
 		ptMsg->dwResult = 0;
-		StormSMsgBreakHandlerChain(ptMsg);
+		SMsgBreakHandlerChain(ptMsg);
 		return 1;
 	}
 	if (dwTaken)
@@ -414,7 +414,7 @@ DWORD EditBoxImplementation::OnChar(_PARAMS *ptMsg)
 		return 0;
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 	return 1;
 }
 

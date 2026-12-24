@@ -110,7 +110,7 @@ BOOL __fastcall ObjectUpdateEnvEffect(UNIT *ptUnit, BOOL fNoGfx)
 
 	if (!ptObjectTxt->EnvEffect)
 		return FALSE;
-	nTime = D2CommonEnvGetCycleValue(ghAct);
+	nTime = EnvGetCycleValue(ghAct);
 	if (nTime != 0)
 	{
 		if (nTime <= 0 || nTime > 3)
@@ -125,7 +125,7 @@ BOOL __fastcall ObjectUpdateEnvEffect(UNIT *ptUnit, BOOL fNoGfx)
 			ptUnit->dwMode = 1;
 			if (!fNoGfx)
 				GfxUnitLoadSet(ptUnit, 0);
-			D2CommonUnitInitModeAnim(ptUnit);
+			UnitInitModeAnim(ptUnit);
 			dwMode = ptUnit->dwMode;
 			if (ptObjectTxt->Selectable[dwMode])
 				ptUnit->dwFlags0 |= 2;
@@ -140,7 +140,7 @@ BOOL __fastcall ObjectUpdateEnvEffect(UNIT *ptUnit, BOOL fNoGfx)
 	ptUnit->dwMode = 0;
 	if (!fNoGfx)
 		GfxUnitLoadSet(ptUnit, 0);
-	D2CommonUnitInitModeAnim(ptUnit);
+	UnitInitModeAnim(ptUnit);
 	ObjectUpdateLight(ptUnit, ptObjectTxt->Lit[ptUnit->dwMode], ptObjectTxt->Red, ptObjectTxt->Green, ptObjectTxt->Blue);
 	if (ptObjectTxt->Selectable[ptUnit->dwMode])
 		ptUnit->dwFlags0 |= 2;
@@ -159,9 +159,9 @@ static void __fastcall ObjectUpdateLight(UNIT *ptUnit, WORD wLit, BYTE bRed, BYT
 		if (!dwLight)
 			return;
 		if (ptUnit->dwClassId == 37)
-			FogErrorManagerLog("removed light source for tiki torch\n");
+			ErrorManagerLog("removed light source for tiki torch\n");
 		else if (ptUnit->dwClassId == 29)
-			FogErrorManagerLog("removed light source for brazier\n");
+			ErrorManagerLog("removed light source for brazier\n");
 		UnitDestroyLight(ptUnit);
 		return;
 	}
@@ -193,22 +193,22 @@ void __fastcall ObjectCreate(UNIT *ptUnit, DWORD hRoom, int nX, int nY, DWORD dw
 		((DWORD *)ptData)[i] = 0;
 	OBJECT_DATA(ptUnit)->field_10 = 0;
 	OBJECT_DATA(ptUnit)->field_14 = 0;
-	ptObjectTxt = (OBJECTSTXT *)D2CommonObjTblsGetObject(dwClass);
+	ptObjectTxt = (OBJECTSTXT *)ObjTblsGetObject(dwClass);
 	if (ptObjectTxt->Selectable[ptUnit->dwMode])
 		ptUnit->dwFlags0 |= 2;
 	else
 		ptUnit->dwFlags0 &= ~2;
 	OBJECT_DATA(ptUnit)->ptObjectTxt = ptObjectTxt;
-	D2CommonUnitInitPosition(0, ptUnit, hRoom, nX, nY);
+	UnitInitPosition(0, ptUnit, hRoom, nX, nY);
 	if (ptObjectTxt->HasCollision[ptUnit->dwMode])
-		D2CommonUnitSetCollision(ptUnit, hRoom, nX, nY);
+		UnitSetCollision(ptUnit, hRoom, nX, nY);
 	if (ptObjectTxt->IsAttackable0)
 		ptUnit->dwFlags0 |= 4;
 	else
 		ptUnit->dwFlags0 &= ~4;
-	D2CommonAddUnitToRoom(ptUnit, hRoom);
+	AddUnitToRoom(ptUnit, hRoom);
 	ptUnit->dwFlags0 &= ~8;
-	D2CommonUnitInitModeAnim(ptUnit);
+	UnitInitModeAnim(ptUnit);
 	if (!ptObjectTxt->BlocksLight[ptUnit->dwMode])
 		ptUnit->dwFlags0 |= 32;
 	else
@@ -221,8 +221,8 @@ void __fastcall ObjectCreate(UNIT *ptUnit, DWORD hRoom, int nX, int nY, DWORD dw
 	{
 		BYTE bAct;
 
-		bAct = D2CommonDrlgGetActNum(0, D2CommonDungeonRoomGetLevelId(hRoom));
-		eLevelId = (int)D2CommonDungeonActGetTownLevelId(bAct);
+		bAct = DrlgGetActNum(0, D2CommonDungeonRoomGetLevelId(hRoom));
+		eLevelId = (int)DungeonActGetTownLevelId(bAct);
 #line 147
 		D2ASSERT(eLevelId <= 255);
 		OBJECT_DATA(ptUnit)->field_04 = (BYTE)eLevelId;
@@ -272,8 +272,8 @@ void __fastcall ObjectDestroy(UNIT *ptUnit)
 	GfxDestroyUnitInfo(ptUnit);
 	if (ghAct)
 	{
-		D2CommonUnitClearCollision(ptUnit);
-		D2CommonUnitRoomRemoveUnit(ptUnit);
+		UnitClearCollision(ptUnit);
+		UnitRoomRemoveUnit(ptUnit);
 		UnitDestroyLight(ptUnit);
 	}
 #line 252
@@ -298,7 +298,7 @@ static inline void ObjectUpdateFrame(UNIT *ptUnit)
 			ObjectUpdateDoorFrame(ptUnit);
 			return;
 		}
-		if ((int)ptUnit->nAnimPos >= nFrames - 256)
+		if (ptUnit->nAnimPos >= nFrames - 256)
 		{
 			if (ptUnit->dwClassId == 189 && (dwMode == 2 || dwMode == 3))
 			{
@@ -306,7 +306,7 @@ static inline void ObjectUpdateFrame(UNIT *ptUnit)
 				ptUnit->dwMode = dwMode;
 				ptUnit->nAnimPos = ptObjectTxt->Start[dwMode] << 8;
 				GfxUnitLoadSet(ptUnit, 0);
-				D2CommonUnitInitModeAnim(ptUnit);
+				UnitInitModeAnim(ptUnit);
 				return;
 			}
 			if (dwMode != 1)
@@ -323,7 +323,7 @@ static inline void ObjectUpdateFrame(UNIT *ptUnit)
 			}
 			ptUnit->nAnimPos = ptObjectTxt->Start[2] << 8;
 			GfxUnitLoadSet(ptUnit, 0);
-			D2CommonUnitInitModeAnim(ptUnit);
+			UnitInitModeAnim(ptUnit);
 			if (ptObjectTxt->Overlay && ObjectHasMultiGleam(ptUnit->dwClassId))
 				GfxUnitRemoveOverlayClass(ptUnit, 0, 71);
 			if (ptObjectTxt->Selectable[ptUnit->dwMode])
@@ -332,33 +332,33 @@ static inline void ObjectUpdateFrame(UNIT *ptUnit)
 				ptUnit->dwFlags0 &= ~2;
 			ObjectUpdateLight(ptUnit, ptObjectTxt->Lit[2], ptObjectTxt->Red, ptObjectTxt->Green, ptObjectTxt->Blue);
 			if (!ptObjectTxt->HasCollision[ptUnit->dwMode] && ptObjectTxt->HasCollision[1])
-				D2CommonUnitClearCollision(ptUnit);
+				UnitClearCollision(ptUnit);
 			return;
 		}
 	}
 	if (ptUnit->dwClassId == 12)
 	{
 		ptUnit->nAnimPos -= ptUnit->nAnimRate;
-		if ((int)ptUnit->nAnimPos < 0)
+		if (ptUnit->nAnimPos < 0)
 			ptUnit->nAnimPos += nFrames;
 	}
 	else if (ptUnit->dwClassId == 189 && dwMode == 3)
 	{
 		ptUnit->nAnimPos -= ptUnit->nAnimRate;
-		nFrame = (int)ptUnit->nAnimPos;
+		nFrame = ptUnit->nAnimPos;
 		if (nFrame < 0)
 		{
 			ptUnit->dwMode = 4;
 			ptUnit->nAnimPos = ptObjectTxt->Start[4] << 8;
 			GfxUnitLoadSet(ptUnit, 0);
-			D2CommonUnitInitModeAnim(ptUnit);
+			UnitInitModeAnim(ptUnit);
 			return;
 		}
 	}
 	else
 	{
 		ptUnit->nAnimPos += ptUnit->nAnimRate;
-		nFrame = (int)ptUnit->nAnimPos;
+		nFrame = ptUnit->nAnimPos;
 		if (nFrame >= nFrames)
 		{
 			if (!bCycle)
@@ -388,19 +388,19 @@ static void __fastcall ObjectUpdateDoorFrame(UNIT *ptUnit)
 	if (dwMode == 1)
 	{
 		nLast = nFrames - 256;
-		if ((int)ptUnit->nAnimPos == nLast)
+		if (ptUnit->nAnimPos == nLast)
 		{
 			ObjectUpdateDoorEnd(ptUnit);
 			return;
 		}
 		ptUnit->nAnimPos += ptUnit->nAnimRate;
-		if ((int)ptUnit->nAnimPos > nFrames - 256)
+		if (ptUnit->nAnimPos > nFrames - 256)
 			ptUnit->nAnimPos = nLast;
 		return;
 	}
 	if (dwMode == 3)
 	{
-		nFrame = (int)ptUnit->nAnimPos;
+		nFrame = ptUnit->nAnimPos;
 		if (nFrame <= 0)
 		{
 			ObjectUpdateDoorEnd(ptUnit);
@@ -423,15 +423,15 @@ static void __fastcall ObjectUpdateDoorEnd(UNIT *ptUnit)
 		ptUnit->dwMode = 0;
 		ptUnit->nAnimPos = OBJECT_DATA(ptUnit)->ptObjectTxt->Start[0];
 		GfxUnitLoadSet(ptUnit, 0);
-		D2CommonUnitInitModeAnim(ptUnit);
+		UnitInitModeAnim(ptUnit);
 	}
 	else if (ptUnit->dwMode == 1)
 	{
-		D2CommonUnitClearCollision(ptUnit);
+		UnitClearCollision(ptUnit);
 		ptUnit->dwMode = 2;
 		ptUnit->nAnimPos = OBJECT_DATA(ptUnit)->ptObjectTxt->Start[2];
 		GfxUnitLoadSet(ptUnit, 0);
-		D2CommonUnitInitModeAnim(ptUnit);
+		UnitInitModeAnim(ptUnit);
 	}
 	else
 	{
@@ -446,7 +446,7 @@ static void __fastcall ObjectUpdateDoorEnd(UNIT *ptUnit)
 
 static void __fastcall ObjectShrineOnEnirhs(UNIT *ptUnit, UNIT *ptPlayer, SHRINESTXT *ptShrineData)
 {
-	char *pszName = (char *)D2CommonUnitGetPlrInfo(ptPlayer);
+	char *pszName = (char *)UnitGetPlrInfo(ptPlayer);
 
 	if (pszName)
 		strncpy(pszName, _strrev(pszName), 16);
@@ -454,7 +454,7 @@ static void __fastcall ObjectShrineOnEnirhs(UNIT *ptUnit, UNIT *ptPlayer, SHRINE
 
 static inline int ObjectMissileLevel(UNIT *ptPlayer)
 {
-	int nLevel = D2CommonStatsUnitGetValue(ptPlayer, 12) / 5;
+	int nLevel = StatsUnitGetValue(ptPlayer, 12) / 5;
 
 	if (nLevel < 1)
 		nLevel = 1;
@@ -551,7 +551,7 @@ void __fastcall ObjectShrineOnBooster(UNIT *ptUnit, SHRINESTXT *ptShrineData)
 
 static inline void ObjectShrineSound(UNIT *ptUnit, UNIT *ptPlayer)
 {
-	SHRINESTXT *ptShrineData = (SHRINESTXT *)D2CommonUnitGetObjectShrine(ptUnit);
+	SHRINESTXT *ptShrineData = (SHRINESTXT *)UnitGetObjectShrine(ptUnit);
 	const SHRINECHART *ptChart;
 
 #line 884
@@ -564,7 +564,7 @@ static inline void ObjectShrineSound(UNIT *ptUnit, UNIT *ptPlayer)
 
 static inline void ObjectShrineInit(UNIT *ptUnit)
 {
-	SHRINESTXT *ptShrineData = (SHRINESTXT *)D2CommonUnitGetObjectShrine(ptUnit);
+	SHRINESTXT *ptShrineData = (SHRINESTXT *)UnitGetObjectShrine(ptUnit);
 	const SHRINECHART *ptChart;
 
 #line 924
@@ -577,7 +577,7 @@ static inline void ObjectShrineInit(UNIT *ptUnit)
 
 void __fastcall ObjectCreateShrine(UNIT *ptUnit)
 {
-	D2CommonUnitSetObjectShrine(ptUnit, D2CommonObjTblsGetShrine(OBJECT_DATA(ptUnit)->field_04));
+	UnitSetObjectShrine(ptUnit, ObjTblsGetShrine(OBJECT_DATA(ptUnit)->field_04));
 	ObjectShrineInit(ptUnit);
 }
 
@@ -588,14 +588,14 @@ static inline void ObjectOnOperate(UNIT *ptUnit, UNITMODEARGS *ptArgs)
 	int nCode;
 
 	ptShrineData = NULL;
-	if (D2CommonUnitTestObjectSubclassBitZero(ptUnit))
+	if (UnitTestObjectSubclassBitZero(ptUnit))
 	{
-		ptShrineData = (SHRINESTXT *)D2CommonUnitGetObjectShrine(ptUnit);
+		ptShrineData = (SHRINESTXT *)UnitGetObjectShrine(ptUnit);
 		nCode = ptShrineData->bCode;
 	}
 	else
 	{
-		nCode = ((OBJECTSTXT *)D2CommonObjTblsGetObject(ptUnit->dwClassId))->ShrineFunction;
+		nCode = ((OBJECTSTXT *)ObjTblsGetObject(ptUnit->dwClassId))->ShrineFunction;
 	}
 	ptPlayer = UnitGetFromId(ptArgs->field_00, UNIT_PLAYER);
 	if (nCode > 0 && nCode < sgnShrineChartSize && sgatShrineChart[nCode].pfnUse)
@@ -614,7 +614,7 @@ static inline void ObjectOnChangeMode(UNIT *ptUnit, UNITMODEARGS *ptArgs)
 	}
 	else
 	{
-		D2CommonUnitSetMode(ptUnit, ptArgs->field_04);
+		UnitSetMode(ptUnit, ptArgs->field_04);
 		GfxUnitLoadSet(ptUnit, 0);
 		if (ptObjectTxt->Overlay && ObjectHasMultiGleam(ptUnit->dwClassId) && ptUnit->dwMode == 0)
 			GfxUnitAddOverlay(ptUnit, 71, 3, 0, 0, 0, 0, 0);
@@ -623,18 +623,18 @@ static inline void ObjectOnChangeMode(UNIT *ptUnit, UNITMODEARGS *ptArgs)
 		else
 			ptUnit->dwFlags0 &= ~2;
 		if (!ptObjectTxt->HasCollision[ptUnit->dwMode])
-			D2CommonUnitClearCollision(ptUnit);
+			UnitClearCollision(ptUnit);
 		if (ptObjectTxt->OrderFlag[ptUnit->dwMode] == 1)
 			ptUnit->dwFlags0 |= 1048576;
 		ObjectUpdateLight(ptUnit, ptObjectTxt->Lit[ptArgs->field_04], ptObjectTxt->Red, ptObjectTxt->Green, ptObjectTxt->Blue);
 	}
 	UnitSndUpdateModeSounds(ptUnit);
-	D2CommonUnitInitModeAnim(ptUnit);
+	UnitInitModeAnim(ptUnit);
 	if (!ptObjectTxt->BlocksLight[ptUnit->dwMode])
 		ptUnit->dwFlags0 |= 32;
 	else
 		ptUnit->dwFlags0 &= ~32;
-	if (D2CommonUnitTestObjectSubclassBitZero(ptUnit))
+	if (UnitTestObjectSubclassBitZero(ptUnit))
 		ObjectShrineInit(ptUnit);
 }
 
@@ -668,16 +668,16 @@ static void __fastcall ObjectChangeDoorMode(UNIT *ptUnit, DWORD dwParam1, int nP
 	if (nParam2 == 0 && ptUnit->dwMode == 2 && ptObjectTxt->FrameCnt[3] != 256)
 	{
 		ptUnit->nAnimPos = ptObjectTxt->Start[0];
-		D2CommonUnitSetMode(ptUnit, 3);
+		UnitSetMode(ptUnit, 3);
 		GfxUnitLoadSet(ptUnit, 0);
 		ptUnit->dwFlags0 &= ~2;
 		dwY = D2CommonUnitGetY(ptUnit);
 
-		D2CommonUnitSetCollision(ptUnit, D2CommonUnitGetPathRoom(ptUnit), D2CommonUnitGetX(ptUnit), dwY);
+		UnitSetCollision(ptUnit, UnitGetPathRoom(ptUnit), D2CommonUnitGetX(ptUnit), dwY);
 	}
 	else if (nParam2 == 2 && ptUnit->dwMode == 0 && nOpenFrames != 256)
 	{
-		D2CommonUnitSetMode(ptUnit, 1);
+		UnitSetMode(ptUnit, 1);
 		GfxUnitLoadSet(ptUnit, 0);
 		ptUnit->dwFlags0 &= ~2;
 		ptUnit->nAnimPos = OBJECT_DATA(ptUnit)->ptObjectTxt->Start[2];
@@ -694,15 +694,15 @@ static void __fastcall ObjectChangeDoorMode(UNIT *ptUnit, DWORD dwParam1, int nP
 			if (nParam2 == 4 || nParam2 == 2 || nParam2 == 5)
 			{
 				if (dwUnitMode != 5 && dwUnitMode != 2 && dwUnitMode != 4)
-					D2CommonUnitClearCollision(ptUnit);
+					UnitClearCollision(ptUnit);
 			}
 			else if (nParam2 == 0 && dwUnitMode != 0)
 			{
 				dwY = D2CommonUnitGetY(ptUnit);
 
-				D2CommonUnitSetCollision(ptUnit, D2CommonUnitGetPathRoom(ptUnit), D2CommonUnitGetX(ptUnit), dwY);
+				UnitSetCollision(ptUnit, UnitGetPathRoom(ptUnit), D2CommonUnitGetX(ptUnit), dwY);
 			}
-			D2CommonUnitSetMode(ptUnit, nParam2);
+			UnitSetMode(ptUnit, nParam2);
 			GfxUnitLoadSet(ptUnit, 0);
 		}
 		ptUnit->nAnimPos = OBJECT_DATA(ptUnit)->ptObjectTxt->Start[nParam2];
@@ -717,20 +717,20 @@ static BYTE __fastcall ObjectClientOnRipple(UNIT *ptUnit)
 {
 	if (!ptUnit->dwFlags)
 	{
-		ptUnit->field_f4 = D2CommonSeedRand(&ptUnit->tSeed, 64);
+		ptUnit->field_f4 = SeedRand(&ptUnit->tSeed, 64);
 		ptUnit->dwFlags = 1;
 	}
 	if (!(ptUnit->field_f4 & 63) && ptUnit->dwMode != 1)
 	{
 		ptUnit->dwMode = 1;
-		D2CommonUnitInitModeAnim(ptUnit);
+		UnitInitModeAnim(ptUnit);
 	}
 	ptUnit->field_f4++;
 	if (ptUnit->dwMode == 2)
 	{
-		ptUnit->field_f4 += D2CommonSeedRand(&ptUnit->tSeed, 64);
+		ptUnit->field_f4 += SeedRand(&ptUnit->tSeed, 64);
 		ptUnit->dwMode = 0;
-		D2CommonUnitInitModeAnim(ptUnit);
+		UnitInitModeAnim(ptUnit);
 	}
 	return TRUE;
 }
@@ -749,18 +749,18 @@ static BYTE __fastcall ObjectClientOnDrinker(UNIT *ptUnit)
 
 	if (ptUnit->field_f4 < dwTick)
 	{
-		ptUnit->field_f4 = (DWORD)D2CommonSeedBetween(&ptUnit->tSeed, 7000, 12000) + dwTick;
+		ptUnit->field_f4 = (DWORD)SeedBetween(&ptUnit->tSeed, 7000, 12000) + dwTick;
 		ptUnit->nAnimPos = OBJECT_DATA(ptUnit)->ptObjectTxt->Start[5];
-		D2CommonUnitSetMode(ptUnit, 3);
+		UnitSetMode(ptUnit, 3);
 		GfxUnitLoadSet(ptUnit, 0);
 	}
 	if (ptUnit->dwMode == 3)
 	{
 		ptObjectTxt = OBJECT_DATA(ptUnit)->ptObjectTxt;
-		if ((int)ptUnit->nAnimPos >= ptObjectTxt->FrameCnt[3] - 256)
+		if (ptUnit->nAnimPos >= ptObjectTxt->FrameCnt[3] - 256)
 		{
 			ptUnit->nAnimPos = ptObjectTxt->Start[0];
-			D2CommonUnitSetMode(ptUnit, 0);
+			UnitSetMode(ptUnit, 0);
 			GfxUnitLoadSet(ptUnit, 0);
 		}
 	}
@@ -776,22 +776,22 @@ static BYTE __fastcall ObjectClientOnGesturer(UNIT *ptUnit)
 
 	if (ptUnit->field_f4 < dwTick)
 	{
-		ptUnit->field_f4 = (DWORD)D2CommonSeedBetween(&ptUnit->tSeed, 23000, 33000) + dwTick;
+		ptUnit->field_f4 = (DWORD)SeedBetween(&ptUnit->tSeed, 23000, 33000) + dwTick;
 		ptUnit->nAnimPos = OBJECT_DATA(ptUnit)->ptObjectTxt->Start[5];
-		if (D2CommonSeedRand(&ptUnit->tSeed, 2))
-			D2CommonUnitSetMode(ptUnit, 3);
+		if (SeedRand(&ptUnit->tSeed, 2))
+			UnitSetMode(ptUnit, 3);
 		else
-			D2CommonUnitSetMode(ptUnit, 4);
+			UnitSetMode(ptUnit, 4);
 		GfxUnitLoadSet(ptUnit, 0);
 	}
 	dwMode = ptUnit->dwMode;
 	if (dwMode == 3 || dwMode == 4)
 	{
 		ptObjectTxt = OBJECT_DATA(ptUnit)->ptObjectTxt;
-		if ((int)ptUnit->nAnimPos >= ptObjectTxt->FrameCnt[dwMode] - 256)
+		if (ptUnit->nAnimPos >= ptObjectTxt->FrameCnt[dwMode] - 256)
 		{
 			ptUnit->nAnimPos = ptObjectTxt->Start[0];
-			D2CommonUnitSetMode(ptUnit, 0);
+			UnitSetMode(ptUnit, 0);
 			GfxUnitLoadSet(ptUnit, 0);
 		}
 	}
@@ -807,19 +807,19 @@ static BYTE __fastcall ObjectClientOnTurner(UNIT *ptUnit)
 
 	if (ptUnit->field_f4 < dwTick)
 	{
-		ptUnit->field_f4 = (DWORD)D2CommonSeedBetween(&ptUnit->tSeed, 20000, 30000) + dwTick;
+		ptUnit->field_f4 = (DWORD)SeedBetween(&ptUnit->tSeed, 20000, 30000) + dwTick;
 		ptUnit->nAnimPos = OBJECT_DATA(ptUnit)->ptObjectTxt->Start[5];
-		D2CommonUnitSetMode(ptUnit, 3);
+		UnitSetMode(ptUnit, 3);
 		GfxUnitLoadSet(ptUnit, 0);
 	}
 	dwMode = ptUnit->dwMode;
 	if (dwMode >= 3)
 	{
 		ptObjectTxt = OBJECT_DATA(ptUnit)->ptObjectTxt;
-		if ((int)ptUnit->nAnimPos == ptObjectTxt->FrameCnt[dwMode] - 256)
+		if (ptUnit->nAnimPos == ptObjectTxt->FrameCnt[dwMode] - 256)
 		{
 			ptUnit->nAnimPos = ptObjectTxt->Start[0];
-			D2CommonUnitSetMode(ptUnit, 0);
+			UnitSetMode(ptUnit, 0);
 			GfxUnitLoadSet(ptUnit, 0);
 		}
 	}
@@ -837,15 +837,15 @@ static BYTE __fastcall ObjectClientOnSkeletonSpawn(UNIT *ptUnit)
 		{
 			ptUnit->field_f4 = dwTick + 10000;
 			ptUnit->nAnimPos = OBJECT_DATA(ptUnit)->ptObjectTxt->Start[1];
-			D2CommonUnitSetMode(ptUnit, 1);
+			UnitSetMode(ptUnit, 1);
 			GfxUnitLoadSet(ptUnit, 0);
 			return TRUE;
 		}
 	}
 	else if (ptUnit->dwMode >= 1 && ptUnit->field_f4 < dwTick)
 	{
-		ptUnit->field_f4 = (DWORD)D2CommonSeedBetween(&ptUnit->tSeed, 4500, 7500) + dwTick;
-		D2CommonUnitSetMode(ptUnit, 0);
+		ptUnit->field_f4 = (DWORD)SeedBetween(&ptUnit->tSeed, 4500, 7500) + dwTick;
+		UnitSetMode(ptUnit, 0);
 		GfxUnitLoadSet(ptUnit, 0);
 	}
 	return TRUE;
@@ -866,15 +866,15 @@ static BYTE __fastcall ObjectClientOnTimedSpawn(UNIT *ptUnit)
 		{
 			ptUnit->field_f4 = dwTick + 3000;
 			ptUnit->nAnimPos = OBJECT_DATA(ptUnit)->ptObjectTxt->Start[1];
-			D2CommonUnitSetMode(ptUnit, 1);
+			UnitSetMode(ptUnit, 1);
 			GfxUnitLoadSet(ptUnit, 0);
 			return TRUE;
 		}
 	}
 	else if (ptUnit->dwMode >= 1 && ptUnit->field_f4 < dwTick)
 	{
-		ptUnit->field_f4 = (DWORD)D2CommonSeedBetween(&ptUnit->tSeed, 2500, 7500) + dwTick;
-		D2CommonUnitSetMode(ptUnit, 0);
+		ptUnit->field_f4 = (DWORD)SeedBetween(&ptUnit->tSeed, 2500, 7500) + dwTick;
+		UnitSetMode(ptUnit, 0);
 		GfxUnitLoadSet(ptUnit, 0);
 	}
 	return TRUE;
@@ -893,7 +893,7 @@ static BYTE __fastcall ObjectClientOnDistantDestroy(UNIT *ptUnit)
 	{
 		if (dwTick - ptUnit->field_f4 <= 1000)
 			return TRUE;
-		if (D2CommonUnitGetProximityMetric(ptUnit, UnitGetPlayer()) > 25)
+		if (UnitGetProximityMetric(ptUnit, UnitGetPlayer()) > 25)
 		{
 			UnitDestroyClientById(ptUnit->dwId, UNIT_OBJECT);
 			return FALSE;
@@ -917,12 +917,12 @@ static BYTE __fastcall ObjectClientOnQuestWalkTo(UNIT *ptUnit)
 	if (!ptUnit->dwMode)
 	{
 		ptPlayer = UnitGetPlayer();
-		if (ptPlayer && D2CommonStepTestGridBit(UINPCMenuGetFirstQuestRecord(), 39, 0) && !D2CommonStepTestGridBit(UINPCMenuGetFirstQuestRecord(), 39, 4) && D2CommonUnitGetProximityMetric(ptUnit, UnitGetPlayer()) < 25)
+		if (ptPlayer && StepTestGridBit(UINPCMenuGetFirstQuestRecord(), 39, 0) && !StepTestGridBit(UINPCMenuGetFirstQuestRecord(), 39, 4) && UnitGetProximityMetric(ptUnit, UnitGetPlayer()) < 25)
 		{
 			if (ptPlayer->ptPath)
-				D2CommonPathClearSteps(ptPlayer->ptPath);
+				PathClearSteps(ptPlayer->ptPath);
 			UnitModeApplyCommand(19, ptPlayer, UNIT_OBJECT, ptUnit->dwId, 0);
-			D2CommonUnitSetMode(ptUnit, 2);
+			UnitSetMode(ptUnit, 2);
 			GfxUnitLoadSet(ptUnit, 0);
 		}
 	}
@@ -968,9 +968,9 @@ static BYTE __fastcall ObjectClientOnRandomSound(UNIT *ptUnit)
 
 	if (GetTickCount() > ptUnit->field_f4)
 	{
-		if (D2CommonSeedRand(&ptUnit->tSeed, 100) < 10)
+		if (SeedRand(&ptUnit->tSeed, 100) < 10)
 			SoundInstCreateOrReuse(2505, ptUnit, 0, 0, 0);
-		nSeconds = D2CommonSeedRand(&ptUnit->tSeed, 60);
+		nSeconds = SeedRand(&ptUnit->tSeed, 60);
 		ptUnit->field_f4 = GetTickCount() + nSeconds * 1000;
 	}
 	return TRUE;
@@ -983,7 +983,7 @@ static BYTE __fastcall ObjectClientOnOpenEnd(UNIT *ptUnit)
 		ptUnit->dwMode = 2;
 		ptUnit->nAnimPos = 0;
 		GfxUnitLoadSet(ptUnit, 0);
-		D2CommonUnitInitModeAnim(ptUnit);
+		UnitInitModeAnim(ptUnit);
 	}
 	return TRUE;
 }
@@ -997,7 +997,7 @@ static BYTE __fastcall ObjectClientOnSpawnQuestUnits(UNIT *ptUnit)
 
 BYTE __fastcall ObjectUpdateByClientFn(UNIT *ptUnit)
 {
-	OBJECTSTXT *ptTypeData = (OBJECTSTXT *)D2CommonObjTblsGetObject(ptUnit->dwClassId);
+	OBJECTSTXT *ptTypeData = (OBJECTSTXT *)ObjTblsGetObject(ptUnit->dwClassId);
 
 #line 1383
 	D2ASSERT(ptTypeData->bClientProcessFunction < sizeof( sgpfnProcessFunctions ) / \
@@ -1010,7 +1010,6 @@ BYTE __fastcall ObjectUpdateByClientFn(UNIT *ptUnit)
 void __fastcall ObjectSetPortalInfo(SCMD_59 *ptCmd)
 {
 	UNIT *hSrcPortal;
-	BYTE nLevelId;
 	BYTE bFlags;
 
 #line 1400
@@ -1020,17 +1019,15 @@ void __fastcall ObjectSetPortalInfo(SCMD_59 *ptCmd)
 	D2ASSERT(hSrcPortal);
 #line 1406
 	D2ASSERT(UnitGetClass(hSrcPortal) == OBJECTCLASS_TOWNPORTAL || UnitGetClass(hSrcPortal) == OBJECTCLASS_PORTALPERMANENT);
-	nLevelId = ptCmd->bLevelId;
-	D2_OPAQUE(nLevelId);
 #line 1408
-	D2ASSERTMSG(nLevelId <= 255, "ptCmd->bLevelId <= 255");
-	OBJECT_DATA(hSrcPortal)->field_04 = (BYTE)nLevelId;
-	bFlags = D2CommonUnitGetObjectFlags(hSrcPortal);
+	D2ASSERT(ptCmd->bLevelId <= 255);
+	OBJECT_DATA(hSrcPortal)->field_04 = ptCmd->bLevelId;
+	bFlags = UnitGetObjectFlags(hSrcPortal);
 	if (ptCmd->bFlags & 2)
 		bFlags |= 2;
 	if (ptCmd->bFlags & 1)
 		bFlags |= 1;
-	D2CommonUnitSetObjectFlags(hSrcPortal, bFlags);
+	UnitSetObjectFlags(hSrcPortal, bFlags);
 }
 
 char * __fastcall ObjectGetOwnerName(UNIT *ptUnit)
@@ -1040,6 +1037,6 @@ char * __fastcall ObjectGetOwnerName(UNIT *ptUnit)
 
 DWORD __fastcall ObjectSetOwnerName(UNIT *ptUnit, const char *pszName)
 {
-	return StormSStrCopy(OBJECT_DATA(ptUnit)->szName, pszName, 16);
+	return SStrCopy(OBJECT_DATA(ptUnit)->szName, pszName, 16);
 }
 

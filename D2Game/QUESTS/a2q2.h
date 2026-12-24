@@ -4,6 +4,6 @@
 #include "../D2game.h"
 
 void __fastcall A2Q2Init(QUEST *pQuest);
-void __fastcall A2Q2UnitKilled(QUEST *pQuest, QUESTPARAM *pqParam);
+void __fastcall MonsterModeEventNone(QUEST *pQuest, QUESTPARAM *pqParam);
 
 #endif

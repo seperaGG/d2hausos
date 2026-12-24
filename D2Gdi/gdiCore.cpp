@@ -1,8 +1,8 @@
 #define D2_THIS_FILE "C:\\Projects\\Diablo2\\Source\\D2Gdi\\Src\\gdiCore.cpp"
 #include "gdiCore.h"
-#include "StormImports.h"
+#include "Storm.h"
 #include "D2GdiImports.h"
-#include "D2Macros.h"
+#include "Macros.h"
 
 char gszRegistrationBlock2[128] = "REGISTRATION_BLOCK";
 int gnDisplaySizes[2][4] = { { 640, 800 }, { 480, 600 } };
@@ -107,17 +107,17 @@ static void __fastcall GdiCreateBackBuffer(int nResolution)
 	case 0:
 		gnBufferWidth = 640;
 		gnBufferHeight = 480;
-		FogErrorManagerLog("Opening GDI window at 640x480...");
+		ErrorManagerLog("Opening GDI window at 640x480...");
 		break;
 	default:
 		gnBufferWidth = 800;
 		gnBufferHeight = 600;
-		FogErrorManagerLog("Opening GDI window at 800x600...");
+		ErrorManagerLog("Opening GDI window at 800x600...");
 		break;
 	case 3:
 		gnBufferWidth = 1344;
 		gnBufferHeight = 700;
-		FogErrorManagerLog("Opening GDI window at Preset's resolution...");
+		ErrorManagerLog("Opening GDI window at Preset's resolution...");
 		break;
 	}
 	memset(&tBmi, 0, sizeof(tBmi));

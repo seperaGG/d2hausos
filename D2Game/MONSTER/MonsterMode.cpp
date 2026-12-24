@@ -32,7 +32,7 @@
 #include "../SKILLS/Skills.h"
 #include "../SKILLS/SkillItem.h"
 #include "../SKILLS/SkillSor.h"
-#include "FogImports.h"
+#include "Fog.imports.h"
 #include "UnitStat.h"
 #define UNIT_MONSTER			1
 #define NUM_MONSTERMODES		16
@@ -43,10 +43,8 @@
 #define MONSTERCLASS_UNDEADHORROR3	312
 #define UNIT_STATE_UNINTERRUPTABLE	54
 #define EVENT_RUN_AI			2
-#define StatsGetState(hUnit, nState) \
-	D2CommonStatsGetStateRaw((DWORD)(hUnit), (DWORD)(nState))
 #define MonsterUtilTestModeMove(hUnit, eMode) \
-	D2CommonMonsterUtilTestModeMove(ptGame, hUnit, eMode)
+	((MONSTERREGIONTHIS *)ptGame)->MonsterUtilTestModeMove((DWORD)(hUnit), eMode)
 #define UnitGetClass(hUnit)		((hUnit)->dwClassId)
 
 typedef BOOL (__fastcall *PFNMONMODESTART)(GAME *ptGame, MONMODECHANGE *ptReq);
@@ -122,7 +120,6 @@ static MONBOSSDROP sgatBossDrops[9] =
 };
 static DWORD sgdwBossDrops = sizeof(sgatBossDrops) / sizeof(DWORD);
 
-#line 94
 static BYTE sgabEndToNeutral[NUM_MONSTERMODES] =
 {
 	0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1,
@@ -134,7 +131,7 @@ void __fastcall MonsterModeCriticalHit(UNIT *hUnit, UNIT *hTarget, DAMAGE *ptDam
 {
 	if (hUnit->eType != UNIT_MONSTER)
 		return;
-	if ((int)D2CommonSeedRand(&hUnit->tSeed, 100) >= 5)
+	if ((int)SeedRand(&hUnit->tSeed, 100) >= 5)
 		return;
 	ptDamage->nPhysicalDamage <<= 1;
 	ptDamage->nFireDamage <<= 1;
@@ -143,7 +140,7 @@ void __fastcall MonsterModeCriticalHit(UNIT *hUnit, UNIT *hTarget, DAMAGE *ptDam
 	ptDamage->nColdDamage <<= 1;
 	ptDamage->nPoisonDamage <<= 1;
 	if (hTarget && !SUnitDmgSetFlag(ptDamage, 16))
-		D2CommonUnitAddAnimOverlay(hTarget, UNIT_STATE_UNINTERRUPTABLE, 0);
+		UnitAddAnimOverlay(hTarget, UNIT_STATE_UNINTERRUPTABLE, 0);
 }
 
 void __fastcall MonsterModeClearOverride(UNIT *hUnit)
@@ -156,13 +153,11 @@ void __fastcall MonsterModeClearOverride(UNIT *hUnit)
 	ptModeData->bDistMaxNext = 0;
 }
 
-#line 127
 DWORD __fastcall MonsterModeDataGetVelocity(MONMODEDATA *ptModeData)
 {
 	return ptModeData->nVelocity;
 }
 
-#line 132
 void __fastcall MonsterModeSetOverride(MONMODEDATA *ptModeData, DWORD dwPathType, DWORD dwVelocity, BYTE bDistMax)
 {
 	if (dwPathType)
@@ -207,12 +202,12 @@ static void __fastcall MonsterModeDropTreasureClass(GAME *ptGame, UNIT *hUnit, i
 	D2ASSERT(hUnit);
 #line 738
 	D2ASSERT(nTreasureIndex >= 0 && nTreasureIndex < 4);
-	hRoom = (GAMEROOM *)D2CommonUnitGetPathRoom(hUnit);
+	hRoom = (GAMEROOM *)UnitGetPathRoom(hUnit);
 #line 740
 	D2ASSERT(hRoom);
-	eLevelId = D2CommonDungeonRoomGetLevelId(hRoom);
-	D2CommonDrlgGetActNum(0, eLevelId);
-	ptMonsterStats = (MONSTATSTXT *)D2CommonMonsterTblsGetStats(hUnit->dwClassId);
+	eLevelId = DungeonRoomGetLevelId(hRoom);
+	DrlgGetActNum(eLevelId);
+	ptMonsterStats = (MONSTATSTXT *)MonsterTblsGetStats(hUnit->dwClassId);
 #line 744
 	D2ASSERT(ptMonsterStats);
 	nDifficulty = ptGame->bDifficultyLevel;
@@ -235,19 +230,19 @@ void __fastcall MonsterModeDropItems(GAME *ptGame, MONMODECHANGE *ptReq, DWORD d
 		return;
 #line 1060
 	D2ASSERTMSG(hUnit->dwClassId != 344, "A bone wall died and didn't have the UNIT_MASK_SPAWNNOITEM bit set!");
-	if (D2CommonCollisnTestPoint(D2CommonUnitGetPathRoom(hUnit), D2CommonUnitGetX(hUnit), D2CommonUnitGetY(hUnit), 2049))
+	if (CollisnTestPoint((GAMEROOM *)UnitGetPathRoom(hUnit), UnitGetX(hUnit), UnitGetY(hUnit), 2049))
 		return;
-	hRoom = (GAMEROOM *)D2CommonUnitGetPathRoom(hUnit);
+	hRoom = (GAMEROOM *)UnitGetPathRoom(hUnit);
 #line 1067
 	D2ASSERT(hRoom);
-	ptMonsterStats = ((MONSTATSTXT *)(D2CommonMonsterTblsGetStats(hUnit->dwClassId)));
+	ptMonsterStats = ((MONSTATSTXT *)((MONSTATS *)MonsterTblsGetStats(hUnit->dwClassId)));
 #line 1072
 	D2ASSERT(ptMonsterStats);
 	bChampion = FALSE;
 	ptUnique = ((MONSTERDATA *)(hUnit->uTypeData))->ptUnique;
 	if (ptUnique)
 	{
-		if (((MONSTATSTXT *)(D2CommonMonsterTblsGetStats(hUnit->dwClassId)))->bIsNPC || MonsterUniqueIsCounted(ptUnique))
+		if (((MONSTATSTXT *)((MONSTATS *)MonsterTblsGetStats(hUnit->dwClassId)))->bIsNPC || MonsterUniqueIsCounted(ptUnique))
 			bChampion = TRUE;
 	}
 	if (MonsterUniqueIsChampion(ptUnique))
@@ -270,9 +265,9 @@ void __fastcall MonsterModeRegen(GAME *ptGame, UNIT *hUnit)
 	int anStates[2];
 	int i;
 
-	nRegen = D2CommonStatsUnitGetValue(hUnit, 74);
-	if (D2CommonStatsUnitTestRegenBaseOnly(hUnit))
-		nRegen -= D2CommonStatsUnitGetBaseValue(hUnit, 74);
+	nRegen = StatsUnitGetValue(hUnit, 74);
+	if (StatsUnitTestRegenBaseOnly(hUnit))
+		nRegen -= StatsUnitGetBaseValue(hUnit, 74);
 	if (StatsGetState(hUnit, 52) && nRegen >= 0)
 		return;
 	EventAdd(ptGame, hUnit, 3, ptGame->nFrame + 1);
@@ -281,12 +276,12 @@ void __fastcall MonsterModeRegen(GAME *ptGame, UNIT *hUnit)
 		EventRemoveByType(ptGame, hUnit, 3);
 		return;
 	}
-	nLife = D2CommonStatsUnitGetValue(hUnit, 6);
-	nMaxLife = D2CommonStatsUnitCalcMaxHp(hUnit);
+	nLife = StatsUnitGetValue(hUnit, 6);
+	nMaxLife = StatsUnitCalcMaxHp(hUnit);
 	if (nRegen < 0 && nLife < 256)
 	{
-		hRoom = (GAMEROOM *)D2CommonUnitGetPathRoom(hUnit);
-		if (!hRoom || D2CommonDungeonRoomIsTown(hRoom))
+		hRoom = (GAMEROOM *)UnitGetPathRoom(hUnit);
+		if (!hRoom || DungeonRoomIsTown((DUNGEONROOM *)hRoom))
 			return;
 	}
 	nLife += nRegen;
@@ -297,7 +292,7 @@ void __fastcall MonsterModeRegen(GAME *ptGame, UNIT *hUnit)
 	}
 	if (nLife < 1)
 		nLife = 0;
-	D2CommonStatsUnitSetValue(hUnit, 6, nLife);
+	StatsUnitSetValue(hUnit, 6, nLife);
 	if (nLife)
 		return;
 	if (!hUnit->dwMode || hUnit->dwMode == 12)
@@ -306,17 +301,17 @@ void __fastcall MonsterModeRegen(GAME *ptGame, UNIT *hUnit)
 	anStates[1] = 62;
 	dwState = 0;
 	for (i = 0; i < 2 && !dwState; i++)
-		dwState = D2CommonStatsFindListByState(hUnit, anStates[i]);
+		dwState = (DWORD)(STATLIST *)StatsFindListByState(hUnit, anStates[i]);
 	UNIT5(hUnit)->dwHitClass = 0;
 	hKiller = NULL;
 	if (dwState)
 	{
-		dwUnitId = D2CommonStatsGetListSourceId(dwState);
-		hKiller = SUnitFind(ptGame, D2CommonStatsGetListSourceType(dwState), dwUnitId);
+		dwUnitId = StatsGetListSourceId((STATLIST *)dwState);
+		hKiller = SUnitFind(ptGame, StatsGetListSourceType((STATLIST *)dwState), dwUnitId);
 	}
 	if (StatsGetState(hUnit, UNIT_STATE_UNINTERRUPTABLE))
 	{
-		D2CommonStatsUnitSetActiveStateBit(hUnit, 92, 1);
+		StatsUnitSetActiveStateBit(hUnit, 92, 1);
 		return;
 	}
 	SUnitDmgKill(ptGame, hUnit, hKiller, 1);
@@ -326,7 +321,7 @@ void __fastcall MonsterModeRegen(GAME *ptGame, UNIT *hUnit)
 
 static __inline void MonsterModeFireQuills(GAME *ptGame, UNIT *hUnit, int nSkill)
 {
-	void *ptPath;
+	PATH *ptPath;
 	UNIT *hTarget;
 	int nTargetX;
 	int nTargetY;
@@ -340,31 +335,31 @@ static __inline void MonsterModeFireQuills(GAME *ptGame, UNIT *hUnit, int nSkill
 	hTarget = SUnitGetTarget(ptGame, hUnit);
 	if (!hTarget)
 	{
-		nTargetX = (int)D2CommonPathGetTargetXRaw((DWORD)ptPath);
-		nTargetY = (int)D2CommonPathGetTargetYRaw((DWORD)ptPath);
+		nTargetX = (int)PathGetTargetX(ptPath);
+		nTargetY = (int)PathGetTargetY(ptPath);
 	}
 	else
 	{
-		nTargetX = (int)D2CommonUnitGetX(hTarget);
-		nTargetY = (int)D2CommonUnitGetY(hTarget);
+		nTargetX = (int)UnitGetX(hTarget);
+		nTargetY = (int)UnitGetY(hTarget);
 	}
 	nStepX = 5;
 	nStepY = 5;
-	D2CommonPathSetTarget(ptPath, 0);
-	D2CommonSeedInit(&tSeed);
-	D2CommonSeedSet(&tSeed, 1397049683);
+	PathSetTarget(ptPath, 0);
+	SeedInit(&tSeed);
+	SeedSet(&tSeed, 1397049683);
 	tSeed.dwHigh = hUnit->dwId;
-	ptMonsterStats = (MONSTATSTXT *)D2CommonMonsterTblsGetStats(hUnit->dwClassId);
+	ptMonsterStats = (MONSTATSTXT *)MonsterTblsGetStats(hUnit->dwClassId);
 	for (nCount = ptMonsterStats->AIParam[2]; nCount > 0; nCount--)
 	{
-		if (D2CommonSeedNext(&tSeed) & 1)
+		if (SeedNext(&tSeed) & 1)
 			nStepX = -nStepX;
-		if (D2CommonSeedNext(&tSeed) & 1)
+		if (SeedNext(&tSeed) & 1)
 			nStepY = -nStepY;
-		D2CommonPathSetTargetCoord(ptPath, nTargetX + nStepX, nTargetY + nStepY);
+		PathSetTargetCoord(ptPath, nTargetX + nStepX, nTargetY + nStepY);
 		SkillsCreateMissile(ptGame, nSkill, hUnit, 1, 0, 0, 0, 0, 0);
 	}
-	D2CommonPathSetTarget(ptPath, hTarget);
+	PathSetTarget(ptPath, hTarget);
 }
 
 void __fastcall MonsterModeUseSkill(GAME *ptGame, UNIT *hUnit, int nSkillArg)
@@ -374,15 +369,15 @@ void __fastcall MonsterModeUseSkill(GAME *ptGame, UNIT *hUnit, int nSkillArg)
 
 	if (!hUnit)
 		return;
-	nSkill = (int)D2CommonMonsterRegionGetMissileField(hUnit, nSkillArg);
+	nSkill = (int)MonsterRegionGetMissileField(hUnit, nSkillArg);
 	if (nSkill == 65535)
 		return;
-	nLevel = ((MONDIFFICULTYTXT *)D2CommonDataTblsGetDifficultyLevel(ptGame->bDifficultyLevel))->MonsterSkillBonus + 1;
+	nLevel = ((MONDIFFICULTYTXT *)DataTblsGetDifficultyLevel(ptGame->bDifficultyLevel))->MonsterSkillBonus + 1;
 	if (hUnit->dwFlags0 & 512)
-		nLevel = D2CommonStatsUnitGetValue(hUnit, 12);
+		nLevel = StatsUnitGetValue(hUnit, 12);
 	if (!SkillsCreateMissile(ptGame, nSkill, hUnit, nLevel, 0, 0, 0, 0, 1))
 		return;
-	if (D2CommonMonsterUnitGetTypeLocalIndex(hUnit) != 63)
+	if (MonsterUnitGetTypeLocalIndex(hUnit) != 63)
 		return;
 	MonsterModeFireQuills(ptGame, hUnit, nSkill);
 }
@@ -402,8 +397,8 @@ void __fastcall MonsterModeEndAttack(GAME *ptGame, UNIT *hUnit)
 	int nIndex;
 
 	nMode = hUnit->dwMode;
-	nIndex = (int)D2CommonMonsterUnitGetTypeLocalIndex(hUnit);
-	if (((MONSTATSTXT *)(D2CommonMonsterTblsGetStats(nIndex)))->SplEndGeneric)
+	nIndex = (int)MonsterUnitGetTypeLocalIndex(hUnit);
+	if (((MONSTATSTXT *)((MONSTATS *)MonsterTblsGetStats(nIndex)))->SplEndGeneric)
 	{
 		if (nIndex == 110)
 		{
@@ -450,7 +445,7 @@ void __fastcall MonsterModeEndAttack(GAME *ptGame, UNIT *hUnit)
 	}
 	if (sgabEndToNeutral[nMode])
 	{
-		D2CommonUnitSetMode(hUnit, 1);
+		UnitSetMode(hUnit, 1);
 		MonsterModeProcessEvent(ptGame, hUnit, EVENT_RUN_AI);
 		return;
 	}
@@ -491,29 +486,28 @@ BOOL __fastcall MonsterModeStartDeath(GAME *ptGame, MONMODECHANGE *ptReq)
 	MonsterModeKill(ptGame, hUnit, ptReq->bDirection);
 	MonsterModeDropItems(ptGame, ptReq, 0);
 	MonsterRegionAddAligned((DWORD *)&ptGame->pMonRegions, hUnit);
-	D2CommonDungeonRoomRingBufferPush(D2CommonUnitGetPathRoom(hUnit), hUnit->dwId);
-	if (!((MONSTATSTXT *)(D2CommonMonsterTblsGetStats(hUnit->dwClassId)))->bDeathDamage)
+	DungeonRoomRingBufferPush((GAMEROOM *)UnitGetPathRoom(hUnit), hUnit->dwId);
+	if (!((MONSTATSTXT *)((MONSTATS *)MonsterTblsGetStats(hUnit->dwClassId)))->bDeathDamage)
 		return TRUE;
-	nIndex = (int)D2CommonMonsterUnitGetTypeLocalIndex(hUnit);
+	nIndex = (int)MonsterUnitGetTypeLocalIndex(hUnit);
 	if (nIndex == 212)
 	{
 		DAMAGE tDamage;
 		DWORD dwSource;
 		int nX, nY, nLife, nBase, nRand, i;
 
-		nX = (int)D2CommonUnitGetX(hUnit);
-		nY = (int)D2CommonUnitGetY(hUnit);
+		nX = (int)UnitGetX(hUnit);
+		nY = (int)UnitGetY(hUnit);
 		dwSource = (DWORD)SkillsCreateMissile(ptGame, MISSILE_MONSTERCORPSEEXPLODE, hUnit, 1, 0, 0, nX, nY, 1);
 		if (!dwSource)
 			return TRUE;
-		nLife = D2CommonStatsUnitGetBaseValue(hUnit, 7);
+		nLife = StatsUnitGetBaseValue(hUnit, 7);
 		nBase = nLife * 75 / 100;
 		if (nLife - nBase)
-			nRand = (int)D2CommonSeedRand(&hUnit->tSeed, nLife - nBase);
+			nRand = (int)SeedRand(&hUnit->tSeed, nLife - nBase);
 		else
 			nRand = 0;
-		for (i = 0; i < (int)(sizeof(DAMAGE) / sizeof(DWORD)); i++)
-			((DWORD *)&tDamage)[i] = 0;
+		memset(&tDamage, 0, sizeof(tDamage));
 		tDamage.nPhysicalDamage = (nRand + nBase) >> 3;
 		SUnitDmgSplash(ptGame, (UNIT *)dwSource, nX, nY, 4, &tDamage, FALSE, FALSE, NULL, 1409);
 		return TRUE;
@@ -531,10 +525,10 @@ BOOL __fastcall MonsterModeStartDeath(GAME *ptGame, MONMODECHANGE *ptReq)
 		hOwner = SUnitGetOwner(ptGame, hUnit);
 		if (!hOwner)
 			return TRUE;
-		tPoint.nX = (int)D2CommonUnitGetX(hOwner);
-		tPoint.nY = (int)D2CommonUnitGetY(hOwner);
-		fFound = D2CommonCollisnFindSpawnPointNear(D2CommonUnitGetPathRoom(hOwner), &tPoint, D2CommonUnitGetSizeX(hOwner), 15361, 0) != NULL;
-		if (D2CommonStatsUnitGetAlignment(hUnit) == 2 && fFound && AiUseSkillInMode(ptGame, hOwner, 8, 292, NULL, tPoint.nX, tPoint.nY))
+		tPoint.nX = (int)UnitGetX(hOwner);
+		tPoint.nY = (int)UnitGetY(hOwner);
+		fFound = (GAMEROOM *)CollisnFindSpawnPointNear((GAMEROOM *)UnitGetPathRoom(hOwner), &tPoint, UnitGetSizeX(hOwner), 15361, 0) != NULL;
+		if (StatsUnitGetAlignment(hUnit) == 2 && fFound && AiUseSkillInMode(ptGame, hOwner, 8, 292, NULL, tPoint.nX, tPoint.nY))
 		{
 			EventRemoveByType(ptGame, hOwner, 2);
 			return TRUE;
@@ -547,28 +541,28 @@ BOOL __fastcall MonsterModeStartDeath(GAME *ptGame, MONMODECHANGE *ptReq)
 void __fastcall MonsterModeKill(GAME *ptGame, UNIT *hUnit, BYTE bDirection)
 {
 	MONSTATSTXT *ptMonsterStats;
-	void *ptPath;
+	PATH *ptPath;
 
 	if (UNIT5(hUnit)->ptChatNode)
 	{
-		D2CommonChatNodeFree(ptGame->pMemPool, UNIT5(hUnit)->ptChatNode);
+		ChatNodeFree(ptGame->pMemPool, UNIT5(hUnit)->ptChatNode);
 		UNIT5(hUnit)->ptChatNode = NULL;
-		D2CommonUnitRoomAddToChangedList(hUnit);
+		UnitRoomAddToChangedList(hUnit);
 		hUnit->dwFlags0 |= 256;
 	}
 	AiPassLeadership(hUnit);
-	ptMonsterStats = ((MONSTATSTXT *)(D2CommonMonsterTblsGetStats(hUnit->dwClassId)));
+	ptMonsterStats = ((MONSTATSTXT *)((MONSTATS *)MonsterTblsGetStats(hUnit->dwClassId)));
 	TargetsRemove(ptGame, hUnit);
 	hUnit->dwFlags0 &= 0xFFFF7FF3;
-	D2CommonStatsUnitFreeLists(hUnit);
-	D2CommonStatsUnitCommitPendingFlags(hUnit, D2CommonMonsterRegionUnitIsBossRaw((DWORD)ptMonsterStats, (DWORD)hUnit));
-	if (D2CommonStatsUnitTestStateGroupB(hUnit))
+	StatsUnitFreeLists(hUnit);
+	StatsUnitCommitPendingFlags(hUnit, MonsterRegionUnitIsBoss(ptMonsterStats, hUnit));
+	if (StatsUnitTestStateGroupB(hUnit))
 		hUnit->dwFlags0 &= ~2;
 	ptPath = hUnit->ptPath;
-	D2CommonMonsterUnitGetTypeLocalIndex(hUnit);
+	MonsterUnitGetTypeLocalIndex(hUnit);
 	if (!ptMonsterStats->bDeadCollision)
-		D2CommonPathReplaceCollisionMask(hUnit, 1);
-	((void (__stdcall *)(DWORD, BYTE))D2CommonPathSetFacingImmediateRaw)((DWORD)ptPath, bDirection);
+		PathReplaceCollisionMask(hUnit, 1);
+	PathSetFacingImmediate(ptPath, bDirection);
 	MonsterRemoveEvents(ptGame, hUnit);
 }
 
@@ -578,17 +572,16 @@ void __fastcall MonsterModeDeathBlast(GAME *ptGame, UNIT *hUnit)
 	DAMAGE tDamage;
 	int i;
 
-	for (hOther = ((GAMEROOM *)D2CommonUnitGetPathRoom(hUnit))->ptUnitFirst; hOther; hOther = hOther->ptRoomNext)
+	for (hOther = ((GAMEROOM *)UnitGetPathRoom(hUnit))->ptUnitFirst; hOther; hOther = hOther->ptRoomNext)
 	{
 		if (hOther->eType != UNIT_PLAYER || hOther->dwMode == 17)
 			continue;
-		if (D2CommonUnitGetProximityMetric(hUnit, hOther) > 2)
+		if (UnitGetProximityMetric(hUnit, hOther) > 2)
 			continue;
-		if (D2CommonUnitTestLineBlockedIgnoring(hOther, hUnit, 15361))
+		if (UnitTestLineBlockedIgnoring(hOther, hUnit, 15361))
 			continue;
-		for (i = 0; i < (int)(sizeof(DAMAGE) / sizeof(DWORD)); i++)
-			((DWORD *)&tDamage)[i] = 0;
-		tDamage.nPhysicalDamage = D2CommonStatsUnitGetValue(hOther, 6) >> 5;
+		memset(&tDamage, 0, sizeof(tDamage));
+		tDamage.nPhysicalDamage = StatsUnitGetValue(hOther, 6) >> 5;
 		tDamage.wFlags = 1;
 		if (!StatsGetState(hOther, UNIT_STATE_UNINTERRUPTABLE))
 			tDamage.wFlags |= 4;
@@ -606,8 +599,8 @@ void __fastcall MonsterModeEndDeath(GAME *ptGame, UNIT *hUnit)
 #line 1721
 	D2ASSERT(hUnit);
 	SUnitSetMode(ptGame, hUnit, 12);
-	nIndex = (int)D2CommonMonsterUnitGetTypeLocalIndex(hUnit);
-	if (!((MONSTATSTXT *)(D2CommonMonsterTblsGetStats(nIndex)))->SplEndDeath)
+	nIndex = (int)MonsterUnitGetTypeLocalIndex(hUnit);
+	if (!((MONSTATSTXT *)((MONSTATS *)MonsterTblsGetStats(nIndex)))->SplEndDeath)
 		return;
 	switch (nIndex)
 	{
@@ -623,16 +616,14 @@ void __fastcall MonsterModeEndDeath(GAME *ptGame, UNIT *hUnit)
 	}
 }
 
-#line 134
 
-#line 1740
 int __fastcall MonsterModeUpdateDeath(GAME *ptGame, UNIT *hUnit)
 {
 #line 1759
 	D2WARN(MonsterUtilTestModeMove (hUnit, MMODE_DEATH));
 	SUnitStepAnim(ptGame, hUnit);
-	D2CommonUnitStepAnimState(hUnit);
-	if (D2CommonUnitTestAnimComplete(hUnit))
+	UnitStepAnimState(hUnit);
+	if (UnitTestAnimComplete(hUnit))
 		SUnitSetMode(ptGame, hUnit, 12);
 	return 1;
 }
@@ -648,9 +639,7 @@ BOOL __fastcall MonsterModeStartDead(GAME *ptGame, MONMODECHANGE *ptReq)
 	return TRUE;
 }
 
-#line 134
 
-#line 1778
 BOOL __fastcall MonsterModeStartNeutral(GAME *ptGame, MONMODECHANGE *ptReq)
 {
 	UNIT *hUnit;
@@ -671,9 +660,7 @@ BOOL __fastcall MonsterModeStartNeutral(GAME *ptGame, MONMODECHANGE *ptReq)
 	return TRUE;
 }
 
-#line 134
 
-#line 1798
 BOOL __fastcall MonsterModeStartSkillThree(GAME *ptGame, MONMODECHANGE *ptReq)
 {
 	SUnitSetMode(ptGame, ptReq->hUnit, 10);
@@ -683,13 +670,12 @@ BOOL __fastcall MonsterModeStartSkillThree(GAME *ptGame, MONMODECHANGE *ptReq)
 int __fastcall MonsterModeUpdateSkillThree(GAME *ptGame, UNIT *hUnit)
 {
 	SUnitStepAnim(ptGame, hUnit);
-	D2CommonUnitStepAnimState(hUnit);
-	if (D2CommonUnitTestAnimComplete(hUnit))
+	UnitStepAnimState(hUnit);
+	if (UnitTestAnimComplete(hUnit))
 		SUnitSetMode(ptGame, hUnit, 11);
 	return 1;
 }
 
-#line 1817
 BOOL __fastcall MonsterModeStartSkillFour(GAME *ptGame, MONMODECHANGE *ptReq)
 {
 	UNIT *hUnit;
@@ -706,7 +692,7 @@ BOOL __fastcall MonsterModeStartWalk(GAME *ptGame, MONMODECHANGE *ptReq)
 	BOOL bPath;
 
 	hUnit = ptReq->hUnit;
-	bPath = D2CommonPathGetStepCount(hUnit->ptPath);
+	bPath = PathGetStepCount(hUnit->ptPath);
 	if (!bPath)
 		return bPath;
 	SUnitSetMode(ptGame, hUnit, 2);
@@ -733,7 +719,7 @@ BOOL __fastcall MonsterModeStartRun(GAME *ptGame, MONMODECHANGE *ptReq)
 	BOOL bPath;
 
 	hUnit = ptReq->hUnit;
-	bPath = D2CommonPathGetStepCount(hUnit->ptPath);
+	bPath = PathGetStepCount(hUnit->ptPath);
 	if (!bPath)
 		return bPath;
 	SUnitSetMode(ptGame, hUnit, 15);
@@ -757,7 +743,7 @@ BOOL __fastcall MonsterModeStartGetHit(GAME *ptGame, MONMODECHANGE *ptReq)
 	hUnit = ptReq->hUnit;
 	if (!hUnit->dwMode || hUnit->dwMode == 12)
 		return TRUE;
-	if (!((MONSTATSTXT *)(D2CommonMonsterTblsGetStats(hUnit->dwClassId)))->bModeGH)
+	if (!((MONSTATSTXT *)((MONSTATS *)MonsterTblsGetStats(hUnit->dwClassId)))->bModeGH)
 		return FALSE;
 	SUnitSetMode(ptGame, hUnit, 3);
 	return TRUE;
@@ -773,33 +759,33 @@ __inline DWORD MonsterModeMoves(UNIT *hUnit, int eMode)
 		return 1;
 	if (ptChart->bNever)
 		return 0;
-	BYTE *pbStats = (BYTE *)D2CommonMonsterTblsGetStats(hUnit->dwClassId);
+	BYTE *pbStats = (BYTE *)MonsterTblsGetStats(hUnit->dwClassId);
 	return pbStats[ptChart->dwColumn];
 }
 
 BOOL __fastcall MonsterModeStartAttack(GAME *ptGame, MONMODECHANGE *ptReq)
 {
 	UNIT *hUnit;
-	void *ptPath;
+	PATH *ptPath;
 
 	hUnit = ptReq->hUnit;
 	if (MonsterModeMoves(hUnit, ptReq->eMode))
 	{
 		ptPath = hUnit->ptPath;
-		if (!D2CommonPathGetStepCount(ptPath))
+		if (!PathGetStepCount(ptPath))
 		{
-			if (D2CommonMonsterUnitGetTypeLocalIndex(hUnit) == 110)
+			if (MonsterUnitGetTypeLocalIndex(hUnit) == 110)
 			{
-				D2CommonPathCompute(ptPath, hUnit, 0);
+				PathCompute(ptPath, hUnit, 0);
 				SUnitSetMode(ptGame, hUnit, ptReq->eMode);
 				return TRUE;
 			}
 			return FALSE;
 		}
-		D2CommonPathCompute(ptPath, hUnit, 0);
+		PathCompute(ptPath, hUnit, 0);
 	}
 	SUnitSetMode(ptGame, hUnit, ptReq->eMode);
-	if (D2CommonUnitGetSkillThirdCached(hUnit))
+	if (UnitGetSkillThirdCached(hUnit))
 	{
 		SkillsStart(ptGame, hUnit);
 		return TRUE;
@@ -808,29 +794,27 @@ BOOL __fastcall MonsterModeStartAttack(GAME *ptGame, MONMODECHANGE *ptReq)
 	return TRUE;
 }
 
-#line 134
 
-#line 1935
 int __fastcall MonsterModeUpdateAttack(GAME *ptGame, UNIT *hUnit)
 {
-	DWORD dwSkill;
+	SKILL *dwSkill;
 	DWORD dwSkillFlags;
 	DWORD dwMoves;
 	UNIT *hTarget;
 	BOOL fEvent;
 	BOOL fUse;
 
-	dwSkill = D2CommonUnitGetSkillThirdCached(hUnit);
+	dwSkill = (SKILL *)UnitGetSkillThirdCached(hUnit);
 	if (dwSkill)
 	{
-		dwSkillFlags = D2CommonSkillsGetNodeFlags(dwSkill);
+		dwSkillFlags = SkillsGetNodeFlags(dwSkill);
 		fUse = TRUE;
 		if (dwSkillFlags & 1)
 		{
 			SUnitUpdateTarget(ptGame, hUnit);
 			if (SUnitStepAnim(ptGame, hUnit) == 2)
 			{
-				D2CommonSkillsSetNodeFlags(dwSkill, dwSkillFlags | 2);
+				SkillsSetNodeFlags(dwSkill, dwSkillFlags | 2);
 				SkillsUse(ptGame, hUnit);
 				if (hUnit->dwMode == 14)
 					fUse = (hUnit->dwFlags0 >> 6) & 1;
@@ -842,15 +826,15 @@ int __fastcall MonsterModeUpdateAttack(GAME *ptGame, UNIT *hUnit)
 		}
 		if (fUse)
 			SkillsUse(ptGame, hUnit);
-		D2CommonUnitStepAnimState(hUnit);
+		UnitStepAnimState(hUnit);
 		return 1;
 	}
 	dwMoves = MonsterModeMoves(hUnit, hUnit->dwMode);
 	if (dwMoves)
 	{
 		SUnitStepAnim(ptGame, hUnit);
-		D2CommonUnitStepAnimState(hUnit);
-		if (D2CommonUnitTestAnimComplete(hUnit))
+		UnitStepAnimState(hUnit);
+		if (UnitTestAnimComplete(hUnit))
 			return 2;
 		if (hUnit->dwMode == 14)
 			fEvent = (hUnit->dwFlags0 >> 6) & 1;
@@ -878,21 +862,21 @@ BOOL __fastcall MonsterModeStartKnockback(GAME *ptGame, MONMODECHANGE *ptReq)
 {
 	UNIT *hUnit;
 	MONSTATSTXT *ptMonsterStats;
-	void *ptPath;
+	PATH *ptPath;
 
 	hUnit = ptReq->hUnit;
-	ptMonsterStats = ((MONSTATSTXT *)(D2CommonMonsterTblsGetStats(hUnit->dwClassId)));
+	ptMonsterStats = ((MONSTATSTXT *)((MONSTATS *)MonsterTblsGetStats(hUnit->dwClassId)));
 	if (!ptMonsterStats->bModeGH || !ptMonsterStats->bModeKB)
 		return FALSE;
 	if (!hUnit->dwMode)
 		return TRUE;
 	ptPath = hUnit->ptPath;
-	D2CommonPathSetType(ptPath, 8);
-	if (D2CommonMonsterUnitGetTypeLocalIndex(hUnit) != 78)
-		D2CommonPathSetSquareCountdown(ptPath, 5);
+	PathSetType(ptPath, 8);
+	if (MonsterUnitGetTypeLocalIndex(hUnit) != 78)
+		PathSetSquareCountdown(ptPath, 5);
 	else
-		D2CommonPathSetSquareCountdown(ptPath, 10);
-	D2CommonPathCompute(ptPath, hUnit, 0);
+		PathSetSquareCountdown(ptPath, 10);
+	PathCompute(ptPath, hUnit, 0);
 	SUnitSetMode(ptGame, hUnit, 13);
 	return TRUE;
 }
@@ -903,14 +887,14 @@ void __fastcall MonsterModeEndKnockback(GAME *ptGame, UNIT *hUnit)
 	MONSTATSTXT *ptMonsterStats;
 	DWORD nFrame;
 
-	D2CommonPathRestoreType(hUnit->ptPath);
-	ptMonsterStats = ((MONSTATSTXT *)(D2CommonMonsterTblsGetStats(hUnit->dwClassId)));
+	PathRestoreType(hUnit->ptPath);
+	ptMonsterStats = ((MONSTATSTXT *)((MONSTATS *)MonsterTblsGetStats(hUnit->dwClassId)));
 	if (!ptMonsterStats->bModeGH)
 	{
 		EventAdd(ptGame, hUnit, EVENT_RUN_AI, ptGame->nFrame + 1);
 		return;
 	}
-	if (D2CommonMonsterUnitGetTypeLocalIndex(hUnit) != 78)
+	if (MonsterUnitGetTypeLocalIndex(hUnit) != 78)
 	{
 		MonsterModeInit(hUnit, 3, &tReq);
 		UNIT5(hUnit)->dwHitClass = 160;
@@ -927,8 +911,8 @@ void __fastcall MonsterModeEndKnockback(GAME *ptGame, UNIT *hUnit)
 int __fastcall MonsterModeUpdateKnockback(GAME *ptGame, UNIT *hUnit)
 {
 	SUnitStepAnim(ptGame, hUnit);
-	D2CommonUnitStepAnimState(hUnit);
-	if (D2CommonUnitTestAnimComplete(hUnit))
+	UnitStepAnimState(hUnit);
+	if (UnitTestAnimComplete(hUnit))
 	{
 		MonsterModeEndKnockback(ptGame, hUnit);
 		return 2;
@@ -948,25 +932,25 @@ BOOL __fastcall MonsterModeStartSequence(GAME *ptGame, MONMODECHANGE *ptReq)
 
 int __fastcall MonsterModeUpdateSequence(GAME *ptGame, UNIT *hUnit)
 {
-	DWORD dwSkill;
+	SKILL *dwSkill;
 	DWORD dwSkillFlags;
 	BOOL bEnd;
 	int nKind;
 
-	if (D2CommonUnitTestAnimComplete(hUnit))
+	if (UnitTestAnimComplete(hUnit))
 	{
 		MonsterModeEndAttack(ptGame, hUnit);
 		return 2;
 	}
-	dwSkill = D2CommonUnitGetSkillThirdCached(hUnit);
-	dwSkillFlags = D2CommonSkillsGetNodeFlags(dwSkill);
+	dwSkill = (SKILL *)UnitGetSkillThirdCached(hUnit);
+	dwSkillFlags = SkillsGetNodeFlags(dwSkill);
 	bEnd = TRUE;
 	if (dwSkillFlags & 1)
 	{
 		SUnitUpdateTarget(ptGame, hUnit);
 		if (SUnitStepAnim(ptGame, hUnit) == 2)
 		{
-			D2CommonSkillsSetNodeFlags(dwSkill, dwSkillFlags | 2);
+			SkillsSetNodeFlags(dwSkill, dwSkillFlags | 2);
 			SkillsUse(ptGame, hUnit);
 			bEnd = FALSE;
 		}
@@ -974,7 +958,7 @@ int __fastcall MonsterModeUpdateSequence(GAME *ptGame, UNIT *hUnit)
 	nKind = hUnit->bAnimEvent;
 	if (nKind == 4 || (bEnd && !(hUnit->dwFlags0 & 64) && (nKind == 1 || nKind == 2)))
 		SkillsUse(ptGame, hUnit);
-	D2CommonUnitStepAnimState(hUnit);
+	UnitStepAnimState(hUnit);
 	return 1;
 }
 
@@ -990,7 +974,7 @@ static const MONMODEENTRY sgatMonModeTable[NUM_MONSTERMODES + 5] =
 	{ MonsterModeStartAttack, MonsterModeUpdateAttack, MonsterModeEndAttack, TRUE },
 	{ MonsterModeStartAttack, MonsterModeUpdateAttack, MonsterModeEndAttack, TRUE },
 	{ MonsterModeStartAttack, MonsterModeUpdateAttack, MonsterModeEndAttack, TRUE },
-	{ MonsterModeStartSkillThree, MonsterModeUpdateSkillThree, (PFNGAMEUNIT)A2Q2UnitKilled, FALSE },
+	{ MonsterModeStartSkillThree, MonsterModeUpdateSkillThree, (PFNGAMEUNIT)MonsterModeEventNone, FALSE },   /* FIT: names MonsterModeEventNone, the right function is MonsterModeEndSkillThree */
 	{ MonsterModeStartSkillFour, MonsterModeUpdateWait, NULL, FALSE },
 	{ MonsterModeStartDead, MonsterModeUpdateWait, NULL, FALSE },
 	{ MonsterModeStartKnockback, MonsterModeUpdateKnockback, MonsterModeEndKnockback, TRUE },
@@ -1009,7 +993,7 @@ const MONMODEENTRY * __fastcall MonsterModeGetEntry(UNIT *hUnit, int eMode)
 	MONSTATSTXT *ptMonsterStats;
 
 	nClass = hUnit->dwClassId;
-	ptMonsterStats = (MONSTATSTXT *)D2CommonMonsterTblsGetStats(nClass);
+	ptMonsterStats = (MONSTATSTXT *)MonsterTblsGetStats(nClass);
 	if (!ptMonsterStats->SplGetModeChart)
 		return &sgatMonModeTable[eMode];
 	if (nClass == 243)
@@ -1071,7 +1055,7 @@ void __fastcall MonsterModeEnd(GAME *ptGame, UNIT *hUnit)
 
 static __inline void MonsterModeCountPath(DWORD dwPathType, DWORD dwVelocity, BYTE bDistMax, GAME *ptGame, UNIT *hMonster, MONMODEDATA *ptModeData)
 {
-	void *ptPathNow;
+	PATH *ptPathNow;
 	int nIndex;
 	int nStat;
 
@@ -1098,7 +1082,7 @@ static __inline void MonsterModeCountPath(DWORD dwPathType, DWORD dwVelocity, BY
 		if (dwPathType == 101)
 			dwPathType = 13;
 		nIndex = MonsterModeSetPath(hMonster, dwPathType, ptModeData, bDistMax);
-		if (nIndex != 1 && D2CommonPathGetTarget(ptPathNow))
+		if (nIndex != 1 && PathGetTarget(ptPathNow))
 			nStat = 10;
 	}
 	ptModeData->field_14 = nStat;
@@ -1116,16 +1100,16 @@ static __inline void MonsterModeApplyVelocity(MONMODEDATA *ptModeData, UNIT *hMo
 	dwVelocity = ptModeData->nVelocity;
 	if (!dwVelocity)
 		return;
-	dwStatList = D2CommonStatsFindListByMask(hMonster, 16384);
+	dwStatList = (DWORD)(STATLIST *)StatsFindListByMask(hMonster, 16384);
 	if (!dwStatList)
 	{
-		dwStatList = D2CommonStatsAllocList(hMonster->dwMemPool, 16388, 0, 1, hMonster->dwId);
+		dwStatList = (DWORD)(STATLIST *)StatsAllocList(hMonster->pMemPool, 16388, 0, 1, hMonster->dwId);
 		if (!dwStatList)
 			return;
-		D2CommonStatsUnitLinkList(hMonster, dwStatList);
+		StatsUnitLinkList(hMonster, (STATLIST *)dwStatList);
 	}
-	D2CommonStatsListSetValueA(dwStatList, 67, dwVelocity);
-	D2CommonUnitUpdateAnimRate(hMonster);
+	StatsListSetValueA((STATLIST *)dwStatList, 67, dwVelocity);
+	UnitUpdateAnimRate(hMonster);
 }
 
 static __inline void MonsterModeNotePrev(int nAnimMode, UNIT *hMonster)
@@ -1134,7 +1118,7 @@ static __inline void MonsterModeNotePrev(int nAnimMode, UNIT *hMonster)
 	int nRecordMode;
 
 	ptRecord = ((MONSTERDATA *)(hMonster->uTypeData))->pRegionRef;
-	nRecordMode = AiGetKind((AIRECORDHEAD *)ptRecord);
+	nRecordMode = MonsterRegionRefGetPrevMode((AIRECORDHEAD *)ptRecord);
 	if (nRecordMode >= 16)
 		nAnimMode = nRecordMode - 16;
 	else if (nRecordMode == 13 && nAnimMode == 3)
@@ -1146,7 +1130,7 @@ BOOL __stdcall MonsterModeSet(GAME *ptGame, MONMODECHANGE *ptReq, BOOL bArg)
 {
 	UNIT *hMonster;
 	int eMode;
-	void *ptPath;
+	PATH *ptPath;
 	MONMODEDATA *ptModeData;
 	int nAnimMode;
 	const MONMODEENTRY *cptModeEntry;
@@ -1171,7 +1155,7 @@ BOOL __stdcall MonsterModeSet(GAME *ptGame, MONMODECHANGE *ptReq, BOOL bArg)
 #line 2344
 	D2ASSERT(! ((UnitGetClass (hMonster) == MONSTERCLASS_IRONGOLEM) && (eMode == MMODE_ATTACK2)));
 	if (!SUnitIsDead(hMonster))
-		D2CommonPathSetCollisionByType(hMonster);
+		PathSetCollisionByType(hMonster);
 	nAnimMode = hMonster->dwMode;
 	if (nAnimMode != 1)
 		MonsterModeNotePrev(nAnimMode, hMonster);
@@ -1179,10 +1163,10 @@ BOOL __stdcall MonsterModeSet(GAME *ptGame, MONMODECHANGE *ptReq, BOOL bArg)
 	if (eMode != 3)
 	{
 		if (ptReq->hTarget)
-			D2CommonPathSetTarget(ptPath, ptReq->hTarget);
+			PathSetTarget(ptPath, ptReq->hTarget);
 		else
-			D2CommonPathSetTargetCoord(ptPath, ptReq->nX, ptReq->nY);
-		D2CommonPathSetRecalcBudget(ptPath, 20);
+			PathSetTargetCoord(ptPath, ptReq->nX, ptReq->nY);
+		PathSetRecalcBudget(ptPath, 20);
 		ptModeData = ((MONSTERDATA *)(hMonster->uTypeData))->ptModeData;
 		MonsterModeCountPath(ptReq->bPathType, ptReq->nVelocity, ptReq->bDistMax, ptGame, hMonster, ptModeData);
 		MonsterEvalSetDamage(hMonster, eMode);
@@ -1194,7 +1178,7 @@ BOOL __stdcall MonsterModeSet(GAME *ptGame, MONMODECHANGE *ptReq, BOOL bArg)
 	bStarted = cptModeEntry->pfnStart(ptGame, ptReq);
 	if (!bStarted)
 	{
-		D2CommonUnitSetSkillThirdCached(hMonster, 0);
+		UnitSetSkillThirdCached(hMonster, 0);
 		if (eMode && eMode != 12 && SUnitIsDead(hMonster))
 			return TRUE;
 		hUnit = ptReq->hUnit;
@@ -1213,7 +1197,7 @@ BOOL __stdcall MonsterModeSet(GAME *ptGame, MONMODECHANGE *ptReq, BOOL bArg)
 	MonsterUniqueOnStart(ptGame, hMonster);
 	nNewMode = hMonster->dwMode;
 	if (bArg && eMode == nNewMode)
-		D2CommonUnitSetSkillThirdCached(hMonster, 0);
+		UnitSetSkillThirdCached(hMonster, 0);
 	SUnitClearModeEvents(ptGame, hMonster);
 	if (MonsterModeGetEntry(hMonster, nNewMode)->fFrameEvents)
 	{
@@ -1224,25 +1208,24 @@ BOOL __stdcall MonsterModeSet(GAME *ptGame, MONMODECHANGE *ptReq, BOOL bArg)
 	}
 	if (!(nNewMode == 3))
 		return bStarted;
-	D2CommonPathSetType(ptPath, 0);
-	D2CommonPathSetDistMax(ptPath, 0);
+	PathSetType(ptPath, 0);
+	PathSetDistMax(ptPath, 0);
 
 	return bStarted;
 }
 
-#line 2414
 int __fastcall MonsterModeSetPath(UNIT *hUnit, int nPathType, MONMODEDATA *ptModeData, BYTE bDistMax)
 {
-	void *ptPath;
+	PATH *ptPath;
 	DWORD dwPath;
 	DWORD dwTargetX;
 	DWORD dwTargetY;
 
 	ptPath = hUnit->ptPath;
-	((void (__stdcall *)(DWORD, BYTE))D2CommonPathSetDistMaxRaw)((DWORD)ptPath, bDistMax);
-	dwPath = D2CommonPathGetTarget(ptPath);
-	dwTargetX = D2CommonPathGetTargetXRaw((DWORD)ptPath);
-	dwTargetY = D2CommonPathGetTargetYRaw((DWORD)ptPath);
+	PathSetDistMax(ptPath, bDistMax);
+	dwPath = (DWORD)PathGetTarget(ptPath);
+	dwTargetX = PathGetTargetX(ptPath);
+	dwTargetY = PathGetTargetY(ptPath);
 	if (dwPath != ptModeData->dwTargetUnit || dwTargetX != ptModeData->dwTargetX || dwTargetY != ptModeData->dwTargetY)
 	{
 		ptModeData->dwTargetUnit = dwPath;
@@ -1251,11 +1234,11 @@ int __fastcall MonsterModeSetPath(UNIT *hUnit, int nPathType, MONMODEDATA *ptMod
 		ptModeData->field_00 = 0;
 		ptModeData->field_01 = 0;
 	}
-	D2CommonPathSetType(ptPath, nPathType);
-	D2CommonPathCompute(ptPath, hUnit, 0);
-	if (D2CommonPathGetStepCount(ptPath))
+	PathSetType(ptPath, nPathType);
+	PathCompute(ptPath, hUnit, 0);
+	if (PathGetStepCount(ptPath))
 	{
-		D2CommonUnitRoomAddToChangedList(hUnit);
+		UnitRoomAddToChangedList(hUnit);
 		hUnit->dwFlags0 |= 1;
 		ptModeData->field_00 = 0;
 		ptModeData->field_01 = 0;
@@ -1267,10 +1250,10 @@ int __fastcall MonsterModeSetPath(UNIT *hUnit, int nPathType, MONMODEDATA *ptMod
 	case 7:
 	case 9:
 	case 13:
-		D2CommonUnitRoomAddToChangedList(hUnit);
+		UnitRoomAddToChangedList(hUnit);
 		hUnit->dwFlags0 |= 1;
-		D2CommonPathSetType(ptPath, 15);
-		D2CommonPathCompute(ptPath, hUnit, 0);
+		PathSetType(ptPath, 15);
+		PathCompute(ptPath, hUnit, 0);
 		return 15;
 	}
 	return nPathType;
@@ -1283,23 +1266,21 @@ void __stdcall MonsterModeInit(UNIT *hUnit, int eMode  , MONMODECHANGE *ptReq)
 
 #line 2424
 	D2ASSERT(eMode < NUM_MONSTERMODES);
-	D2CommonUnitSetSkillThirdCached(hUnit, 0);
+	UnitSetSkillThirdCached(hUnit, 0);
 	for (i = 0; i < (int)(sizeof(MONMODECHANGE) / sizeof(DWORD)); i++)
 		((DWORD *)ptReq)[i] = 0;
 	ptReq->eMode = eMode;
 	ptReq->hUnit = hUnit;
-	D2CommonMonsterTblsGetStats(hUnit->dwClassId);
+	MonsterTblsGetStats(hUnit->dwClassId);
 	bPathType = 100;
 	if (MonsterModeMoves(hUnit, eMode))
 		bPathType = 101;
 	ptReq->bPathType = bPathType;
 }
-#line 1806
-extern void __fastcall A2Q2UnitKilled(QUEST *pQuest, QUESTPARAM *pqParam); __inline void __fastcall A2Q2UnitKilled(QUEST *pQuest  , QUESTPARAM *pqParam )
+extern void __fastcall MonsterModeEventNone(QUEST *pQuest, QUESTPARAM *pqParam); __inline void __fastcall MonsterModeEventNone(QUEST *pQuest  , QUESTPARAM *pqParam )
 {
 }
 
-#line 2457
 void __fastcall MonsterModeEventClearTarget(GAME *ptGame, UNIT *hUnit)
 {
 	MonsterAIClearTargetCmd(hUnit);
@@ -1307,9 +1288,9 @@ void __fastcall MonsterModeEventClearTarget(GAME *ptGame, UNIT *hUnit)
 
 static const PFNMONMODEEND scpfnProcessFunctions[13] =
 {
-	MonsterModeUpdate, MonsterModeEnd, AiThinkProcess, MonsterModeRegen, (PFNGAMEUNIT)A2Q2UnitKilled,
-	SkillsActiveStates, PlrModeEventChat, MonsterUniqueOnEvent, SkillsEventPeriodic, NULL,
-	MonsterModeEventClearTarget, NULL, ITEMSModeEventExpire,
+	MonsterModeUpdate, MonsterModeEnd, AiThinkProcess, MonsterModeRegen, (PFNGAMEUNIT)MonsterModeEventNone,
+	SkillsActiveStates, PlrModeEventChatEnd, MonsterUniqueOnEvent, SkillsEventPeriodic, NULL,   /* FIT: names PlrModeEventChatEnd, the right function is MonsterModeEventChat */
+	MonsterModeEventClearTarget, NULL, ITEMSModeEventExpire,   /* FIT: names ITEMSModeEventExpire, the right function is MonsterModeEventStateEnd */
 };
 
 void __fastcall MonsterModeProcessEvent(GAME *ptGame, UNIT *hUnit, int eEvent  )
@@ -1340,14 +1321,12 @@ void __fastcall MonsterModeFindItemDrop(GAME *ptGame, UNIT *hCorpse, UNIT *hUnit
 	MonsterModeDropTreasureClass(ptGame, hCorpse, 0, TRUE, &tReq);
 }
 
-extern DWORD __fastcall MonsterModeGetChatEndFrame(void *hNode);
-#line 2555
-__inline DWORD __fastcall MonsterModeGetChatEndFrame(void *hNode)
+extern DWORD __fastcall MonsterModeGetChatEndFrame(CHATNODE *hNode);
+__inline DWORD __fastcall MonsterModeGetChatEndFrame(CHATNODE *hNode)
 {
-	return D2CommonChatNodeGetEndFrame(hNode);
+	return PathGetRawY(hNode);
 }
 
-#line 2560
 void __fastcall SUnitMsgSendQueued(UNIT *hUnit, CLIENT *ptClient);
 
 void __fastcall MonsterModeUpdateClient(GAME *ptGame, UNIT *hUnit, CLIENT *ptClient)
@@ -1368,7 +1347,7 @@ void __fastcall MonsterModeUpdateClient(GAME *ptGame, UNIT *hUnit, CLIENT *ptCli
 
 	if (hUnit->dwFlags & 65536)
 	{
-		SCmdSendUnit(ptClient, S2C_UNIT_WARP, (BYTE)hUnit->eType, hUnit->dwId, (WORD)D2CommonUnitGetX(hUnit), (WORD)D2CommonUnitGetY(hUnit), 1);
+		SCmdSendUnit(ptClient, S2C_UNIT_WARP, (BYTE)hUnit->eType, hUnit->dwId, (WORD)UnitGetX(hUnit), (WORD)UnitGetY(hUnit), 1);
 		SUnitUpdateClients(ptGame, hUnit, NULL);
 	}
 	if (hUnit->dwFlags0 & 1)
@@ -1382,7 +1361,7 @@ void __fastcall MonsterModeUpdateClient(GAME *ptGame, UNIT *hUnit, CLIENT *ptCli
 		hPlayer = ClientGetPlayerUnit(ptClient, FALSE);
 		if (hPlayer && MonsterAIThreatAcked(hUnit, hPlayer))
 			SUnitProxySendItems(ptGame, hUnit, hPlayer, ptClient);
-		else if (D2CommonMonsterGetDexDamageKind(hUnit) && AiGetOwner(hUnit) == hPlayer)
+		else if (MonsterGetDexDamageKind(hUnit) && AiGetOwner(hUnit) == hPlayer)
 			INVENTORYModeSendItems(ptGame, hUnit, ptClient, NULL);
 	}
 	if (hUnit->dwFlags0 & 1024)
@@ -1390,8 +1369,8 @@ void __fastcall MonsterModeUpdateClient(GAME *ptGame, UNIT *hUnit, CLIENT *ptCli
 	if (hUnit->dwFlags0 & 32768)
 	{
 		bField = (BYTE)UNIT5(hUnit)->dwHitClass;
-		nLife = D2CommonStatsUnitGetValue(hUnit, 6) >> 8;
-		nMaxLife = D2CommonStatsUnitCalcMaxHp(hUnit) >> 8;
+		nLife = StatsUnitGetValue(hUnit, 6) >> 8;
+		nMaxLife = StatsUnitCalcMaxHp(hUnit) >> 8;
 		if (nMaxLife)
 		{
 			bLife = (BYTE)((nLife << 7) / nMaxLife);
@@ -1404,15 +1383,15 @@ void __fastcall MonsterModeUpdateClient(GAME *ptGame, UNIT *hUnit, CLIENT *ptCli
 			bLife |= 128;
 		SCmdSendUnitMode(ptClient, 12, 1, hUnit->dwId, 19, bField, bLife);
 	}
-	if (D2CommonStatsUnitTestAnyActiveState(hUnit))
+	if (StatsUnitTestAnyActiveState(hUnit))
 		SUnitMsgSendStates(hUnit, ptClient, 0);
-	if (D2CommonStatsTestHasOverlay(hUnit))
+	if (StatsTestHasOverlay(hUnit))
 		SUnitMsgSendOverlay(hUnit, ptClient);
 	if (hUnit->dwFlags0 & 2048)
 	{
 		ptData = (MONSTERDATA *)hUnit->uTypeData;
 		ptRecord = ptData->pRegionRef;
-		if (AiRecordTestFlags((AIRECORDHEAD *)ptRecord, AIFLAG_01))
+		if (AiRecordTestFlags((AIRECORDHEAD *)ptRecord, AIFLAG_01))   /* FIT: names AiRecordTestFlags, the right function is MonsterRegionRefTestFlags */
 		{
 			ptUnique = ptData->ptUnique;
 			pnRecord = MonsterUniqueGetMods(ptUnique);
@@ -1420,7 +1399,7 @@ void __fastcall MonsterModeUpdateClient(GAME *ptGame, UNIT *hUnit, CLIENT *ptCli
 			dwPacked = (BYTE)pnRecord[0] | ((BYTE)pnRecord[1] << 8);
 			wField = (BYTE)pnRecord[2];
 			dwFlag = MonsterUniqueIsChampion(ptUnique);
-			AiRecordSetFlags((AIRECORDHEAD *)ptRecord, AIFLAG_01, FALSE);
+			AiRecordSetFlags((AIRECORDHEAD *)ptRecord, AIFLAG_01, FALSE);   /* FIT: names AiRecordSetFlags, the right function is MonsterRegionRefSetFlags */
 			SCmdSendMonsterMods(ptClient, hUnit->dwId, 1, wRecord, (WORD)dwPacked, wField, (WORD)dwFlag);
 		}
 	}

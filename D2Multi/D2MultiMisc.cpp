@@ -13,7 +13,7 @@ extern "C" DWORD __fastcall D2LangOrdinal10007(void);
 
 extern "C" BOOL WINAPI DllMain(HINSTANCE hInstance, DWORD dwReason, LPVOID lpReserved)
 {
-	if (D2LangStrGetUseLanguage() == 9)
+	if (StrGetUseLanguage() == 9)
 	{
 		gatControls[148].nY = 101;
 		gatControls[91].nY = 98;

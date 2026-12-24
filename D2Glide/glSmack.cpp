@@ -1,8 +1,8 @@
 #define D2_THIS_FILE "C:\\Projects\\Diablo2\\Source\\D2Glide\\Src\\glSmack.cpp"
 #include "glCore.h"
-#include "StormImports.h"
+#include "Storm.h"
 #include "D2GlideImports.h"
-#include "D2Macros.h"
+#include "Macros.h"
 
 BOOL __stdcall SFileLoadFileFrom(HANDLE hArchive, const char *pszName, void **ppBuffer, DWORD *pdwSize, DWORD dwExtra, DWORD dwFlags, LPOVERLAPPED ptOverlapped);
 BOOL __stdcall SBmpDecodeImage(DWORD dwType, const BYTE *pbData, DWORD dwSize, PALETTEENTRY *pPalette, BYTE *pbDest, DWORD dwDestSize, DWORD *pdwWidth, DWORD *pdwHeight, DWORD *pdwBitDepth);
@@ -151,7 +151,7 @@ void __fastcall GlideSmackOpen(const char *pszFileName, GLSMACKVIDEO *ptVideo, B
 		{
 			fDecoded = SBmpDecodeImage(2, pbData, dwSize, atPalette, sgbSmack8BitBuffer, GL_PICTURE_WIDTH * GL_PICTURE_HEIGHT, &dwWidth, &dwHeight, &dwBitDepth);
 #line 219
-			StormSMemFree(pbData, D2_THIS_FILE, __LINE__, 0);
+			SMemFree(pbData, D2_THIS_FILE, __LINE__, 0);
 			if (fDecoded && dwWidth == GL_PICTURE_WIDTH && dwHeight == GL_PICTURE_HEIGHT && dwBitDepth == 8)
 			{
 				for (i = 0; i < 256; i++)

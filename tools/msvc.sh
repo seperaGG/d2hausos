@@ -53,7 +53,14 @@ if [ "$tool" = rc ] || [ "$tool" = mc ]; then
 	exec wine "$TC/bin/$exe" "$@"
 fi
 if [ "$tool" != link ]; then
-	export INCLUDE="$TC/sdkinclude;$TC/include" LIB="${LIBX:+$LIBX;}$TC/sdklib;$TC/lib"
+	# The compiler keeps the full names of the system headers in memory, and in a few places the length of these names decides which
+	# register it takes. So it gets both folders under fixed names, through links in build/: the result does not depend on this folder's path.
+	R=${TC%/toolchain}/build
+	inclink() { [ "$(readlink "$R/$1")" = "$2" ] || { mkdir -p "$R"; ln -sfn "$2" "$R/$1"; }; }
+	inclink inc-of-platsdk-2000-04 "$TC/sdkinclude"; inclink include-of-vc6-enterprise-disc1-1999-02-VC98-INCLUDE "$TC/include"
+	REL=$(realpath -s --relative-to=. "$R")
+	export INCLUDE="$REL/inc-of-platsdk-2000-04;$REL/include-of-vc6-enterprise-disc1-1999-02-VC98-INCLUDE"
+	export LIB="${LIBX:+$LIBX;}$TC/sdklib;$TC/lib"
 	case $tool in *-sp3) exec "$TC/wibo" "$TC/binsp3/$exe" "$@" ;; esac
 	exec "$TC/wibo" "$TC/$BIN/$exe" "$@"
 fi

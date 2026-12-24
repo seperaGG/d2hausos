@@ -1,8 +1,8 @@
 #define D2_THIS_FILE "C:\\Projects\\Diablo2\\Source\\D2DDraw\\Src\\ddBink.cpp"
 #include "ddCore.h"
-#include "StormImports.h"
+#include "Storm.h"
 #include "D2DDrawImports.h"
-#include "D2Macros.h"
+#include "Macros.h"
 
 struct BINK
 {
@@ -42,7 +42,7 @@ void __fastcall DDrawPlayBinkFile(const char *pszFileName, int nMode, void(__std
 		dwQuality = 5;
 	SFileOpenFileEx(0, pszFileName, dwQuality, &hFile);
 	if (!hFile)
-		FogErrorManagerLog("DDrawPlayBinkFile: *** Couldn't load Bink movie '%s'.", pszFileName);
+		ErrorManagerLog("DDrawPlayBinkFile: *** Couldn't load Bink movie '%s'.", pszFileName);
 	else
 	{
 		dwFlags = 8388608;
@@ -63,7 +63,7 @@ void __fastcall DDrawPlayBinkFile(const char *pszFileName, int nMode, void(__std
 		sgptBink = (BINK *)BinkOpen((DWORD)hFile, dwFlags);
 		if (!sgptBink)
 		{
-			FogErrorManagerLog("BinkOpen failed on '%'.", pszFileName);
+			ErrorManagerLog("BinkOpen failed on '%'.", pszFileName);
 			CloseHandle(hFile);
 		}
 		else

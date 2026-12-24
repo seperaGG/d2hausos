@@ -486,9 +486,9 @@ static DWORD __fastcall PathMissileToward(PTPATH ptPath, HUNIT hUnit)
 		ptPath->tTargetCoord.wY = (WORD)UnitGetY(ptPath->hTarget);
 	}
 #line 93
-	D2ASSERTMSG(ABS( tStart.wX - ptPath->tTargetCoord.wX ) < PATH_MAX_MISSILE_RANGE, (char *)FogDataArraysSprintfRaw(szError, "Missile Firing too far : %d", hUnit->dwClassId));
+	D2ASSERTMSG(ABS( tStart.wX - ptPath->tTargetCoord.wX ) < PATH_MAX_MISSILE_RANGE, (char *)DataArraysSprintfRaw(szError, "Missile Firing too far : %d", hUnit->dwClassId));
 #line 94
-	D2ASSERTMSG(ABS( tStart.wY - ptPath->tTargetCoord.wY ) < PATH_MAX_MISSILE_RANGE, (char *)FogDataArraysSprintfRaw(szError, "Missile Firing too far : %d", hUnit->dwClassId));
+	D2ASSERTMSG(ABS( tStart.wY - ptPath->tTargetCoord.wY ) < PATH_MAX_MISSILE_RANGE, (char *)DataArraysSprintfRaw(szError, "Missile Firing too far : %d", hUnit->dwClassId));
 	if (ptPath->tTargetCoord.wX == 0 || ptPath->tTargetCoord.wY == 0)
 		return 0;
 	ptPath->dwNumSteps = 1;

@@ -19,7 +19,7 @@ DWORD __fastcall ArchiveSeekFile(HD2ARCHIVE hArchive, HANDLE hFile, LONG lDistan
 DWORD __fastcall ArchiveReadFileInto(HD2ARCHIVE hArchive, const char *pszFileName, void *pBuffer, DWORD dwDestSize);
 void __fastcall ArchiveReadFile(HD2ARCHIVE hArchive, HANDLE hFile, void *pBuffer, DWORD dwBytesToRead);
 void *__fastcall ArchiveAllocBufferAndRead(HD2ARCHIVE hArchive, const char *pszFileName, DWORD *pdwSize, const char *pszFile, int nLine);
-HD2ARCHIVE __fastcall ArchiveOpen(const char *pszModule, const char *pszArchive, const char *pszKey, const char *pszProbeFile, BOOL fCdRom, BOOL (*pfnRetry)(void), DWORD dwPriority);
+HD2ARCHIVE __fastcall ArchiveOpen(const char *pszModule, const char *pszArchive, const char *pszKey, const char *pszProbeFile, BOOL fCdRom, BOOL (__cdecl *pfnRetry)(void), DWORD dwPriority);
 void __fastcall ArchiveClose(HD2ARCHIVE hArchive);
 
 DWORD __fastcall StringLength(LPCTSTR pszString);

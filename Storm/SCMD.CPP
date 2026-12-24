@@ -114,7 +114,7 @@ static CMDLIST sgtCmdArgList;
 
 static CMDLIST sgtCmdOptions;
 
-extern CMDLIST *SCmdList(int nList);   __inline CMDLIST *SCmdList(int nList)
+static inline CMDLIST *SCmdList(int nList)
 {
 	return nList ? &sgtCmdOptions : &sgtCmdArgList;
 }
@@ -582,14 +582,6 @@ static BOOL __fastcall SCmdParseOption(const char *pszOption, CMDPARSE *ptParse,
 BOOL __stdcall SCmdProcessCommandLine(PFNCMDEXTRA pfnExtra, PFNCMDERROR pfnError)
 {
 	return SCmdProcess(GetCommandLineA(), TRUE, pfnExtra, pfnError);
-}
-
-BOOL __fastcall SCmdMatchName(CMDDEF *ptDef, const char *pszName, CMDPARSE *ptParse)
-{
-	if (ptDef->szName[0] != pszName[0])
-		return FALSE;
-	ptParse->ptDef = ptDef;
-	return TRUE;
 }
 
 BOOL __stdcall SCmdRegisterArgument(DWORD dwFlags, DWORD dwId, const char *pszName, void *pVariable, DWORD dwVariableSize, DWORD dwBits, DWORD dwMask, PFNCMDCALLBACK pfnCallback);

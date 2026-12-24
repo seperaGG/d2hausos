@@ -1,8 +1,8 @@
 #define D2_THIS_FILE "C:\\Projects\\Diablo2\\Source\\D2DDraw\\Src\\ddSmack.cpp"
 #include "ddCore.h"
 #include "D2DDrawImports.h"
-#include "StormImports.h"
-#include "D2Macros.h"
+#include "Storm.h"
+#include "Macros.h"
 
 struct SMACK
 {
@@ -36,7 +36,7 @@ DWORD __fastcall DdDrawTile(D2TILE *ptTile, DWORD dwVertices, int nX, DWORD dwY,
 {
 	DWORD dwResult;
 
-	dwResult = TileCacheLoadTile(ptTile, 1, 0);
+	dwResult = D2CMPTileCacheLoadTile(ptTile, 1, 0);
 	if (dwResult)
 	{
 		nX -= 80;
@@ -96,11 +96,11 @@ void __fastcall DdSmackOpen(const char *pszFileName, DDSMACKVIDEO *ptVideo, BYTE
 		{
 			fDecoded = SBmpDecodeImage(2, pbData, dwSize, atPalette, sgpbSmackFrame, DD_PICTURE_WIDTH * DD_PICTURE_HEIGHT, &dwWidth, &dwHeight, &dwBitDepth);
 #line 120
-			StormSMemFree(pbData, D2_THIS_FILE, __LINE__, 0);
+			SMemFree(pbData, D2_THIS_FILE, __LINE__, 0);
 			if (fDecoded && dwWidth == DD_PICTURE_WIDTH && dwHeight == DD_PICTURE_HEIGHT && dwBitDepth == 8)
 			{
 				for (i = 0; i < 256; i++)
-					sgabSmackColorMap[i] = PaletteFindNearest((const BYTE *)gatPaletteEntries, 256, atPalette[i].peRed, atPalette[i].peGreen, atPalette[i].peBlue);
+					sgabSmackColorMap[i] = D2CMPPaletteFindNearest((const BYTE *)gatPaletteEntries, 256, atPalette[i].peRed, atPalette[i].peGreen, atPalette[i].peBlue);
 				return;
 			}
 		}
@@ -155,7 +155,7 @@ void __fastcall DdSmackUpdate(DDSMACKVIDEO *ptVideo)
 			if (ptSmack->dwNewPalette)
 			{
 				for (i = 0; i < 256; i++)
-					sgabSmackColorMap[i] = PaletteFindNearest((const BYTE *)gatPaletteEntries, 256, ptSmack->abPalette[i * 3], ptSmack->abPalette[i * 3 + 1], ptSmack->abPalette[i * 3 + 2]);
+					sgabSmackColorMap[i] = D2CMPPaletteFindNearest((const BYTE *)gatPaletteEntries, 256, ptSmack->abPalette[i * 3], ptSmack->abPalette[i * 3 + 1], ptSmack->abPalette[i * 3 + 2]);
 				sgfSmackColorMap = TRUE;
 			}
 			SmackDoFrame((DWORD)ptSmack);

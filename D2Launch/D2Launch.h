@@ -110,11 +110,26 @@ struct D2LAUNCHSHARD
 	char *pszDescription;
 };
 
+/* as in D2MCPClient */
+struct D2MCPCONNECT
+{
+	DWORD field_00;
+	DWORD field_04;
+	DWORD field_08;
+	DWORD field_0c;
+	DWORD dwAddress;
+	DWORD dwPort;
+	DWORD field_18;
+	DWORD field_1c;
+	DWORD field_20;
+	BYTE field_24[20];
+	char field_38[128];
+};
+
 struct D2COMINTREPLY
 {
 	DWORD dwLength;
-	DWORD field_04;
-	DWORD dwReason;
+	D2MCPCONNECT tConnect;
 };
 
 #define BNET_ACCOUNT(ptParams) ((char *)&(ptParams)->abAccountLogin[0])
@@ -159,12 +174,6 @@ struct D2CHARSELENTRY
 struct SAVEHEADER;
 typedef SAVEHEADER TPLAYERtSaveHeader;
 
-#define D2CompTitleOf(eClass, nNumber, fHigher, fExpansion) \
-	(((const char *(__stdcall *)(DWORD, DWORD, DWORD, DWORD))D2WinD2CompGetTitleOfRaw)((eClass), (nNumber), (fHigher), (fExpansion)))
-
-#define D2LangStrNewTableArchive(hArchive, pszLanguage, fExpansion) \
-	((DWORD)D2LangStrNewTableRaw((DWORD)(hArchive), (DWORD)(pszLanguage), (DWORD)(fExpansion)))
-
 typedef void(__fastcall *PFNLAUNCHPENDING)(void);
 
 enum
@@ -199,17 +208,17 @@ void __fastcall BNetSetCancel(void);
 void __fastcall BNetClearCancel(void);
 BOOL __fastcall BNetGetCancel(void);
 BOOL __fastcall BNetLoggedIn(void);
-BOOL __stdcall BNetPatchLoop(DWORD dwArg);
-BOOL __stdcall BNetLoginLoop(DWORD dwArg);
-BOOL __stdcall BNetNewAccountLoop(DWORD dwArg);
+BOOL __stdcall BNetPatchLoop(DWORD dwPass);
+BOOL __stdcall BNetLoginLoop(DWORD dwPass);
+BOOL __stdcall BNetNewAccountLoop(DWORD dwPass);
 BOOL __fastcall BNetConnect(void);
 BOOL __fastcall BNetLogin(INIT_PARAMS *ptParams, BOOL fNewAccount, BOOL fChangePassword);
-BOOL __stdcall BNetChangePasswordLoop(DWORD dwArg);
+BOOL __stdcall BNetChangePasswordLoop(DWORD dwPass);
 extern char gszNewPassword[];
 void __cdecl BNetDelete(void *pv);
 void *__cdecl BNetNew(DWORD dwSize);
 void __fastcall BNetLeave(void);
-BOOL __stdcall BNetConnectLoop(DWORD dwArg);
+BOOL __stdcall BNetConnectLoop(DWORD dwPass);
 void __fastcall BNetClear(void);
 void __fastcall BNetConnectBox(void);
 void __fastcall BNetConnectShow(void);
@@ -238,22 +247,25 @@ void __fastcall MainMenusSetPending(PFNLAUNCHPENDING pfnPending);
 void __fastcall MainMenusSetWaitMark(BOOL fUnused);
 BOOL __fastcall MainMenusGetWaitMark(void);
 
+
 extern D2WIN_STRUCT sgatControls[NUM_CONTROLS];
-BOOL __stdcall MainMenusMcpLoopCreateCharacter(DWORD dwArg);
-BOOL __stdcall MainMenusMcpLoopSelectCharacter(DWORD dwArg);
-BOOL __stdcall MainMenusMcpLoopDeleteCharacter(DWORD dwArg);
+BOOL __stdcall MainMenusMcpLoopCreateCharacter(DWORD dwPass);
+BOOL __stdcall MainMenusMcpLoopSelectCharacter(DWORD dwPass);
+BOOL __stdcall MainMenusMcpLoopDeleteCharacter(DWORD dwPass);
 BOOL __fastcall MainMenusLoadPalette(const char *pszDat, const char *pszPl2);
 D2WINCONTROL *__fastcall MainMenusCreateBoxChild(int nControl);
 void __fastcall MainMenusDestroyBoxChildren(void);
-D2WINCONTROL *__fastcall MainMenusCreateChild(int nControl);
+void *__fastcall MainMenusCreateChild(int nControl);
 void __fastcall MainMenusClear(void);
 BOOL __stdcall MainMenusOnToLogin(_PARAMS *ptMsg);
-void __fastcall MainMenusTitleBox(const WORD *pwszTitle, const WORD *pwszText, PFNLAUNCHPENDING pfnAfter);
-void __fastcall MainMenusTitleBoxLarge(const WORD *pwszTitle, const WORD *pwszText, const WORD *pwszText2, PFNLAUNCHPENDING pfnAfter);
-void __fastcall MainMenusParmBox(const WORD *pwszTitle, const WORD *pwszText, const WORD *pwszParm, const WORD *pwszText2, PFNLAUNCHPENDING pfnAfter);
-void __fastcall MainMenusCancelBox(const WORD *pwszText, PFNLAUNCHPENDING pfnAfter, BOOL fOk);
-void __fastcall MainMenusMessageBox(const WORD *pwszText, PFNLAUNCHPENDING pfnAfter);
-void __fastcall MainMenusOkBox(const WORD *pwszText, PFNLAUNCHPENDING pfnAfter);
+void __fastcall MainMenusTitleBox(const Unicode *pwszTitle, const Unicode *pwszText, PFNLAUNCHPENDING pfnAfter);
+void __fastcall MainMenusTitleBoxLarge(const Unicode *pwszTitle, const Unicode *pwszText, const Unicode *pwszText2, PFNLAUNCHPENDING pfnAfter);
+void __fastcall MainMenusParmBox(const Unicode *pwszTitle, const Unicode *pwszText, const Unicode *pwszParm, const Unicode *pwszText2, PFNLAUNCHPENDING pfnAfter);
+void __fastcall MainMenusCancelBox(const Unicode *pwszText, PFNLAUNCHPENDING pfnAfter, BOOL fOk);
+void __fastcall MainMenusMessageBox(const Unicode *pwszText, PFNLAUNCHPENDING pfnAfter);
+void __fastcall MainMenusOkBox(const Unicode *pwszText, PFNLAUNCHPENDING pfnAfter);
+BOOL __stdcall MainMenusAccountFilter(void *hEditBox, int nPos, char *pchKey);
+void __fastcall MainMenusOpenChangePassword(void);
 void __fastcall MainMenusCancelWait(void);
 BOOL __fastcall MainMenusWaitCancelled(void);
 void __fastcall MainMenusWaitBox(void);
@@ -275,7 +287,7 @@ BOOL __stdcall MainMenusOnHostHover(_PARAMS *ptMsg);
 BOOL __stdcall MainMenusOnJoinHover(_PARAMS *ptMsg);
 void __fastcall MainMenusOpenNewAccount(void);
 BOOL __fastcall MainMenusOpenTerms(void);
-BOOL __stdcall MainMenusTermsLoop(DWORD dwArg);
+BOOL __stdcall MainMenusTermsLoop(DWORD dwPass);
 BOOL __stdcall MainMenusOnTermsAgree(_PARAMS *ptMsg);
 BOOL __stdcall MainMenusOnTermsUp(_PARAMS *ptMsg);
 BOOL __stdcall MainMenusOnTermsDown(_PARAMS *ptMsg);
@@ -297,7 +309,7 @@ void __cdecl MainMenusQuit(void);
 BOOL __fastcall MainMenusFreeShards(void);
 int __cdecl MainMenusCompareShards(const void *pvFirst, const void *pvSecond);
 void __fastcall MainMenusCreateOnRealm(void);
-BOOL __stdcall MainMenusLoop(DWORD dwArg);
+BOOL __stdcall MainMenusLoop(DWORD dwPass);
 int __fastcall MainMenusMain(INIT_PARAMS *ptParams);
 BOOL __stdcall MainMenusOnSinglePlayer(_PARAMS *ptMsg);
 BOOL __stdcall MainMenusOnOpenBattleNet(_PARAMS *ptMsg);
@@ -319,7 +331,7 @@ BOOL __stdcall MainMenusOnCinematicsCancel(_PARAMS *ptMsg);
 BOOL __stdcall MainMenusOnPlayDiscOk(_PARAMS *ptMsg);
 BOOL __stdcall MainMenusOnCinematicsDiscOk(_PARAMS *ptMsg);
 BOOL __stdcall MainMenusOnDiscCancel(_PARAMS *ptMsg);
-BOOL __stdcall MainMenusDiscLoop(DWORD dwArg);
+BOOL __stdcall MainMenusDiscLoop(DWORD dwPass);
 void __fastcall MainMenusCinematicsDiscBox(void);
 void __fastcall MainMenusPlayDiscBox(void);
 BOOL __cdecl MainMenusAskPlayDisc(void);
@@ -328,11 +340,11 @@ BOOL __stdcall MainMenusOnTcpIp(_PARAMS *ptMsg);
 BOOL __stdcall MainMenusOnBattleNet(_PARAMS *ptMsg);
 BOOL __stdcall MainMenusOnExit(_PARAMS *ptMsg);
 BOOL __stdcall MainMenusOnHostGame(_PARAMS *ptMsg);
-BOOL __stdcall MainMenusJoinLoop(DWORD dwArg);
-BOOL __stdcall MainMenusLoopOnce(DWORD dwArg);
+BOOL __stdcall MainMenusJoinLoop(DWORD dwPass);
+BOOL __stdcall MainMenusLoopOnce(DWORD dwPass);
 BOOL __stdcall MainMenusOnJoinGame(_PARAMS *ptMsg);
 BOOL __stdcall MainMenusOnJoinCancel(_PARAMS *ptMsg);
-BOOL __stdcall MainMenusConnectLoop(DWORD dwArg);
+BOOL __stdcall MainMenusConnectLoop(DWORD dwPass);
 BOOL __stdcall MainMenusOnJoinOk(_PARAMS *ptMsg);
 BOOL __stdcall MainMenusOnCreateOnRealm(_PARAMS *ptMsg);
 BOOL __fastcall MainMenusEnterRealm(const char *pszName, const char *pszRealm);
@@ -358,8 +370,15 @@ BOOL __fastcall MainMenusIsDoubleClick(_PARAMS *ptMsg);
 int __fastcall MainMenusGetShardCount(void);
 void __fastcall MainMenusLoadShards(void);
 const char *__fastcall MainMenusGetShardName(int index);
+void __fastcall MainMenusJoinAnswer(const BYTE *pbMessage, int nSize);
+const char * __fastcall MainMenusGetShardDescription(int index);
+void __fastcall MainMenusRestart(void);
+void __fastcall MainMenusPickGateway(void);
+void __stdcall MainMenusRestorePalette(void);
+void __fastcall MainMenusCreditsPad(void);
+BOOL __fastcall MainMenusCreditsLoad(DWORD dwUnused);
 int __fastcall MainMenusConnectRealm(const char *pszRealm, BOOL fAsync);
-BOOL __stdcall MainMenusRealmLoop(DWORD dwArg);
+BOOL __stdcall MainMenusRealmLoop(DWORD dwPass);
 int __fastcall MainMenusRealmState(void);
 BOOL __stdcall CharSelOnGateway(_PARAMS *ptMsg);
 BOOL __stdcall CharSelOnGatewayList(_PARAMS *ptMsg);
@@ -381,8 +400,6 @@ void __fastcall SaveLoadNew(const char *pszName, BYTE bClass, BYTE *pbSummary, W
 void __fastcall SaveLoadSetExtraFlag(BOOL fSet);
 BOOL __fastcall SaveLoadWrite(const char *pszName, const BYTE *pbExtra);
 void __fastcall SaveLoadDelete(const char *pszFileName, const char *pszRealm);
-void __fastcall SaveLoadRead(const char *pszFileName, BYTE *pbClass, WORD *pwLevel, BOOL *pfExtra, BYTE *pbExtra);
-void __fastcall SaveLoadWriteSummary(const char *pszName, const BYTE *pbSummary, const BYTE *pbExtra);
 BOOL __fastcall SaveLoadSummary(const char *pszFileName, BYTE *pbSummary);
 BOOL __fastcall SaveLoadConvert(const char *pszName);
 void __fastcall MainMenusBackground(void);
@@ -394,7 +411,7 @@ BOOL __stdcall CharSelOnScroll(_PARAMS *ptMsg);
 BOOL __stdcall CharSelOnKeyExpansion(_PARAMS *ptMsg);
 BOOL __fastcall CharSelOpenRealms(void);
 void __fastcall CharSelOpenExpansion(void);
-BOOL __stdcall MainMenusMcpLoopUpgradeCharacter(DWORD dwArg);
+BOOL __stdcall MainMenusMcpLoopUpgradeCharacter(DWORD dwPass);
 BOOL __stdcall MainMenusOnExpansionBox(_PARAMS *ptMsg);
 BOOL __stdcall MainMenusOnHoverAssassin(_PARAMS *ptMsg);
 BOOL __stdcall MainMenusOnHoverDruid(_PARAMS *ptMsg);
@@ -403,7 +420,7 @@ BOOL __stdcall MainMenusOnFilmExpansionEnd(_PARAMS *ptMsg);
 BOOL __cdecl MainMenusAskExpansionDisc(void);
 BOOL __fastcall MainMenusUpgradeCharacter(const char *pszName, const char *pszRealm);
 void __fastcall MainMenusSetClass(BYTE bClass);
-void __fastcall MainMenusTextBox(const WORD *pwszText, PFNLAUNCHPENDING pfnAfter, BOOL fOk);
+void __fastcall MainMenusTextBox(const Unicode *pwszText, PFNLAUNCHPENDING pfnAfter, BOOL fOk);
 void __fastcall MainMenusSwapText(Unicode *pwszText, DWORD dwCount);
 
 #endif

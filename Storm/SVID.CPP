@@ -160,7 +160,7 @@ void __fastcall SVidReleaseDest(VIDEOREC *ptVideo);
 BOOL __stdcall SVidPlayEnd(VIDEOREC *ptVideo);
 BOOL __stdcall SVidPlayContinueSingle(VIDEOREC *ptVideo, BOOL fForce, BOOL *pfEnd);
 
-extern VIDEOREC *SVidListNext(VIDEOREC *ptVideo);   __inline VIDEOREC *SVidListNext(VIDEOREC *ptVideo)
+static inline VIDEOREC *SVidListNext(VIDEOREC *ptVideo)
 {
 	return ptVideo->m_link.Next();
 }

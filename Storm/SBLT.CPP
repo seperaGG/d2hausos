@@ -295,3 +295,90 @@ BltTemplateDone:
 	tParam.dwRegC = dwPattern;
 	return SCodeExecute(hLoop, &tParam);
 }
+
+BOOL __stdcall SBltROP3Clipped(BYTE *pbDest, RECT *prcDest, SIZE *ptDestSize, int nDestPitch, BYTE *pbSource, RECT *prcSource, SIZE *ptSourceSize, int nSourcePitch, DWORD dwPattern, DWORD dwRop)
+{
+	int nDestX;
+	int nDestY;
+	int nWidth;
+	int nHeight;
+	int nSourceX;
+	int nSourceY;
+	int nSourceWidth;
+	int nSourceHeight;
+
+	nDestX = 0;
+	nDestY = 0;
+	nWidth = 2147483647;
+	nHeight = 2147483647;
+	nSourceX = 0;
+	nSourceY = 0;
+	nSourceWidth = 2147483647;
+	nSourceHeight = 2147483647;
+	if (prcDest)
+	{
+		nDestX = max(0, prcDest->left);
+		nDestY = max(0, prcDest->top);
+		nWidth = prcDest->right - prcDest->left;
+		nHeight = prcDest->bottom - prcDest->top;
+	}
+	if (ptDestSize)
+	{
+		nWidth = min(nWidth, max(0, ptDestSize->cx - nDestX));
+		nHeight = min(nHeight, max(0, ptDestSize->cy - nDestY));
+	}
+	if (prcSource)
+	{
+		nSourceX = max(0, prcSource->left);
+		nSourceY = max(0, prcSource->top);
+		nSourceWidth = prcSource->right - prcSource->left;
+		nSourceHeight = prcSource->bottom - prcSource->top;
+	}
+	if (ptSourceSize)
+	{
+		nSourceWidth = min(nSourceWidth, max(0, ptSourceSize->cx - nSourceX));
+		nSourceHeight = min(nSourceHeight, max(0, ptSourceSize->cy - nSourceY));
+	}
+	nWidth = min(nWidth, nSourceWidth);
+	nHeight = min(nHeight, nSourceHeight);
+	if (nWidth < 1 || nHeight < 1)
+		return TRUE;
+	return SBltROP3Block(pbDest + nDestY * nDestPitch + nDestX, pbSource ? pbSource + nSourceY * nSourcePitch + nSourceX : NULL, nWidth, nHeight, nDestPitch, nSourcePitch, dwPattern, dwRop);
+}
+
+BOOL __stdcall SBltROP3Tiled(BYTE *pbDest, RECT *prcDest, int nDestPitch, BYTE *pbSource, RECT *prcSource, int nSourcePitch, int nX, int nY, DWORD dwPattern, DWORD dwRop)
+{
+	int nTileWidth;
+	int nTileHeight;
+	int nDestX;
+	int nDestY;
+	int nSourceX;
+	int nSourceY;
+	int nColumns;
+	int nRows;
+	BYTE *pbDestRow;
+	BYTE *pbSourceRow;
+
+	nTileWidth = prcSource->right - prcSource->left;
+	nTileHeight = prcSource->bottom - prcSource->top;
+	nSourceY = prcSource->top;
+	for (nDestY = prcDest->top; nDestY < prcDest->bottom; nDestY += nRows)
+	{
+		nSourceY = prcSource->top;
+		if (nDestY == prcDest->top)
+			nSourceY += (nY + nTileHeight) % nTileHeight;
+		nRows = min(prcSource->bottom - nSourceY, prcDest->bottom - nDestY);
+		pbDestRow = pbDest + nDestY * nDestPitch;
+		pbSourceRow = pbSource + nSourceY * nSourcePitch;
+		for (nDestX = prcDest->left; nDestX < prcDest->right; nDestX += nColumns)
+		{
+			nSourceX = prcSource->left;
+			if (nDestX == prcDest->left)
+				nSourceX += (nX + nTileWidth) % nTileWidth;
+			nColumns = min(prcSource->right - nSourceX, prcDest->right - nDestX);
+			if (!SBltROP3Block(pbDestRow + nDestX, pbSourceRow + nSourceX, nColumns, nRows, nDestPitch, nSourcePitch, dwPattern, dwRop))
+				return FALSE;
+		}
+	}
+	return TRUE;
+}

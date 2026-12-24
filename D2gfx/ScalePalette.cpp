@@ -2,7 +2,7 @@
 
 static PALETTEENTRY sgatPalette[256];
 
-DWORD __stdcall ScaleSetPalette(PALETTEENTRY *ptEntries)
+DWORD __stdcall D2GfxScaleSetPalette(PALETTEENTRY *ptEntries)
 {
 	if (ptEntries)
 	{
@@ -12,13 +12,13 @@ DWORD __stdcall ScaleSetPalette(PALETTEENTRY *ptEntries)
 	return gpfnGraphics->field_70(sgatPalette);
 }
 
-void __stdcall ScaleSetEnvInfo(D2GFXENVINFO *ptEnvInfo)
+void __stdcall D2GfxScaleSetEnvInfo(D2GFXENVINFO *ptEnvInfo)
 {
 	gpfnGraphics->field_74(ptEnvInfo);
 	CmnSubtileSetEnv(ptEnvInfo);
 }
 
-void __stdcall ScaleSetVertexColor(DWORD dwRed, DWORD dwGreen, DWORD dwBlue)
+void __stdcall D2GfxScaleSetVertexColor(DWORD dwRed, DWORD dwGreen, DWORD dwBlue)
 {
 	gpfnGraphics->field_78(dwRed, dwGreen, dwBlue);
 }

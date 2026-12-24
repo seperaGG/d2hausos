@@ -616,7 +616,7 @@ static __inline void sAddNearRoom(void *pPool, ROOM *ptRoom1, ROOM *ptOther)
 {
 	ptRoom1->nNumNear++;
 #line 787
-	ptRoom1->pptVisibleRooms = (ROOM **)FogErrorManagerPoolRealloc(pPool, ptRoom1->pptVisibleRooms, ptRoom1->nNumNear * sizeof(ROOM *), D2_THIS_FILE, __LINE__, 0);
+	ptRoom1->pptVisibleRooms = (ROOM **)ErrorManagerPoolRealloc(pPool, ptRoom1->pptVisibleRooms, ptRoom1->nNumNear * sizeof(ROOM *), D2_THIS_FILE, __LINE__, 0);
 #line 788
 	D2ASSERT(ptRoom1->pptVisibleRooms);
 	ptRoom1->pptVisibleRooms[ptRoom1->nNumNear - 1] = ptOther;

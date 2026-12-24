@@ -148,6 +148,11 @@ inline void SFileArchiveRelease(ARCHIVEREC *ptArchive)
 	}
 }
 
+struct EVENTREC : TSLinkedNode<EVENTREC>
+{
+	HANDLE		hEvent;
+};
+
 struct FILEREC : TSLinkedNode<FILEREC>
 {
 	char		szName[260];
@@ -184,12 +189,7 @@ struct FILEREC : TSLinkedNode<FILEREC>
 	}
 };
 
-inline void SFileAddRef(FILEREC *ptFile)
-{
-	if (ptFile)
-		ptFile->nRefCount++;
-}
-
+extern void SFileAddRef(FILEREC *ptFile);
 inline void __fastcall SFileRelease(FILEREC *ptFile);
 
 struct AUDIOSTREAM : TSLinkedNode<AUDIOSTREAM>
@@ -222,7 +222,7 @@ struct AUDIOSTREAM : TSLinkedNode<AUDIOSTREAM>
 	}
 };
 
-extern void SFileAudioStreamAddRef(AUDIOSTREAM *ptStream);   __inline void SFileAudioStreamAddRef(AUDIOSTREAM *ptStream)
+static inline void SFileAudioStreamAddRef(AUDIOSTREAM *ptStream)
 {
 	if (ptStream)
 		ptStream->nRefCount++;
@@ -258,11 +258,6 @@ struct REQUEST : TSLinkedNode<REQUEST>
 struct FILECALLBACK
 {
 	void		(__stdcall *field_00)(BYTE *pbKey, DWORD dwBytes, FILECALLBACK *ptRecord);
-};
-
-struct EVENTREC : TSLinkedNode<EVENTREC>
-{
-	HANDLE		hEvent;
 };
 
 struct EXPLODEPARAM
@@ -796,7 +791,7 @@ static inline void SFileArchiveAddRef(ARCHIVEREC *ptArchive)
 		ptArchive->nRefCount++;
 }
 
-extern AUDIOSTREAM *SFileAudioStreamFind(FILEREC *ptFile);   __inline AUDIOSTREAM *SFileAudioStreamFind(FILEREC *ptFile)
+static inline AUDIOSTREAM *SFileAudioStreamFind(FILEREC *ptFile)
 {
 	AUDIOSTREAM *ptStream;
 
@@ -1242,12 +1237,9 @@ void __fastcall SFileStartThread(void)
 
 BOOL __stdcall SFileGetFileTimeByName(HANDLE hArchive, const char *pszName, FILETIME *pftTime)
 {
-	HANDLE hFile;
 	ARCHIVEREC *ptArchive;
 	DWORD dwIndex;
 	BLOCKENTRY *ptBlock;
-	BOOL fResult;
-	char szPath[MAX_PATH];
 
 	VALIDATEBEGIN;
 	VALIDATE(pszName);
@@ -1256,50 +1248,24 @@ BOOL __stdcall SFileGetFileTimeByName(HANDLE hArchive, const char *pszName, FILE
 	VALIDATEEND;
 	s_critsect.Enter();
 	SFileBuildCryptTable();
-	if (s_directaccess & 3)
-	{
-		SFileFullPath(pszName, szPath, !(s_directaccess & 1));
-		if (SFileExists(szPath))
-		{
-			hFile = CreateFileA(szPath, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, 0, NULL);
-			if (hFile != INVALID_HANDLE_VALUE)
-			{
-				s_critsect.Leave();
-				fResult = GetFileTime(hFile, NULL, NULL, pftTime);
-				CloseHandle(hFile);
-				return fResult;
-			}
-		}
-	}
 	ptArchive = NULL;
 	if (hArchive && !SFileValidateHandle(hArchive, (void **)&ptArchive))
 	{
 		s_critsect.Leave();
 		return FALSE;
 	}
-	if (!ptArchive)
+	dwIndex = 0xFFFFFFFF;
+	if (ptArchive)
+		dwIndex = SFileFindHash(ptArchive, pszName, sgwFileLocale, sgbFilePlatform);
+	else
 	{
-		ptArchive = s_archivelist.Head();
-		if (!ptArchive || !s_hashsource)
-		{
-			s_critsect.Leave();
-			SErrSetLastError(ERROR_FILE_NOT_FOUND);
-			return FALSE;
-		}
-		do
+		for (ptArchive = s_archivelist.Head(); ptArchive; ptArchive = ptArchive->m_link.Next())
 		{
 			dwIndex = SFileFindHash(ptArchive, pszName, sgwFileLocale, sgbFilePlatform);
-			if (dwIndex == 0xFFFFFFFF)
-				ptArchive = ptArchive->m_link.Next();
-		} while (ptArchive && dwIndex == 0xFFFFFFFF);
-		if (!ptArchive)
-		{
-			s_critsect.Leave();
-			SErrSetLastError(ERROR_FILE_NOT_FOUND);
-			return FALSE;
+			if (dwIndex != 0xFFFFFFFF)
+				break;
 		}
 	}
-	dwIndex = SFileFindHash(ptArchive, pszName, sgwFileLocale, sgbFilePlatform);
 	if (dwIndex == 0xFFFFFFFF)
 	{
 		s_critsect.Leave();
@@ -1409,6 +1375,14 @@ DWORD __stdcall SFileThreadProc(void *pParam)
 	}
 	s_cdshutdown = FALSE;
 	return 0;
+}
+
+// FIT: a row of 1 - 16 bytes without a relocation stands between SFileThreadProc and SFileReadAt in 1.06, 1.08 and 1.09d: an inline function with an extern
+// prototype (only that leaves a copy), dropped by /OPT:REF. That it is this one is a guess.
+inline void SFileAddRef(FILEREC *ptFile)
+{
+	if (ptFile)
+		ptFile->nRefCount++;
 }
 
 void __fastcall SFileAudioStreamPump(void)
@@ -1998,36 +1972,6 @@ void __stdcall SFileEnableSeekOptimization(BOOL fEnable)
 	sgfFileSeekOrder = fEnable;
 }
 
-DWORD __fastcall SFileSectorCount(DWORD dwSize, DWORD dwSectorShift, DWORD *pdwOffsets, DWORD dwMaxOffsets)
-{
-	DWORD dwSector;
-	DWORD dwCount;
-	DWORD dwOffset;
-	DWORD i;
-
-	if (dwSectorShift > 15)
-		dwSectorShift = 15;
-	dwSector = 512 << dwSectorShift;
-	if (!dwSize)
-	{
-		if (pdwOffsets && dwMaxOffsets)
-			pdwOffsets[0] = sizeof(DWORD);
-		return 0;
-	}
-	dwCount = (dwSize + dwSector - 1) / dwSector;
-	if (pdwOffsets)
-	{
-		dwOffset = (dwCount + 1) * sizeof(DWORD);
-		for (i = 0; i <= dwCount && i < dwMaxOffsets; i++)
-		{
-			pdwOffsets[i] = dwOffset;
-			if (i < dwCount)
-				dwOffset += (i == dwCount - 1) ? dwSize - i * dwSector : dwSector;
-		}
-	}
-	return dwCount;
-}
-
 BOOL __stdcall SFileGetArchiveInfo(HANDLE hArchive, int *pnPriority, BOOL *pfCdRom)
 {
 	ARCHIVEREC *ptArchive;
@@ -2131,6 +2075,23 @@ BOOL __stdcall SFileGetFileArchive(HANDLE hFile, HANDLE *phArchive)
 	return TRUE;
 }
 
+// Unreferenced and not exported (the linker drops it); 1.14d has a function that reads this field at this place; 1.08, 1.09d and 1.10 want a row of about
+// 96 bytes here. FIT: the text.
+BOOL __stdcall SFileGetFileCrc(HANDLE hFile, DWORD *pdwCrc)
+{
+	FILEREC *ptFile;
+
+	s_critsect.Enter();
+	if (!pdwCrc || !SFileValidateHandle(hFile, (void **)&ptFile))
+	{
+		s_critsect.Leave();
+		return FALSE;
+	}
+	*pdwCrc = ptFile->ptBlock->dwCrc32;
+	s_critsect.Leave();
+	return TRUE;
+}
+
 BOOL __stdcall SFileGetFileName(HANDLE hFile, char *pszBuffer, DWORD dwBufferChars)
 {
 	FILEREC *ptFile;
@@ -2183,70 +2144,30 @@ DWORD __stdcall SFileGetFileSize(HANDLE hFile, DWORD *pdwFileSizeHigh)
 	return dwSize;
 }
 
-DWORD __fastcall SFileMixName(const char *pszName, DWORD *pdwHashA, DWORD *pdwHashB)
+// Unreferenced and not exported (the linker drops it); 1.14d has it live at this place. It is the one user of GetFileTime, which the Rich header counts.
+BOOL __stdcall SFileGetFileStamp(HANDLE hFile, FILETIME *pftTime)
 {
-	DWORD dwSeed1;
-	DWORD dwSeed2;
-	DWORD dwSeed3;
-	DWORD dwLength;
-	char ch;
+	FILEREC *ptFile;
+	BOOL fResult;
 
-	dwSeed1 = 2146271213;
-	dwSeed2 = 0xEEEEEEEE;
-	dwSeed3 = 324508639;
-	dwLength = 0;
-	while (*pszName)
+	VALIDATEBEGIN;
+	VALIDATE(pftTime);
+	VALIDATEEND;
+	s_critsect.Enter();
+	if (!SFileValidateHandle(hFile, (void **)&ptFile))
 	{
-		ch = *pszName++;
-		if (ch >= 'a' && ch <= 'z')
-			ch -= 'a' - 'A';
-		if (ch == '/')
-			ch = '\\';
-		dwSeed1 = (dwSeed1 << 5) + (dwSeed1 >> 27) + (BYTE)ch + dwSeed2;
-		dwSeed2 = (BYTE)ch + dwSeed1 + dwSeed2 + (dwSeed2 << 5) + 3;
-		dwSeed3 ^= dwSeed1 * 31 + dwSeed2;
-		dwLength++;
+		s_critsect.Leave();
+		return FALSE;
 	}
-	pszName -= dwLength;
-	while (dwLength)
+	if (ptFile->hFile != INVALID_HANDLE_VALUE)
 	{
-		ch = pszName[--dwLength];
-		if (ch == '.' || ch == '\\')
-			break;
-		dwSeed3 = (dwSeed3 >> 3) ^ (dwSeed3 << 29) ^ (BYTE)ch;
-		dwSeed2 += dwSeed3 * 7;
+		s_critsect.Leave();
+		fResult = GetFileTime(ptFile->hFile, NULL, NULL, pftTime);
+		return fResult;
 	}
-	dwSeed1 += dwSeed3 >> 3;
-	dwSeed2 ^= dwSeed1 << 7;
-	dwSeed3 -= dwSeed2 >> 11;
-	dwSeed1 ^= dwSeed3 * 9;
-	dwSeed2 += dwSeed1 >> 13;
-	dwSeed3 ^= dwSeed2 << 3;
-	dwSeed1 -= dwSeed3 >> 17;
-	dwSeed2 ^= dwSeed1 * 5;
-	dwSeed3 += dwSeed2 >> 7;
-	dwSeed1 ^= dwSeed3 << 11;
-	dwSeed2 -= dwSeed1 >> 5;
-	dwSeed3 ^= dwSeed2 * 33;
-	dwSeed1 += dwSeed2 >> 9;
-	dwSeed2 ^= dwSeed3 << 5;
-	dwSeed3 -= dwSeed1 >> 15;
-	dwSeed1 ^= dwSeed2 * 17;
-	dwSeed2 += dwSeed3 >> 19;
-	dwSeed3 ^= dwSeed1 << 13;
-	dwSeed1 -= dwSeed2 >> 21;
-	dwSeed2 ^= dwSeed3 * 3;
-	dwSeed3 += dwSeed1 >> 23;
-	dwSeed1 ^= dwSeed2 << 9;
-	dwSeed2 -= dwSeed3 >> 25;
-	dwSeed3 ^= dwSeed1 * 65;
-	dwSeed1 += dwSeed3 >> 29;
-	dwSeed2 ^= dwSeed1 << 15;
-	if (pdwHashA)
-		*pdwHashA = dwSeed1 ^ dwLength;
-	if (pdwHashB)
-		*pdwHashB = dwSeed2 ^ dwSeed3;
-	return dwSeed3;
+	*pftTime = ptFile->ptBlock->ftTime;
+	s_critsect.Leave();
+	return TRUE;
 }
 
 BOOL __stdcall SFileLoadFile(const char *pszName, void **ppBuffer, DWORD *pdwSize, DWORD dwExtra, LPOVERLAPPED ptOverlapped)

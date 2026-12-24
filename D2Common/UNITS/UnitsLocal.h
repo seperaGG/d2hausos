@@ -1,5 +1,5 @@
 #ifndef D2REALLOCPOOL
-#define D2REALLOCPOOL(pPool, p, nSize) ((void *)FogErrorManagerPoolReallocRaw((DWORD)(pPool), (DWORD)(p), (DWORD)(nSize), (DWORD)D2_THIS_FILE, __LINE__, 0))
+#define D2REALLOCPOOL(pPool, p, nSize) ((void *)ErrorManagerPoolReallocRaw((DWORD)(pPool), (DWORD)(p), (DWORD)(nSize), (DWORD)D2_THIS_FILE, __LINE__, 0))
 #endif
 #ifndef LEVEL_ACT_1_TOWN
 #define LEVEL_ACT_1_TOWN 1
