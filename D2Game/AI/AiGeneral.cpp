@@ -14,7 +14,7 @@
 #define MONDATA(hUnit)	((MONSTERDATA *)(hUnit)->uTypeData)
 #define EVENT_RUN_AI			2
 
-void __fastcall DebugRoll(GAME *ptGame, UNIT *hAttacker, UNIT *hTarget, int nChance, int nRoll, const char *pszName)
+void __fastcall DebugRoll(GAME *ptGame, UNIT *hAttacker, UNIT *hTarget, int nChance, int nRoll, char *pszName)
 {
 }
 
@@ -88,7 +88,7 @@ extern void AiFreeCommands(GAME *ptGame, AIGENERAL *ptAi);
 void __fastcall AiGeneralFree(GAME *ptGame, AIGENERAL *ptAi)
 {
 	if (ptAi->pCell)
-		D2CommonPresetFileListFree(ptGame->pMemPool, ptAi->pCell);
+		PresetFileListFree(ptGame->pMemPool, ptAi->pCell);
 	AiFreeMinionList(ptGame, ptAi->ptMinions);
 	AiFreeCommands(ptGame, ptAi);
 #line 99
@@ -267,7 +267,7 @@ AICOMMAND * __fastcall AiFindOrAddCommand(GAME *ptGame, UNIT *hUnit, int nComman
 
 void ** __stdcall AiGetCell(UNIT *hUnit)
 {
-	return &MONDATA(hUnit)->ptAi->pCell;
+	return (void **)&MONDATA(hUnit)->ptAi->pCell;
 }
 
 void __fastcall AiSetOwner(GAME *ptGame, UNIT *hUnit, DWORD dwOwnerId, DWORD dwOwnerType, BOOL bFlag01, BOOL bFlag02)
@@ -576,8 +576,8 @@ UNIT * __fastcall AiIdleByParam(GAME *ptGame, UNIT *hUnit, AIGENERAL *ptAi, int 
 		AiStepAside(ptGame, hUnit, 5);
 		return NULL;
 	}
-	dwSize = D2CommonPathGetCollisionPatternByUnit(hUnit);
-	if (D2CommonCollisnTestPatternAnyRaw(D2CommonUnitGetPathRoom(hUnit), D2CommonUnitGetX(hUnit), D2CommonUnitGetY(hUnit), dwSize, 64) && MONDATA(hUnit)->ptMonStats->bModeW)
+	dwSize = PathGetCollisionPatternByUnit(hUnit);
+	if (CollisnTestPatternAny((GAMEROOM *)UnitGetPathRoom(hUnit), UnitGetX(hUnit), UnitGetY(hUnit), dwSize, 64) && MONDATA(hUnit)->ptMonStats->bModeW)
 	{
 		AiStepAside(ptGame, hUnit, 5);
 		return NULL;
@@ -607,9 +607,9 @@ UNIT * __fastcall AiIdle(GAME *ptGame, UNIT *hUnit, AIGENERAL *ptAi, int *pnPara
 	hResult = AiFindTarget(ptGame, hUnit, ptAi, pnParam, pdwDir);
 	if (hResult)
 		return hResult;
-	dwSize = D2CommonPathGetCollisionPatternByUnit(hUnit);
+	dwSize = PathGetCollisionPatternByUnit(hUnit);
 
-	if (D2CommonCollisnTestPatternAnyRaw(D2CommonUnitGetPathRoom(hUnit), D2CommonUnitGetX(hUnit), D2CommonUnitGetY(hUnit), dwSize, 64) && ((MONSTATSTXT *)D2CommonMonsterTblsGetStats(hUnit->dwClassId))->bModeW)
+	if (CollisnTestPatternAny((GAMEROOM *)UnitGetPathRoom(hUnit), UnitGetX(hUnit), UnitGetY(hUnit), dwSize, 64) && ((MONSTATSTXT *)MonsterTblsGetStats(hUnit->dwClassId))->bModeW)
 	{
 		AiStepAside(ptGame, hUnit, 5);
 		return NULL;
@@ -633,7 +633,7 @@ UNIT * __fastcall AiFindNearPlayer(GAME *ptGame, UNIT *hUnit, BOOL *pbClose)
 {
 	AIFINDRECORD tFind;
 
-	if (!D2CommonUnitGetPathRoom(hUnit))
+	if (!UnitGetPathRoom(hUnit))
 		return NULL;
 	tFind.tUnit.hUnit = NULL;
 	tFind.tUnit.nDist = 2147483647;
@@ -645,7 +645,7 @@ UNIT * __fastcall AiFindNearPlayer(GAME *ptGame, UNIT *hUnit, BOOL *pbClose)
 	return tFind.tUnit.hUnit;
 }
 
-UNIT * __fastcall AiFindNearPlayerFn(GAME *ptGame, UNIT *hUnit, UNIT *hCandidate, AIFINDRECORD *ptFind)
+UNIT * __fastcall AiFindNearPlayerFn(GAME *ptGame, UNIT *hUnit, UNIT *hCandidate, union AIFINDRECORD *ptFind)
 {
 	int nDist;
 
@@ -654,7 +654,7 @@ UNIT * __fastcall AiFindNearPlayerFn(GAME *ptGame, UNIT *hUnit, UNIT *hCandidate
 	nDist = AiThinkDistance(hUnit, hCandidate);
 	if (nDist > 15)
 		return NULL;
-	if (!((MONSTATSTXT *)D2CommonMonsterTblsGetStats(hUnit->dwClassId))->bInteract)
+	if (!((MONSTATSTXT *)MonsterTblsGetStats(hUnit->dwClassId))->bInteract)
 	{
 		ptFind->tUnit.hUnit = hCandidate;
 		ptFind->tUnit.nDist = nDist;

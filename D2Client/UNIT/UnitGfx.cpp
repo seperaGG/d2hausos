@@ -39,14 +39,14 @@ void __fastcall UnitGfxDrawServerPosition(UNIT *ptUnit)
 	D2ASSERT(ptUnit);
 	nX = ptUnit->dwServerX;
 	nY = ptUnit->dwServerY;
-	D2CommonDungeonCalcSubtileToScreen(&nX, &nY);
-	D2gfxScaleDrawLine(nX - ScrollGetOffsetX(), nY - ScrollGetOffsetY(), nX - ScrollGetOffsetX() + 16, nY - ScrollGetOffsetY() + 8, 255, 255);
-	D2gfxScaleDrawLine(nX - ScrollGetOffsetX(), nY - ScrollGetOffsetY(), nX - ScrollGetOffsetX() - 16, nY - ScrollGetOffsetY() + 8, 255, 255);
-	D2gfxScaleDrawLine(nX - ScrollGetOffsetX() - 16, nY - ScrollGetOffsetY() + 8, nX - ScrollGetOffsetX(), nY - ScrollGetOffsetY() + 16, 255, 255);
-	D2gfxScaleDrawLine(nX - ScrollGetOffsetX() + 16, nY - ScrollGetOffsetY() + 8, nX - ScrollGetOffsetX(), nY - ScrollGetOffsetY() + 16, 255, 255);
-	nX1 = D2CommonUnitGetScreenX(ptUnit) - ScrollGetOffsetX();
-	nY1 = D2CommonUnitGetScreenY(ptUnit) - ScrollGetOffsetY();
-	D2gfxScaleFillSpan(nX1, nY1, nX1 + 4, nY1 + 4, 255, 5);
+	DungeonCalcSubtileToScreen(&nX, &nY);
+	D2GfxScaleDrawLine(nX - ScrollGetOffsetX(), nY - ScrollGetOffsetY(), nX - ScrollGetOffsetX() + 16, nY - ScrollGetOffsetY() + 8, 255, 255);
+	D2GfxScaleDrawLine(nX - ScrollGetOffsetX(), nY - ScrollGetOffsetY(), nX - ScrollGetOffsetX() - 16, nY - ScrollGetOffsetY() + 8, 255, 255);
+	D2GfxScaleDrawLine(nX - ScrollGetOffsetX() - 16, nY - ScrollGetOffsetY() + 8, nX - ScrollGetOffsetX(), nY - ScrollGetOffsetY() + 16, 255, 255);
+	D2GfxScaleDrawLine(nX - ScrollGetOffsetX() + 16, nY - ScrollGetOffsetY() + 8, nX - ScrollGetOffsetX(), nY - ScrollGetOffsetY() + 16, 255, 255);
+	nX1 = UnitGetScreenX(ptUnit) - ScrollGetOffsetX();
+	nY1 = UnitGetScreenY(ptUnit) - ScrollGetOffsetY();
+	D2GfxScaleFillSpan(nX1, nY1, nX1 + 4, nY1 + 4, 255, 5);
 }
 
 static inline BOOL UnitGfxTestInSight(UNIT *ptUnit)
@@ -84,13 +84,13 @@ static inline BOOL UnitGfxTestInSight(UNIT *ptUnit)
 		ptUnit->dwFlags |= 128;
 		return TRUE;
 	}
-	hRoom = D2CommonUnitGetPathRoom(hControlUnit);
-	if (hRoom && !D2CommonDrlgGetLevelLOSDraw(D2CommonDungeonRoomGetLevelId(hRoom)))
+	hRoom = UnitGetPathRoom(hControlUnit);
+	if (hRoom && !DrlgGetLevelLOSDraw(D2CommonDungeonRoomGetLevelId(hRoom)))
 	{
 		ptUnit->dwFlags |= 128;
 		return TRUE;
 	}
-	if (D2CommonUnitTestLineBlocked(hControlUnit, ptUnit, 2))
+	if (UnitTestLineBlocked(hControlUnit, ptUnit, 2))
 	{
 		ptUnit->dwFlags &= ~128;
 		return FALSE;
@@ -112,12 +112,12 @@ void __fastcall UnitGfxDraw(UNIT *ptUnit, DWORD dwLight, DWORD fForce)
 
 	if (!fForce && (ptUnit->dwFlags & 262144))
 		return;
-	if (ptUnit->eType == UNIT_PLAYER && ptUnit->dwMode == 17 && !D2CommonStatsGetState(ptUnit, 7))
+	if (ptUnit->eType == UNIT_PLAYER && ptUnit->dwMode == 17 && !StatsGetState(ptUnit, 7))
 		return;
 	fPerspective = D2GfxGetPerspective();
-	nX = D2CommonUnitGetXFixed(ptUnit);
-	nY = D2CommonUnitGetYFixed(ptUnit);
-	if (fPerspective && !D2gfxScaleTestPerspectiveRange(nX, nY))
+	nX = UnitGetXFixed(ptUnit);
+	nY = UnitGetYFixed(ptUnit);
+	if (fPerspective && !D2GfxScaleTestPerspectiveRange(nX, nY))
 		return;
 	if (!UnitGfxTestInSight(ptUnit))
 		return;
@@ -127,18 +127,18 @@ void __fastcall UnitGfxDraw(UNIT *ptUnit, DWORD dwLight, DWORD fForce)
 		fFlag = FALSE;
 		if (eTOU == UNIT_OBJECT)
 		{
-			ptObjectData = (OBJECTSTXT *)D2CommonObjTblsGetObject(ptUnit->dwClassId);
-			if (ptObjectData->OrderFlag[D2CommonUnitGetAnimMode(ptUnit)] == 2)
+			ptObjectData = (OBJECTSTXT *)ObjTblsGetObject(ptUnit->dwClassId);
+			if (ptObjectData->OrderFlag[UnitGetAnimMode(ptUnit)] == 2)
 				fFlag = TRUE;
 		}
-		D2gfxScaleProjectPointDepth(nX, nY, 96, &nScreenX, &nScreenY, fFlag);
+		D2GfxScaleProjectPointDepth(nX, nY, 96, &nScreenX, &nScreenY, fFlag);
 		nScreenX += ScrollGetOffsetX();
 		nScreenY += ScrollGetOffsetY();
 	}
 	else
 	{
-		nScreenX = D2CommonUnitGetScreenX(ptUnit);
-		nScreenY = D2CommonUnitGetScreenY(ptUnit);
+		nScreenX = UnitGetScreenX(ptUnit);
+		nScreenY = UnitGetScreenY(ptUnit);
 	}
 	switch (eTOU)
 	{
@@ -159,7 +159,7 @@ void __fastcall UnitGfxDraw(UNIT *ptUnit, DWORD dwLight, DWORD fForce)
 		break;
 	}
 	if (fPerspective)
-		ScaleResetPerspectiveDepth();
+		D2GfxScaleResetPerspectiveDepth();
 }
 
 BOOL __fastcall GfxUnitDrawShadowCel(UNIT *ptUnit);

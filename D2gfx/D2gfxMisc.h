@@ -2,7 +2,6 @@
 #define D2RE_D2GFXMISC_H
 
 #include <windows.h>
-#include "D2gfxLinkNames.h"
 
 extern BOOL gfInDebugBreak;
 

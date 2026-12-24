@@ -1,6 +1,7 @@
 #define D2_THIS_FILE "C:\\D2\\Source\\D2Cmp\\SRC\\Tilecmp.cpp"
 #include "D2Cmp.h"
-#include "D2Macros.h"
+#include "Macros.h"
+#include "Storm.h"   /* FIT: only the number of names it declares counts; nothing of it is used */
 extern int gnTileCmpUnused01; extern int gnTileCmpUnused02; extern int gnTileCmpUnused03; extern int gnTileCmpUnused04; extern int gnTileCmpUnused05; extern int gnTileCmpUnused06; extern int gnTileCmpUnused07; extern int gnTileCmpUnused08; extern int gnTileCmpUnused09; extern int gnTileCmpUnused10; extern int gnTileCmpUnused11; extern int gnTileCmpUnused12; extern int gnTileCmpUnused13; extern int gnTileCmpUnused14; extern int gnTileCmpUnused15; extern int gnTileCmpUnused16; extern int gnTileCmpUnused17; extern int gnTileCmpUnused18; extern int gnTileCmpUnused19; extern int gnTileCmpUnused20; extern int gnTileCmpUnused21; extern int gnTileCmpUnused22; extern int gnTileCmpUnused23; extern int gnTileCmpUnused24; extern int gnTileCmpUnused25; extern int gnTileCmpUnused26; extern int gnTileCmpUnused27; extern int gnTileCmpUnused28; extern int gnTileCmpUnused29; extern int gnTileCmpUnused30; extern int gnTileCmpUnused31; extern int gnTileCmpUnused32; extern int gnTileCmpUnused33; extern int gnTileCmpUnused34; extern int gnTileCmpUnused35; extern int gnTileCmpUnused36; extern int gnTileCmpUnused37; extern int gnTileCmpUnused38; extern int gnTileCmpUnused39; extern int gnTileCmpUnused40;
 typedef struct D2TILELISTTILE D2TILELISTTILE;
 typedef struct D2TILELISTCOMP D2TILELISTCOMP;
@@ -85,7 +86,6 @@ static __inline D2TILELISTCOMP *TileListCompNew(D2TILELISTTILE *ptTileAdd)
 
 static __inline void TileListCompFree(D2TILELISTCOMP *ptComp)
 {
-	D2_OPAQUE(ptComp);
 #line 48
 	D2ASSERT(ptComp);
 	if (ptComp->ptData)
@@ -114,7 +114,6 @@ static __inline void TileListTileFree(D2TILELISTTILE *ptTile)
 	D2TILELISTCOMP *ptComp;
 	D2TILELISTCOMP *ptNext;
 
-	D2_OPAQUE(ptTile);
 #line 83
 	D2ASSERT(ptTile);
 	for (ptComp = ptTile->ptComps; ptComp; ptComp = ptNext)
@@ -126,7 +125,7 @@ static __inline void TileListTileFree(D2TILELISTTILE *ptTile)
 	D2FREE2(ptTile);
 }
 
-D2TILELIST * WINAPI TileListCreate(DWORD dwFirst, DWORD dwSecond)
+D2TILELIST * WINAPI D2CMPTileListCreate(DWORD dwFirst, DWORD dwSecond)
 {
 	D2TILELIST *ptList;
 
@@ -140,7 +139,7 @@ D2TILELIST * WINAPI TileListCreate(DWORD dwFirst, DWORD dwSecond)
 	return ptList;
 }
 
-void WINAPI TileListFree(D2TILELIST *ptList)
+void WINAPI D2CMPTileListFree(D2TILELIST *ptList)
 {
 	D2TILELISTTILE *ptTile;
 	D2TILELISTTILE *ptNext;
@@ -156,7 +155,7 @@ void WINAPI TileListFree(D2TILELIST *ptList)
 	D2FREE2(ptList);
 }
 
-D2TILELISTTILE * WINAPI TileListAddTile(D2TILELIST *ptList, WORD wValue16, WORD wValue14, DWORD dwValue24, DWORD dwValue28, DWORD dwValue2C, DWORD dwValue30, DWORD dwValue10, const BYTE *pbValue38)
+D2TILELISTTILE * WINAPI D2CMPTileListAddTile(D2TILELIST *ptList, WORD wValue16, WORD wValue14, DWORD dwValue24, DWORD dwValue28, DWORD dwValue2C, DWORD dwValue30, DWORD dwValue10, const BYTE *pbValue38)
 {
 	D2TILELISTTILE *ptTile;
 
@@ -179,7 +178,7 @@ D2TILELISTTILE * WINAPI TileListAddTile(D2TILELIST *ptList, WORD wValue16, WORD 
 	return ptTile;
 }
 
-void WINAPI TileListTileAddBlock(D2TILELISTTILE *hTileAdd, const BYTE *ptImage, int nPitch, int nOffsetX, int nOffsetY)
+void WINAPI D2CMPTileListTileAddBlock(D2TILELISTTILE *hTileAdd, const BYTE *ptImage, int nPitch, int nOffsetX, int nOffsetY)
 {
 	D2TILELISTCOMP *ptComp;
 	BYTE *ptData;
@@ -314,7 +313,7 @@ static __inline D2TILELISTCOMP *TileListCompAdd(D2TILELISTTILE *ptTileAdd, const
 	return ptComp;
 }
 
-void WINAPI TileListTileCut(D2TILELISTTILE *ptTileAdd, const BYTE *ptImage)
+void WINAPI D2CMPTileListTileCut(D2TILELISTTILE *ptTileAdd, const BYTE *ptImage)
 {
 	D2TILELISTCOMP tRecord;
 	D2TILELISTCOMP *ptComp;
@@ -390,7 +389,7 @@ static __inline void TileProjectTileFromList(D2TILE *ptTile, D2TILELISTTILE *ptT
 	D2ASSERT(nTileComp == ptTile->nCompCount);
 }
 
-DWORD WINAPI TileListCreateProject(D2TILELIST *ptTileList, D2TILEPROJECT **pptProject)
+DWORD WINAPI D2CMPTileListCreateProject(D2TILELIST *ptTileList, D2TILEPROJECT **pptProject)
 {
 	D2TILEPROJECT *ptProject;
 	D2TILELISTTILE *ptTileAdd;
@@ -431,7 +430,7 @@ DWORD WINAPI TileListCreateProject(D2TILELIST *ptTileList, D2TILEPROJECT **pptPr
 	return 0;
 }
 
-void WINAPI TileProjectFree(D2TILEPROJECT *ptProject, BOOL bKeep)
+void WINAPI D2CMPTileProjectFree(D2TILEPROJECT *ptProject, BOOL bKeep)
 {
 	D2TILE *ptTile;
 	D2TILECOMP *ptTileComp;
@@ -481,7 +480,7 @@ void WINAPI TileProjectFree(D2TILEPROJECT *ptProject, BOOL bKeep)
 	D2FREE2(ptProject);
 }
 
-void WINAPI TileProjectSerialize(D2TILEPROJECT *ptProject, BYTE **ptptData, DWORD *ptnSize)
+void WINAPI D2CMPTileProjectSerialize(D2TILEPROJECT *ptProject, BYTE **ptptData, DWORD *ptnSize)
 {
 	D2TILEPROJECT *ptSerialized;
 	D2TILE *ptTile;
@@ -554,7 +553,7 @@ void WINAPI TileProjectSerialize(D2TILEPROJECT *ptProject, BYTE **ptptData, DWOR
 	ptSerialized->dwFlags |= TILEPROJECT_SERIALIZED | TILEPROJECT_LOADED;
 }
 
-void WINAPI TileProjectLoad(D2TILEPROJECT *ptLoaded, D2TILEPROJECT **pptProject, const char *pszName)
+void WINAPI D2CMPTileProjectLoad(D2TILEPROJECT *ptLoaded, D2TILEPROJECT **pptProject, const char *pszName)
 {
 	D2TILEPROJECT *ptProject;
 	D2TILE *ptTile;
@@ -652,7 +651,7 @@ void WINAPI TileProjectTileParts(D2TILE *ptCached)
 	(void)dwTileSize;
 }
 
-void WINAPI TileProjectForEachPixel(D2TILEPROJECT *ptProject, void (WINAPI *pfnPixel)(DWORD))
+void WINAPI D2CMPTileProjectForEachPixel(D2TILEPROJECT *ptProject, void (WINAPI *pfnPixel)(DWORD))
 {
 	D2TILE *ptTile;
 	D2TILECOMP *ptTileComp;
@@ -739,7 +738,7 @@ static __inline void TileProjectConvertComp(D2TILECOMP *ptComp8, const D2TILECOM
 	SubTileCompress(ptComp8);
 }
 
-void WINAPI TileProjectConvert24Bit(D2TILEPROJECT *ptSource, D2TILEPROJECT **pptProject8, BYTE (WINAPI *pfnQuantize)(BYTE, BYTE, BYTE))
+void WINAPI D2CMPTileProjectConvert24Bit(D2TILEPROJECT *ptSource, D2TILEPROJECT **pptProject8, BYTE (WINAPI *pfnQuantize)(BYTE, BYTE, BYTE))
 {
 	D2TILEPROJECT *ptProject24;
 	D2TILEPROJECT *ptProject8;

@@ -1,7 +1,7 @@
 #define D2_THIS_FILE "C:\\D2\\Source\\D2BNClient\\CACHE.CPP"
 #include "Bnclient.h"
-#include "D2Macros.h"
-#include "StormImports.h"
+#include "Macros.h"
+#include "Storm.h"
 
 #define BNCACHE_FILE			"\\bncache.dat"
 #define BNCACHE_SIGNATURE		439569986
@@ -262,19 +262,19 @@ void __fastcall CacheClose(void)
 	if (sgptCacheBlocks)
 	{
 #line 318
-		StormSMemFree(sgptCacheBlocks, D2_THIS_FILE, __LINE__, 0);
+		SMemFree(sgptCacheBlocks, D2_THIS_FILE, __LINE__, 0);
 		sgptCacheBlocks = NULL;
 	}
 	if (sgptCacheHashes)
 	{
 #line 322
-		StormSMemFree(sgptCacheHashes, D2_THIS_FILE, __LINE__, 0);
+		SMemFree(sgptCacheHashes, D2_THIS_FILE, __LINE__, 0);
 		sgptCacheHashes = NULL;
 	}
 	if (sgptCacheHeader)
 	{
 #line 326
-		StormSMemFree(sgptCacheHeader, D2_THIS_FILE, __LINE__, 0);
+		SMemFree(sgptCacheHeader, D2_THIS_FILE, __LINE__, 0);
 		sgptCacheHeader = NULL;
 	}
 	if (sghCacheFile != INVALID_HANDLE_VALUE)
@@ -285,7 +285,7 @@ void __fastcall CacheClose(void)
 	if (sgpdwCryptTable)
 	{
 #line 334
-		StormSMemFree(sgpdwCryptTable, D2_THIS_FILE, __LINE__, 0);
+		SMemFree(sgpdwCryptTable, D2_THIS_FILE, __LINE__, 0);
 		sgpdwCryptTable = NULL;
 	}
 	sgtCacheLock.Leave();
@@ -296,7 +296,7 @@ BOOL __fastcall CacheFree(BYTE *pbData, DWORD dwBytes)
 	if (!pbData)
 		return FALSE;
 #line 344
-	StormSMemFree(pbData, D2_THIS_FILE, __LINE__, 0);
+	SMemFree(pbData, D2_THIS_FILE, __LINE__, 0);
 	return TRUE;
 }
 
@@ -318,9 +318,13 @@ BOOL __fastcall CacheOpen(void)
 	CacheGetPath(szPath);
 	sghCacheFile = CreateFileA(szPath, GENERIC_READ | GENERIC_WRITE, 0, NULL, OPEN_ALWAYS, FILE_ATTRIBUTE_NORMAL, NULL);
 	if (sghCacheFile == INVALID_HANDLE_VALUE)
-		goto failed;
+	{
+		CacheClose();
+		sgtCacheLock.Leave();
+		return FALSE;
+	}
 #line 380
-	sgpdwCryptTable = (DWORD *)StormSMemAlloc(BNCACHE_CRYPT_ENTRIES * sizeof(DWORD), D2_THIS_FILE, __LINE__, 0);
+	sgpdwCryptTable = (DWORD *)SMemAlloc(BNCACHE_CRYPT_ENTRIES * sizeof(DWORD), D2_THIS_FILE, __LINE__, 0);
 	if (sgpdwCryptTable)
 	{
 		dwSeed = 1048577;
@@ -337,7 +341,7 @@ BOOL __fastcall CacheOpen(void)
 		}
 	}
 #line 384
-	sgptCacheHeader = (BNCACHEHEADER *)StormSMemAlloc(sizeof(BNCACHEHEADER), D2_THIS_FILE, __LINE__, 8);
+	sgptCacheHeader = (BNCACHEHEADER *)SMemAlloc(sizeof(BNCACHEHEADER), D2_THIS_FILE, __LINE__, 8);
 	dwFileSize = GetFileSize(sghCacheFile, NULL);
 	if (!dwFileSize || dwFileSize > BNCACHE_MAXFILE)
 		goto replace;
@@ -391,7 +395,7 @@ BOOL __fastcall CacheOpen(void)
 			goto invalid;
 		}
 #line 437
-		sgptCacheHashes = (BNCACHEHASH *)StormSMemAlloc(dwBytes, D2_THIS_FILE, __LINE__, 8);
+		sgptCacheHashes = (BNCACHEHASH *)SMemAlloc(dwBytes, D2_THIS_FILE, __LINE__, 8);
 		SetFilePointer(sghCacheFile, sgptCacheHeader->dwHashTablePos, NULL, FILE_BEGIN);
 		ReadFile(sghCacheFile, sgptCacheHashes, dwBytes, &dwDone, NULL);
 		if (dwDone != dwBytes)
@@ -416,7 +420,7 @@ BOOL __fastcall CacheOpen(void)
 			goto invalid;
 		}
 #line 459
-		sgptCacheBlocks = (BNCACHEBLOCK *)StormSMemAlloc(dwBytes, D2_THIS_FILE, __LINE__, 8);
+		sgptCacheBlocks = (BNCACHEBLOCK *)SMemAlloc(dwBytes, D2_THIS_FILE, __LINE__, 8);
 		SetFilePointer(sghCacheFile, sgptCacheHeader->dwBlockTablePos, NULL, FILE_BEGIN);
 		ReadFile(sghCacheFile, sgptCacheBlocks, dwBytes, &dwDone, NULL);
 		if (dwDone != dwBytes)
@@ -443,12 +447,12 @@ replace:
 		if (sgptCacheHashes)
 		{
 #line 485
-			StormSMemFree(sgptCacheHashes, D2_THIS_FILE, __LINE__, 0);
+			SMemFree(sgptCacheHashes, D2_THIS_FILE, __LINE__, 0);
 		}
 		if (sgptCacheBlocks)
 		{
 #line 487
-			StormSMemFree(sgptCacheBlocks, D2_THIS_FILE, __LINE__, 0);
+			SMemFree(sgptCacheBlocks, D2_THIS_FILE, __LINE__, 0);
 		}
 		if (sghCacheFile != INVALID_HANDLE_VALUE)
 		{
@@ -463,14 +467,14 @@ replace:
 		sgptCacheHeader->dwSignature = BNCACHE_SIGNATURE;
 		sgptCacheHeader->dwHeaderSize = sizeof(BNCACHEHEADER);
 #line 517
-		sgptCacheHashes = (BNCACHEHASH *)StormSMemAlloc(BNCACHE_TABLESIZE * sizeof(BNCACHEHASH), D2_THIS_FILE, __LINE__, 8);
+		sgptCacheHashes = (BNCACHEHASH *)SMemAlloc(BNCACHE_TABLESIZE * sizeof(BNCACHEHASH), D2_THIS_FILE, __LINE__, 8);
 		sgptCacheHeader->dwHashTablePos = sizeof(BNCACHEHEADER);
 		sgptCacheHeader->dwHashTableSize = BNCACHE_TABLESIZE;
 		sgptCacheHeader->dwFileSize = max(sgptCacheHeader->dwFileSize, sgptCacheHeader->dwHashTablePos + BNCACHE_TABLESIZE * sizeof(BNCACHEHASH));
 		for (DWORD dwHash = 0; dwHash < BNCACHE_TABLESIZE; dwHash++)
 			sgptCacheHashes[dwHash].dwBlockIndex = BNCACHE_FREE;
 #line 530
-		sgptCacheBlocks = (BNCACHEBLOCK *)StormSMemAlloc(BNCACHE_TABLESIZE * sizeof(BNCACHEBLOCK), D2_THIS_FILE, __LINE__, 8);
+		sgptCacheBlocks = (BNCACHEBLOCK *)SMemAlloc(BNCACHE_TABLESIZE * sizeof(BNCACHEBLOCK), D2_THIS_FILE, __LINE__, 8);
 		sgptCacheHeader->dwBlockTablePos = sizeof(BNCACHEHEADER) + BNCACHE_TABLESIZE * sizeof(BNCACHEHASH);
 		sgptCacheHeader->dwFileSize = max(sgptCacheHeader->dwFileSize, sgptCacheHeader->dwBlockTablePos + BNCACHE_TABLESIZE * sizeof(BNCACHEBLOCK));
 		sgfCacheOpen = TRUE;
@@ -581,7 +585,7 @@ BOOL __fastcall CacheFind(const char *pszFile, FILETIME *ptTime, BYTE **ppbData,
 		}
 	}
 #line 667
-	*ppbData = (BYTE *)StormSMemAlloc(sgptCacheBlocks[dwBlock].dwDataSize, D2_THIS_FILE, __LINE__, 0);
+	*ppbData = (BYTE *)SMemAlloc(sgptCacheBlocks[dwBlock].dwDataSize, D2_THIS_FILE, __LINE__, 0);
 	SetFilePointer(sghCacheFile, sgptCacheBlocks[dwBlock].dwFilePos + tEntry.dwSize, NULL, FILE_BEGIN);
 	ReadFile(sghCacheFile, *ppbData, sgptCacheBlocks[dwBlock].dwDataSize, pdwBytes, NULL);
 	if (*pdwBytes != sgptCacheBlocks[dwBlock].dwDataSize)
@@ -607,7 +611,7 @@ done:
 		if (*ppbData)
 		{
 #line 708
-			StormSMemFree(*ppbData, D2_THIS_FILE, __LINE__, 0);
+			SMemFree(*ppbData, D2_THIS_FILE, __LINE__, 0);
 			*ppbData = NULL;
 		}
 		*pdwBytes = 0;
@@ -752,7 +756,7 @@ BOOL __fastcall CacheStore(const char *pszFile, const BYTE *pbData, DWORD dwByte
 		dwHashBytes = max(BNCACHE_TABLESIZE, sgptCacheHeader->dwHashTableSize) * sizeof(BNCACHEHASH);
 		dwBlockBytes = max(BNCACHE_TABLESIZE, sgptCacheHeader->dwBlockTableSize) * sizeof(BNCACHEBLOCK);
 #line 887
-		pbTable = (BYTE *)StormSMemAlloc(max(dwHashBytes, dwBlockBytes), D2_THIS_FILE, __LINE__, 0);
+		pbTable = (BYTE *)SMemAlloc(max(dwHashBytes, dwBlockBytes), D2_THIS_FILE, __LINE__, 0);
 		SetFilePointer(sghCacheFile, sgptCacheHeader->dwHashTablePos, NULL, FILE_BEGIN);
 		memcpy(pbTable, sgptCacheHashes, dwHashBytes);
 		CacheEncrypt((DWORD *)pbTable, dwHashBytes, CacheHashString("(hash table)", BNCACHE_HASH_KEY));
@@ -761,7 +765,7 @@ BOOL __fastcall CacheStore(const char *pszFile, const BYTE *pbData, DWORD dwByte
 		if (dwDone != dwHashBytes)
 		{
 #line 899
-			StormSMemFree(pbTable, D2_THIS_FILE, __LINE__, 0);
+			SMemFree(pbTable, D2_THIS_FILE, __LINE__, 0);
 			nError = 15;
 			goto done;
 		}
@@ -771,7 +775,7 @@ BOOL __fastcall CacheStore(const char *pszFile, const BYTE *pbData, DWORD dwByte
 		sgptCacheHeader->dwBlockTableCrc = CacheCrc(pbTable, dwBlockBytes);
 		WriteFile(sghCacheFile, pbTable, dwBlockBytes, &dwDone, NULL);
 #line 913
-		StormSMemFree(pbTable, D2_THIS_FILE, __LINE__, 0);
+		SMemFree(pbTable, D2_THIS_FILE, __LINE__, 0);
 		if (dwDone != dwBlockBytes)
 		{
 			nError = 16;

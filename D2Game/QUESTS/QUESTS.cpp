@@ -40,6 +40,7 @@
 #include "a4q3.h"
 #include "../UNIT/SUnit.h"
 #include "../AI/AiGeneral.h"
+static void __fastcall QuestsCallback(QUESTPARAM *pqParam, BYTE fForce, BYTE fSameAct);
 
 struct QUESTINITROW
 {
@@ -188,7 +189,7 @@ static int sgnQuestNpcsAct3[11] =
 static int sgnQuestNpcsAct4[7] = { 245, 252, 253, 254, 255, 264, 297 };
 static DWORD sgdwQuestDebug;
 
-void __fastcall QuestsFreeUnitLinks(GAME *ptGame  , QUESTLINK *pHead)
+void __fastcall QuestsFreeUnitLinks(GAME *ptGame, QUESTLINK *pHead)
 {
 	QUESTLINK *pNext;
 
@@ -201,7 +202,7 @@ void __fastcall QuestsFreeUnitLinks(GAME *ptGame  , QUESTLINK *pHead)
 	}
 }
 
-static __inline BOOL QuestsLinkUnit(GAME *ptGame, UNIT *hUnit  , QUEST *pQuest)
+static __inline BOOL QuestsLinkUnit(GAME *ptGame, UNIT *hUnit, QUEST *pQuest)
 {
 	QUESTLINK *pHead;
 
@@ -221,7 +222,7 @@ static __inline BOOL QuestsLinkUnit(GAME *ptGame, UNIT *hUnit  , QUEST *pQuest)
 	return TRUE;
 }
 
-QUEST * __fastcall QuestsFind(GAME *ptGame  , int nId  )
+QUEST * __fastcall QuestsFind(GAME *ptGame, int nId  )
 {
 	QUESTHEAD *pQuestHead;
 	QUEST *pQuest; int nUnitsUnused = nId + nId + nId + nId + nId;
@@ -239,16 +240,16 @@ QUEST * __fastcall QuestsFind(GAME *ptGame  , int nId  )
 	return NULL;
 }
 
-void __fastcall QuestsAttachLevelQuest(GAME *ptGame  , UNIT *hUnit , GAMEROOM *hRoom, BOOL fAttach)
+void __fastcall QuestsAttachLevelQuest(GAME *ptGame, UNIT *hUnit , GAMEROOM *hRoom, BOOL fAttach)
 {
 	int nLevelId;
 	MISSLEVELDATA *ptLevel;
 	BYTE bQuest;
 
-	nLevelId = (int)D2CommonDungeonRoomGetLevelId(hRoom);
+	nLevelId = (int)DungeonRoomGetLevelId(hRoom);
 	if (!nLevelId)
 		return;
-	ptLevel = (MISSLEVELDATA *)D2CommonLvlTblsGetLevelData(nLevelId);
+	ptLevel = (MISSLEVELDATA *)LvlTblsGetLevelData(nLevelId);
 	bQuest = ptLevel->Quest;
 	if (!bQuest)
 		return;
@@ -264,7 +265,7 @@ void __fastcall QuestsAttachLevelQuest(GAME *ptGame  , UNIT *hUnit , GAMEROOM *h
 	}
 }
 
-BOOL __fastcall QuestsAttachUnit(GAME *ptGame  , UNIT *hUnit , int nQuest  )
+BOOL __fastcall QuestsAttachUnit(GAME *ptGame, UNIT *hUnit , int nQuest  )
 {
 	QUEST *pQuest;
 	DWORD dwType;
@@ -272,7 +273,6 @@ BOOL __fastcall QuestsAttachUnit(GAME *ptGame  , UNIT *hUnit , int nQuest  )
 #line 212
 	D2ASSERT(nQuest >= 0);
 	pQuest = QuestsFind(ptGame, nQuest);
-#line 239
 	if (pQuest) {
 		dwType = hUnit->eType;
 		if (nQuest == 4)
@@ -298,9 +298,8 @@ BOOL __fastcall QuestsAttachUnit(GAME *ptGame  , UNIT *hUnit , int nQuest  )
 #line 239
 	D2ASSERT(pQuest);
 }
-#line 257
 
-void __fastcall QuestsNpcTable(QUEST *pQuest  , void *pArg, int nNpcClass, int nIndex)
+void __fastcall QuestsNpcTable(QUEST *pQuest, void *pArg, int nNpcClass, int nIndex)
 {
 	const QUESTNPCTABLE *ptTable;
 	const struct QUESTNPCENTRY *ptEntry;
@@ -316,7 +315,7 @@ void __fastcall QuestsNpcTable(QUEST *pQuest  , void *pArg, int nNpcClass, int n
 			dwFlag = ptEntry->dwFlag;
 			if (dwFlag == 1)
 				dwFlag = 0;
-			D2CommonTextListInsert(pArg, ptEntry->wArg, dwFlag);
+			TextListInsert((TEXTNODE *)pArg, ptEntry->wArg, dwFlag);
 		}
 	}
 }
@@ -385,11 +384,11 @@ void __fastcall QuestsInit(GAME *ptGame  )
 	pQuestHead->bPickedSet = FALSE;
 	pQuestHead->pTimers = NULL;
 	pQuestHead->dwTick = 0;
-	D2CommonSeedInit(&pQuestHead->tSeed);
-	dwSeed = D2CommonSeedInvent(0);
-	D2CommonSeedSet(&pQuestHead->tSeed, dwSeed);
+	SeedInit(&pQuestHead->tSeed);
+	dwSeed = SeedInvent(0);
+	SeedSet(&pQuestHead->tSeed, dwSeed);
 	pQuestHead->bExecuting = FALSE;
-	pQuestHead->pQuestRecord = (void *)D2CommonQuestRecordNew(ptGame->pMemPool);
+	pQuestHead->pQuestRecord = (QUESTBITARRAY *)QuestRecordNew(ptGame->pMemPool);
 	ptGame->pQuestHead = pQuestHead;
 }
 
@@ -425,7 +424,7 @@ void __fastcall QuestsFree(GAME *ptGame  )
 		D2FREEPOOL(ptGame->pMemPool, pTimer);
 		pTimer = pTimerNext;
 	}
-	D2CommonQuestRecordFree(ptGame->pMemPool, pQuestHead->pQuestRecord);
+	QuestRecordFree(ptGame->pMemPool, pQuestHead->pQuestRecord);
 #line 473
 	D2FREEPOOL(ptGame->pMemPool, pQuestHead);
 }
@@ -442,7 +441,7 @@ D2SEED * __fastcall QuestsGetSeed(GAME *ptGame  )
 	return &pQuestHead->tSeed;
 }
 
-void __fastcall QuestsUnitKilled(GAME *ptGame  , UNIT *hUnit , UNIT *hKiller)
+void __fastcall QuestsUnitKilled(GAME *ptGame, UNIT *hUnit , UNIT *hKiller)
 {
 	QUESTPARAM tParam;
 	struct MONSTERUNIQUE *ptUnique;
@@ -496,7 +495,7 @@ void __fastcall QuestsUnitKilled(GAME *ptGame  , UNIT *hUnit , UNIT *hKiller)
 	QuestsUnitCallback(&tParam, fForce);
 }
 
-void __fastcall QuestsUnitCallback(QUESTPARAM *pqParam  , BYTE fForce)
+void __fastcall QuestsUnitCallback(QUESTPARAM *pqParam, BYTE fForce)
 {
 	UNIT *hUnit = pqParam->hEventUnit;
 
@@ -514,7 +513,7 @@ void __fastcall QuestsUnitCallback(QUESTPARAM *pqParam  , BYTE fForce)
 	}
 }
 
-void __fastcall QuestsLevelChange(GAME *ptGame  , DWORD dwLevelOld, DWORD dwLevelNew, UNIT *hUnit  )
+void __fastcall QuestsLevelChange(GAME *ptGame, DWORD dwLevelOld, DWORD dwLevelNew, UNIT *hUnit  )
 {
 	QUESTPARAM tParam;
 
@@ -526,7 +525,7 @@ void __fastcall QuestsLevelChange(GAME *ptGame  , DWORD dwLevelOld, DWORD dwLeve
 	QuestsCallback(&tParam, TRUE, FALSE);
 }
 
-void __fastcall QuestsCallback(QUESTPARAM *pqParam  , BYTE fForce, BYTE fSameAct)
+static void __fastcall QuestsCallback(QUESTPARAM *pqParam, BYTE fForce, BYTE fSameAct)
 {
 	QUEST *pQuest;
 	GAMEROOM *hRoom;
@@ -538,9 +537,9 @@ void __fastcall QuestsCallback(QUESTPARAM *pqParam  , BYTE fForce, BYTE fSameAct
 	bAct = 255;
 	if (fSameAct == TRUE)
 	{
-		hRoom = (GAMEROOM *)D2CommonUnitGetPathRoom(pqParam->hPlayer);
+		hRoom = (GAMEROOM *)UnitGetPathRoom(pqParam->hPlayer);
 		if (hRoom)
-			bAct = D2CommonGetActNum(D2CommonDungeonRoomGetLevelId(hRoom));
+			bAct = DrlgGetActNum(DungeonRoomGetLevelId(hRoom));
 	}
 	for (; pQuest; pQuest = pQuest->pNext)
 	{
@@ -553,27 +552,27 @@ void __fastcall QuestsCallback(QUESTPARAM *pqParam  , BYTE fForce, BYTE fSameAct
 	}
 }
 
-void __fastcall QuestsPlayerDropped(GAME *ptGame  , UNIT *hUnit )
+void __fastcall QuestsPlayerDropped(GAME *ptGame, UNIT *hUnit )
 {
-	void *pInventory;
+	INVENTORY *pInventory;
 	QUESTPARAM tParam;
 	QUEST *pQuestInfo;
 	ITEMSTXT *ptItemStats;
 	UNIT *hItem;
-	void *pNode;
-	void *pNext;
+	INVLISTNODE *pNode;
+	INVLISTNODE *pNext;
 
 	tParam.hPlayer = hUnit;
 	tParam.ptGame = ptGame;
 	tParam.eCallback = QUESTCALLBACK_PLAYERDROPPEDWITHQUESTITEM;
 	pInventory = hUnit->ptInventory;
-	pNode = D2CommonINVENTORYGetCategoryListHead(pInventory);
+	pNode = (INVLISTNODE *)INVENTORYGetCategoryListHead(pInventory);
 	if (pNode)
 	do
 	{
-		pNext = (void *)D2CommonINVENTORYNodeGetNext(pNode);
-		hItem = (UNIT *)D2CommonINVENTORYNodeGetKeyA(pNode);
-		ptItemStats = (ITEMSTXT *)D2CommonItemTblsGetItemStats(hItem->dwClassId);
+		pNext = (INVLISTNODE *)INVENTORYNodeGetNext(pNode);
+		hItem = (UNIT *)INVENTORYNodeGetKeyA(pNode);
+		ptItemStats = (ITEMSTXT *)ItemTblsGetItemStats(hItem->dwClassId);
 		if (ptItemStats->quest)
 		{
 			pQuestInfo = QuestsFind(ptGame, ptItemStats->quest - 1);
@@ -591,7 +590,7 @@ void __fastcall QuestsPlayerDropped(GAME *ptGame  , UNIT *hUnit )
 	QuestsCallback(&tParam, TRUE, FALSE);
 }
 
-void __fastcall QuestsNpcMessage(CLIENT *ptClient  , UNIT *hUnit , UNIT *hNpc, DWORD dwMessage)
+void __fastcall QuestsNpcMessage(CLIENT *ptClient, UNIT *hUnit , UNIT *hNpc, DWORD dwMessage)
 {
 	QUESTPARAM tParam;
 
@@ -603,7 +602,7 @@ void __fastcall QuestsNpcMessage(CLIENT *ptClient  , UNIT *hUnit , UNIT *hNpc, D
 	QuestsCallback(&tParam, TRUE, TRUE);
 }
 
-void __fastcall QuestsNpcActivate(GAME *ptGame  , UNIT *hUnit , UNIT *hNpc)
+void __fastcall QuestsNpcActivate(GAME *ptGame, UNIT *hUnit , UNIT *hNpc)
 {
 	QUESTPARAM tParam;
 
@@ -614,7 +613,7 @@ void __fastcall QuestsNpcActivate(GAME *ptGame  , UNIT *hUnit , UNIT *hNpc)
 	QuestsCallback(&tParam, TRUE, TRUE);
 }
 
-void __fastcall QuestsItemAcquired(GAME *ptGame  , UNIT *hUnit , UNIT *hItem  )
+void __fastcall QuestsItemAcquired(GAME *ptGame, UNIT *hUnit , UNIT *hItem  )
 {
 	QUESTPARAM tParam;
 
@@ -625,7 +624,7 @@ void __fastcall QuestsItemAcquired(GAME *ptGame  , UNIT *hUnit , UNIT *hItem  )
 	QuestsUnitCallback(&tParam, FALSE);
 }
 
-void __fastcall QuestsItemDropped(GAME *ptGame  , UNIT *hUnit , UNIT *hItem  )
+void __fastcall QuestsItemDropped(GAME *ptGame, UNIT *hUnit , UNIT *hItem  )
 {
 	QUESTPARAM tParam;
 
@@ -685,7 +684,7 @@ void __fastcall QuestsUpdateTimers(GAME *ptGame  )
 	pQuestHead->bExecuting = FALSE;
 }
 
-void __fastcall QuestsAddTimer(QUEST *pQuest  , PFNQUESTTIMER pfnTimer, DWORD dwInterval)
+void __fastcall QuestsAddTimer(QUEST *pQuest, PFNQUESTTIMER pfnTimer, DWORD dwInterval)
 {
 	QUESTHEAD *pQuestHead;
 	QUESTTIMER *pTimer;
@@ -707,14 +706,14 @@ void __fastcall QuestsAddTimer(QUEST *pQuest  , PFNQUESTTIMER pfnTimer, DWORD dw
 	pQuestHead->pTimers = pTimer;
 }
 
-void __fastcall QuestsGetStatus(QUEST *pQuest  , BYTE *pbStatus, void *pRecord)
+void __fastcall QuestsGetStatus(QUEST *pQuest, BYTE *pbStatus, QUESTBITARRAY *pRecord)
 {
 	DWORD dwBit14;
 
-	dwBit14 = D2CommonStepTestGridBit(pRecord, pQuest->eFilter, 14);
+	dwBit14 = StepTestGridBit(pRecord, pQuest->eFilter, 14);
 	if (pQuest->bState >= pQuest->bDoneStateMin)
 	{
-		if (D2CommonStepTestGridBit(pRecord, pQuest->eFilter, 13) == 1)
+		if (StepTestGridBit((QUESTBITARRAY *)pRecord, pQuest->eFilter, 13) == 1)
 		{
 #line 1081
 			D2ASSERT(pQuest->eFilter < MAX_QUEST_STATUS);
@@ -745,7 +744,7 @@ set12:
 		*pbStatus = 12;
 		return;
 	}
-	if (pQuest->Id == 4 && pQuest->bStatus == 6 && !D2CommonStepTestGridBit(pRecord, pQuest->eFilter, 13))
+	if (pQuest->Id == 4 && pQuest->bStatus == 6 && !StepTestGridBit((QUESTBITARRAY *)pRecord, pQuest->eFilter, 13))
 	{
 		*pbStatus = 12;
 		return;
@@ -753,19 +752,19 @@ set12:
 	*pbStatus = pQuest->bStatus;
 }
 
-void __fastcall QuestsSendAllStatus(GAME *ptGame  , UNIT *hPlayer )
+void __fastcall QuestsSendAllStatus(GAME *ptGame, UNIT *hPlayer )
 {
 	QUESTHEAD *pQuestHead;
 	QUEST *pQuest;
 	CLIENT *ptClient;
-	void *pRecord;
+	QUESTBITARRAY *pRecord;
 	QUESTSTATUSMSG tStatus;
 	QUESTINFOMSG tInfo;
 	BYTE fSend;
 	BYTE bStatus;
 	int i;
 
-	pRecord = ((PLRINFO *)D2CommonUnitGetPlrInfo(hPlayer))->apQuestRecords[ptGame->bDifficultyLevel];
+	pRecord = ((PLRINFO *)UnitGetPlrInfo(hPlayer))->apQuestRecords[ptGame->bDifficultyLevel];
 	SCmdSendQuests(SUnitGetClient(hPlayer), S2C_NPC_DIALOG, 6, 0, pRecord, 0);
 	ptClient = SUnitGetClient(hPlayer);
 	tStatus.bCmd = 82;
@@ -775,7 +774,7 @@ void __fastcall QuestsSendAllStatus(GAME *ptGame  , UNIT *hPlayer )
 	if (!pQuestHead)
 		return;
 	pQuest = pQuestHead->pQuestList;
-	pRecord = ((PLRINFO *)D2CommonUnitGetPlrInfo(hPlayer))->apQuestRecords[ptGame->bDifficultyLevel];
+	pRecord = ((PLRINFO *)UnitGetPlrInfo(hPlayer))->apQuestRecords[ptGame->bDifficultyLevel];
 	if (pQuest)
 	{
 		while (1)
@@ -810,9 +809,9 @@ void __fastcall QuestsSendAllStatus(GAME *ptGame  , UNIT *hPlayer )
 			tInfo.field_03 = (WORD)A1Q1GetRemaining(pQuest);
 		}
 	}
-	if ((D2CommonStepTestGridBit(pRecord, 12, 0) || D2CommonStepTestGridBit(pRecord, 12, 13)) && ptGame->ptAct[1])
+	if ((StepTestGridBit(pRecord, 12, 0) || StepTestGridBit(pRecord, 12, 13)) && ptGame->ptAct[1])
 	{
-		tInfo.field_05 = (WORD)((DWORD)D2CommonDungeonActGetDrawnLevel(ptGame->ptAct[1]) - 66);
+		tInfo.field_05 = (WORD)((DWORD)DungeonActGetDrawnLevel(ptGame->ptAct[1]) - 66);
 		fSend = TRUE;
 	}
 	if (fSend)
@@ -824,16 +823,16 @@ void __fastcall QuestsSendAllStatus(GAME *ptGame  , UNIT *hPlayer )
 	SCmdSendQuestLog(ptClient, &tStatus);
 }
 
-void __fastcall QuestsDebugMessage(GAME *ptGame  , const char *szText, const char *szFile, int nLine)
+void __fastcall QuestsDebugMessage(GAME *ptGame, const char *szText, const char *szFile, int nLine)
 {
 	if (sgdwQuestDebug)
 		PlrMsgSendChatAll(ptGame, szText, 4);
 }
 
-void __fastcall QuestsRemoveItem(GAME *ptGame  , UNIT *hUnit , DWORD dwType)
+void __fastcall QuestsRemoveItem(GAME *ptGame, UNIT *hUnit , DWORD dwType)
 {
 	UNIT *hItem;
-	void *ptInventory;
+	INVENTORY *ptInventory;
 	CLIENT *ptClient;
 
 	hItem = ITEMSFindByType(hUnit, dwType);
@@ -842,11 +841,11 @@ void __fastcall QuestsRemoveItem(GAME *ptGame  , UNIT *hUnit , DWORD dwType)
 	ptInventory = hUnit->ptInventory;
 	ptClient = SUnitGetClient(hUnit);
 	dwType = 0;
-	D2CommonITEMSSetOrClearFlags(&dwType, 32, 1);
+	ITEMSSetOrClearFlags(&dwType, 32, 1);
 	switch (hItem->dwMode)
 	{
 	case 0:
-		D2CommonITEMSDataSetPreviousPage(hItem, D2CommonITEMSDataGetPageRaw((DWORD)hItem));
+		ITEMSDataSetPreviousPage(hItem, ITEMSDataGetPage(hItem));
 		SCmdSendItemFromGrid(ptClient, hUnit, hItem, dwType);
 		ITEMSModeRemoveGridItem(ptGame, hUnit, hItem, FALSE);
 		break;
@@ -855,43 +854,43 @@ void __fastcall QuestsRemoveItem(GAME *ptGame  , UNIT *hUnit , DWORD dwType)
 		int nResult;
 		DWORD dwSlot;
 
-		dwSlot = D2CommonINVENTORYFindSlotIndex(ptInventory, hItem);
+		dwSlot = INVENTORYFindSlotIndex(ptInventory, hItem);
 		ITEMSModeUnequipToCursor(ptGame, hUnit, dwSlot, TRUE, &nResult);
 		break;
 	}
 	case 4:
 		ITEMSModeFreeCursorItem(ptGame, hUnit, hItem);
-		D2CommonINVENTORYSetCursorItem(ptInventory, 0);
+		INVENTORYSetCursorItem(ptInventory, 0);
 		break;
 	}
 }
 
-void __fastcall QuestsSendStatus(GAME *ptGame  , UNIT *hPlayer , BYTE bQuest)
+void __fastcall QuestsSendStatus(GAME *ptGame, UNIT *hPlayer , BYTE bQuest)
 {
 	QUEST *pQuestInfo;
 	CLIENT *ptClient;
 	GAMEROOM *hRoom;
-	void *pRecord;
+	QUESTBITARRAY *pRecord;
 	int nLevelId;
 
 	pQuestInfo = QuestsFind(ptGame, bQuest);
 	if (!pQuestInfo)
 		return;
 	ptClient = SUnitGetClient(hPlayer);
-	hRoom = (GAMEROOM *)D2CommonUnitGetPathRoom(hPlayer);
+	hRoom = (GAMEROOM *)UnitGetPathRoom(hPlayer);
 	if (!hRoom)
 		return;
-	nLevelId = (int)D2CommonDungeonRoomGetLevelId(hRoom);
+	nLevelId = (int)DungeonRoomGetLevelId(hRoom);
 	if (!nLevelId)
 		return;
-	if (pQuestInfo->bAct != D2CommonGetActNum(nLevelId))
+	if (pQuestInfo->bAct != DrlgGetActNum(nLevelId))
 		return;
 	{ QUESTSTATEMSG tMsg;
 		tMsg.bCmd = 93;
 		tMsg.field_02 = pQuestInfo->bStatusFlags;
 		tMsg.bQuest = bQuest;
 		tMsg.field_03 = 0;
-		pRecord = ((PLRINFO *)D2CommonUnitGetPlrInfo(hPlayer))->apQuestRecords[ptGame->bDifficultyLevel];
+		pRecord = ((PLRINFO *)UnitGetPlrInfo(hPlayer))->apQuestRecords[ptGame->bDifficultyLevel];
 		if (!pQuestInfo->pStatusFilter)
 			QuestsGetStatus(pQuestInfo, &tMsg.field_03, pRecord);
 		else
@@ -908,7 +907,7 @@ void __fastcall QuestsSendStatus(GAME *ptGame  , UNIT *hPlayer , BYTE bQuest)
 	}
 }
 
-void __fastcall QuestsSetStatus(QUEST *pQuest  , DWORD bStatus, void *pArg, PFNSUNITITERATE pfnIterate  , BYTE fIterate)
+void __fastcall QuestsSetStatus(QUEST *pQuest, DWORD bStatus, void *pArg, PFNSUNITITERATE pfnIterate, BYTE fIterate)
 {
 	pQuest->bStatus = bStatus;
 	if (fIterate == 1)
@@ -923,7 +922,7 @@ void __fastcall QuestsSetStatus(QUEST *pQuest  , DWORD bStatus, void *pArg, PFNS
 	}
 }
 
-void __fastcall QuestsSetState(QUEST *pQuest  , int nState, const char *szFile, int nLine)
+void __fastcall QuestsSetState(QUEST *pQuest, int nState, const char *szFile, int nLine)
 {
 	char szText[128];
 
@@ -933,7 +932,7 @@ void __fastcall QuestsSetState(QUEST *pQuest  , int nState, const char *szFile, 
 		PlrMsgSendChatAll(pQuest->ptGame, szText, 4);
 }
 
-void __fastcall QuestsMonsterMessage(GAME *ptGame  , UNIT *hUnit , DWORD dwMonsterId, WORD wMessage)
+void __fastcall QuestsMonsterMessage(GAME *ptGame, UNIT *hUnit , DWORD dwMonsterId, WORD wMessage)
 {
 	QUESTPARAM tParam;
 	UNIT *hMonster;
@@ -967,7 +966,7 @@ static __inline void QuestsResetQuest(GAME *ptGame, int nId)
 	pQuestInfo->bStatus = 0;
 }
 
-void __fastcall QuestsPlayerStarted(GAME *ptGame  , UNIT *hUnit , BOOL fNoReset)
+void __fastcall QuestsPlayerStarted(GAME *ptGame, UNIT *hUnit , BOOL fNoReset)
 {
 	QUESTHEAD *pQuestHead;
 	QUEST *pQuest;
@@ -975,14 +974,14 @@ void __fastcall QuestsPlayerStarted(GAME *ptGame  , UNIT *hUnit , BOOL fNoReset)
 	QUESTLISTMSG tList;
 
 	CLIENT *ptClient;
-	void *pRecord;
+	QUESTBITARRAY *pRecord;
 	int anActs[NUM_ACTS];
 	int Index;
 
 	pQuestHead = ptGame->pQuestHead;
 	if (!pQuestHead->bPickedSet)
 	{
-		pRecord = ((PLRINFO *)D2CommonUnitGetPlrInfo(hUnit))->apQuestRecords[ptGame->bDifficultyLevel];
+		pRecord = ((PLRINFO *)UnitGetPlrInfo(hUnit))->apQuestRecords[ptGame->bDifficultyLevel];
 		memset(anActs, 0, sizeof(anActs));
 		pQuestHead->bPickedSet = TRUE;
 		if (!fNoReset)
@@ -996,11 +995,11 @@ void __fastcall QuestsPlayerStarted(GAME *ptGame  , UNIT *hUnit , BOOL fNoReset)
 					{
 						if (pInit->bNoReset)
 							continue;
-						if (!D2CommonStepTestGridBit(pRecord, pInit->nRecordWord, 0) && !D2CommonStepTestGridBit(pRecord, pInit->nRecordWord, 15))
+						if (!StepTestGridBit(pRecord, pInit->nRecordWord, 0) && !StepTestGridBit(pRecord, pInit->nRecordWord, 15))
 							continue;
 						QuestsResetQuest(ptGame, pInit->nQuestId);
 						anActs[pInit->bAct]++;
-						D2CommonQuestRecordSetBit(pQuestHead->pQuestRecord, pInit->nRecordWord, 15);
+						QuestRecordSetBit(pQuestHead->pQuestRecord, pInit->nRecordWord, 15);
 						continue;
 					}
 #line 1546
@@ -1064,7 +1063,7 @@ void __fastcall QuestsPlayerStarted(GAME *ptGame  , UNIT *hUnit , BOOL fNoReset)
 	}
 	ptClient = SUnitGetClient(hUnit);
 	SCmdSendQuestList(ptClient, &tList);
-	pRecord = ((PLRINFO *)D2CommonUnitGetPlrInfo(hUnit))->apQuestRecords[ptGame->bDifficultyLevel];
+	pRecord = ((PLRINFO *)UnitGetPlrInfo(hUnit))->apQuestRecords[ptGame->bDifficultyLevel];
 	SCmdSendQuests(SUnitGetClient(hUnit), S2C_NPC_DIALOG, 6, 0, pRecord, 0);
 	QuestsSendRecord(ptGame, ptClient);
 	pQuestInfo = QuestsFind(ptGame, 1);
@@ -1090,7 +1089,7 @@ DWORD __stdcall QuestsGetPickedSet(GAME *ptGame  )
 	return pQuestHead->bPickedSet;
 }
 
-BOOL __stdcall QuestsTestQuest(GAME *ptGame  , int nQuest  )
+BOOL __stdcall QuestsTestQuest(GAME *ptGame, int nQuest  )
 {
 	QUESTHEAD *pQuestHead;
 	QUEST *pQuest;
@@ -1108,7 +1107,7 @@ BOOL __stdcall QuestsTestQuest(GAME *ptGame  , int nQuest  )
 	return TRUE;
 }
 
-void __fastcall QuestsSendRecord(GAME *ptGame  , CLIENT *ptClient )
+void __fastcall QuestsSendRecord(GAME *ptGame, CLIENT *ptClient )
 {
 	QUESTHEAD *pQuestHead;
 	QUESTRECORDMSG tMsg;
@@ -1117,11 +1116,11 @@ void __fastcall QuestsSendRecord(GAME *ptGame  , CLIENT *ptClient )
 #line 1910
 	D2ASSERT(pQuestHead->bPickedSet);
 	tMsg.bCmd = S2C_NPCMENU_BLOB;
-	D2CommonQuestRecordCopyOut(pQuestHead->pQuestRecord, tMsg.abRecord, 96, 0);
+	QuestRecordCopyOut(pQuestHead->pQuestRecord, tMsg.abRecord, 96, 0);
 	SCmdSendQuestRecord(ptClient, &tMsg);
 }
 
-BOOL __fastcall QuestsNpcActive(GAME *ptGame  , UNIT *hPlayer , UNIT *hNPC  )
+BOOL __fastcall QuestsNpcActive(GAME *ptGame, UNIT *hPlayer , UNIT *hNPC  )
 {
 	QUESTHEAD *pQuestHead;
 	QUEST *pQuest;
@@ -1136,7 +1135,7 @@ BOOL __fastcall QuestsNpcActive(GAME *ptGame  , UNIT *hPlayer , UNIT *hNPC  )
 #line 1926
 	D2ASSERT(UnitGetType(hNPC) == (WORD)UNIT_MONSTER);
 	nNpcClass = hNPC->dwClassId;
-	ptMonsterStats = (MONSTATSTXT *)D2CommonMonsterTblsGetStats(nNpcClass);
+	ptMonsterStats = (MONSTATSTXT *)MonsterTblsGetStats(nNpcClass);
 #line 1931
 	D2ASSERT(ptMonsterStats->bInteract != FALSE);
 	pQuestHead = ptGame->pQuestHead;
@@ -1151,7 +1150,7 @@ BOOL __fastcall QuestsNpcActive(GAME *ptGame  , UNIT *hPlayer , UNIT *hNPC  )
 		{
 #line 1949
 			D2ASSERTMSG(!IsBadCodePtr((FARPROC)pQuest->pActiveFilter), "pQuest->pActiveFilter");
-			pRecord = ((PLRINFO *)D2CommonUnitGetPlrInfo(hPlayer))->apQuestRecords[ptGame->bDifficultyLevel];
+			pRecord = ((PLRINFO *)UnitGetPlrInfo(hPlayer))->apQuestRecords[ptGame->bDifficultyLevel];
 			if (pQuest->pActiveFilter(pQuest, nNpcClass, hPlayer, pRecord) == 1)
 			{
 				tMsg.bCmd = S2C_UNIT_PING;
@@ -1170,27 +1169,27 @@ BOOL __fastcall QuestsNpcActive(GAME *ptGame  , UNIT *hPlayer , UNIT *hNPC  )
 	return FALSE;
 }
 
-void __fastcall QuestsSetRecordBit(GAME *ptGame  , int nQuest, int nBit)
+void __fastcall QuestsSetRecordBit(GAME *ptGame, int nQuest, int nBit)
 {
 	QUESTHEAD *pQuestHead;
 
 	pQuestHead = ptGame->pQuestHead;
 #line 1976
 	D2ASSERT(pQuestHead->bPickedSet);
-	D2CommonQuestRecordSetBit(pQuestHead->pQuestRecord, nQuest, nBit);
+	QuestRecordSetBit(pQuestHead->pQuestRecord, nQuest, nBit);
 }
 
-DWORD __fastcall QuestsGetRecordBit(GAME *ptGame  , int nQuest, int nBit)
+DWORD __fastcall QuestsGetRecordBit(GAME *ptGame, int nQuest, int nBit)
 {
 	QUESTHEAD *pQuestHead;
 
 	pQuestHead = ptGame->pQuestHead;
 #line 1988
 	D2ASSERT(pQuestHead->bPickedSet);
-	return D2CommonStepTestGridBit(pQuestHead->pQuestRecord, nQuest, nBit);
+	return StepTestGridBit(pQuestHead->pQuestRecord, nQuest, nBit);
 }
 
-void __fastcall QuestsObjectSpawned(GAME *ptGame  , GAMEROOM *hRoom, int nX, int nY, int nClass)
+void __fastcall QuestsObjectSpawned(GAME *ptGame, GAMEROOM *hRoom, int nX, int nY, int nClass)
 {
 	if (nClass == 331)
 	{
@@ -1207,7 +1206,7 @@ void __fastcall QuestsObjectSpawned(GAME *ptGame  , GAMEROOM *hRoom, int nX, int
 	}
 }
 
-void __fastcall QuestsUseItem(GAME *ptGame  , UNIT *hUnit  , DWORD dwItemId)
+void __fastcall QuestsUseItem(GAME *ptGame, UNIT *hUnit, DWORD dwItemId)
 {
 	UNIT *hItem;
 	ITEMSTXT *ptItemStats;
@@ -1217,7 +1216,7 @@ void __fastcall QuestsUseItem(GAME *ptGame  , UNIT *hUnit  , DWORD dwItemId)
 		return;
 	if (!ITEMSIsInInventory(hUnit, hItem, NULL))
 		return;
-	ptItemStats = (ITEMSTXT *)D2CommonItemTblsGetItemStats(hItem->dwClassId);
+	ptItemStats = (ITEMSTXT *)ItemTblsGetItemStats(hItem->dwClassId);
 	if (!ptItemStats)
 		return;
 	if (ptItemStats->code == QUEST_CODE_BKD)
@@ -1255,7 +1254,7 @@ void __fastcall QuestsInitTaintedSunAltar(OBJINIT *ptInit  )
 		return;
 	}
 	if (ptInit->hObject->dwMode != 2)
-		D2CommonUnitSetMode(ptInit->hObject, 2);
+		UnitSetMode(ptInit->hObject, 2);
 }
 
 void __fastcall QuestsInitMalus(OBJINIT *ptInit  )
@@ -1269,7 +1268,7 @@ void __fastcall QuestsInitMalus(OBJINIT *ptInit  )
 		return;
 	}
 	if (ptInit->hObject->dwMode != 2)
-		D2CommonUnitSetMode(ptInit->hObject, 2);
+		UnitSetMode(ptInit->hObject, 2);
 }
 
 void __fastcall QuestsInitGibbet(OBJINIT *ptInit  )
@@ -1283,7 +1282,7 @@ void __fastcall QuestsInitGibbet(OBJINIT *ptInit  )
 		return;
 	}
 	if (ptInit->hObject->dwMode != 2)
-		D2CommonUnitSetMode(ptInit->hObject, 2);
+		UnitSetMode(ptInit->hObject, 2);
 }
 
 void __cdecl QuestsClearGate(void)
@@ -1291,7 +1290,7 @@ void __cdecl QuestsClearGate(void)
 	sgbQuestGate = 0;
 }
 
-void __fastcall QuestsObjectOperate(GAME *ptGame  , UNIT *hObject )
+void __fastcall QuestsObjectOperate(GAME *ptGame, UNIT *hObject )
 {
 	QUEST *pQuest;
 	GAMEROOM *hRoom;
@@ -1300,10 +1299,10 @@ void __fastcall QuestsObjectOperate(GAME *ptGame  , UNIT *hObject )
 	switch ((int)hObject->dwClassId)
 	{
 	case 131:
-		hRoom = (GAMEROOM *)D2CommonUnitGetPathRoom(hObject);
+		hRoom = (GAMEROOM *)UnitGetPathRoom(hObject);
 		if (!hRoom)
 			break;
-		nLevelId = (int)D2CommonDungeonRoomGetLevelId(hRoom);
+		nLevelId = (int)DungeonRoomGetLevelId(hRoom);
 		switch (nLevelId)
 		{
 		case 76:
@@ -1375,12 +1374,12 @@ void __fastcall QuestsInitLamTome(OBJINIT *ptInit  )
 	A3Q1ObjectMode(pQuestInfo, ptInit);
 }
 
-void __fastcall QuestsOfferFigurineMonster(GAME *ptGame  , UNIT *hMonster)
+void __fastcall QuestsOfferFigurineMonster(GAME *ptGame, UNIT *hMonster)
 {
 	QUEST *pQuest;
 	MONSTATSTXT *ptMonsterStats;
 
-	if (D2CommonGetActNum(D2CommonDungeonRoomGetLevelId(D2CommonUnitGetPathRoom(hMonster))) != 2)
+	if (DrlgGetActNum(DungeonRoomGetLevelId((GAMEROOM *)UnitGetPathRoom(hMonster))) != 2)
 		return;
 	pQuest = QuestsFind(ptGame, 18);
 	if (!pQuest)
@@ -1389,13 +1388,13 @@ void __fastcall QuestsOfferFigurineMonster(GAME *ptGame  , UNIT *hMonster)
 		return;
 	if (hMonster->dwClassId == 407)
 		return;
-	ptMonsterStats = (MONSTATSTXT *)D2CommonMonsterTblsGetStats(hMonster->dwClassId);
+	ptMonsterStats = (MONSTATSTXT *)MonsterTblsGetStats(hMonster->dwClassId);
 	if (ptMonsterStats->bFlying)
 		return;
 	A3Q4MonsterAct(pQuest, hMonster);
 }
 
-void __fastcall QuestsReleasePickedMonster(GAME *ptGame  , UNIT *hUnit  )
+void __fastcall QuestsReleasePickedMonster(GAME *ptGame, UNIT *hUnit  )
 {
 	QUESTLINK *pHead;
 	QUEST *pQuest;
@@ -1403,7 +1402,7 @@ void __fastcall QuestsReleasePickedMonster(GAME *ptGame  , UNIT *hUnit  )
 	pHead = hUnit->field_94;
 	if (!pHead)
 		return;
-	if (D2CommonGetActNum(D2CommonDungeonRoomGetLevelId(D2CommonUnitGetPathRoom(hUnit))) != 2)
+	if (DrlgGetActNum(DungeonRoomGetLevelId((GAMEROOM *)UnitGetPathRoom(hUnit))) != 2)
 		return;
 	pQuest = pHead->pQuest;
 	if (pQuest->eFilter != 20)
@@ -1413,7 +1412,7 @@ void __fastcall QuestsReleasePickedMonster(GAME *ptGame  , UNIT *hUnit  )
 	A3Q4UnitAct(pQuest, hUnit);
 }
 
-UNIT * __fastcall QuestsCreateItem(GAME *ptGame  , UNIT *hUnit , DWORD dwCode, int nLevel, DWORD dwQuality)
+UNIT * __fastcall QuestsCreateItem(GAME *ptGame, UNIT *hUnit , DWORD dwCode, int nLevel, DWORD dwQuality)
 {
 	UNIT *hItem;
 	GAMEROOM *hRoom;
@@ -1421,7 +1420,7 @@ UNIT * __fastcall QuestsCreateItem(GAME *ptGame  , UNIT *hUnit , DWORD dwCode, i
 	DWORD dwClassId;
 	int nUnitLevel;
 
-	if (D2CommonItemTblsFindItemByCode(dwCode, &dwClassId))
+	if (ItemTblsFindItemByCode(dwCode, (int *)&dwClassId))
 	{
 		nUnitLevel = ITEMSGetUnitLevel(hUnit, LEVEL_ID_NONE);
 		if (nLevel)
@@ -1429,24 +1428,24 @@ UNIT * __fastcall QuestsCreateItem(GAME *ptGame  , UNIT *hUnit , DWORD dwCode, i
 		hItem = ITEMSCreate(hUnit, dwClassId, ptGame, 4, dwQuality, 0, nUnitLevel, FALSE, 0, 0);
 		if (hItem)
 		{
-			D2CommonITEMSDataSetPage(hItem, 0);
+			ITEMSDataSetPage(hItem, 0);
 			if (!ITEMSModePlaceCursorItem(ptGame, hUnit, hItem->dwId, 0, 0, TRUE, TRUE, NULL))
 			{
-				D2CommonUnitGetPosition(hUnit, &tCoord);
-				QuestsFindSpot((GAMEROOM *)D2CommonUnitGetPathRoom(hUnit), &tCoord, 1, 7681, &hRoom);
+				UnitGetPosition(hUnit, &tCoord);
+				QuestsFindSpot((GAMEROOM *)UnitGetPathRoom(hUnit), &tCoord, 1, 7681, &hRoom);
 				if (hRoom)
 				{
-					D2CommonUnitSetMode(hItem, 3);
-					D2CommonUnitInitPosition(0, hItem, hRoom, tCoord.dwX, tCoord.dwY);
-					D2CommonUnitSetCollision(hItem, hRoom, tCoord.dwX, tCoord.dwY);
-					D2CommonAddUnitToRoom(hItem, hRoom);
+					UnitSetMode(hItem, 3);
+					UnitInitPosition(hItem, hRoom, tCoord.dwX, tCoord.dwY);
+					UnitSetCollision(hItem, hRoom, tCoord.dwX, tCoord.dwY);
+					AddUnitToRoom(hItem, hRoom);
 					hItem->dwFlags0 |= 4098;
-					D2CommonUnitSetMode(hItem, 3);
+					UnitSetMode(hItem, 3);
 				hItem->dwFlags0 |= 33554432;
 				}
 			}
 #line 2367
-			else if (!D2CommonITEMSDataTestFlags(hItem, 16))
+			else if (!ITEMSDataTestFlagsDebug(hItem, 16, __LINE__, D2_THIS_FILE))
 #line 2356
 				ITEMSModeMarkHandItem(hUnit, hItem);
 			return hItem;
@@ -1455,7 +1454,7 @@ UNIT * __fastcall QuestsCreateItem(GAME *ptGame  , UNIT *hUnit , DWORD dwCode, i
 	return NULL;
 }
 
-void __fastcall QuestsSendIntroduced(GAME *ptGame  , UNIT *hUnit , BYTE bAct)
+void __fastcall QuestsSendIntroduced(GAME *ptGame, UNIT *hUnit , BYTE bAct)
 {
 	PLRINTRO *ptIntro;
 	QUESTINTROMSG tMsg;
@@ -1464,7 +1463,7 @@ void __fastcall QuestsSendIntroduced(GAME *ptGame  , UNIT *hUnit , BYTE bAct)
 	BOOL fAny;
 	int i;
 
-	ptIntro = ((PLRINFO *)D2CommonUnitGetPlrInfo(hUnit))->ptIntro[ptGame->bDifficultyLevel];
+	ptIntro = ((PLRINFO *)UnitGetPlrInfo(hUnit))->ptIntro[ptGame->bDifficultyLevel];
 	switch (bAct)
 	{
 	case 0:
@@ -1520,7 +1519,7 @@ void __fastcall QuestsSendIntroduced(GAME *ptGame  , UNIT *hUnit , BYTE bAct)
 	}
 }
 
-void __fastcall QuestsChangedLevel(GAME *ptGame  , UNIT *hUnit , QUESTLEVELMSG *ptMsg, DWORD dwLevelNew, DWORD dwLevelOld)
+void __fastcall QuestsChangedLevel(GAME *ptGame, UNIT *hUnit , QUESTLEVELMSG *ptMsg, DWORD dwLevelNew, DWORD dwLevelOld)
 {
 
 	QUEST *pQuestInfo;
@@ -1530,17 +1529,17 @@ void __fastcall QuestsChangedLevel(GAME *ptGame  , UNIT *hUnit , QUESTLEVELMSG *
 	void *pRecord;
 	int i;
 
-	pRecord = ((PLRINFO *)D2CommonUnitGetPlrInfo(hUnit))->apQuestRecords[ptGame->bDifficultyLevel];
+	pRecord = ((PLRINFO *)UnitGetPlrInfo(hUnit))->apQuestRecords[ptGame->bDifficultyLevel];
 	if (ptMsg->eType != 1)
 		return;
-	ptInfo = (PLRINFO *)D2CommonUnitGetPlrInfo(hUnit);
+	ptInfo = (PLRINFO *)UnitGetPlrInfo(hUnit);
 	switch (ptMsg->dwClassId)
 	{
 	case 155:
-		if (!D2CommonStepTestGridBit(pRecord, 7, 0))
+		if (!StepTestGridBit(pRecord, 7, 0))
 		{
-			D2CommonQuestRecordSetBit(pRecord, 7, 0);
-			D2CommonQuestRecordSetBit(pRecord, 7, 13);
+			QuestRecordSetBit(pRecord, 7, 0);
+			QuestRecordSetBit(pRecord, 7, 13);
 			QuestsSendPlayerRecord(ptGame, hUnit);
 			ptClient = SUnitGetClient(hUnit);
 			if (ptInfo->bBusy != 1)
@@ -1548,11 +1547,11 @@ void __fastcall QuestsChangedLevel(GAME *ptGame  , UNIT *hUnit , QUESTLEVELMSG *
 				ptInfo->bBusy = 1;
 				SCmdSendVideo(ptClient, 2);
 			}
-			ptIntro = ((PLRINFO *)D2CommonUnitGetPlrInfo(hUnit))->ptIntro[ptGame->bDifficultyLevel];
+			ptIntro = ((PLRINFO *)UnitGetPlrInfo(hUnit))->ptIntro[ptGame->bDifficultyLevel];
 			for (i = 0; i < (int)arrsize(sgnQuestNpcsAct2); i++)
 				PlrIntroSetIntroduced(ptIntro, sgnQuestNpcsAct2[i]);
 		}
-		if (D2CommonStepTestGridBit(pRecord, 6, 13) == 1 && D2CommonStepTestGridBit(pRecord, 6, 0) == 1)
+		if (StepTestGridBit(pRecord, 6, 13) == 1 && StepTestGridBit(pRecord, 6, 0) == 1)
 		{
 			pQuestInfo = QuestsFind(ptGame, 6);
 			if (pQuestInfo && pQuestInfo->bActive)
@@ -1573,11 +1572,11 @@ void __fastcall QuestsChangedLevel(GAME *ptGame  , UNIT *hUnit , QUESTLEVELMSG *
 		A1Q4EnteredLevel(ptGame, hUnit);
 		break;
 	case 210:
-		if (!D2CommonStepTestGridBit(pRecord, 15, 0))
+		if (!StepTestGridBit(pRecord, 15, 0))
 		{
-			D2CommonQuestRecordSetBit(pRecord, 15, 0);
-			D2CommonQuestRecordSetBit(pRecord, 15, 13);
-			ptIntro = ((PLRINFO *)D2CommonUnitGetPlrInfo(hUnit))->ptIntro[ptGame->bDifficultyLevel];
+			QuestRecordSetBit(pRecord, 15, 0);
+			QuestRecordSetBit(pRecord, 15, 13);
+			ptIntro = ((PLRINFO *)UnitGetPlrInfo(hUnit))->ptIntro[ptGame->bDifficultyLevel];
 			for (i = 0; i < (int)arrsize(sgnQuestNpcsAct3); i++)
 				PlrIntroSetIntroduced(ptIntro, sgnQuestNpcsAct3[i]);
 			QuestsSendPlayerRecord(ptGame, hUnit);
@@ -1592,7 +1591,7 @@ void __fastcall QuestsChangedLevel(GAME *ptGame  , UNIT *hUnit , QUESTLEVELMSG *
 	}
 }
 
-void __fastcall QuestsObjectLevel(GAME *ptGame  , UNIT *hPlayer , DWORD dwLevelId, UNIT *hObject  )
+void __fastcall QuestsObjectLevel(GAME *ptGame, UNIT *hPlayer , DWORD dwLevelId, UNIT *hObject  )
 {
 	PLRINFO *ptInfo;
 	PLRINTRO *ptIntro;
@@ -1600,15 +1599,15 @@ void __fastcall QuestsObjectLevel(GAME *ptGame  , UNIT *hPlayer , DWORD dwLevelI
 	void *pRecord;
 	int i;
 
-	ptInfo = (PLRINFO *)D2CommonUnitGetPlrInfo(hPlayer);
-	pRecord = ((PLRINFO *)D2CommonUnitGetPlrInfo(hPlayer))->apQuestRecords[ptGame->bDifficultyLevel];
+	ptInfo = (PLRINFO *)UnitGetPlrInfo(hPlayer);
+	pRecord = ((PLRINFO *)UnitGetPlrInfo(hPlayer))->apQuestRecords[ptGame->bDifficultyLevel];
 	if (dwLevelId == 102)
 	{
-		if (D2CommonStepTestGridBit(pRecord, 23, 0))
+		if (StepTestGridBit(pRecord, 23, 0))
 			return;
-		D2CommonQuestRecordSetBit(pRecord, 23, 0);
-		D2CommonQuestRecordSetBit(pRecord, 23, 13);
-		ptIntro = ((PLRINFO *)D2CommonUnitGetPlrInfo(hPlayer))->ptIntro[ptGame->bDifficultyLevel];
+		QuestRecordSetBit(pRecord, 23, 0);
+		QuestRecordSetBit(pRecord, 23, 13);
+		ptIntro = ((PLRINFO *)UnitGetPlrInfo(hPlayer))->ptIntro[ptGame->bDifficultyLevel];
 		for (i = 0; i < (int)arrsize(sgnQuestNpcsAct4); i++)
 			PlrIntroSetIntroduced(ptIntro, sgnQuestNpcsAct4[i]);
 		QuestsSendPlayerRecord(ptGame, hPlayer);
@@ -1673,7 +1672,7 @@ BOOL __fastcall QuestsPlayersFind(QUESTPLAYERS *pPlayers, DWORD dwUnitId)
 	return FALSE;
 }
 
-BOOL __fastcall QuestsHasPlayer(QUEST *pQuest  , DWORD dwUnitId)
+BOOL __fastcall QuestsHasPlayer(QUEST *pQuest, DWORD dwUnitId)
 {
 	int nCount;
 	int i;
@@ -1692,7 +1691,7 @@ void __fastcall QuestsPlayersClear(QUESTPLAYERS *pPlayers)
 	pPlayers->wCount = 0;
 }
 
-void __fastcall QuestsPlayerLeft(QUEST *pQuest  , QUESTPARAM *pqParam )
+void __fastcall QuestsPlayerLeft(QUEST *pQuest, QUESTPARAM *pqParam )
 {
 	if (pQuest->tPlayers.wCount > 0)
 		QuestsPlayersRemove(&pQuest->tPlayers, pqParam->hPlayer->dwId);
@@ -1711,7 +1710,7 @@ void __fastcall QuestsFindSpot(GAMEROOM *hRoom, GAMECOORD *ptCoord, int nSize, D
 	int nX;
 
 	tStart = *ptCoord;
-	D2CommonDungeonRoomCopyRects(hRoom, atRect);
+	DungeonRoomCopyRects(hRoom, atRect);
 	for (nMax = 1; nMax < 100; nMax++)
 	{
 		for (nRow = nMax; nRow > -nMax; nRow -= 2)
@@ -1720,20 +1719,20 @@ void __fastcall QuestsFindSpot(GAMEROOM *hRoom, GAMECOORD *ptCoord, int nSize, D
 			ptCoord->dwY = nY;
 			hRow = hRoom;
 			if (nY < atRect[0].nY || nY >= atRect[0].nY + atRect[0].nHeight)
-				hRow = (GAMEROOM *)D2CommonDungeonFindRoomGame(hRoom, ptCoord->dwX, nY);
+				hRow = (GAMEROOM *)DungeonFindRoomGame(hRoom, ptCoord->dwX, nY);
 			if (!hRow)
 				continue;
 			for (nCol = -nMax; nCol < nMax; nCol += 2)
 			{
 				nX = tStart.dwX + nCol;
 				hCell = hRow;
-				D2CommonDungeonRoomCopyRects(hRow, atRect);
+				DungeonRoomCopyRects(hRow, atRect);
 				ptCoord->dwX = nX;
 				if (nX < atRect[0].nX || nX >= atRect[0].nX + atRect[0].nWidth)
-					hCell = (GAMEROOM *)D2CommonDungeonFindRoomGame(hRow, nX, ptCoord->dwY);
+					hCell = (GAMEROOM *)DungeonFindRoomGame(hRow, nX, ptCoord->dwY);
 				if (!hCell)
 					continue;
-				if (D2CommonCollisnTestArea(hCell, ptCoord->dwX, ptCoord->dwY, nSize * 2 + 1, nSize * 2 + 1, dwFlags))
+				if (CollisnTestArea(hCell, ptCoord->dwX, ptCoord->dwY, nSize * 2 + 1, nSize * 2 + 1, dwFlags))
 					continue;
 				if (ptCoord->dwX >= (DWORD)atRect[0].nX && ptCoord->dwX < (DWORD)(atRect[0].nX + atRect[0].nWidth) && ptCoord->dwY >= (DWORD)atRect[0].nY && ptCoord->dwY < (DWORD)(atRect[0].nY + atRect[0].nHeight))
 				{
@@ -1746,34 +1745,34 @@ void __fastcall QuestsFindSpot(GAMEROOM *hRoom, GAMECOORD *ptCoord, int nSize, D
 	*phRoom = NULL;
 }
 
-void __fastcall QuestsPlayerDone(QUEST *pQuest  , QUESTPARAM *pqParam )
+void __fastcall QuestsPlayerDone(QUEST *pQuest, QUESTPARAM *pqParam )
 {
 	GAME *ptGame;
-	void *pRecord;
+	QUESTBITARRAY *pRecord;
 
 	ptGame = pQuest->ptGame;
 	pRecord
-		= ((PLRINFO *)D2CommonUnitGetPlrInfo(pqParam->hPlayer))->apQuestRecords[ptGame->bDifficultyLevel];
-	if (D2CommonStepTestGridBit(pRecord, pQuest->eFilter, 1) != 1)
+		= ((PLRINFO *)UnitGetPlrInfo(pqParam->hPlayer))->apQuestRecords[ptGame->bDifficultyLevel];
+	if (StepTestGridBit(pRecord, pQuest->eFilter, 1) != 1)
 		return;
-	if (!D2CommonStepTestGridBit(pRecord, pQuest->eFilter, 0))
+	if (!StepTestGridBit(pRecord, pQuest->eFilter, 0))
 		return;
 	if (pQuest->tPlayers.wCount > 0)
 		QuestsPlayersRemove(&pQuest->tPlayers, pqParam->hPlayer->dwId);
 }
 
-void __fastcall QuestsSendPlayerRecord(GAME *ptGame  , UNIT *hUnit )
+void __fastcall QuestsSendPlayerRecord(GAME *ptGame, UNIT *hUnit )
 {
-	void *pRecord;
+	QUESTBITARRAY *pRecord;
 
-	pRecord = ((PLRINFO *)D2CommonUnitGetPlrInfo(hUnit))->apQuestRecords[ptGame->bDifficultyLevel];
+	pRecord = ((PLRINFO *)UnitGetPlrInfo(hUnit))->apQuestRecords[ptGame->bDifficultyLevel];
 	SCmdSendQuests(SUnitGetClient(hUnit), S2C_NPC_DIALOG, 6, 0, pRecord, 0);
 }
 
-void __fastcall QuestsPlayersSetStatus(GAME *ptGame  , QUESTPLAYERS *pPlayers , int nQuest, DWORD dwEvent)
+void __fastcall QuestsPlayersSetStatus(GAME *ptGame, QUESTPLAYERS *pPlayers , int nQuest, DWORD dwEvent)
 {
 	UNIT *hPlayer;
-	void *pRecord;
+	QUESTBITARRAY *pRecord;
 	int i;
 
 	for (i = 0; i < pPlayers->wCount; i++)
@@ -1781,19 +1780,19 @@ void __fastcall QuestsPlayersSetStatus(GAME *ptGame  , QUESTPLAYERS *pPlayers , 
 		hPlayer = SUnitFind(ptGame, UNIT_PLAYER, pPlayers->adwUnitIds[i]);
 		if (!hPlayer)
 			continue;
-		pRecord = ((PLRINFO *)D2CommonUnitGetPlrInfo(hPlayer))->apQuestRecords[ptGame->bDifficultyLevel];
-		if (D2CommonStepTestGridBit(pRecord, nQuest, 0) == 1)
+		pRecord = ((PLRINFO *)UnitGetPlrInfo(hPlayer))->apQuestRecords[ptGame->bDifficultyLevel];
+		if (StepTestGridBit(pRecord, nQuest, 0) == 1)
 			continue;
-		if (D2CommonStepTestGridBit(pRecord, nQuest, 1) == 1)
+		if (StepTestGridBit(pRecord, nQuest, 1) == 1)
 			continue;
-		D2CommonQuestRecordSetBit(pRecord, nQuest, 13);
-		D2CommonQuestRecordSetBit(pRecord, nQuest, 1);
+		QuestRecordSetBit(pRecord, nQuest, 13);
+		QuestRecordSetBit(pRecord, nQuest, 1);
 		if (dwEvent)
 			SUnitSetEvent(hPlayer, dwEvent, hPlayer);
 	}
 }
 
-void __fastcall QuestsSendUnitMessage(UNIT *hPlayer  , UNIT *hUnit , WORD wMessage)
+void __fastcall QuestsSendUnitMessage(UNIT *hPlayer, UNIT *hUnit , WORD wMessage)
 {
 	CLIENT *ptClient;
 	QUESTSYSMSG tMsg;
@@ -1808,13 +1807,13 @@ void __fastcall QuestsSendUnitMessage(UNIT *hPlayer  , UNIT *hUnit , WORD wMessa
 	SCmdSendUnitMessage(ptClient, (const SCMDSYSTEMMSG *)&tMsg);
 }
 
-void __fastcall QuestsSetAll(GAME *ptGame  , BYTE bValue)
+void __fastcall QuestsSetAll(GAME *ptGame, BYTE bValue)
 {
 	ptGame->pQuestHead->bTrigger = bValue;
 	SUnitIterate(ptGame, UNIT_PLAYER, NULL, QuestsSendAllCb);
 }
 
-BOOL __fastcall QuestsSendAllCb(GAME *ptGame  , UNIT *hUnit  , void *pArg)
+BOOL __fastcall QuestsSendAllCb(GAME *ptGame, UNIT *hUnit, void *pArg)
 {
 	QUESTFLAGMSG tFlag;
 
@@ -1825,14 +1824,14 @@ BOOL __fastcall QuestsSendAllCb(GAME *ptGame  , UNIT *hUnit  , void *pArg)
 	return FALSE;
 }
 
-void __fastcall QuestsTextMessage(GAME *ptGame  , UNIT *hUnit , UNIT *hNpc)
+void __fastcall QuestsTextMessage(GAME *ptGame, UNIT *hUnit , UNIT *hNpc)
 {
 	QUESTPARAM tParam;
 	QUESTSYSMSG tMsg;
 	CLIENT *ptClient;
-	void *pText;
+	TEXTNODE *pText;
 
-	pText = (void *)D2CommonTextListNew(ptGame->pMemPool);
+	pText = (TEXTNODE *)TextListNew(ptGame->pMemPool);
 	ptClient = SUnitGetClient(hUnit);
 	tParam.ptGame = ClientGetGame(ptClient);
 	tParam.hEventUnit = hNpc;
@@ -1843,13 +1842,13 @@ void __fastcall QuestsTextMessage(GAME *ptGame  , UNIT *hUnit , UNIT *hNpc)
 	tMsg.bCmd = 39;
 	tMsg.field_02 = hNpc->dwId;
 	tMsg.field_01 = (BYTE)hNpc->eType;
-	D2CommonTextListPack(pText, &tMsg.field_06);
+	TextListPack(pText, (TEXTLISTMSG *)&tMsg.field_06);
 	SCmdSendUnitMessage(ptClient, (const SCMDSYSTEMMSG *)&tMsg);
-	D2CommonTextListFree(pText);
+	TextListFree(pText);
 	QuestsSendRecord(ptGame, ptClient);
 }
 
-BOOL __fastcall QuestsPortalSpot(GAME *ptGame  , GAMECOORD *ptCoord, int nType, GAMEROOM **phRoom)
+BOOL __fastcall QuestsPortalSpot(GAME *ptGame, GAMECOORD *ptCoord, int nType, GAMEROOM **phRoom)
 {
 	if (nType == 73)
 		return A2Q6PortalSpot(ptGame, ptCoord, phRoom);
@@ -1863,22 +1862,22 @@ BOOL __fastcall QuestsOperateObject(OBJOPERATE *pObjectParam  )
 
 	if (!pObjectParam->hObject->dwMode)
 	{
-		D2CommonUnitGetPosition(pObjectParam->hObject, &tCoord);
-		ptObjectTxt = (MISSOBJECTSTXT *)D2CommonObjTblsGetObject(pObjectParam->dwClassId);
+		UnitGetPosition(pObjectParam->hObject, &tCoord);
+		ptObjectTxt = (MISSOBJECTSTXT *)ObjTblsGetObject(pObjectParam->dwClassId);
 		if (ptObjectTxt->Mode[1])
 		{
-			D2CommonUnitSetMode(pObjectParam->hObject, 1);
+			UnitSetMode(pObjectParam->hObject, 1);
 			EventAdd(pObjectParam->ptGame, pObjectParam->hObject, 1, (int)(((DWORD)ptObjectTxt->FrameCnt[1] >> 8) + pObjectParam->ptGame->nFrame));
 		}
 		else
-			D2CommonUnitSetMode(pObjectParam->hObject, 2);
+			UnitSetMode(pObjectParam->hObject, 2);
 		pObjectParam->hObject->dwFlags0 &= ~2u;
 		return TRUE;
 	}
 	return FALSE;
 }
 
-void __fastcall QuestsSendFlag(UNIT *hUnit  , DWORD bQuest)
+void __fastcall QuestsSendFlag(UNIT *hUnit, DWORD bQuest)
 {
 	QUESTSTATEMSG tMsg;
 
@@ -1888,19 +1887,19 @@ void __fastcall QuestsSendFlag(UNIT *hUnit  , DWORD bQuest)
 	SCmdSendQuestStatus(SUnitGetClient(hUnit), &tMsg);
 }
 
-void __fastcall QuestsSendFlagInAct(UNIT *hUnit  , DWORD bQuest, DWORD bAct)
+void __fastcall QuestsSendFlagInAct(UNIT *hUnit, DWORD bQuest, DWORD bAct)
 {
 	QUESTSTATEMSG tMsg;
 	GAMEROOM *hRoom;
 	int nLevelId;
 
-	hRoom = (GAMEROOM *)D2CommonUnitGetPathRoom(hUnit);
+	hRoom = (GAMEROOM *)UnitGetPathRoom(hUnit);
 	if (hRoom)
 	{
-		nLevelId = (int)D2CommonDungeonRoomGetLevelId(hRoom);
+		nLevelId = (int)DungeonRoomGetLevelId(hRoom);
 		if (!nLevelId)
 			return;
-		if (D2CommonGetActNum(nLevelId) < (BYTE)bAct)
+		if (DrlgGetActNum(nLevelId) < (BYTE)bAct)
 			return;
 	}
 	tMsg.bCmd = 93;
@@ -1910,7 +1909,7 @@ void __fastcall QuestsSendFlagInAct(UNIT *hUnit  , DWORD bQuest, DWORD bAct)
 	SCmdSendQuestStatus(SUnitGetClient(hUnit), &tMsg);
 }
 
-void __fastcall QuestsDropItem(QUEST *pQuest  , QUESTPARAM *pqParam , int nTreasureClass)
+void __fastcall QuestsDropItem(QUEST *pQuest, QUESTPARAM *pqParam , int nTreasureClass)
 {
 	void *ptTreasureClass;
 	UNIT *hItem;
@@ -1921,12 +1920,12 @@ void __fastcall QuestsDropItem(QUEST *pQuest  , QUESTPARAM *pqParam , int nTreas
 	int nTries;
 
 	dwQuality = 5;
-	dwRoll = D2CommonSeedRand(QuestsGetSeed(pQuest->ptGame), 100);
+	dwRoll = SeedRand(QuestsGetSeed(pQuest->ptGame), 100);
 	if (dwRoll < 60)
 		dwQuality = 6;
 	else if (dwRoll < 90)
 		dwQuality = 7;
-	ptTreasureClass = (void *)D2CommonMonsterTblsGetTreasureClass(nTreasureClass);
+	ptTreasureClass = (void *)MonsterTblsGetTreasureClass(nTreasureClass);
 	if (!ptTreasureClass)
 		return;
 	dwCode = ITEMSModeDrawCode(pQuest->ptGame, (struct ITEMCODELIST *)ptTreasureClass, pqParam->hEventUnit, TRUE);
@@ -1941,12 +1940,12 @@ void __fastcall QuestsDropItem(QUEST *pQuest  , QUESTPARAM *pqParam , int nTreas
 		if (hItem)
 		{
 			nTries++;
-			if (D2CommonITEMSDataGetModType(hItem) == dwQuality)
+			if (ITEMSDataGetModType(hItem) == dwQuality)
 			{
 				pqParam->hEventUnit->dwDropItemCode = 0;
 				return;
 			}
-			if (dwQuality == 7 && D2CommonITEMSDataGetModType(hItem) == 6)
+			if (dwQuality == 7 && ITEMSDataGetModType(hItem) == 6)
 			{
 				pqParam->hEventUnit->dwDropItemCode = 0;
 				return;

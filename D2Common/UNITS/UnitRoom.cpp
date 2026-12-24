@@ -22,12 +22,12 @@ static BOOL sTestUnitInRoom(PTUNIT hUnit, PTDUNGEONROOM hRoom)
 	nY = (int)UnitGetY(hUnit);
 	if (!DungeonTestRoomGame(hRoom, nX, nY))
 	{
-		FogErrorManagerLog("----------------------------------------------------------------");
-		FogErrorManagerLog("Assertion Error");
-		FogErrorManagerLog("FILE:%s  LINE:%d", D2_THIS_FILE, __LINE__);
-		FogErrorManagerLog("sTestUnitInRoom( %08x, %08x )", hUnit, hRoom);
-		FogErrorManagerLog("UnitType:%d  UnitClass:%d  UnitMode:%d", hUnit->eType, hUnit->dwClassId, hUnit->dwMode);
-		FogErrorManagerLog("Unit XY:%d,%d  Room Coords: (%d,%d) - (%d,%d)", nX, nY, atCopy[0].nX, atCopy[0].nY, atCopy[0].nX + atCopy[0].nWidth, atCopy[0].nY + atCopy[0].nHeight);
+		ErrorManagerLog("----------------------------------------------------------------");
+		ErrorManagerLog("Assertion Error");
+		ErrorManagerLog("FILE:%s  LINE:%d", D2_THIS_FILE, __LINE__);
+		ErrorManagerLog("sTestUnitInRoom( %08x, %08x )", hUnit, hRoom);
+		ErrorManagerLog("UnitType:%d  UnitClass:%d  UnitMode:%d", hUnit->eType, hUnit->dwClassId, hUnit->dwMode);
+		ErrorManagerLog("Unit XY:%d,%d  Room Coords: (%d,%d) - (%d,%d)", nX, nY, atCopy[0].nX, atCopy[0].nY, atCopy[0].nX + atCopy[0].nWidth, atCopy[0].nY + atCopy[0].nHeight);
 		return FALSE;
 	}
 	for (ptWalk = hRoom->ptUnitFirst; ptWalk != NULL; ptWalk = ptWalk->ptRoomNext)

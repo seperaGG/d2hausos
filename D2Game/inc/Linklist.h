@@ -21,6 +21,17 @@ static inline void LinkListInit(LINK *ptList)
 	ptList->ptNext = ptList;
 }
 
+
+static inline BOOL LinkListIsEmpty(LINK *ptList)
+{
+	return ptList->ptNext == ptList;
+}
+
+static inline LINK *LinkListGetEnd(LINK *ptList)
+{
+	return ptList;
+}
+
 static inline LINK *LinkListGetHead(LINK *ptList)
 {
 	if (ptList->ptNext != ptList)
@@ -39,8 +50,6 @@ static inline LINK *LinkListGetTail(LINK *ptList)
 
 static inline void LinkListInsertAfter(LINK *ptPrev, LINK *ptLink)
 {
-	D2_OPAQUE(ptPrev);
-	D2_OPAQUE(ptLink);
 #line 108
 	D2ASSERT(ptPrev);
 #line 109
@@ -53,8 +62,6 @@ static inline void LinkListInsertAfter(LINK *ptPrev, LINK *ptLink)
 
 static inline void LinkListInsertHead(LINK *ptList, LINK *ptLink)
 {
-	D2_OPAQUE(ptList);
-	D2_OPAQUE(ptLink);
 #line 119
 	D2ASSERT(ptList);
 #line 120
@@ -67,7 +74,6 @@ static inline void LinkListInsertHead(LINK *ptList, LINK *ptLink)
 
 static inline void LinkListInsertTail(LINK *ptList, LINK *ptLink)
 {
-	D2_OPAQUE(ptList);
 #line 127
 	D2ASSERT(ptList);
 	LinkListInsertAfter(ptList->ptPrev, ptLink);
@@ -75,7 +81,6 @@ static inline void LinkListInsertTail(LINK *ptList, LINK *ptLink)
 
 static inline LINK *LinkListUnlink(LINK *ptLink)
 {
-	D2_OPAQUE(ptLink);
 #line 135
 	D2ASSERT(ptLink);
 	ptLink->ptPrev->ptNext = ptLink->ptNext;

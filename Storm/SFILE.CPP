@@ -103,6 +103,11 @@ inline void SFileArchiveRelease(ARCHIVEREC *ptArchive)
 	}
 }
 
+struct EVENTREC : TSLinkedNode<EVENTREC>
+{
+	HANDLE		hEvent;
+};
+
 struct FILEREC : TSLinkedNode<FILEREC>
 {
 	char		szName[260];
@@ -135,12 +140,7 @@ struct FILEREC : TSLinkedNode<FILEREC>
 	}
 };
 
-inline void SFileAddRef(FILEREC *ptFile)
-{
-	if (ptFile)
-		ptFile->nRefCount++;
-}
-
+extern void SFileAddRef(FILEREC *ptFile);
 inline void __fastcall SFileRelease(FILEREC *ptFile);
 
 struct AUDIOSTREAM : TSLinkedNode<AUDIOSTREAM>
@@ -209,11 +209,6 @@ struct REQUEST : TSLinkedNode<REQUEST>
 struct FILECALLBACK
 {
 	void		(__stdcall *field_00)(BYTE *pbKey, DWORD dwBytes, FILECALLBACK *ptRecord);
-};
-
-struct EVENTREC : TSLinkedNode<EVENTREC>
-{
-	HANDLE		hEvent;
 };
 
 struct EXPLODEPARAM
@@ -1179,6 +1174,12 @@ void __fastcall SFileStartThread(void)
 	SetThreadPriority(s_cdthread, THREAD_PRIORITY_ABOVE_NORMAL);
 }
 
+inline void SFileAddRef(FILEREC *ptFile)
+{
+	if (ptFile)
+		ptFile->nRefCount++;
+}
+
 DWORD __stdcall SFileThreadProc(void *pParam)
 {
 	DWORD dwLast;
@@ -2010,72 +2011,6 @@ DWORD __stdcall SFileGetFileSize(HANDLE hFile, DWORD *pdwFileSizeHigh)
 	dwSize = ptFile->ptBlock->dwSize;
 	s_critsect.Leave();
 	return dwSize;
-}
-
-DWORD __fastcall SFileMixName(const char *pszName, DWORD *pdwHashA, DWORD *pdwHashB)
-{
-	DWORD dwSeed1;
-	DWORD dwSeed2;
-	DWORD dwSeed3;
-	DWORD dwLength;
-	char ch;
-
-	dwSeed1 = 2146271213;
-	dwSeed2 = 0xEEEEEEEE;
-	dwSeed3 = 324508639;
-	dwLength = 0;
-	while (*pszName)
-	{
-		ch = *pszName++;
-		if (ch >= 'a' && ch <= 'z')
-			ch -= 'a' - 'A';
-		if (ch == '/')
-			ch = '\\';
-		dwSeed1 = (dwSeed1 << 5) + (dwSeed1 >> 27) + (BYTE)ch + dwSeed2;
-		dwSeed2 = (BYTE)ch + dwSeed1 + dwSeed2 + (dwSeed2 << 5) + 3;
-		dwSeed3 ^= dwSeed1 * 31 + dwSeed2;
-		dwLength++;
-	}
-	pszName -= dwLength;
-	while (dwLength)
-	{
-		ch = pszName[--dwLength];
-		if (ch == '.' || ch == '\\')
-			break;
-		dwSeed3 = (dwSeed3 >> 3) ^ (dwSeed3 << 29) ^ (BYTE)ch;
-		dwSeed2 += dwSeed3 * 7;
-	}
-	dwSeed1 += dwSeed3 >> 3;
-	dwSeed2 ^= dwSeed1 << 7;
-	dwSeed3 -= dwSeed2 >> 11;
-	dwSeed1 ^= dwSeed3 * 9;
-	dwSeed2 += dwSeed1 >> 13;
-	dwSeed3 ^= dwSeed2 << 3;
-	dwSeed1 -= dwSeed3 >> 17;
-	dwSeed2 ^= dwSeed1 * 5;
-	dwSeed3 += dwSeed2 >> 7;
-	dwSeed1 ^= dwSeed3 << 11;
-	dwSeed2 -= dwSeed1 >> 5;
-	dwSeed3 ^= dwSeed2 * 33;
-	dwSeed1 += dwSeed2 >> 9;
-	dwSeed2 ^= dwSeed3 << 5;
-	dwSeed3 -= dwSeed1 >> 15;
-	dwSeed1 ^= dwSeed2 * 17;
-	dwSeed2 += dwSeed3 >> 19;
-	dwSeed3 ^= dwSeed1 << 13;
-	dwSeed1 -= dwSeed2 >> 21;
-	dwSeed2 ^= dwSeed3 * 3;
-	dwSeed3 += dwSeed1 >> 23;
-	dwSeed1 ^= dwSeed2 << 9;
-	dwSeed2 -= dwSeed3 >> 25;
-	dwSeed3 ^= dwSeed1 * 65;
-	dwSeed1 += dwSeed3 >> 29;
-	dwSeed2 ^= dwSeed1 << 15;
-	if (pdwHashA)
-		*pdwHashA = dwSeed1 ^ dwLength;
-	if (pdwHashB)
-		*pdwHashB = dwSeed2 ^ dwSeed3;
-	return dwSeed3;
 }
 
 BOOL __stdcall SFileLoadFile(const char *pszName, void **ppBuffer, DWORD *pdwSize, DWORD dwExtra, LPOVERLAPPED ptOverlapped)

@@ -25,19 +25,19 @@ int __fastcall Direct3DDetect(HINSTANCE hInstance)
 
 	try
 	{
-		ptInfo = (VIDTSTSYSINFO *)FogErrorManagerGetSysInfo();
+		ptInfo = (VIDTSTSYSINFO *)ErrorManagerGetSysInfo();
 		if (ptInfo->dwOsType == 3 && !(ptInfo->fVersion >= 5.0f))
 		{
-			FogErrorManagerLog("***** Windows NT versions less than 5.0 don't support Direct3D acceleration!");
+			ErrorManagerLog("***** Windows NT versions less than 5.0 don't support Direct3D acceleration!");
 			return 0;
 		}
-		FogErrorManagerLog("Detecting boards which support Direct3D...");
+		ErrorManagerLog("Detecting boards which support Direct3D...");
 		sgnD3DDevices = 0;
 		SetLastError(0);
 		sghD3DWindow = CreateWindowExA(WS_EX_APPWINDOW, gszEnumClass, sgszD3DWindowName, WS_POPUP | WS_MINIMIZE, 0, 0, 640, 480, NULL, NULL, hInstance, NULL);
 		if (!sghD3DWindow)
 		{
-			FogErrorManagerLog("***** Failed to create window for D3D enumeration= %d", GetLastError());
+			ErrorManagerLog("***** Failed to create window for D3D enumeration= %d", GetLastError());
 			return 0;
 		}
 		hResult = DirectDrawEnumerateA(sEnumerateD3DDevices, NULL);
@@ -46,16 +46,16 @@ int __fastcall Direct3DDetect(HINSTANCE hInstance)
 	}
 	catch (...)
 	{
-		FogErrorManagerLog(" ** Caught a failure in Direct3DDetect ** ");
+		ErrorManagerLog(" ** Caught a failure in Direct3DDetect ** ");
 	}
 	if (sghD3DWindow)
 	{
 		DestroyWindow(sghD3DWindow);
-		FogErrorManagerLog("Destroyed D3D window.");
+		ErrorManagerLog("Destroyed D3D window.");
 	}
 	if (!sgnD3DDevices)
 	{
-		FogErrorManagerLog("Found no valid Direct3D devices to use!");
+		ErrorManagerLog("Found no valid Direct3D devices to use!");
 		return 0;
 	}
 	try
@@ -67,7 +67,7 @@ int __fastcall Direct3DDetect(HINSTANCE hInstance)
 	}
 	catch (...)
 	{
-		FogErrorManagerLog(" ** Caught a failure in Direct3DDetect ** ");
+		ErrorManagerLog(" ** Caught a failure in Direct3DDetect ** ");
 	}
 	return nResult;
 }
@@ -103,10 +103,10 @@ BOOL __stdcall sEnumerateD3DDevices(GUID *ptGuid, LPSTR pszDescription, LPSTR ps
 	{
 		try
 		{
-			ptInfo = (VIDTSTSYSINFO *)FogErrorManagerGetSysInfo();
+			ptInfo = (VIDTSTSYSINFO *)ErrorManagerGetSysInfo();
 			if (sgnD3DDevices >= VIDTST_DISPLAYS)
 			{
-				FogErrorManagerLog("***** Exceeded Maximum Display Count (%d >= %d)", sgnD3DDevices, VIDTST_DISPLAYS);
+				ErrorManagerLog("***** Exceeded Maximum Display Count (%d >= %d)", sgnD3DDevices, VIDTST_DISPLAYS);
 				return FALSE;
 			}
 			ptInfoDev = &sgatD3DDevices[sgnD3DDevices];
@@ -137,14 +137,14 @@ BOOL __stdcall sEnumerateD3DDevices(GUID *ptGuid, LPSTR pszDescription, LPSTR ps
 				strncpy(ptInfoDev->szName, tId.szName, 256);
 			else
 				strncpy(ptInfoDev->szName, pszName, 256);
-			FogErrorManagerLog("\tChecking capabilities of %s...", ptInfoDev->szName);
+			ErrorManagerLog("\tChecking capabilities of %s...", ptInfoDev->szName);
 			if (hResult == 0)
 			{
 				if (tId.dwVendorId == 32902)
 				{
 					if (tId.dwDeviceId == 30720)
 					{
-						FogErrorManagerLog("\t\t%s is based on the Intel i740 chipset and has problems running " "Diablo II under Direct3D.", ptInfoDev->szName);
+						ErrorManagerLog("\t\t%s is based on the Intel i740 chipset and has problems running " "Diablo II under Direct3D.", ptInfoDev->szName);
 						break;
 					}
 				}
@@ -152,7 +152,7 @@ BOOL __stdcall sEnumerateD3DDevices(GUID *ptGuid, LPSTR pszDescription, LPSTR ps
 				{
 					if (tId.dwDeviceId == 214)
 					{
-						FogErrorManagerLog("\t\t%s is based on the Cirrus Logic 546X chipset and has problems " "running Diablo II under Direct3D.", ptInfoDev->szName);
+						ErrorManagerLog("\t\t%s is based on the Cirrus Logic 546X chipset and has problems " "running Diablo II under Direct3D.", ptInfoDev->szName);
 						break;
 					}
 				}
@@ -160,7 +160,7 @@ BOOL __stdcall sEnumerateD3DDevices(GUID *ptGuid, LPSTR pszDescription, LPSTR ps
 				{
 					if (tId.dwDeviceId == 25350)
 					{
-						FogErrorManagerLog("\t\t%s is based on the SiS 530 chipset and has problems running " "Diablo II under Direct3D.", ptInfoDev->szName);
+						ErrorManagerLog("\t\t%s is based on the SiS 530 chipset and has problems running " "Diablo II under Direct3D.", ptInfoDev->szName);
 						break;
 					}
 				}
@@ -168,20 +168,20 @@ BOOL __stdcall sEnumerateD3DDevices(GUID *ptGuid, LPSTR pszDescription, LPSTR ps
 				{
 					if (tId.dwDeviceId == 15623)
 					{
-						FogErrorManagerLog("\t\t%s is based on the FireGL 1000 Pro chipset and has problems running " "Diablo II under Direct3D.", ptInfoDev->szName);
+						ErrorManagerLog("\t\t%s is based on the FireGL 1000 Pro chipset and has problems running " "Diablo II under Direct3D.", ptInfoDev->szName);
 						break;
 					}
 				}
 				else if ((tId.dwVendorId == 4634 && (tId.dwDeviceId == 1 || tId.dwDeviceId == 2 || tId.dwDeviceId == 3 || tId.dwDeviceId == 5)) || (tId.dwVendorId == 4418 && tId.dwDeviceId == 25661) || (tId.dwVendorId == 4313 && tId.dwDeviceId == 34342))
 				{
-					FogErrorManagerLog("\t\t%s is based on a 3Dfx chipset and has limited texturing capabilities " "under Direct3D.", ptInfoDev->szName);
+					ErrorManagerLog("\t\t%s is based on a 3Dfx chipset and has limited texturing capabilities " "under Direct3D.", ptInfoDev->szName);
 					break;
 				}
 				dwVendor = tId.dwVendorId;
 				dwDevice = tId.dwDeviceId;
 				ptInfoDev->dwVendorId = dwVendor;
 				ptInfoDev->dwDeviceId = dwDevice;
-				FogErrorManagerLog("\t\tVendorID = 0x%08x, DeviceID = 0x%08x", dwVendor, dwDevice);
+				ErrorManagerLog("\t\tVendorID = 0x%08x, DeviceID = 0x%08x", dwVendor, dwDevice);
 			}
 			hResult = sgpD3DDDraw4->lpVtbl->field_00(sgpD3DDDraw4, &IID_IDirect3D3, (void **)&sgpD3D);
 			if (hResult != 0)
@@ -203,7 +203,7 @@ BOOL __stdcall sEnumerateD3DDevices(GUID *ptGuid, LPSTR pszDescription, LPSTR ps
 			}
 			if (!ptInfoDev->nModes)
 			{
-				FogErrorManagerLog("\t\tCouldn't find any valid display modes.");
+				ErrorManagerLog("\t\tCouldn't find any valid display modes.");
 				break;
 			}
 			f32 = FALSE;
@@ -225,22 +225,22 @@ BOOL __stdcall sEnumerateD3DDevices(GUID *ptGuid, LPSTR pszDescription, LPSTR ps
 			}
 			if (f32)
 			{
-				FogErrorManagerLog("\t\tSupports 32 bit cutscenes.");
+				ErrorManagerLog("\t\tSupports 32 bit cutscenes.");
 				ptInfoDev->dwFlags |= gdwBitMasks[7];
 			}
 			if (f24)
 			{
-				FogErrorManagerLog("\t\tSupports 24 bit cutscenes.");
+				ErrorManagerLog("\t\tSupports 24 bit cutscenes.");
 				ptInfoDev->dwFlags |= gdwBitMasks[8];
 			}
 			if (!fUi)
 			{
-				FogErrorManagerLog("\t\tCouldn't find valid display mode for user interface screens.");
+				ErrorManagerLog("\t\tCouldn't find valid display mode for user interface screens.");
 				fFail = TRUE;
 			}
 			if (!fGame)
 			{
-				FogErrorManagerLog("\t\tCouldn't find valid display mode for game screens.");
+				ErrorManagerLog("\t\tCouldn't find valid display mode for game screens.");
 				break;
 			}
 			if (fFail)
@@ -284,23 +284,23 @@ BOOL __stdcall sEnumerateD3DDevices(GUID *ptGuid, LPSTR pszDescription, LPSTR ps
 			}
 			if (!(tCaps.field_04 & 1))
 			{
-				FogErrorManagerLog("\t\tDoesn't appear to support 3D.");
+				ErrorManagerLog("\t\tDoesn't appear to support 3D.");
 				break;
 			}
 			if (tCaps.field_08 & 131072)
 				ptInfoDev->dwFlags |= gdwBitMasks[4];
 			else
-				FogErrorManagerLog("\t\tDoesn't support gamma control.");
+				ErrorManagerLog("\t\tDoesn't support gamma control.");
 			if (tCaps.field_08 & 1048576)
 			{
 				ptInfoDev->dwFlags |= gdwBitMasks[5];
-				FogErrorManagerLog("\t\tSupports gamma calibration.");
+				ErrorManagerLog("\t\tSupports gamma calibration.");
 			}
 
 			sgpD3D->lpVtbl->field_20(sgpD3D, &IID_IDirect3DHALDevice, ptBack, &ptDevice, NULL);
 			if (!ptDevice)
 			{
-				FogErrorManagerLog("\t\tDoesn't appear to have hardware 3D support");
+				ErrorManagerLog("\t\tDoesn't appear to have hardware 3D support");
 				break;
 			}
 			tHal.dwSize = sizeof(tHal);
@@ -313,29 +313,29 @@ BOOL __stdcall sEnumerateD3DDevices(GUID *ptGuid, LPSTR pszDescription, LPSTR ps
 			}
 			if (!(tHal.dwTexMemFlags & 512))
 			{
-				FogErrorManagerLog("\t\tDoesn't support textures in video memory!");
+				ErrorManagerLog("\t\tDoesn't support textures in video memory!");
 				break;
 			}
 			if (tHal.dwTextureFlags & 256)
-				FogErrorManagerLog("\t\tSupports non-power of two textures.");
+				ErrorManagerLog("\t\tSupports non-power of two textures.");
 			if (tHal.field_04 & 64)
 			{
 				if (!(tHal.dwTextureFlags & 1))
-					FogErrorManagerLog("\t\tDoes not support perspective correct textures!");
+					ErrorManagerLog("\t\tDoes not support perspective correct textures!");
 				if (tHal.dwTextureFlags & 32)
 				{
-					FogErrorManagerLog("\t\tRequires square textures!");
+					ErrorManagerLog("\t\tRequires square textures!");
 					ptInfoDev->dwFlags |= gdwBitMasks[2];
 					break;
 				}
 				if (tHal.field_88 & 32)
 					ptInfoDev->dwFlags |= gdwBitMasks[3];
 				else
-					FogErrorManagerLog("\t\tDoesn't support mipmapping.");
+					ErrorManagerLog("\t\tDoesn't support mipmapping.");
 
 				ptInfoDev->dwVidMemTotal = tCaps.dwVidMemTotal;
 				ptInfoDev->dwVidMemFree = tCaps.dwVidMemFree;
-				FogErrorManagerLog("\t\tVideo Memory Total= %2.3f MB, Free= %2.3f MB", ptInfoDev->dwVidMemTotal / VIDTST_MB, tCaps.dwVidMemFree / VIDTST_MB);
+				ErrorManagerLog("\t\tVideo Memory Total= %2.3f MB, Free= %2.3f MB", ptInfoDev->dwVidMemTotal / VIDTST_MB, tCaps.dwVidMemFree / VIDTST_MB);
 				VTDDSCAPS tMemCaps;
 
 				memset(&tMemCaps, 0, sizeof(tMemCaps));
@@ -346,7 +346,7 @@ BOOL __stdcall sEnumerateD3DDevices(GUID *ptGuid, LPSTR pszDescription, LPSTR ps
 					VidTstLogDDrawError("Failed to get available texture memory", hResult);
 					break;
 				}
-				FogErrorManagerLog("\t\tTexture Memory Total= %2.3f MB, Free= %2.3f MB", ptInfoDev->dwTexMemTotal / VIDTST_MB, ptInfoDev->dwTexMemFree / VIDTST_MB);
+				ErrorManagerLog("\t\tTexture Memory Total= %2.3f MB, Free= %2.3f MB", ptInfoDev->dwTexMemTotal / VIDTST_MB, ptInfoDev->dwTexMemFree / VIDTST_MB);
 				memset(&tMemCaps, 0, sizeof(tMemCaps));
 				tMemCaps.field_00 = 268455936;
 				hResult = sgpD3DDDraw4->lpVtbl->field_5c(sgpD3DDDraw4, &tMemCaps, &ptInfoDev->dwLocalTotal, &ptInfoDev->dwLocalFree);
@@ -355,7 +355,7 @@ BOOL __stdcall sEnumerateD3DDevices(GUID *ptGuid, LPSTR pszDescription, LPSTR ps
 					VidTstLogDDrawError("Failed to get available local texture memory", hResult);
 					break;
 				}
-				FogErrorManagerLog("\t\t\tLocal Total= %2.3f MB, Free= %2.3f MB", ptInfoDev->dwLocalTotal / VIDTST_MB, ptInfoDev->dwLocalFree / VIDTST_MB);
+				ErrorManagerLog("\t\t\tLocal Total= %2.3f MB, Free= %2.3f MB", ptInfoDev->dwLocalTotal / VIDTST_MB, ptInfoDev->dwLocalFree / VIDTST_MB);
 				if ((tCaps.field_08 & 512) && (tHal.dwTexMemFlags & 4096))
 				{
 					ptInfoDev->dwFlags |= gdwBitMasks[1];
@@ -365,13 +365,13 @@ BOOL __stdcall sEnumerateD3DDevices(GUID *ptGuid, LPSTR pszDescription, LPSTR ps
 					if (hResult != 0)
 						VidTstLogDDrawError("Failed to get available AGP texture memory", hResult);
 					else
-						FogErrorManagerLog("\t\t\tAGP Total= %2.3f MB, Free= %2.3f MB", ptInfoDev->dwAgpTotal / VIDTST_MB, ptInfoDev->dwAgpFree / VIDTST_MB);
+						ErrorManagerLog("\t\t\tAGP Total= %2.3f MB, Free= %2.3f MB", ptInfoDev->dwAgpTotal / VIDTST_MB, ptInfoDev->dwAgpFree / VIDTST_MB);
 				}
 				else
-					FogErrorManagerLog("\t\t\tDoes not support texturing from AGP memory.");
+					ErrorManagerLog("\t\t\tDoes not support texturing from AGP memory.");
 				if (ptInfoDev->dwTexMemFree < 6291456)
 				{
-					FogErrorManagerLog("\t\tDoesn't have enough free texture memory (%.1f MB) to adequately run " "Diablo II!", 6.0);
+					ErrorManagerLog("\t\tDoesn't have enough free texture memory (%.1f MB) to adequately run " "Diablo II!", 6.0);
 					break;
 				}
 
@@ -382,10 +382,10 @@ BOOL __stdcall sEnumerateD3DDevices(GUID *ptGuid, LPSTR pszDescription, LPSTR ps
 					break;
 				}
 				if (ptInfoDev->dwFlags & gdwBitMasks[9])
-					FogErrorManagerLog("\t\tSupports 1555 textures.");
+					ErrorManagerLog("\t\tSupports 1555 textures.");
 				else
 				{
-					FogErrorManagerLog("\t\tDoes not support any of the necessary texture formats!");
+					ErrorManagerLog("\t\tDoes not support any of the necessary texture formats!");
 					fFail = TRUE;
 				}
 				if (fFail)
@@ -420,14 +420,14 @@ BOOL __stdcall sEnumerateD3DDevices(GUID *ptGuid, LPSTR pszDescription, LPSTR ps
 					gfD3D1Found = nRecommend;
 				}
 				sgnD3DDevices++;
-				FogErrorManagerLog("\t\tPassed requirements for Diablo II.");
+				ErrorManagerLog("\t\tPassed requirements for Diablo II.");
 			}
 			else
-				FogErrorManagerLog("\t\tDoes not support triangles!");
+				ErrorManagerLog("\t\tDoes not support triangles!");
 		}
 		catch (...)
 		{
-			FogErrorManagerLog(" ** Caught a failure in sEnumerateD3DDevices ** ");
+			ErrorManagerLog(" ** Caught a failure in sEnumerateD3DDevices ** ");
 			if (sgnD3DDevices == 0)
 				gatVideoSlots[2].dwRecommend = 0;
 			else if (sgnD3DDevices == 1)
@@ -463,7 +463,7 @@ BOOL __stdcall sEnumerateD3DDevices(GUID *ptGuid, LPSTR pszDescription, LPSTR ps
 	}
 	catch (...)
 	{
-		FogErrorManagerLog(" ** Couldn't clean up sEnumerateD3DDevices ** ");
+		ErrorManagerLog(" ** Couldn't clean up sEnumerateD3DDevices ** ");
 	}
 	return TRUE;
 }
@@ -487,7 +487,7 @@ BOOL __stdcall VidTstEnumD3DModes(VTSURFDESC *ptDesc, VTD3DDEVICEINFO *ptDevice)
 			return FALSE;
 		if (ptDevice->nModes >= VIDTST_MODES)
 		{
-			FogErrorManagerLog("***** Exceeded Maximum Display Mode Count (%d >= %d)", ptDevice->nModes, VIDTST_MODES);
+			ErrorManagerLog("***** Exceeded Maximum Display Mode Count (%d >= %d)", ptDevice->nModes, VIDTST_MODES);
 			if (ptD3DDevice)
 			{
 				ptD3DDevice->lpVtbl->field_08(ptD3DDevice);
@@ -779,5 +779,5 @@ void __fastcall VidTstLogD3DError(const char *pszCall, HRESULT hResult)
 		return;
 	}
 	sprintf(szText, "***** Direct3D error: %s - %s (0x%x)", pszCall, pszName, hResult);
-	FogErrorManagerLog(szText);
+	ErrorManagerLog(szText);
 }

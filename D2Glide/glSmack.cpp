@@ -151,7 +151,7 @@ void __fastcall GlideSmackOpen(const char *pszFileName, GLSMACKVIDEO *ptVideo, B
 		{
 			fDecoded = SBmpDecodeImage(2, pbData, dwSize, atPalette, sgbSmack8BitBuffer, GL_PICTURE_WIDTH * GL_PICTURE_HEIGHT, &dwWidth, &dwHeight, &dwBitDepth);
 #line 219
-			StormSMemFree(pbData, D2_THIS_FILE, __LINE__, 0);
+			SMemFree(pbData, D2_THIS_FILE, __LINE__, 0);
 			if (fDecoded && dwWidth == GL_PICTURE_WIDTH && dwHeight == GL_PICTURE_HEIGHT && dwBitDepth == 8)
 			{
 				for (i = 0; i < 256; i++)

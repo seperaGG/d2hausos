@@ -14,7 +14,7 @@
 #include "../PLAYER/PlrModes.h"
 #include "../UNIT/SUnit.h"
 #include "../UNIT/SUnitDmg.h"
-#include "FogImports.h"
+#include "Fog.imports.h"
 
 #define NUM_EVENTS				14
 #define EVENT_LIST_NONE			(-1)
@@ -25,8 +25,6 @@
 #define UNIT_OBJECT				2
 #define UNIT_MISSILE			3
 #define UNIT_ITEM				4
-#define StatsGetState(hUnit, nState) \
-	D2CommonStatsGetStateRaw((DWORD)(hUnit), (DWORD)(nState))
 
 #define EVENT_FLAG_EXPIRE		1
 #define EVENT_FLAG_PERSISTENT	4
@@ -134,7 +132,7 @@ CLIENTNODE178 * __fastcall ClientGetQueueHead(CLIENT *ptClient)
 
 void __fastcall ClientGetAccount(CLIENT *ptClient, char *szOut)
 {
-	StormSStrCopy(szOut, ptClient->szAccount, 16);
+	SStrCopy(szOut, ptClient->szAccount, 16);
 }
 
 void __fastcall ClientGetTokenResult(CLIENT *ptClient, DWORD *pdwOut)
@@ -196,7 +194,6 @@ static inline void EventHeaderInit(EVENTHEADER *ptHeaderNew  )
 	EVENT *ptEvent;
 	int i;
 
-	D2_OPAQUE(ptHeaderNew);
 #line 84
 	D2ASSERT(ptHeaderNew);
 	for (i = 0; i < (int)(sizeof(EVENTHEADER) / sizeof(DWORD)); i++)
@@ -217,7 +214,6 @@ static inline EVENT *EventListAlloc(GAME *ptGame, GAMEEVENTLIST *ptGameEventList
 	EVENT *ptEvent;
 	int i;
 
-	D2_OPAQUE(ptGameEventList);
 #line 99
 	D2ASSERT(ptGameEventList);
 	ptHeader = &ptGameEventList->tHeader;
@@ -244,11 +240,9 @@ static inline void EventListRelease(GAMEEVENTLIST *ptGameEventList, EVENT *ptEve
 
 #line 124
 	D2ASSERT(ptEvent);
-	D2_OPAQUE(ptGameEventList);
 #line 125
 	D2ASSERT(ptGameEventList);
 	ptHeader = &ptGameEventList->tHeader;
-	D2_OPAQUE(ptHeader);
 #line 129
 	D2ASSERT(ptHeader);
 	ptEvent->ptNext = ptHeader->ptFree;
@@ -266,7 +260,7 @@ static inline GAMEEVENTLIST *EventGetList(GAME *ptGame)
 	return (GAMEEVENTLIST *)ptGame->hEvents;
 }
 
-static EVENT * __fastcall EventNew(GAME *ptGame, UNIT *hUnit, int eEventType, int nEventFrame)
+static struct EVENT *__fastcall EventNew(GAME *ptGame, UNIT *hUnit, int eEventType, int nEventFrame)
 {
 	GAMEEVENTLIST *ptGameEventList;
 	EVENT **hUnitEvents;
@@ -317,7 +311,7 @@ static inline EVENT **EventGetSlot(GAME *ptGame, int eUnitType, int nEventFrame)
 	return &ptGameEventList->aptFrame[nUnitTypeIndex][nSlot];
 }
 
-static void __fastcall EventRemove(GAME *ptGame, EVENT *ptEvent)
+static void __fastcall EventRemove(GAME *ptGame, struct EVENT *ptEvent)
 {
 	GAMEEVENTLIST *ptGameEventList;
 	EVENT **pptList;
@@ -375,7 +369,7 @@ void __fastcall EventRemoveByType(GAME *ptGame, UNIT *hUnit, int eEventType)
 	}
 }
 
-EVENT * __fastcall EventAdd(GAME *ptGame, UNIT *hUnit, int eEventType, int nEventFrame)
+struct EVENT *__fastcall EventAdd(GAME *ptGame, UNIT *hUnit, int eEventType, int nEventFrame)
 {
 	EVENT *ptEvent;
 	EVENT **pptList;
@@ -397,7 +391,7 @@ EVENT * __fastcall EventAdd(GAME *ptGame, UNIT *hUnit, int eEventType, int nEven
 	return ptEvent;
 }
 
-EVENT * __fastcall EventAddPersistent(GAME *ptGame, UNIT *hUnit, int eEventType)
+struct EVENT *__fastcall EventAddPersistent(GAME *ptGame, UNIT *hUnit, int eEventType)
 {
 	EVENT *ptEvent;
 	EVENT **pptList;

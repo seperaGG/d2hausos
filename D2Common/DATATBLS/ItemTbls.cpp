@@ -267,7 +267,7 @@ static __inline void ItemTblsSetName(int nItem)
 	szCode[1] = ((char *)&sgtItemStatsDataTblDesc.ptItemStats[nItem].code)[1] == ' ' ? 0 : ((char *)&sgtItemStatsDataTblDesc.ptItemStats[nItem].code)[1];
 	szCode[2] = ((char *)&sgtItemStatsDataTblDesc.ptItemStats[nItem].code)[2] == ' ' ? 0 : ((char *)&sgtItemStatsDataTblDesc.ptItemStats[nItem].code)[2];
 	szCode[3] = 0;
-	(void)D2LangUnicodestrncpy(sgtItemStatsDataTblDesc.ptItemStats[nItem].wszName, D2LangStrGetStringByKey(szCode), 64);
+	(void)D2LangUnicodestrncpy(sgtItemStatsDataTblDesc.ptItemStats[nItem].wszName, StrGetStringByKey(szCode), 64);
 }
 
 void __fastcall ItemTblsLoadItems(HD2ARCHIVE hArchive)
@@ -653,7 +653,7 @@ void __fastcall ItemTblsLoadMagicAffixes(HD2ARCHIVE hArchive)
 	DataTblsFreeBlock(ptPrefixes);
 	pString = NULL;
 	for (i = 0; i < sgtMagicItemModsDataTblDesc.nSize; i++)
-		sgtMagicItemModsDataTblDesc.ptItemMods[i].wNameString = D2LangStrGetStringIndexByKey(sgtMagicItemModsDataTblDesc.ptItemMods[i].name, &pString);
+		sgtMagicItemModsDataTblDesc.ptItemMods[i].wNameString = StrGetStringIdByKey(sgtMagicItemModsDataTblDesc.ptItemMods[i].name, &pString);
 	for (i = 0; i < sgtMagicItemModsDataTblDesc.nSize; i++)
 	{
 		ptMods = &sgtMagicItemModsDataTblDesc.ptItemMods[i];
@@ -768,7 +768,7 @@ void __fastcall ItemTblsLoadRareAffixes(HD2ARCHIVE hArchive)
 	DataTblsFreeBlock(ptPrefixes);
 	pString = NULL;
 	for (i = 0; i < sgtRareItemModsDataTblDesc.nSize; i++)
-		sgtRareItemModsDataTblDesc.ptItemMods[i].wNameString = D2LangStrGetStringIndexByKey(sgtRareItemModsDataTblDesc.ptItemMods[i].name, &pString);
+		sgtRareItemModsDataTblDesc.ptItemMods[i].wNameString = StrGetStringIdByKey(sgtRareItemModsDataTblDesc.ptItemMods[i].name, &pString);
 }
 
 void __fastcall ItemTblsFreeRareAffixes(void)
@@ -868,7 +868,7 @@ void __fastcall ItemTblsLoadUniqueItems(HD2ARCHIVE hArchive)
 	pString = NULL;
 	for (i = 0; i < sgtUniqueItemModsDataTblDesc.nSize; i++)
 	{
-		sgtUniqueItemModsDataTblDesc.ptItemMods[i].wNameString = D2LangStrGetStringIndexByKey(sgtUniqueItemModsDataTblDesc.ptItemMods[i].name, &pString);
+		sgtUniqueItemModsDataTblDesc.ptItemMods[i].wNameString = StrGetStringIdByKey(sgtUniqueItemModsDataTblDesc.ptItemMods[i].name, &pString);
 		ptMods = &sgtUniqueItemModsDataTblDesc.ptItemMods[i];
 #line 1083
 		D2ASSERT(ptMods);
@@ -1042,11 +1042,11 @@ void __fastcall ItemTblsLoadSetItems(HD2ARCHIVE hArchive)
 	pString = NULL;
 	for (i = 0; i < sgtSetItemModsDataTblDesc.nSize; i++)
 	{
-		sgtSetItemModsDataTblDesc.ptItemMods[i].wNameString = D2LangStrGetStringIndexByKey(sgtSetItemModsDataTblDesc.ptItemMods[i].name, &pString);
-		wString = D2LangStrGetStringIndexByKey(sgtSetItemModsDataTblDesc.ptItemMods[i].prefix, &pString);
+		sgtSetItemModsDataTblDesc.ptItemMods[i].wNameString = StrGetStringIdByKey(sgtSetItemModsDataTblDesc.ptItemMods[i].name, &pString);
+		wString = StrGetStringIdByKey(sgtSetItemModsDataTblDesc.ptItemMods[i].prefix, &pString);
 		sgtSetItemModsDataTblDesc.ptItemMods[i].wPrefixString = wString;
 		for (j = 0; j < 6; j++)
-			sgtSetItemModsDataTblDesc.ptItemMods[i].items[j].wItemSuffixString = D2LangStrGetStringIndexByKey(sgtSetItemModsDataTblDesc.ptItemMods[i].items[j].itemsuffix, &pString);
+			sgtSetItemModsDataTblDesc.ptItemMods[i].items[j].wItemSuffixString = StrGetStringIdByKey(sgtSetItemModsDataTblDesc.ptItemMods[i].items[j].itemsuffix, &pString);
 		ptMods = &sgtSetItemModsDataTblDesc.ptItemMods[i];
 #line 1216
 		D2ASSERT(ptMods);
@@ -1126,9 +1126,9 @@ void __fastcall ItemTblsLoadQualityItems(HD2ARCHIVE hArchive)
 		for (j = 0; j < ptMods->nummods; j++, ptMod++)
 			ItemTblsResolveMagicMods(ptMod);
 		if (sgtHiqualityItemModsDataTblDesc.ptItemMods[i].effect1[0])
-			sgtHiqualityItemModsDataTblDesc.ptItemMods[i].wEffect1String = D2LangStrGetStringIndexByKey(sgtHiqualityItemModsDataTblDesc.ptItemMods[i].effect1, &pString);
+			sgtHiqualityItemModsDataTblDesc.ptItemMods[i].wEffect1String = StrGetStringIdByKey(sgtHiqualityItemModsDataTblDesc.ptItemMods[i].effect1, &pString);
 		if (sgtHiqualityItemModsDataTblDesc.ptItemMods[i].effect2[0])
-			sgtHiqualityItemModsDataTblDesc.ptItemMods[i].wEffect2String = D2LangStrGetStringIndexByKey(sgtHiqualityItemModsDataTblDesc.ptItemMods[i].effect2, &pString);
+			sgtHiqualityItemModsDataTblDesc.ptItemMods[i].wEffect2String = StrGetStringIdByKey(sgtHiqualityItemModsDataTblDesc.ptItemMods[i].effect2, &pString);
 	}
 }
 
@@ -1225,7 +1225,7 @@ void __fastcall ItemTblsLoadGems(HD2ARCHIVE hArchive)
 		szCode[1] = ((char *)&sgtGemItemModsDataTblDesc.ptItemMods[i].code)[1] == ' ' ? 0 : ((char *)&sgtGemItemModsDataTblDesc.ptItemMods[i].code)[1];
 		szCode[2] = ((char *)&sgtGemItemModsDataTblDesc.ptItemMods[i].code)[2] == ' ' ? 0 : ((char *)&sgtGemItemModsDataTblDesc.ptItemMods[i].code)[2];
 		szCode[3] = 0;
-		sgtGemItemModsDataTblDesc.ptItemMods[i].wCodeString = D2LangStrGetStringIndexByKey(szCode, &pString);
+		sgtGemItemModsDataTblDesc.ptItemMods[i].wCodeString = StrGetStringIdByKey(szCode, &pString);
 		ptMods = &sgtGemItemModsDataTblDesc.ptItemMods[i];
 		ptModLists[0] = ptMods->weaponmod;
 		ptModLists[1] = ptMods->helmmod;
@@ -1311,7 +1311,7 @@ void __fastcall ItemTblsLoadBooks(HD2ARCHIVE hArchive)
 	pString = NULL;
 	for (i = 0; i < sgtBookItemModsDataTblDesc.nSize; i++)
 	{
-		sgtBookItemModsDataTblDesc.ptItemMods[i].wNameString = D2LangStrGetStringIndexByKey(sgtBookItemModsDataTblDesc.ptItemMods[i].name, &pString);
+		sgtBookItemModsDataTblDesc.ptItemMods[i].wNameString = StrGetStringIdByKey(sgtBookItemModsDataTblDesc.ptItemMods[i].name, &pString);
 		ptStats = &sgtBookItemModsDataTblDesc.ptItemMods[i];
 #line 1913
 		D2ASSERT(ptStats);
@@ -1368,7 +1368,7 @@ void __fastcall ItemTblsLoadLowQualityItems(HD2ARCHIVE hArchive)
 	sgtLowQualityItemModsDataTblDesc.ptItemMods = (PTLOWQUALITYITEMSTXT)DataTblsAllocAndTokenize(hArchive, "lowqualityitems", tDesc, &sgtLowQualityItemModsDataTblDesc.nSize, sizeof(LOWQUALITYITEMSTXT));
 	pString = NULL;
 	for (i = 0; i < sgtLowQualityItemModsDataTblDesc.nSize; i++)
-		sgtLowQualityItemModsDataTblDesc.ptItemMods[i].wNameString = D2LangStrGetStringIndexByKey(sgtLowQualityItemModsDataTblDesc.ptItemMods[i].Name, &pString);
+		sgtLowQualityItemModsDataTblDesc.ptItemMods[i].wNameString = StrGetStringIdByKey(sgtLowQualityItemModsDataTblDesc.ptItemMods[i].Name, &pString);
 }
 
 void __fastcall ItemTblsFreeLowQualityItems(void)
@@ -1438,7 +1438,6 @@ PTITEMRATIOTXT __stdcall ItemTblsGetItemRatio(DWORD dwItemClassIndex, DWORD dwUn
 	nRatioIndex = 0;
 	if (ITEMSTestUbercodeUnsetNoCheck(dwItemClassIndex))
 		nRatioIndex = 1;
-	D2_OPAQUE(nRatioIndex);
 	if (nRatioIndex < sgtItemRatioDataTblDesc.nSize && nRatioIndex >= 0)
 	{
 #line 2102

@@ -197,7 +197,7 @@ void __fastcall ObjTblsLoadObjects(HD2ARCHIVE hArchive)
 	{
 		PTOBJECTSTXT ptObject = &sgtObjectDataTable.ptObjectsTxt[i];
 		memset(ptObject->wszName, 0, 128);
-		(void)D2LangUnicodestrncpy(ptObject->wszName, D2LangStrGetStringByKey(ptObject->Name), 64);
+		(void)D2LangUnicodestrncpy(ptObject->wszName, StrGetStringByKey(ptObject->Name), 64);
 		for (j = 0; j < arrsize(ptObject->FrameCnt); j++)
 			ptObject->FrameCnt[j] <<= 8;
 	}

@@ -1,38 +1,20 @@
-#ifndef D2RE_D2NET_IMPORTS_H
-#define D2RE_D2NET_IMPORTS_H
+#ifndef D2GAME_D2NET_IMPORTS_H
+#define D2GAME_D2NET_IMPORTS_H
 
 #include <windows.h>
 
-extern "C"
-{
-	DWORD __stdcall D2NetOrdinal10000(DWORD, DWORD);
-	DWORD __cdecl D2NetOrdinal10001(...);
-	DWORD __stdcall D2NetOrdinal10002(DWORD);
-	DWORD __stdcall D2NetOrdinal10003(DWORD, DWORD);
-	DWORD __cdecl D2NetOrdinal10004(...);
-	DWORD __stdcall D2NetOrdinal10005(DWORD, DWORD, DWORD);
-	DWORD __stdcall D2NetOrdinal10006(DWORD, DWORD, DWORD, DWORD);
-	DWORD __stdcall D2NetOrdinal10007(DWORD, DWORD);
-	DWORD __stdcall D2NetOrdinal10008(DWORD, DWORD);
-	DWORD __stdcall D2NetOrdinal10009(DWORD, DWORD);
-	DWORD __stdcall D2NetOrdinal10010(DWORD, DWORD);
-	DWORD __stdcall D2NetOrdinal10011(DWORD, DWORD);
-	DWORD __stdcall D2NetOrdinal10012(DWORD, DWORD);
-	DWORD __stdcall D2NetOrdinal10013(DWORD);
-	DWORD __stdcall D2NetOrdinal10014(DWORD, DWORD, DWORD);
-	DWORD __stdcall D2NetOrdinal10015(DWORD, DWORD, DWORD);
-	DWORD __stdcall D2NetOrdinal10016(DWORD);
-	DWORD __cdecl D2NetOrdinal10017(...);
-	DWORD __stdcall D2NetOrdinal10018(DWORD);
-	DWORD __stdcall D2NetOrdinal10019(DWORD);
-	DWORD __stdcall D2NetOrdinal10020(DWORD, DWORD);
-	DWORD __stdcall D2NetOrdinal10021(DWORD);
-	DWORD __stdcall D2NetOrdinal10022(DWORD);
-	DWORD __stdcall D2NetOrdinal10023(DWORD);
-	DWORD __stdcall D2NetOrdinal10024(void);
-	DWORD __cdecl D2NetOrdinal10025(...);
-	DWORD __stdcall D2NetOrdinal10026(DWORD);
-	DWORD __cdecl D2NetOrdinal10027(void);
-}
+typedef void(__fastcall *QSADDRESSHOOK)(DWORD dwAddress, const char *pszFile, int nLine);
+
+int __stdcall D2NetGetLastError(void);
+DWORD __stdcall D2NetServerSend(BYTE bQueue, SOCKET hSocket, const BYTE *pbData, int nLen);
+int __stdcall D2NetServerReceiveClientCommand(BYTE *pbBuffer, DWORD dwSize);
+int __stdcall D2NetServerReceiveSystemMessage(BYTE *pbBuffer, DWORD dwSize);
+int __stdcall D2NetServerReceiveOtherMessage(BYTE *pbBuffer, DWORD dwSize);
+void __stdcall D2NetServerGetAddress(SOCKET hSocket, char *pszAddress, int nSize);
+void __stdcall D2NetServerHackList(SOCKET hSocket, const char *pszFile, int nLine);
+void __stdcall D2NetServerClose(DWORD dwValue);
+QSADDRESSHOOK __stdcall D2NetServerSetUnusedHook(QSADDRESSHOOK pfnHook);
+void __stdcall D2NetServerSetValue(SOCKET hSocket, DWORD dwValue);
+DWORD __stdcall D2NetServerGetValue(SOCKET hSocket);
 
 #endif

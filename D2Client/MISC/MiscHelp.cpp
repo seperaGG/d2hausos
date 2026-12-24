@@ -50,8 +50,8 @@ void __fastcall HelpDrawBackground(void)
 
 static inline void HelpDrawLine(int nX, int nY1, int nY2)
 {
-	D2gfxScaleDrawLine(nX, nY1, nX, nY2, 255, 255);
-	D2gfxScaleDrawLine(nX + 1, nY1, nX + 1, nY2, 255, 255);
+	D2GfxScaleDrawLine(nX, nY1, nX, nY2, 255, 255);
+	D2GfxScaleDrawLine(nX + 1, nY1, nX + 1, nY2, 255, 255);
 }
 
 static void __fastcall HelpDrawTexts(void);
@@ -71,26 +71,26 @@ void __fastcall HelpDrawScreen(void)
 	tCelContext.hCelFile = sghHelpBorder;
 	tCelContext.dwDirection = 0;
 	tCelContext.dwFrame = 0;
-	D2gfxScaleDrawCel(&tCelContext, 0, 256, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 0, 256, -1, 5, 0);
 	tCelContext.dwFrame = 1;
-	D2gfxScaleDrawCel(&tCelContext, 256, 256, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 256, 256, -1, 5, 0);
 	tCelContext.dwFrame = 2;
-	D2gfxScaleDrawCel(&tCelContext, 0, 432, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 0, 432, -1, 5, 0);
 	tCelContext.dwFrame = 3;
-	D2gfxScaleDrawCel(&tCelContext, 256, 432, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 256, 432, -1, 5, 0);
 	tCelContext.dwFrame = 4;
-	D2gfxScaleDrawCel(&tCelContext, 320, 256, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 320, 256, -1, 5, 0);
 	tCelContext.dwFrame = 5;
-	D2gfxScaleDrawCel(&tCelContext, 576, 256, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 576, 256, -1, 5, 0);
 	tCelContext.dwFrame = 6;
-	D2gfxScaleDrawCel(&tCelContext, 320, 432, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 320, 432, -1, 5, 0);
 	tCelContext.dwFrame = 7;
-	D2gfxScaleDrawCel(&tCelContext, 576, 432, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 576, 432, -1, 5, 0);
 	memset(&tCelContext, 0, sizeof(tCelContext));
 	tCelContext.hCelFile = UILoadBuySellFile();
 	tCelContext.dwDirection = 0;
 	tCelContext.dwFrame = (sgfHelpClose != 0) + 10;
-	D2gfxScaleDrawCel(&tCelContext, 525, 56, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 525, 56, -1, 5, 0);
 	memset(&tCelContext, 0, sizeof(tCelContext));
 	tCelContext.hCelFile = sghHelpYellowBullet;
 	tCelContext.dwDirection = 0;
@@ -98,30 +98,30 @@ void __fastcall HelpDrawScreen(void)
 	nY = 73;
 	for (i = 8; i; i--)
 	{
-		D2gfxScaleDrawCel(&tCelContext, 104, nY, -1, 5, 0);
+		D2GfxScaleDrawCel(&tCelContext, 104, nY, -1, 5, 0);
 		nY += 20;
 	}
 	memset(&tCelContext, 0, sizeof(tCelContext));
 	tCelContext.hCelFile = sghHelpWhiteBullet;
 	tCelContext.dwDirection = 0;
 	tCelContext.dwFrame = 0;
-	D2gfxScaleDrawCel(&tCelContext, 51, 414, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 51, 414, -1, 5, 0);
 	HelpDrawLine(54, 365, 411);
-	D2gfxScaleDrawCel(&tCelContext, 127, 444, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 127, 444, -1, 5, 0);
 	HelpDrawLine(130, 325, 441);
-	D2gfxScaleDrawCel(&tCelContext, 178, 464, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 178, 464, -1, 5, 0);
 	HelpDrawLine(181, 405, 461);
-	D2gfxScaleDrawCel(&tCelContext, 227, 464, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 227, 464, -1, 5, 0);
 	HelpDrawLine(230, 365, 461);
-	D2gfxScaleDrawCel(&tCelContext, 284, 445, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 284, 445, -1, 5, 0);
 	HelpDrawLine(287, 405, 442);
-	D2gfxScaleDrawCel(&tCelContext, 350, 415, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 350, 415, -1, 5, 0);
 	HelpDrawLine(353, 325, 411);
-	D2gfxScaleDrawCel(&tCelContext, 445, 450, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 445, 450, -1, 5, 0);
 	HelpDrawLine(448, 405, 446);
-	D2gfxScaleDrawCel(&tCelContext, 503, 445, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 503, 445, -1, 5, 0);
 	HelpDrawLine(506, 325, 441);
-	D2gfxScaleDrawCel(&tCelContext, 582, 415, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 582, 415, -1, 5, 0);
 	HelpDrawLine(585, 365, 411);
 	HelpDrawTexts();
 }
@@ -194,13 +194,13 @@ void __stdcall HelpOnLButtonDown(_PARAMS *ptMsg)
 		sgfHelpClose = TRUE;
 		ptMsg->dwHandled = 1;
 		ptMsg->dwResult = 0;
-		StormSMsgBreakHandlerChain(ptMsg);
+		SMsgBreakHandlerChain(ptMsg);
 		return;
 	}
 	GameButtonsClear();
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 void __stdcall HelpOnLButtonUp(_PARAMS *ptMsg)
@@ -214,14 +214,14 @@ void __stdcall HelpOnLButtonUp(_PARAMS *ptMsg)
 		HelpCloseMenu();
 		ptMsg->dwHandled = 1;
 		ptMsg->dwResult = 0;
-		StormSMsgBreakHandlerChain(ptMsg);
+		SMsgBreakHandlerChain(ptMsg);
 		return;
 	}
 	sgfHelpClose = FALSE;
 	GameButtonsClear();
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 void __stdcall HelpOnKeyClose(_PARAMS *ptMsg)
@@ -256,7 +256,7 @@ void __fastcall HelpDrawHint(void)
 		return;
 	}
 	sgfHelpHintOff = FALSE;
-	if (StormSRegLoadValue("Diablo II", "Help Menu", 1, &dwHelp) && dwHelp)
+	if (SRegLoadValue("Diablo II", "Help Menu", 1, &dwHelp) && dwHelp)
 	{
 		UIChangeState(34, 1, 0);
 		return;
@@ -284,10 +284,10 @@ void __fastcall HelpDrawHint(void)
 	tCelContext.dwDirection = 0;
 	tCelContext.hCelFile = sghLevelSocket;
 	tCelContext.dwFrame = 0;
-	D2gfxScaleDrawCel(&tCelContext, 565, 320, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 565, 320, -1, 5, 0);
 	tCelContext.hCelFile = sghLevelButton;
 	tCelContext.dwFrame = sgfHelpHintHeld != 0;
-	D2gfxScaleDrawCel(&tCelContext, 568, 316, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 568, 316, -1, 5, 0);
 }
 
 void __stdcall HelpHintOnLButtonDown(_PARAMS *ptMsg)
@@ -299,7 +299,7 @@ void __stdcall HelpHintOnLButtonDown(_PARAMS *ptMsg)
 	{
 		ptMsg->dwHandled = 1;
 		ptMsg->dwResult = 0;
-		StormSMsgBreakHandlerChain(ptMsg);
+		SMsgBreakHandlerChain(ptMsg);
 		return;
 	}
 	nX = (int)CursorGetX();
@@ -309,7 +309,7 @@ void __stdcall HelpHintOnLButtonDown(_PARAMS *ptMsg)
 		sgfHelpHintHeld = TRUE;
 		ptMsg->dwHandled = 1;
 		ptMsg->dwResult = 0;
-		StormSMsgBreakHandlerChain(ptMsg);
+		SMsgBreakHandlerChain(ptMsg);
 	}
 }
 
@@ -326,11 +326,11 @@ void __stdcall HelpHintOnLButtonUp(_PARAMS *ptMsg)
 			return;
 		UIChangeState(34, 1, 0);
 		UIChangeState(33, 2, 0);
-		StormSRegSaveValue("Diablo II", "Help Menu", 1, 1);
+		SRegSaveValue("Diablo II", "Help Menu", 1, 1);
 		sgfHelpHintHeld = FALSE;
 	}
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 

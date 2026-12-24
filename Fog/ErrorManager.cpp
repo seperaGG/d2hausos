@@ -8,7 +8,7 @@
 #include <stdlib.h>
 #include <math.h>
 #include <string.h>
-#include "StormImports.h"
+#include "Storm.h"
 #include "FogLocalSafesock.h"
 #include "Mem/mem.h"
 #include "ErrorManager.h"
@@ -240,7 +240,7 @@ static __inline void ErrorManagerCreateLogDir(char *pszDir)
 	pszDir[0] = 0;
 	if (ErrorManagerGetModuleDir(pszDir, MAX_PATH))
 	{
-		StormSStrAppend(pszDir, "\\", MAX_PATH);
+		SStrAppend(pszDir, "\\", MAX_PATH);
 		SafesockCreateDirectories(pszDir);
 	}
 }
@@ -393,9 +393,9 @@ void __fastcall ErrorManagerInit(const char *pszAppName, void (__cdecl *pfnCallb
 	int i;
 
 	dwTrace = 0;
-	StormSStrCopy(sgszAppName, pszAppName, MAX_PATH);
+	SStrCopy(sgszAppName, pszAppName, MAX_PATH);
 	if (pszVersion)
-		StormSStrCopy(sgszPatchVersion, pszVersion, MAX_PATH);
+		SStrCopy(sgszPatchVersion, pszVersion, MAX_PATH);
 	if (sgfInitialized)
 		return;
 	sgfIsWindowsNT = FogStringIsWindowsNT();
@@ -403,7 +403,7 @@ void __fastcall ErrorManagerInit(const char *pszAppName, void (__cdecl *pfnCallb
 	InitializeCriticalSection(&sgtReportLock);
 	sgfInitialized = TRUE;
 	AsyncDataTimeInit();
-	StormSRegLoadValue("Diablo II", "TraceUnfreedMemory", 0, &dwTrace);
+	SRegLoadValue("Diablo II", "TraceUnfreedMemory", 0, &dwTrace);
 	gdwTraceUnfreedMemory = dwTrace;
 	MemPoolSystemInit(NULL, "Global Pool System", 262144, 32768);
 	SetUnhandledExceptionFilter(ErrorManagerExceptionFilter);
@@ -508,7 +508,7 @@ void __fastcall ErrorManagerLogCrashHeader(void)
 	if (sgszPatchVersion[0])
 		SStrPrintf(szProgram, MAX_PATH, "%s %s", sgszAppName, sgszPatchVersion);
 	else
-		StormSStrCopy(szProgram, sgszAppName, MAX_PATH);
+		SStrCopy(szProgram, sgszAppName, MAX_PATH);
 	FogErrorManagerLog("");
 	FogErrorManagerLog("------------------------------------------------------");
 	FogErrorManagerLog("PROGRAM:       %s", szProgram);
@@ -531,7 +531,7 @@ static __inline void ErrorManagerGetLogicalAddress(void *pAddress, char *pszModu
 	DWORD dwEnd;
 	UINT i;
 
-	StormSStrCopy(pszModule, sgszUnknownModule, dwSize);
+	SStrCopy(pszModule, sgszUnknownModule, dwSize);
 	*pdwSection = 0;
 	*pdwOffset = 0;
 	if (!VirtualQuery(pAddress, &tInfo, sizeof(tInfo)))
@@ -541,7 +541,7 @@ static __inline void ErrorManagerGetLogicalAddress(void *pAddress, char *pszModu
 		hModule = GetModuleHandleA(NULL);
 	if (!GetModuleFileNameA(hModule, pszModule, dwSize))
 	{
-		StormSStrCopy(pszModule, sgszUnknownModule, dwSize);
+		SStrCopy(pszModule, sgszUnknownModule, dwSize);
 		return;
 	}
 	if (!hModule || ((IMAGE_DOS_HEADER *)hModule)->e_magic != IMAGE_DOS_SIGNATURE || !((IMAGE_DOS_HEADER *)hModule)->e_lfanew)
@@ -1011,7 +1011,7 @@ void __cdecl ErrorManagerLogHex(const char *pszLog, const char *pszPrefix, const
 	}
 	GetLocalTime(&tTime);
 	SStrPrintf(szTime, sizeof(szTime), "%02d:%02d:%02d.%03d  ", tTime.wHour, tTime.wMinute, tTime.wSecond, tTime.wMilliseconds);
-	StormSStrCopy(szBlank, "              ", sizeof(szBlank));
+	SStrCopy(szBlank, "              ", sizeof(szBlank));
 	fFirst = TRUE;
 	pbData = (const BYTE *)pData;
 	while (nBytes > 0)
@@ -1021,7 +1021,7 @@ void __cdecl ErrorManagerLogHex(const char *pszLog, const char *pszPrefix, const
 		nLine = (int)nBytes < 16 ? nBytes : 16;
 		szLine[0] = 0;
 		if (IsBadReadPtr(pbData, nLine))
-			StormSStrCopy(szLine, "<unreadable>", 2147483647);
+			SStrCopy(szLine, "<unreadable>", 2147483647);
 		else
 		{
 			for (i = 0; i < nLine; i++)
@@ -1030,7 +1030,7 @@ void __cdecl ErrorManagerLogHex(const char *pszLog, const char *pszPrefix, const
 				SStrPrintf(szLine + nLength, sizeof(szLine) - nLength, (i & 3) ? "%02X" : " %02X", pbData[i]);
 			}
 			for (j = (16 - nLine) * 9 / 4 + 2; j; j--)
-				StormSStrAppend(szLine, " ", sizeof(szLine));
+				SStrAppend(szLine, " ", sizeof(szLine));
 			nLength = strlen(szLine);
 			for (i = 0; i < nLine; i++)
 			{

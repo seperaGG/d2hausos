@@ -48,7 +48,7 @@ DWORD __fastcall SkillsCalcAheadPosition(UNIT *ptUnit, int *pnX, int *pnY)
 	int nDir;
 	int nY;
 
-	nDir = D2CommonUnitGetPathFlagByte(ptUnit) >> 3;
+	nDir = UnitGetPathFlagByte(ptUnit) >> 3;
 	{
 		int anAround[16] = SKILLITEM_AROUND;
 
@@ -74,12 +74,12 @@ BOOL __fastcall SkillsGetAimPosition(UNIT *ptUnit, DWORD *pdwArg2, DWORD *pdwArg
 	else
 	{
 		hPath = (DWORD)ptUnit->ptPath;
-		*pdwArg2 = D2CommonPathGetTargetXRaw(hPath);
-		*pdwArg3 = D2CommonPathGetTargetYRaw(hPath);
+		*pdwArg2 = PathGetTargetXRaw(hPath);
+		*pdwArg3 = PathGetTargetYRaw(hPath);
 	}
 	if (!*pdwArg2 || !*pdwArg3)
 	{
-		nDir = D2CommonUnitGetPathFlagByte(ptUnit) >> 3;
+		nDir = UnitGetPathFlagByte(ptUnit) >> 3;
 		{
 			int anAround[16] = SKILLITEM_AROUND;
 

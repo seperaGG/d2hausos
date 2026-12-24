@@ -5,7 +5,7 @@
 #include <stdio.h>
 #include <eh.h>
 #include <string.h>
-#include "StormImports.h"
+#include "Storm.h"
 #include "FogLocalSafesock.h"
 #include "D2Macros.h"
 
@@ -132,7 +132,7 @@ extern __inline void __fastcall sDumpStack(HANDLE hThread)
 	DWORD dwNoStackDump;
 
 	dwNoStackDump = 0;
-	StormSRegLoadValue("Diablo II", "NoStackDump", 0, &dwNoStackDump);
+	SRegLoadValue("Diablo II", "NoStackDump", 0, &dwNoStackDump);
 	if (dwNoStackDump)
 	{
 		FogErrorManagerLog("sDumpStack: Stack dump turned off in registry");
@@ -195,7 +195,7 @@ void __fastcall ErrorManagerArghHex(const char *pszPrefix, const void *pData, UI
 
 	GetLocalTime(&tTime);
 	SStrPrintf(szTime, sizeof(szTime), "%02d:%02d:%02d.%03d  ", tTime.wHour, tTime.wMinute, tTime.wSecond, tTime.wMilliseconds);
-	StormSStrCopy(szBlank, "              ", sizeof(szBlank));
+	SStrCopy(szBlank, "              ", sizeof(szBlank));
 	pbData = (const BYTE *)pData;
 	fFirst = TRUE;
 	while (nBytes > 0)
@@ -205,7 +205,7 @@ void __fastcall ErrorManagerArghHex(const char *pszPrefix, const void *pData, UI
 		nLine = (int)nBytes < 16 ? nBytes : 16;
 		szLine[0] = 0;
 		if (IsBadReadPtr(pbData, nLine))
-			StormSStrCopy(szLine, "<unreadable>", 2147483647);
+			SStrCopy(szLine, "<unreadable>", 2147483647);
 		else
 		{
 			for (i = 0; i < nLine; i++)
@@ -214,7 +214,7 @@ void __fastcall ErrorManagerArghHex(const char *pszPrefix, const void *pData, UI
 				SStrPrintf(szLine + nLength, sizeof(szLine) - nLength, (i & 3) ? "%02X" : " %02X", pbData[i]);
 			}
 			for (j = (16 - nLine) * 9 / 4 + 2; j; j--)
-				StormSStrAppend(szLine, " ", sizeof(szLine));
+				SStrAppend(szLine, " ", sizeof(szLine));
 			nLength = strlen(szLine);
 			for (i = 0; i < nLine; i++)
 			{

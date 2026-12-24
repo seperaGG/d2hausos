@@ -1,6 +1,6 @@
 #define D2_THIS_FILE "C:\\D2\\Source\\Fog\\Src\\IFF.cpp"
 #include "FogLocal.h"
-#include "StormImports.h"
+#include "Storm.h"
 #include <string.h>
 
 #define IFF_MAGIC 1145982786
@@ -47,7 +47,7 @@ IFFBLOCK *__fastcall IffCreate(void)
 	IFFBLOCK *ptBlock;
 
 #line 90
-	ptBlock = (IFFBLOCK *)StormSMemAlloc(IFF_MAX_SIZE, D2_THIS_FILE, __LINE__, 8);
+	ptBlock = (IFFBLOCK *)SMemAlloc(IFF_MAX_SIZE, D2_THIS_FILE, __LINE__, 8);
 	ptBlock->dwMagic = IFF_MAGIC;
 	return ptBlock;
 }
@@ -69,7 +69,7 @@ int __fastcall IffWrite(IFFBLOCK *ptBlock, void *pBuffer, int *pnWritten, int *p
 void __fastcall IffFree(IFFBLOCK *ptBlock)
 {
 #line 124
-	StormSMemFree(ptBlock, D2_THIS_FILE, __LINE__, 0);
+	SMemFree(ptBlock, D2_THIS_FILE, __LINE__, 0);
 }
 
 int __fastcall IffAddValue(DWORD dwKey, DWORD dwValue1, DWORD dwValue2, IFFBLOCK *ptBlock)
@@ -91,7 +91,7 @@ int __fastcall IffAddValue(DWORD dwKey, DWORD dwValue1, DWORD dwValue2, IFFBLOCK
 
 int __fastcall IffAddString(const char *pszKey, DWORD dwValue1, DWORD dwValue2, IFFBLOCK *ptBlock)
 {
-	return IffAddValue(StormSStrHash(pszKey, 0, 0), dwValue1, dwValue2, ptBlock);
+	return IffAddValue(SStrHash(pszKey, 0, 0), dwValue1, dwValue2, ptBlock);
 }
 
 int __fastcall IffGetValue(DWORD dwKey, IFFBLOCK *ptBlock, DWORD *pdwValue1, DWORD *pdwValue2)
@@ -114,5 +114,5 @@ int __fastcall IffGetValue(DWORD dwKey, IFFBLOCK *ptBlock, DWORD *pdwValue1, DWO
 
 int __fastcall IffGetString(const char *pszKey, IFFBLOCK *ptBlock, DWORD *pdwValue1, DWORD *pdwValue2)
 {
-	return IffGetValue(StormSStrHash(pszKey, 0, 0), ptBlock, pdwValue1, pdwValue2);
+	return IffGetValue(SStrHash(pszKey, 0, 0), ptBlock, pdwValue1, pdwValue2);
 }

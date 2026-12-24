@@ -2,7 +2,7 @@
 #include "FogLocal.h"
 #include "D2QSQueue.h"
 #include "D2Macros.h"
-#include "StormImports.h"
+#include "Storm.h"
 
 void __fastcall D2QSQueueInit(D2QSQUEUE *ptQueue)
 {

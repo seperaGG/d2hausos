@@ -2,7 +2,8 @@
 #include <math.h>
 #include "D2Cmp.h"
 
-#include "D2Macros.h"
+#include "AssertFog.h"
+#include "Macros.h"
 #line 11
 
 #define NUMBER_PALETTE_ENTRIES	256
@@ -10,14 +11,14 @@
 static int sgnSquares[512];
 static int sgfMatchKeyColor;
 static DWORD sgnPaletteEnd;
-static DWORD sgnPaletteStart;
-static BYTE sgabPaletteFile[768];
+static DWORD sgnPaletteFirst;
+static BYTE sgabPaletteLoad[768];
 static BYTE sgabUsable[NUMBER_PALETTE_ENTRIES];
-static BYTE sgabPalette[NUMBER_PALETTE_ENTRIES][4];
-static BOOL sgfPaletteLoaded;
-static DWORD sgdwKeyColor;
-static BOOL sgfDarkToBlack;
-static BOOL sgfUseMask;
+static BYTE sgabColorTable[NUMBER_PALETTE_ENTRIES][4];
+static BOOL sgfColorTableDone;
+static DWORD sgdwKeyEntry;
+static BOOL sgfClampDark;
+static BOOL sgfUsableOnly;
 
 #define PALETTE_ADDTABLE	210176
 
@@ -39,7 +40,7 @@ static void __fastcall PaletteBuildLightTable(BYTE *pbTables, D2HSL *ptHsl);
 static void __fastcall PaletteBuildDarkTables(BYTE *pbTables);
 static void __fastcall PaletteBuildTintTables(BYTE *pbTables);
 static void __fastcall PaletteHslToRgb(const D2HSL *ptHsl, BYTE *pbRgb);
-BYTE WINAPI PaletteFindNearest(const BYTE *pbPalette, DWORD dwEntries, int nColor0, int nColor1, int nColor2);
+BYTE WINAPI D2CMPPaletteFindNearest(const BYTE *pbPalette, DWORD dwEntries, int nColor0, int nColor1, int nColor2);
 
 static DWORD sgadwPaletteRamps[5][256] =
 {
@@ -74,7 +75,7 @@ static BYTE sgabPaletteTints[39] =
 		(bDest) = (BYTE)nBest; \
 	}
 
-void WINAPI PaletteCreateAddTable(BYTE *pbPalette, DWORD dwUnused)
+void WINAPI D2CMPPaletteCreateAddTable(BYTE *pbPalette, DWORD dwUnused)
 {
 	PaletteBuildAddTable(pbPalette);
 }
@@ -179,7 +180,7 @@ static __inline void PaletteBuildShadeTables(BYTE *pbTables)
 		for (i = 0; i < 256; i++)
 		{
 			pbColor = pbTables + 4 * i;
-			pbTables[1024 + 256 * nLevel + i] = PaletteFindNearest(pbTables, 256, pbColor[0] * (nLevel + 1) >> 5, pbColor[1] * (nLevel + 1) >> 5, pbColor[2] * (nLevel + 1) >> 5);
+			pbTables[1024 + 256 * nLevel + i] = D2CMPPaletteFindNearest(pbTables, 256, pbColor[0] * (nLevel + 1) >> 5, pbColor[1] * (nLevel + 1) >> 5, pbColor[2] * (nLevel + 1) >> 5);
 		}
 	}
 }
@@ -222,7 +223,7 @@ static __inline BYTE * PaletteCreateTablesBody(const BYTE *pPal)
 				bColor0 = (BYTE)((pbFirst[0] * nBeta + pbSecond[0] * nAlpha) / 255u);
 				bColor1 = (BYTE)((pbFirst[1] * nBeta + pbSecond[1] * nAlpha) / 255u);
 				bColor2 = (BYTE)((pbFirst[2] * nBeta + pbSecond[2] * nAlpha) / 255u);
-				pbTables[13568 + (t << 16) + j + 256 * i] = (BYTE)PaletteFindNearest(pbTables, 256, bColor0, bColor1, bColor2);
+				pbTables[13568 + (t << 16) + j + 256 * i] = D2CMPPaletteFindNearest(pbTables, 256, bColor0, bColor1, bColor2);
 			}
 		}
 	}
@@ -239,7 +240,7 @@ static __inline BYTE * PaletteCreateTablesBody(const BYTE *pPal)
 }
 
 #pragma auto_inline(off)
-BYTE * WINAPI PaletteCreateTables(const BYTE *pPal)
+BYTE * WINAPI D2CMPPaletteCreateTables(const BYTE *pPal)
 {
 #line 683
 	D2ASSERT(pPal);
@@ -351,7 +352,7 @@ static __inline void PaletteMatchAll(const BYTE *pbTables, const BYTE *pbRgb, BY
 	DWORD i;
 
 	for (i = 0; i < 256; i++)
-		pbOut[i] = PaletteFindNearest(pbTables, 256, pbRgb[4 * i], pbRgb[4 * i + 1], pbRgb[4 * i + 2]);
+		pbOut[i] = D2CMPPaletteFindNearest(pbTables, 256, pbRgb[4 * i], pbRgb[4 * i + 1], pbRgb[4 * i + 2]);
 }
 
 static void __fastcall PaletteBuildHueTables(BYTE *pbTables, const D2HSL *ptHsl)
@@ -372,7 +373,7 @@ static void __fastcall PaletteBuildHueTables(BYTE *pbTables, const D2HSL *ptHsl)
 		}
 		PaletteHslToRgb(atWork, abRgb);
 		for (i = 0; i < 256; i++)
-			pbTables[341248 + 256 * h + i] = PaletteFindNearest(pbTables, 256, abRgb[4 * i], abRgb[4 * i + 1], abRgb[4 * i + 2]);
+			pbTables[341248 + 256 * h + i] = D2CMPPaletteFindNearest(pbTables, 256, abRgb[4 * i], abRgb[4 * i + 1], abRgb[4 * i + 2]);
 	}
 	for (h = 0; h < 24; h++)
 	{
@@ -389,7 +390,7 @@ static void __fastcall PaletteBuildHueTables(BYTE *pbTables, const D2HSL *ptHsl)
 		}
 		PaletteHslToRgb(atWork, abRgb);
 		for (i = 0; i < 256; i++)
-			pbTables[347392 + 256 * h + i] = PaletteFindNearest(pbTables, 256, abRgb[4 * i], abRgb[4 * i + 1], abRgb[4 * i + 2]);
+			pbTables[347392 + 256 * h + i] = D2CMPPaletteFindNearest(pbTables, 256, abRgb[4 * i], abRgb[4 * i + 1], abRgb[4 * i + 2]);
 	}
 	for (h = 0; h < 24; h++)
 	{
@@ -406,7 +407,7 @@ static void __fastcall PaletteBuildHueTables(BYTE *pbTables, const D2HSL *ptHsl)
 		}
 		PaletteHslToRgb(atWork, abRgb);
 		for (i = 0; i < 256; i++)
-			pbTables[353536 + 256 * h + i] = PaletteFindNearest(pbTables, 256, abRgb[4 * i], abRgb[4 * i + 1], abRgb[4 * i + 2]);
+			pbTables[353536 + 256 * h + i] = D2CMPPaletteFindNearest(pbTables, 256, abRgb[4 * i], abRgb[4 * i + 1], abRgb[4 * i + 2]);
 	}
 	for (i = 0; i < 256; i++)
 	{
@@ -416,7 +417,7 @@ static void __fastcall PaletteBuildHueTables(BYTE *pbTables, const D2HSL *ptHsl)
 	}
 	PaletteHslToRgb(atWork, abRgb);
 	for (i = 0; i < 256; i++)
-		pbTables[359680 + i] = PaletteFindNearest(pbTables, 256, abRgb[4 * i], abRgb[4 * i + 1], abRgb[4 * i + 2]);
+		pbTables[359680 + i] = D2CMPPaletteFindNearest(pbTables, 256, abRgb[4 * i], abRgb[4 * i + 1], abRgb[4 * i + 2]);
 	for (i = 0; i < 256; i++)
 	{
 		atWork[i] = ptHsl[i];
@@ -426,7 +427,7 @@ static void __fastcall PaletteBuildHueTables(BYTE *pbTables, const D2HSL *ptHsl)
 	}
 	PaletteHslToRgb(atWork, abRgb);
 	for (i = 0; i < 256; i++)
-		pbTables[359936 + i] = PaletteFindNearest(pbTables, 256, abRgb[4 * i], abRgb[4 * i + 1], abRgb[4 * i + 2]);
+		pbTables[359936 + i] = D2CMPPaletteFindNearest(pbTables, 256, abRgb[4 * i], abRgb[4 * i + 1], abRgb[4 * i + 2]);
 	for (h = 0; h < 24; h++)
 	{
 		for (i = 0; i < 256; i++)
@@ -441,7 +442,7 @@ static void __fastcall PaletteBuildHueTables(BYTE *pbTables, const D2HSL *ptHsl)
 		}
 		PaletteHslToRgb(atWork, abRgb);
 		for (i = 0; i < 256; i++)
-			pbTables[360192 + 256 * h + i] = PaletteFindNearest(pbTables, 256, abRgb[4 * i], abRgb[4 * i + 1], abRgb[4 * i + 2]);
+			pbTables[360192 + 256 * h + i] = D2CMPPaletteFindNearest(pbTables, 256, abRgb[4 * i], abRgb[4 * i + 1], abRgb[4 * i + 2]);
 	}
 	for (h = 0; h < 12; h++)
 	{
@@ -453,14 +454,14 @@ static void __fastcall PaletteBuildHueTables(BYTE *pbTables, const D2HSL *ptHsl)
 		}
 		PaletteHslToRgb(atWork, abRgb);
 		for (i = 0; i < 256; i++)
-			pbTables[366592 + 256 * h + i] = PaletteFindNearest(pbTables, 256, abRgb[4 * i], abRgb[4 * i + 1], abRgb[4 * i + 2]);
+			pbTables[366592 + 256 * h + i] = D2CMPPaletteFindNearest(pbTables, 256, abRgb[4 * i], abRgb[4 * i + 1], abRgb[4 * i + 2]);
 	}
 	for (i = 0; i < 256; i++)
 	{
 		bMagnitude = (BYTE)(int)sqrt((double)(pbTables[4 * i] * pbTables[4 * i] + pbTables[4 * i + 2] * pbTables[4 * i + 2] + pbTables[4 * i + 1] * pbTables[4 * i + 1]));
-		pbTables[369664 + i] = PaletteFindNearest(pbTables, 256, bMagnitude, 0, 0);
-		pbTables[369920 + i] = PaletteFindNearest(pbTables, 256, 0, bMagnitude, 0);
-		pbTables[370176 + i] = PaletteFindNearest(pbTables, 256, 0, 0, bMagnitude);
+		pbTables[369664 + i] = D2CMPPaletteFindNearest(pbTables, 256, bMagnitude, 0, 0);
+		pbTables[369920 + i] = D2CMPPaletteFindNearest(pbTables, 256, 0, bMagnitude, 0);
+		pbTables[370176 + i] = D2CMPPaletteFindNearest(pbTables, 256, 0, 0, bMagnitude);
 	}
 }
 
@@ -529,19 +530,19 @@ static void __fastcall PaletteBuildLightTable(BYTE *pbTables, D2HSL *ptHsl)
 	PaletteMatchAll(pbTables, abRgb, pbTables + 13312);
 }
 
-DWORD WINAPI PaletteCreateBlendTable(DWORD dwPalette, DWORD *pdwSize)
+DWORD WINAPI D2CMPPaletteCreateBlendTable(DWORD dwPalette, DWORD *pdwSize)
 {
 	*pdwSize = PALETTE_TABLESIZE;
-	return (DWORD)PaletteCreateTables((const BYTE *)dwPalette);
+	return (DWORD)D2CMPPaletteCreateTables((const BYTE *)dwPalette);
 }
 
-void WINAPI PaletteFreeTable(void *pTable)
+void WINAPI D2CMPPaletteFreeTable(void *pTable)
 {
 	if (pTable)
 		MemVirtualFree(pTable);
 }
 
-BYTE WINAPI PaletteFindNearest(const BYTE *pbPalette, DWORD dwEntries, int nColor0, int nColor1, int nColor2)
+BYTE WINAPI D2CMPPaletteFindNearest(const BYTE *pbPalette, DWORD dwEntries, int nColor0, int nColor1, int nColor2)
 {
 	DWORD dwBest;
 	DWORD dwDistance;
@@ -566,7 +567,7 @@ BYTE WINAPI PaletteFindNearest(const BYTE *pbPalette, DWORD dwEntries, int nColo
 	return (BYTE)nBest;
 }
 
-BYTE WINAPI PaletteFindFarthest(const BYTE *pbPalette, DWORD dwEntries, int nColor0, int nColor1, int nColor2)
+BYTE WINAPI D2CMPPaletteFindFarthest(const BYTE *pbPalette, DWORD dwEntries, int nColor0, int nColor1, int nColor2)
 {
 	DWORD dwBest;
 	DWORD dwDistance;
@@ -591,11 +592,11 @@ BYTE WINAPI PaletteFindFarthest(const BYTE *pbPalette, DWORD dwEntries, int nCol
 	return (BYTE)nBest;
 }
 
-void WINAPI PaletteSetKeyColor(DWORD dwColor)
+void WINAPI D2CMPPaletteSetKeyColor(DWORD dwColor)
 {
 	BYTE *pbColor = (BYTE *)&dwColor;
 
-	sgdwKeyColor = ((pbColor[0] << 8 | pbColor[1]) << 8) | pbColor[2];
+	sgdwKeyEntry = ((pbColor[0] << 8 | pbColor[1]) << 8) | pbColor[2];
 }
 
 static __inline BOOL PaletteLoadPcx(const char *pszPalette)
@@ -629,9 +630,9 @@ static __inline BOOL PaletteLoadPcx(const char *pszPalette)
 		{
 			for (i = 0; i < NUMBER_PALETTE_ENTRIES; i++)
 			{
-				sgabPalette[i][0] = abPcxPalette[3 * i + 1];
-				sgabPalette[i][1] = abPcxPalette[3 * i + 2];
-				sgabPalette[i][2] = abPcxPalette[3 * i + 3];
+				sgabColorTable[i][0] = abPcxPalette[3 * i + 1];
+				sgabColorTable[i][1] = abPcxPalette[3 * i + 2];
+				sgabColorTable[i][2] = abPcxPalette[3 * i + 3];
 			}
 			CloseHandle(hFile);
 			return TRUE;
@@ -642,7 +643,7 @@ static __inline BOOL PaletteLoadPcx(const char *pszPalette)
 	return FALSE;
 }
 
-BOOL WINAPI PaletteLoad(const char *pszPalette, int PaletteStartEntry, int PaletteEndEntry)
+BOOL WINAPI D2CMPPaletteLoad(const char *pszPalette, int PaletteStartEntry, int PaletteEndEntry)
 {
 	HANDLE hFile;
 	DWORD dwSizeHigh;
@@ -658,10 +659,10 @@ BOOL WINAPI PaletteLoad(const char *pszPalette, int PaletteStartEntry, int Palet
 #line 953
 	D2ASSERT(PaletteEndEntry < NUMBER_PALETTE_ENTRIES);
 	sgnPaletteEnd = PaletteEndEntry;
-	sgnPaletteStart = 1;
+	sgnPaletteFirst = 1;
 	for (i = -256; i < 256; i++)
 		sgnSquares[i + 256] = i * i;
-	sgdwKeyColor = 0;
+	sgdwKeyEntry = 0;
 	if (lstrlenA(pszPalette))
 	{
 		hFile = CreateFileA(pszPalette, GENERIC_READ, FILE_SHARE_READ, NULL, OPEN_EXISTING, 0, NULL);
@@ -677,43 +678,43 @@ BOOL WINAPI PaletteLoad(const char *pszPalette, int PaletteStartEntry, int Palet
 			DWORD dwRead;
 
 			dwRead = 0;
-			ReadFile(hFile, sgabPaletteFile, 768, &dwRead, NULL);
+			ReadFile(hFile, sgabPaletteLoad, 768, &dwRead, NULL);
 			if (dwRead == 768)
 			{
 				for (dwEntry = 0; dwEntry < NUMBER_PALETTE_ENTRIES; dwEntry++)
 				{
-					sgabPalette[dwEntry][2] = sgabPaletteFile[3 * dwEntry];
-					sgabPalette[dwEntry][1] = sgabPaletteFile[3 * dwEntry + 1];
-					sgabPalette[dwEntry][0] = sgabPaletteFile[3 * dwEntry + 2];
+					sgabColorTable[dwEntry][2] = sgabPaletteLoad[3 * dwEntry];
+					sgabColorTable[dwEntry][1] = sgabPaletteLoad[3 * dwEntry + 1];
+					sgabColorTable[dwEntry][0] = sgabPaletteLoad[3 * dwEntry + 2];
 				}
-				sgfPaletteLoaded = TRUE;
+				sgfColorTableDone = TRUE;
 				CloseHandle(hFile);
-				return sgfPaletteLoaded;
+				return sgfColorTableDone;
 			}
-			sgfPaletteLoaded = FALSE;
+			sgfColorTableDone = FALSE;
 			CloseHandle(hFile);
-			return sgfPaletteLoaded;
+			return sgfColorTableDone;
 		}
 		CloseHandle(hFile);
-		sgfPaletteLoaded = PaletteLoadPcx(pszPalette);
-		return sgfPaletteLoaded;
+		sgfColorTableDone = PaletteLoadPcx(pszPalette);
+		return sgfColorTableDone;
 	}
 	for (dwEntry = 0; dwEntry < NUMBER_PALETTE_ENTRIES; dwEntry++)
 	{
-		sgabPalette[dwEntry][0] = (BYTE)dwEntry;
-		sgabPalette[dwEntry][1] = (BYTE)dwEntry;
-		sgabPalette[dwEntry][2] = (BYTE)dwEntry;
+		sgabColorTable[dwEntry][0] = (BYTE)dwEntry;
+		sgabColorTable[dwEntry][1] = (BYTE)dwEntry;
+		sgabColorTable[dwEntry][2] = (BYTE)dwEntry;
 	}
-	sgfPaletteLoaded = TRUE;
+	sgfColorTableDone = TRUE;
 	return TRUE;
 }
 
-void WINAPI PaletteSetMatchKeyColor(BOOL fMatch)
+void WINAPI D2CMPPaletteSetMatchKeyColor(BOOL fMatch)
 {
 	sgfMatchKeyColor = fMatch;
 }
 
-BYTE WINAPI PaletteMatchColor(BYTE bColor2, BYTE bColor1, BYTE bColor0)
+BYTE WINAPI D2CMPPaletteMatchColor(BYTE bColor2, BYTE bColor1, BYTE bColor0)
 {
 	DWORD dwBest;
 	DWORD dwDistance;
@@ -722,18 +723,18 @@ BYTE WINAPI PaletteMatchColor(BYTE bColor2, BYTE bColor1, BYTE bColor0)
 
 	dwBest = 2147483647;
 	nBest = 0;
-	for (i = sgnPaletteStart; i <= sgnPaletteEnd; i++)
+	for (i = sgnPaletteFirst; i <= sgnPaletteEnd; i++)
 	{
-		if (sgfUseMask && !sgabUsable[i])
+		if (sgfUsableOnly && !sgabUsable[i])
 			continue;
-		if (sgfMatchKeyColor && sgdwKeyColor == (((DWORD)bColor2 << 16) | ((DWORD)bColor1 << 8) | bColor0))
+		if (sgfMatchKeyColor && sgdwKeyEntry == (((DWORD)bColor2 << 16) | ((DWORD)bColor1 << 8) | bColor0))
 		{
 			nBest = 0;
 			break;
 		}
-		dwDistance = sgnSquares[256 + bColor2 - sgabPalette[i][2]] +
-			sgnSquares[256 + bColor0 - sgabPalette[i][0]] +
-			sgnSquares[256 + bColor1 - sgabPalette[i][1]];
+		dwDistance = sgnSquares[256 + bColor2 - sgabColorTable[i][2]] +
+			sgnSquares[256 + bColor0 - sgabColorTable[i][0]] +
+			sgnSquares[256 + bColor1 - sgabColorTable[i][1]];
 		if (dwDistance < dwBest)
 		{
 			dwBest = dwDistance;
@@ -743,22 +744,22 @@ BYTE WINAPI PaletteMatchColor(BYTE bColor2, BYTE bColor1, BYTE bColor0)
 	return (BYTE)nBest;
 }
 
-DWORD WINAPI PaletteQuantize(const BYTE *pbRgb, BYTE *pbOut, DWORD dwCount, BYTE (WINAPI *pfnMatch)(BYTE bColor2, BYTE bColor1, BYTE bColor0))
+DWORD WINAPI D2CMPPaletteQuantize(const BYTE *pbRgb, BYTE *pbOut, DWORD dwCount, BYTE (WINAPI *pfnMatch)(BYTE bColor2, BYTE bColor1, BYTE bColor0))
 {
 	BYTE (WINAPI *pfnCall)(BYTE, BYTE, BYTE);
 	const BYTE *pbIn = pbRgb;
 	BYTE *pbDest = pbOut;
 	BYTE b2, b1, b0;
 
-	if (!sgfPaletteLoaded)
+	if (!sgfColorTableDone)
 		return 0;
-	pfnCall = !pfnMatch ? (BYTE (WINAPI *)(BYTE, BYTE, BYTE))(void *)PaletteMatchColor : pfnMatch;
+	pfnCall = !pfnMatch ? (BYTE (WINAPI *)(BYTE, BYTE, BYTE))(void *)D2CMPPaletteMatchColor : pfnMatch;
 	for (; dwCount > 0; dwCount--)
 	{
 		b2 = *pbIn++;
 		b1 = *pbIn++;
 		b0 = *pbIn++;
-		if (sgfDarkToBlack && b2 <= 10 && b1 <= 10 && b0 <= 10)
+		if (sgfClampDark && b2 <= 10 && b1 <= 10 && b0 <= 10)
 		{
 			b2 = 4;
 			b0 = 0;
@@ -769,13 +770,13 @@ DWORD WINAPI PaletteQuantize(const BYTE *pbRgb, BYTE *pbOut, DWORD dwCount, BYTE
 	return 0;
 }
 
-void WINAPI PaletteSetDarkToBlack(BOOL fDark)
+void WINAPI D2CMPPaletteSetDarkToBlack(BOOL fDark)
 {
-	sgfDarkToBlack = fDark;
+	sgfClampDark = fDark;
 }
 
-void WINAPI PaletteSetUsable(const BYTE *pbUsable)
+void WINAPI D2CMPPaletteSetUsable(const BYTE *pbUsable)
 {
-	sgfUseMask = TRUE;
+	sgfUsableOnly = TRUE;
 	memcpy(sgabUsable, pbUsable, sizeof(sgabUsable));
 }

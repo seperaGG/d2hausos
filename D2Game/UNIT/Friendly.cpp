@@ -6,7 +6,7 @@
 
 #define UNIT_PLAYER			0
 
-BOOL __fastcall FriendlyClearHostile(GAME *ptGame  , UNIT *hPlayer , UNIT *hUnit)
+BOOL __fastcall FriendlyClearHostile(GAME *ptGame, UNIT *hPlayer , UNIT *hUnit)
 {
 #line 20
 	D2ASSERT(UnitGetType (hPlayer) == UNIT_PLAYER);
@@ -15,7 +15,7 @@ BOOL __fastcall FriendlyClearHostile(GAME *ptGame  , UNIT *hPlayer , UNIT *hUnit
 	return TRUE;
 }
 
-void __fastcall FriendlySetHostile(GAME *ptGame  , UNIT *hPlayer , UNIT *hUnit)
+void __fastcall FriendlySetHostile(GAME *ptGame, UNIT *hPlayer , UNIT *hUnit)
 {
 #line 35
 	D2ASSERT(UnitGetType (hPlayer) == UNIT_PLAYER);

@@ -1,26 +1,26 @@
 LIBRARY Fog
 EXPORTS
-    FogOrdinal10021 @10021 NONAME
-    FogOrdinal10022 @10022 NONAME
-    @FogOrdinal10033@16 @10033 NONAME
-    @FogOrdinal10034@16 @10034 NONAME
-    @FogOrdinal10141@20 @10141 NONAME
-    @FogOrdinal10140@20 @10140 NONAME
-    FogOrdinal10026 @10026 NONAME
-    @FogOrdinal10078@8 @10078 NONAME
-    @FogOrdinal10076@4 @10076 NONAME
-    @FogOrdinal10077@28 @10077 NONAME
-    @FogOrdinal10075@8 @10075 NONAME
-    @FogOrdinal10072@8 @10072 NONAME
-    @FogOrdinal10069@8 @10069 NONAME
-    FogOrdinal10023 @10023 NONAME
-    FogOrdinal10020 @10020 NONAME
-    @FogOrdinal10067@8 @10067 NONAME
-    FogOrdinal10016 @10016 NONAME
-    @FogOrdinal10070@8 @10070 NONAME
-    @FogOrdinal10066@40 @10066 NONAME
-    FogOrdinal10024 @10024 NONAME
-    @FogOrdinal10079@16 @10079 NONAME
+    ErrorManagerAssert @10021 NONAME
+    ErrorManagerHalt @10022 NONAME
+    @ErrorManagerAlloc@16 @10033 NONAME
+    @ErrorManagerFree@16 @10034 NONAME
+    @ErrorManagerPoolFree@20 @10141 NONAME
+    @ErrorManagerPoolAlloc@20 @10140 NONAME
+    ErrorManagerLog @10026 NONAME
+    @SafesockGetStormFileSize@8 @10078 NONAME
+    @SafesockCloseStormFile@4 @10076 NONAME
+    @SafesockReadStormFile@28 @10077 NONAME
+    @SafesockOpenStormFile@8 @10075 NONAME
+    @AsyncDataFree@4 @10072 NONAME
+    @AsyncDataGetBuffer@4 @10069 NONAME
+    ErrorManagerWarn @10023 NONAME
+    @ErrorManagerGetSysInfo@0 @10020 NONAME
+    @AsyncDataIsLoaded@4 @10067 NONAME
+    DataArraysSprintf @10016 NONAME
+    @AsyncDataGetSize@4 @10070 NONAME
+    @AsyncDataLoad@40 @10066 NONAME
+    ErrorManagerError @10024 NONAME
+    @SafesockSetStormFilePointer@16 @10079 NONAME
     ExcelIndexAddCode
     ExcelIndexCreate
     ExcelIndexFree

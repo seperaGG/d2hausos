@@ -6,7 +6,6 @@
 #define SNETTRACELOG	0
 
 extern "C" int __cdecl memcmp(const void *, const void *, size_t); extern "C" int __cdecl strcmp(const char *, const char *);
-#pragma intrinsic(memcmp, strcmp)
 
 #define SMEM_ZERO			8
 #define SMEM_INPLACE		16
@@ -81,24 +80,6 @@ struct SNETSPI
 	PFNSPIPLAYERNAME	pfnGetDefaultPlayerName;
 	PFNSPIREPORTRESULT	pfnReportGameResult;
 	PFNSPICHECKFILE		pfnCheckDataFile;
-};
-
-struct PROVIDERINFO : TSLinkedNode<PROVIDERINFO>
-{
-	char		szFileName[260];
-	DWORD		dwIndex;
-	DWORD		dwId;
-	char		szName[128];
-	char		szDescription[128];
-	DWORD		dwCapsSize;
-	DWORD		dwCapsFlags;
-	DWORD		field_21C;
-	DWORD		field_220;
-	DWORD		dwCapsMaxPlayers;
-	DWORD		dwCapsBytesPerSec;
-	DWORD		dwCapsLatency;
-	DWORD		field_230;
-	DWORD		field_234;
 };
 
 struct SNETCAPS
@@ -206,6 +187,24 @@ struct CONNREC : TSLinkedNode<CONNREC>
 	WORD		wDropTurn;
 	BYTE		bPlayerId;
 	BYTE		bDroppedPlayerId;
+};
+
+struct PROVIDERINFO : TSLinkedNode<PROVIDERINFO>
+{
+	char		szFileName[260];
+	DWORD		dwIndex;
+	DWORD		dwId;
+	char		szName[128];
+	char		szDescription[128];
+	DWORD		dwCapsSize;
+	DWORD		dwCapsFlags;
+	DWORD		field_21C;
+	DWORD		field_220;
+	DWORD		dwCapsMaxPlayers;
+	DWORD		dwCapsBytesPerSec;
+	DWORD		dwCapsLatency;
+	DWORD		field_230;
+	DWORD		field_234;
 };
 
 struct _PLAYERNAME
@@ -3500,20 +3499,6 @@ static BOOL __fastcall SNetSysWait(DWORD dwCount, const DWORD *pdwSubtypes, BOOL
 		if (dwTimeout != INFINITE && GetTickCount() - dwStart >= dwTimeout)
 			return FALSE;
 	}
-}
-
-DWORD __fastcall SNetSysCountSeen(const DWORD *pdwSeen, const DWORD *pdwSubtypes, DWORD dwCount)
-{
-	DWORD dwSeen;
-	DWORD i;
-
-	dwSeen = 0;
-	for (i = 0; i < dwCount; i++)
-	{
-		if (pdwSeen[pdwSubtypes[i]])
-			dwSeen++;
-	}
-	return dwSeen;
 }
 
 BOOL __stdcall SNetLeaveGame(DWORD dwExitCode)

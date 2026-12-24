@@ -1,6 +1,6 @@
 #include <string.h>
 #include "D2gfx.h"
-#include "StormImports.h"
+#include "Storm.h"
 #include "CmnSubtile.h"
 
 D2GFXENVINFO *gptCmnEnvInfo = 0;
@@ -53,26 +53,26 @@ void __fastcall D2GfxLoadGammaContrast(void)
 	DWORD dwGamma;
 
 	dwContrast = gtGfxSystem.eDispType == DISPLAYTYPE_GLIDE ? 0 : 100;
-	StormSRegLoadValue("Diablo II", "Contrast", 0, &dwContrast);
+	SRegLoadValue("Diablo II", "Contrast", 0, &dwContrast);
 	D2GfxQueryRenderer(11, dwContrast);
 	dwGamma = 155;
-	StormSRegLoadValue("Diablo II", "Gamma", 0, &dwGamma);
+	SRegLoadValue("Diablo II", "Gamma", 0, &dwGamma);
 	gtGfxOptions.dwGamma = dwGamma;
 	D2GfxSetGamma(dwGamma);
 }
 
 void __fastcall CmnSubtileResetEnv(void)
 {
-	ScaleSetEnvInfo(&sgtEnvInfo);
+	D2GfxScaleSetEnvInfo(&sgtEnvInfo);
 }
 
 void __cdecl operator delete(void *pMemory)
 {
 	if (pMemory)
-		StormSMemFree(pMemory, "delete", -1, 0);
+		SMemFree(pMemory, "delete", -1, 0);
 }
 
 void *__cdecl operator new(unsigned int nSize)
 {
-	return StormSMemAlloc(nSize, "new", -1, 0);
+	return SMemAlloc(nSize, "new", -1, 0);
 }

@@ -156,11 +156,11 @@ struct SAVEHEADER;
 typedef SAVEHEADER TPLAYERtSaveHeader;
 
 #define D2CompTitleOf(eClass, nNumber, fHigher)                                                      \
-	(((const char *(__stdcall *)(DWORD, DWORD, DWORD))D2WinD2CompGetTitleOfRaw)((eClass), (nNumber), \
+	(((const char *(__stdcall *)(DWORD, DWORD, DWORD))D2CompGetTitleOfRaw)((eClass), (nNumber), \
 		(fHigher)))
 
 #define D2LangStrNewTableArchive(hArchive, pszLanguage) \
-	(((DWORD(__fastcall *)(DWORD, const char *))D2LangStrNewTableRaw)((DWORD)(hArchive), (pszLanguage)))
+	(((DWORD(__fastcall *)(DWORD, const char *))StrNewTableRaw)((DWORD)(hArchive), (pszLanguage)))
 
 typedef void(__fastcall *PFNLAUNCHPENDING)(void);
 
@@ -352,6 +352,15 @@ BOOL __fastcall MainMenusIsDoubleClick(_PARAMS *ptMsg);
 int __fastcall MainMenusGetShardCount(void);
 void __fastcall MainMenusLoadShards(void);
 const char *__fastcall MainMenusGetShardName(int index);
+void __fastcall MainMenusJoinAnswer(const BYTE *pbMessage, int nSize);
+const char * __fastcall MainMenusGetShardDescription(int index);
+void __fastcall MainMenusOpenChangePassword(void);
+void __fastcall MainMenusRestart(void);
+void __fastcall MainMenusPickGateway(void);
+void __stdcall MainMenusRestorePalette(void);
+BOOL __stdcall MainMenusAccountFilter(D2WINEDITBOX *ptEdit, int nPos, char *pchKey);
+void __fastcall MainMenusCreditsPad(void);
+BOOL __fastcall MainMenusCreditsLoad(DWORD dwUnused);
 int __fastcall MainMenusConnectRealm(const char *pszRealm, BOOL fAsync);
 BOOL __stdcall MainMenusRealmLoop(DWORD dwArg);
 int __fastcall MainMenusRealmState(void);
@@ -375,8 +384,6 @@ void __fastcall SaveLoadNew(const char *pszName, BYTE bClass, BYTE *pbSummary, W
 void __fastcall SaveLoadSetExtraFlag(BOOL fSet);
 BOOL __fastcall SaveLoadWrite(const char *pszName, const BYTE *pbExtra);
 void __fastcall SaveLoadDelete(const char *pszFileName, const char *pszRealm);
-void __fastcall SaveLoadRead(const char *pszFileName, BYTE *pbClass, WORD *pwLevel, BOOL *pfExtra, BYTE *pbExtra);
-void __fastcall SaveLoadWriteSummary(const char *pszName, const BYTE *pbSummary, const BYTE *pbExtra);
 BOOL __fastcall SaveLoadSummary(const char *pszFileName, BYTE *pbSummary);
 void __fastcall MainMenusBackground(void);
 

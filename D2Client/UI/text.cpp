@@ -970,7 +970,7 @@ void __fastcall UITextInit(void)
 
 	for (i = 0; i < sizeof(TEXTSTATE); i++)
 		((BYTE *)&sgTextState)[i] = 0;
-	if (!StormSRegLoadValue("Diablo II", "Text Display Beta", 0, &dwValue))
+	if (!SRegLoadValue("Diablo II", "Text Display Beta", 0, &dwValue))
 	{
 		sgTextState.dwDisplayBeta = 1;
 		return;
@@ -1007,7 +1007,7 @@ void __fastcall UITextShutdown(void)
 {
 	if (sgdwText10143340)
 	{
-		D2CommonTextListFree(sgdwText10143340);
+		TextListFree(sgdwText10143340);
 		sgdwText10143340 = 0;
 	}
 	if (sgpTextNodeScrolling)
@@ -1058,7 +1058,7 @@ static void __fastcall UITextFreeMessageList(GLOBALMESSAGELIST *pGlobalMessageLi
 void __fastcall UITextSetDisplayBeta(DWORD dwValue)
 {
 	sgTextState.dwDisplayBeta = dwValue;
-	StormSRegSaveValue("Diablo II", "Text Display Beta", 0, dwValue);
+	SRegSaveValue("Diablo II", "Text Display Beta", 0, dwValue);
 }
 
 void __fastcall UITextDrawNodeBox(TEXTBOX *ptNode, int nX, int nY)
@@ -1092,7 +1092,7 @@ void __stdcall UITextOnRButtonUp(_PARAMS *ptMsg)
 {
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 void __stdcall UITextOnSysKeyDown(_PARAMS *ptMsg)
@@ -1155,7 +1155,7 @@ void __stdcall UITextEndOnInput(_PARAMS *ptMsg)
 	{
 		ptMsg->dwHandled = 1;
 		ptMsg->dwResult = 0;
-		StormSMsgBreakHandlerChain(ptMsg);
+		SMsgBreakHandlerChain(ptMsg);
 		sgTextState.dwButtonDown = 0;
 		return;
 	}
@@ -1163,7 +1163,7 @@ void __stdcall UITextEndOnInput(_PARAMS *ptMsg)
 	{
 		ptMsg->dwHandled = 1;
 		ptMsg->dwResult = 0;
-		StormSMsgBreakHandlerChain(ptMsg);
+		SMsgBreakHandlerChain(ptMsg);
 	}
 }
 
@@ -1246,7 +1246,7 @@ void __stdcall UITextOnButtonDown(_PARAMS *ptMsg)
 		return;
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 void __fastcall UITextSetKeptUnit(UNIT *ptUnit)
@@ -1272,14 +1272,14 @@ void __fastcall UITextRegisterHandlers(BOOL fRegister)
 		if (sgfTextRegistered != 1)
 			return;
 		sgfTextRegistered = 0;
-		WndProcUnregister(D2gfxWindowGetHandle(), sgatTextHandlers, 7);
+		WndProcUnregister(D2GfxWindowGetHandle(), sgatTextHandlers, 7);
 		return;
 	}
 	if (fRegister != TRUE || sgfTextRegistered)
 		return;
 	sgfTextRegistered = TRUE;
 	sgTextState.dwTick = GetTickCount();
-	WndProcRegister(D2gfxWindowGetHandle(), sgatTextHandlers, 7);
+	WndProcRegister(D2GfxWindowGetHandle(), sgatTextHandlers, 7);
 }
 
 BOOL __fastcall UITextTestNodeNewOrShown(TEXTBOX *ptNode)
@@ -1332,7 +1332,7 @@ void __fastcall UITextDrawUnitText(UNIT *ptUnit)
 	hNode = ptUnit->ptChatNode;
 	if (!hNode)
 		return;
-	D2CommonUnitGetScreenPosition(ptUnit, &tPos);
+	UnitGetScreenPosition(ptUnit, &tPos);
 	tPos.y += -30 - sgTextState.rcView.top;
 	tPos.x -= sgTextState.rcView.left;
 	nScroll = ScrollGetSplit();
@@ -1341,7 +1341,7 @@ void __fastcall UITextDrawUnitText(UNIT *ptUnit)
 	tPos.x += nScroll;
 	if (tPos.y <= 0 || tPos.y >= 480 || tPos.x <= -100 || tPos.x >= 740)
 		return;
-	D2CommonChatNodeCopyString(hNode, szText);
+	ChatNodeCopyString(hNode, szText);
 	if (szText[0] == '*')
 	{
 		nString = atoi(&szText[1]);
@@ -1366,7 +1366,7 @@ void __fastcall UITextDrawUnitText(UNIT *ptUnit)
 	Unicode wszText[256];
 	int nLanguage;
 
-	nLanguage = D2CommonChatNodeGetMessageByte(hNode);
+	nLanguage = ChatNodeGetMessageByte(hNode);
 	if (nLanguage == 7 || nLanguage == 12 || nLanguage == 6 || nLanguage == 9)
 		ChatWin2Unicode(wszText, szText, nLanguage);
 	else
@@ -1451,9 +1451,9 @@ static void __fastcall UITextDrawUnitNode(UNIT *ptUnit, DWORD hNode, const WORD 
 	DWORD dwFont;
 	RECT tBox;
 
-	if (sgTextState.dwFrame > D2CommonChatNodeGetEndFrame(hNode))
+	if (sgTextState.dwFrame > ChatNodeGetEndFrame(hNode))
 	{
-		D2CommonChatNodeFree(0, hNode);
+		ChatNodeFree(0, hNode);
 		ptUnit->ptChatNode = 0;
 	}
 	dwFont = D2WinFontSet(13);
@@ -1516,7 +1516,7 @@ void __fastcall UITextDrawObjectText(UNIT *ptUnit)
 	hNode = ptUnit->ptChatNode;
 	if (!hNode)
 		return;
-	D2CommonUnitGetScreenPosition(ptUnit, &tPos);
+	UnitGetScreenPosition(ptUnit, &tPos);
 	tPos.y += -10 - sgTextState.rcView.top;
 	tPos.x -= sgTextState.rcView.left;
 	nScroll = ScrollGetSplit();
@@ -1525,7 +1525,7 @@ void __fastcall UITextDrawObjectText(UNIT *ptUnit)
 	tPos.x += nScroll;
 	if (tPos.y <= 0 || tPos.y >= 480 || tPos.x <= -100 || tPos.x >= 740)
 		return;
-	D2CommonChatNodeCopyString(hNode, szText);
+	ChatNodeCopyString(hNode, szText);
 	nString = atoi(szText);
 	if (nString <= 0 || nString >= 65535)
 		return;
@@ -2624,7 +2624,7 @@ void __fastcall UITextShowEventMessage(SCMD_53 *ptCmd)
 				case 1:
 					if (!ptCmd->u18.szName2[0])
 					{
-						dwRecord = D2CommonMonsterTblsGetStats(ptCmd->dwArg);
+						dwRecord = MonsterTblsGetStats(ptCmd->dwArg);
 						if (!dwRecord)
 						{
 							fKnown = FALSE;
@@ -2638,11 +2638,11 @@ void __fastcall UITextShowEventMessage(SCMD_53 *ptCmd)
 						WORD wClass = ptCmd->u18.wClass;
 
 						dwString = 3648;
-						pwszWhat = (const Unicode *)(D2CommonMonsterTblsGetSuperUnique((DWORD)wClass - 65493) + 60);
+						pwszWhat = (const Unicode *)(MonsterTblsGetSuperUnique((DWORD)wClass - 65493) + 60);
 					}
 					break;
 				case 2:
-					dwRecord = D2CommonObjTblsGetObject(ptCmd->dwArg);
+					dwRecord = ObjTblsGetObject(ptCmd->dwArg);
 					if (!dwRecord)
 					{
 						fKnown = FALSE;
@@ -2666,7 +2666,7 @@ void __fastcall UITextShowEventMessage(SCMD_53 *ptCmd)
 			}
 			if (Unicode::strlen((const WORD *)D2LangStrGetStringByIndex(dwString)) + Unicode::strlen(pwszWhat) + 16 >= 306)
 			{
-				FogErrorManagerLog("text.cpp %d %d %d %d\n", dwString & 65535, Unicode::strlen(wszName), Unicode::strlen((const Unicode *)D2LangStrGetStringByIndex(dwString)), Unicode::strlen(pwszWhat));
+				ErrorManagerLog("text.cpp %d %d %d %d\n", dwString & 65535, Unicode::strlen(wszName), Unicode::strlen((const Unicode *)D2LangStrGetStringByIndex(dwString)), Unicode::strlen(pwszWhat));
 				return;
 			}
 			D2LangUnicodestrcpy(wszText, wszName);
@@ -2739,10 +2739,10 @@ void __fastcall UITextShowEventMessage(SCMD_53 *ptCmd)
 static void UITextSetTextList(BYTE *pbData)
 {
 	if (sgdwText10143340)
-		D2CommonTextListFree(sgdwText10143340);
-	sgdwText10143340 = D2CommonTextListNew(0);
-	D2CommonTextListUnpack(sgdwText10143340, pbData);
-	D2CommonTextListSort(sgdwText10143340);
+		TextListFree(sgdwText10143340);
+	sgdwText10143340 = TextListNew(0);
+	TextListUnpack(sgdwText10143340, pbData);
+	TextListSort(sgdwText10143340);
 }
 
 DWORD UITextGetUnitClass(UNIT *ptUnit)
@@ -2761,9 +2761,9 @@ void __fastcall UITextShowOverheadMessage(SCMD_20 *ptCmd)
 		if (ptUnit && ptCmd->field_06 == 1 && ptCmd->field_08 == 3)
 		{
 			if (ptUnit->ptChatNode)
-				D2CommonChatNodeFree(0, ptUnit->ptChatNode);
+				ChatNodeFree(0, ptUnit->ptChatNode);
 			sprintf(szText, "%d", ptCmd->wString);
-			ptUnit->ptChatNode = D2CommonChatNodeNew(0, szText, sgTextState.dwFrame);
+			ptUnit->ptChatNode = ChatNodeNew(0, szText, sgTextState.dwFrame);
 			return;
 		}
 		UITextSetTextList(&ptCmd->field_06);
@@ -2783,7 +2783,7 @@ void __fastcall UITextShowOverheadMessage(SCMD_20 *ptCmd)
 		UITextBeginScroll(ptCmd->wString, 0, 1);
 		return;
 	}
-	D2CommonTextListFree(sgdwText10143340);
+	TextListFree(sgdwText10143340);
 	sgdwText10143340 = 0;
 }
 
@@ -2810,13 +2810,13 @@ void __fastcall UITextFreeChatNode(DWORD hNode)
 {
 	TEXTBOX *ptNode;
 
-	ptNode = (TEXTBOX *)D2CommonChatNodeGetTextBox(hNode);
+	ptNode = (TEXTBOX *)ChatNodeGetTextBox(hNode);
 	if (ptNode)
 	{
 		UITextFreeNode(ptNode);
-		D2CommonChatNodeSetTextBox(hNode, 0);
+		ChatNodeSetTextBox(hNode, 0);
 	}
-	D2CommonChatNodeFree(0, hNode);
+	ChatNodeFree(0, hNode);
 }
 
 void __fastcall UITextShowPlayerChat(SCMD_1F *ptCmd)
@@ -2875,7 +2875,7 @@ void __fastcall UITextShowPlayerChat(SCMD_1F *ptCmd)
 		if (nText > 305)
 		{
 #line 4766
-			FogErrorManagerLog("invalid msg len at %d of %s\n", __LINE__, D2_THIS_FILE);
+			ErrorManagerLog("invalid msg len at %d of %s\n", __LINE__, D2_THIS_FILE);
 			return;
 		}
 		D2LangUnicodestrcpy(wszMsg, wszText);
@@ -2908,7 +2908,7 @@ void __fastcall UITextShowPlayerChat(SCMD_1F *ptCmd)
 		if (nText > 305)
 		{
 #line 4811
-			FogErrorManagerLog("invalid msg len at %d of %s\n", __LINE__, D2_THIS_FILE);
+			ErrorManagerLog("invalid msg len at %d of %s\n", __LINE__, D2_THIS_FILE);
 			return;
 		}
 	}
@@ -2921,21 +2921,21 @@ void __fastcall UITextShowPlayerChat(SCMD_1F *ptCmd)
 		if (!strlen(ptCmd->szText))
 		{
 			if (ptUnit->ptChatNode)
-				D2CommonChatNodeFree(0, ptUnit->ptChatNode);
+				ChatNodeFree(0, ptUnit->ptChatNode);
 			ptUnit->ptChatNode = 0;
 			return;
 		}
-		hNode = D2CommonChatNodeNew(0, ptCmd->szText, sgTextState.dwFrame);
-		D2CommonWaypointSetChatNodeMessageByte(hNode, nLanguage);
+		hNode = ChatNodeNew(0, ptCmd->szText, sgTextState.dwFrame);
+		WaypointSetChatNodeMessageByte(hNode, nLanguage);
 		if (ptUnit->ptChatNode)
-			D2CommonChatNodeFree(0, ptUnit->ptChatNode);
+			ChatNodeFree(0, ptUnit->ptChatNode);
 		ptUnit->ptChatNode = hNode;
 		return;
 	}
 	else
 	{
 #line 4826
-		FogErrorManagerLog("invalid msg param at %d of %s\n", __LINE__, D2_THIS_FILE);
+		ErrorManagerLog("invalid msg param at %d of %s\n", __LINE__, D2_THIS_FILE);
 		return;
 	}
 	D2LangUnicodestrcpy(wszMsg, wszText);
@@ -2948,7 +2948,7 @@ void __fastcall UITextClearUnitChat(SCMD_69 *ptCmd)
 
 	ptUnit = UnitGetFromId(ptCmd->dwId, ptCmd->bType);
 	if (ptUnit->ptChatNode)
-		D2CommonChatNodeFree(0, ptUnit->ptChatNode);
+		ChatNodeFree(0, ptUnit->ptChatNode);
 	ptUnit->ptChatNode = 0;
 }
 
@@ -2987,7 +2987,7 @@ void __fastcall UITextEndScrollFreeList(void)
 	sgTextState.dwScrollShown = 0;
 	if (sgdwText10143340)
 	{
-		D2CommonTextListFree(sgdwText10143340);
+		TextListFree(sgdwText10143340);
 		sgdwText10143340 = 0;
 	}
 }
@@ -3013,7 +3013,7 @@ void __stdcall UITextAnswerCloseScroll(_PARAMS *ptMsg)
 {
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 	UIChangeState(16, 2, 0);
 	UITextFreeScrollCels();
 }
@@ -3026,7 +3026,7 @@ void __stdcall UITextOnScrollButtonDown(_PARAMS *ptMsg)
 	UITextFreeScrollCels();
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 	GameButtonsRelease();
 }
 
@@ -3066,7 +3066,7 @@ static void __fastcall UITextDrawScrollOpen(void)
 	char szPath[260];
 	HCELFILE hCelFile;
 
-	D2gfxScaleFillSpan(0, 0, 320, 432, 0, 5);
+	D2GfxScaleFillSpan(0, 0, 320, 432, 0, 5);
 	hCelFile = sghTextCel1014337c;
 	if (!hCelFile)
 	{
@@ -3078,16 +3078,16 @@ static void __fastcall UITextDrawScrollOpen(void)
 	tCelContext.hCelFile = hCelFile;
 	tCelContext.dwDirection = 0;
 	tCelContext.dwFrame = 0;
-	D2gfxScaleDrawCel(&tCelContext, 0, 371, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 0, 371, -1, 5, 0);
 	tCelContext.dwFrame = 1;
-	D2gfxScaleDrawCel(&tCelContext, 256, 371, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 256, 371, -1, 5, 0);
 	tCelContext.dwFrame = 2;
-	D2gfxScaleDrawCel(&tCelContext, 0, 432, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 0, 432, -1, 5, 0);
 	tCelContext.dwFrame = 3;
-	D2gfxScaleDrawCel(&tCelContext, 256, 432, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 256, 432, -1, 5, 0);
 	tCelContext.hCelFile = UILoadBuySellFile();
 	tCelContext.dwFrame = 10;
-	D2gfxScaleDrawCel(&tCelContext, 277, 419, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 277, 419, -1, 5, 0);
 }
 
 static void __fastcall UITextDrawScrollRunes(BOOL fDraw)
@@ -3155,11 +3155,11 @@ static void __fastcall UITextDrawScrollRunes(BOOL fDraw)
 			continue;
 #line 5642
 		D2ASSERT(w < arrsize(sgRunePos));
-		D2gfxScaleDrawCel(&tCelRune, sgRunePos[w].x, sgRunePos[w].y, -1, nMode, 0);
+		D2GfxScaleDrawCel(&tCelRune, sgRunePos[w].x, sgRunePos[w].y, -1, nMode, 0);
 		memset(&tCelGlow, 0, sizeof(tCelGlow));
 		tCelGlow.hCelFile = sghTextCel10143374;
 		tCelGlow.dwFrame = nStep >= 21 ? 0 : nStep;
-		D2gfxScaleDrawCel(&tCelGlow, sgatTextRuneGlow[w].x, sgatTextRuneGlow[w].y, -1, 3, 0);
+		D2GfxScaleDrawCel(&tCelGlow, sgatTextRuneGlow[w].x, sgatTextRuneGlow[w].y, -1, 3, 0);
 	}
 	D2WinFontSet(dwFont);
 }
@@ -3271,7 +3271,7 @@ void __fastcall UITextShowSpeechForSound(UNIT *ptUnit, int nSound)
 
 	if (!ptUnit)
 		return;
-	nLanguage = D2LangStrGetUseLanguage();
+	nLanguage = StrGetUseLanguage();
 	if (nLanguage < 6 || (nLanguage > 7 && nLanguage != 9))
 		return;
 	if (nSound < 2303 || nSound > 3553)
@@ -3282,18 +3282,18 @@ void __fastcall UITextShowSpeechForSound(UNIT *ptUnit, int nSound)
 		if ((int)ptSpeech->wSound != nSound)
 			continue;
 		sprintf(szText, "*%d", ptSpeech->wNumber);
-		nLanguage = D2LangStrGetUseLanguage();
+		nLanguage = StrGetUseLanguage();
 		if (!strlen(szText))
 		{
 			if (ptUnit->ptChatNode)
-				D2CommonChatNodeFree(0, ptUnit->ptChatNode);
+				ChatNodeFree(0, ptUnit->ptChatNode);
 			ptUnit->ptChatNode = 0;
 			continue;
 		}
-		hNode = D2CommonChatNodeNew(0, szText, sgTextState.dwFrame);
-		D2CommonWaypointSetChatNodeMessageByte(hNode, nLanguage);
+		hNode = ChatNodeNew(0, szText, sgTextState.dwFrame);
+		WaypointSetChatNodeMessageByte(hNode, nLanguage);
 		if (ptUnit->ptChatNode)
-			D2CommonChatNodeFree(0, ptUnit->ptChatNode);
+			ChatNodeFree(0, ptUnit->ptChatNode);
 		ptUnit->ptChatNode = hNode;
 	}
 }

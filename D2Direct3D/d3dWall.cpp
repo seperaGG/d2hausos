@@ -224,7 +224,7 @@ BOOL __fastcall D3DDrawWallLight(D2TILE *pTile, int nX, int nY, BYTE bLight, int
 	BOOL fDrawn;
 
 	fDrawn = FALSE;
-	if (!(!TileCacheLoadTile(pTile, 1, 0)))
+	if (!(!D2CMPTileCacheLoadTile(pTile, 1, 0)))
 	{
 		bAlpha = 255;
 		D3DSetBlendMode(1);
@@ -292,7 +292,7 @@ BOOL __fastcall D3DDrawWallLit(D2TILE *pTile, int nX, int nY, const DWORD *pdwLi
 	BOOL fDrawn;
 
 	fDrawn = FALSE;
-	if (TileCacheLoadTile(pTile, 1, 0))
+	if (D2CMPTileCacheLoadTile(pTile, 1, 0))
 	{
 		D3DSetBlendMode(1);
 		if (bAlpha == 255) D3DSetAlphaMode(1); else D3DSetAlphaMode(4);
@@ -426,7 +426,7 @@ BOOL __fastcall D3DDrawWallOpaque(D2TILE *pTile, int nX, int nY, const DWORD *pd
 	BOOL fDrawn;
 
 	fDrawn = FALSE;
-	if (TileCacheLoadTile(pTile, 1, 0))
+	if (D2CMPTileCacheLoadTile(pTile, 1, 0))
 	{
 		D3DSetBlendMode(1);
 		D3DSetAlphaMode(1);

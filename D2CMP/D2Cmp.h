@@ -5,6 +5,9 @@
 #include <stddef.h>
 #include "Archive.h"
 
+struct D2POOLSYSTEM;
+struct ASYNCDATA;
+
 #define CELFILE_VERSION		6
 #define CELFILE_SERIALIZED	1
 #define CELFILE_POINTERS	2
@@ -154,7 +157,7 @@ struct D2GFXBLOCK
  	BYTE		unobserved_05[3];
  	BOOL		fHardwareCelData;
  	int			nOffsets[MAX_DIROFFSETS];
- 	void		*lpAsyncData;
+ 	ASYNCDATA	*lpAsyncData;
  	D2SPRITEBLOCK	*ptCacheBlock;
 };
 
@@ -186,7 +189,7 @@ struct D2SPRITEBLOCK
 
 struct D2SPRITECACHE
 {
- 	void		*pMemPool;
+ 	D2POOLSYSTEM	*pMemPool;
  	DWORD		dwMaxAllocated;
  	DWORD		dwAllocated;
  	DWORD		dwNumUsed;
@@ -250,7 +253,7 @@ struct D2LRUBLOCK
 
 struct D2LRUCACHE
 {
- 	void		*pMemPool;
+ 	D2POOLSYSTEM	*pMemPool;
  	DWORD		dwMaxAllocated;
  	DWORD		dwAllocated;
  	DWORD		dwNumUsedBlocks;
@@ -361,7 +364,7 @@ void __fastcall FindTilesFree(D2FINDTILEKEY **ptHash);
 void __fastcall FindTilesAdd(D2FINDTILEKEY **ptHash, D2TILE *ptTile);
 int __fastcall FindTilesGet(D2FINDTILEKEY **ptHash, D2TILE **hTileList, DWORD dwMax, DWORD dwValue1, DWORD dwValue2, DWORD dwValue3);
 
-void __fastcall LRUCacheInit(D2LRUCACHE *ptCache, void *pPool, DWORD dwMaxAllocated, void (__fastcall *pfnFree)(D2LRUBLOCK *ptBlock), DWORD dwMaxBlocks);
+void __fastcall LRUCacheInit(D2LRUCACHE *ptCache, D2POOLSYSTEM *pPool, DWORD dwMaxAllocated, void (__fastcall *pfnFree)(D2LRUBLOCK *ptBlock), DWORD dwMaxBlocks);
 void __fastcall LRUCacheDestroy(D2LRUCACHE *ptCache);
 D2LRUBLOCK * __fastcall LRUCacheAlloc(D2LRUCACHE *ptCache, DWORD dwSize, void *pOwner);
 void __fastcall LRUCacheFree(D2LRUCACHE *ptCache, D2LRUBLOCK *ptBlock);
@@ -371,34 +374,34 @@ void __fastcall TileCacheReleaseProject(D2TILEPROJECT *ptProject);
 DWORD __fastcall TileCacheProjectSize(const char *pszName);
 void __fastcall TileCacheSetHardwareFree(void (__fastcall *pfnFree)(D2TILE *ptTile));
 
-void WINAPI TileProjectFree(D2TILEPROJECT *ptProject, BOOL bKeep);
+void WINAPI D2CMPTileProjectFree(D2TILEPROJECT *ptProject, BOOL bKeep);
 void WINAPI TileProjectLoadTiles(D2TILEPROJECT *ptProject, D2TILEPROJECT **pptProject, const char *szName);
 D2FINDTILEKEY ** __fastcall TileProjectFindTiles(D2TILEPROJECT *hProject);
 void WINAPI TileProjectTileParts(D2TILE *ptTile);
 
-void __cdecl TileProjectsFreeAll(void);
-D2TILEPROJECT * WINAPI TileProjectsGet(D2FINDTILEKEY ***pptHash, const char *szName);
+void __cdecl D2CMPTileProjectsFreeAll(void);
+D2TILEPROJECT * WINAPI D2CMPTileProjectsGet(D2FINDTILEKEY ***pptHash, const char *szName);
 D2FINDTILEKEY ** WINAPI TileProjectsFind(const char *szName);
 int WINAPI TileProjectsForEachTile(void (__fastcall *pfnTile)(D2TILE *ptTile, void *pArg), void *pArg);
 D2TILEPROJECT * WINAPI TileProjectsFindTileProject(D2TILE *ptTile);
 
 void __fastcall CelDataHashInit(D2CELDATAHASH *ptHashTable);
 D2CELDATAELEMENT * __fastcall CelDataHashFind(D2CELDATAHASH *ptHashTable, const char *pszFileName);
-D2CELDATAELEMENT * __fastcall CelDataHashAdd(void *pPool, D2CELDATAHASH *ptHashTable, D2LRUBLOCK *lpBlock, const char *pszFileName);
-void __fastcall CelDataHashRemove(void *pPool, D2CELDATAHASH *ptHashTable, D2CELDATAELEMENT *ptElement);
+D2CELDATAELEMENT * __fastcall CelDataHashAdd(D2POOLSYSTEM *pPool, D2CELDATAHASH *ptHashTable, D2LRUBLOCK *lpBlock, const char *pszFileName);
+void __fastcall CelDataHashRemove(D2POOLSYSTEM *pPool, D2CELDATAHASH *ptHashTable, D2CELDATAELEMENT *ptElement);
 void __fastcall CelDataHashNothing(D2CELDATAHASH *ptHashTable);
 
 void __fastcall GfxHashInit(D2GFXHASH *ptHashTable);
 DWORD __fastcall GfxHashDirBlock(D2CELCONTEXT *ptCelContext, DWORD *pdwBlockSize, D2CELDATA *ptCelData);
 D2GFXELEMENT * __fastcall GfxHashFind(D2GFXHASH *ptHashTable, D2CELCONTEXT *ptCelContext, DWORD *pdwDirBlock, DWORD *pdwBlockSize, D2CELDATA *ptCelData);
-D2GFXELEMENT * __fastcall GfxHashAdd(void *pPool, D2GFXHASH *ptHashTable, D2GFXNODE *ptGfxNode, D2CELCONTEXT *ptCelContext, D2CELDATA *ptCelData);
-void __fastcall GfxHashRemove(void *pPool, D2GFXHASH *ptHashTable, D2GFXELEMENT *ptElement);
+D2GFXELEMENT * __fastcall GfxHashAdd(D2POOLSYSTEM *pPool, D2GFXHASH *ptHashTable, D2GFXNODE *ptGfxNode, D2CELCONTEXT *ptCelContext, D2CELDATA *ptCelData);
+void __fastcall GfxHashRemove(D2POOLSYSTEM *pPool, D2GFXHASH *ptHashTable, D2GFXELEMENT *ptElement);
 void __fastcall GfxHashNothing(D2GFXHASH *ptHashTable);
 
 void __fastcall CodecInit(void);
 void __fastcall CodecShutdown(void);
 BOOL __fastcall CodecReadHeader(const char *pszFileName, D2CELDATA *ptCelData);
-BYTE * __fastcall CodecDecodeSprite(DWORD *pdwData, void *pPool, int nSize, D2CELDATA *ptCelData, D2GFXBLOCK *ptGfxBlock, int nFirst, int nCount, DWORD *pdwSize, const char *pszFileName);
+BYTE * __fastcall CodecDecodeSprite(DWORD *pdwData, D2POOLSYSTEM *pPool, int nSize, D2CELDATA *ptCelData, D2GFXBLOCK *ptGfxBlock, int nFirst, int nCount, DWORD *pdwSize, const char *pszFileName);
 
 DWORD __cdecl GetFirstBit(DWORD dwValue);
 void * __fastcall MemVirtualAlloc(DWORD dwSize);
@@ -406,11 +409,11 @@ void __fastcall MemVirtualFree(void *pMemory);
 void __fastcall MemCopyRect(BYTE *pbDst, const BYTE *pbSrc, int nDstPitch, int nSrcPitch, DWORD nRows, DWORD dwWidth);
 BOOL __fastcall MemCompare(const BYTE *pbFirst, const BYTE *pbSecond, DWORD dwSize);
 
-DWORD WINAPI CelGetGameDirection(DWORD nGameDirection, DWORD nLevelOfRotation);
-D2CEL * WINAPI CelContextGetCel(D2CELCONTEXT *pCelContext);
-int WINAPI CelConvertDirection(DWORD nDirection, DWORD nStartDirs, int nEndDirs, BOOL fAlternate);
-int WINAPI CelGetDirectionConversion(int nFrom, int nTo);
-BOOL WINAPI CelFileFreeHardware(D2CELFILE *ptFile);
-PFNFREEHARDWARE __fastcall CelGetHardwareFree(void);
+DWORD WINAPI D2CMPCelGetGameDirection(DWORD nGameDirection, DWORD nLevelOfRotation);
+D2CEL * WINAPI D2CMPCelContextGetCel(D2CELCONTEXT *pCelContext);
+int WINAPI D2CMPCelConvertDirection(DWORD nDirection, DWORD nStartDirs, int nEndDirs, BOOL fAlternate);
+int WINAPI D2CMPCelGetDirectionConversion(int nFrom, int nTo);
+BOOL WINAPI D2CMPCelFileFreeHardware(D2CELFILE *ptFile);
+PFNFREEHARDWARE __fastcall D2CMPCelGetHardwareFree(void);
 
 #endif

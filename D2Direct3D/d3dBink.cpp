@@ -33,7 +33,7 @@ void __fastcall Direct3DPlayBinkFile(const char *pszFileName, int nMode, void (_
 
 	fSkip = FALSE;
 	sgfBinkStop = FALSE;
-	FogErrorManagerLog("About to play bink file");
+	ErrorManagerLog("About to play bink file");
 	if (sgptBink || gfSuspended)
 		return;
 	sgdwBinkSurfaceType = BinkDDSurfaceType((DWORD)glpddsPrimary);
@@ -43,7 +43,7 @@ void __fastcall Direct3DPlayBinkFile(const char *pszFileName, int nMode, void (_
 		dwQuality = 5;
 	SFileOpenFileEx(0, pszFileName, dwQuality, &hFile);
 	if (!hFile)
-		FogErrorManagerLog("Direct3DPlayBinkFile: *** Couldn't load Bink movie \"%s\".", pszFileName);
+		ErrorManagerLog("Direct3DPlayBinkFile: *** Couldn't load Bink movie \"%s\".", pszFileName);
 	else
 	{
 		dwFlags = 8388608;
@@ -65,7 +65,7 @@ void __fastcall Direct3DPlayBinkFile(const char *pszFileName, int nMode, void (_
 		sgptBink = (BINK *)BinkOpen((DWORD)hFile, dwFlags);
 		if (!sgptBink)
 		{
-			FogErrorManagerLog("BinkOpen failed on '%'.", pszFileName);
+			ErrorManagerLog("BinkOpen failed on '%'.", pszFileName);
 			CloseHandle(hFile);
 		}
 		else

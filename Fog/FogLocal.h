@@ -2,7 +2,6 @@
 #define FOGLOCAL_H
 #define MATCH_FOGIMPORTS_H
 #include <windows.h>
-#include "FogLinkNames.h"
 
 void __cdecl ErrorManagerAssert(const char *pszExpression, const char *pszFile, int nLine);
 void __cdecl ErrorManagerHalt(const char *pszMessage, const char *pszFile, int nLine);
@@ -18,7 +17,7 @@ void __fastcall FogStubFlush(void);
 void __fastcall FogStubReset(void);
 void __fastcall FogStubBegin(void);
 void __fastcall FogStubEnd(void);
-void __stdcall QServerNothing(struct QSERVER *ptServer);   extern int sgnFogPad00; extern int sgnFogPad01; extern int sgnFogPad02; extern int sgnFogPad03; extern int sgnFogPad04; extern int sgnFogPad05; extern int sgnFogPad06; extern int sgnFogPad07; extern int sgnFogPad08; extern int sgnFogPad09; extern int sgnFogPad10; extern int sgnFogPad11; extern int sgnFogPad12; extern int sgnFogPad13; extern int sgnFogPad14; extern int sgnFogPad15; extern int sgnFogPad16; extern int sgnFogPad17; extern int sgnFogPad18; extern int sgnFogPad19; extern int sgnFogPad20;
+void __stdcall QServerNothing(struct QSERVER *ptServer);
 
 extern BOOL gfTimeCriticalSections;
 extern DWORD gcsCriticalSectionTimer;
@@ -28,12 +27,12 @@ void __stdcall QServerClose(HANDLE hServer, SOCKET hSocket, const char *pszFile,
 
 #define FogErrorManagerHalt(pszMessage, pszFile, nLine) \
 	ErrorManagerHalt((const char *)(pszMessage), (const char *)(pszFile), (int)(nLine))
-#define FogErrorManagerAssertRaw ErrorManagerAssert
-#define FogErrorManagerHaltRaw ErrorManagerHalt
-#define FogErrorManagerWarnRaw ErrorManagerWarn
-#define FogErrorManagerAllocRaw(nSize, pszFile, nLine, nUnused) \
+#define ErrorManagerAssertRaw ErrorManagerAssert
+#define ErrorManagerHaltRaw ErrorManagerHalt
+#define ErrorManagerWarnRaw ErrorManagerWarn
+#define ErrorManagerAllocRaw(nSize, pszFile, nLine, nUnused) \
 	ErrorManagerAlloc((int)(nSize), (const char *)(pszFile), (int)(nLine), (int)(nUnused))
-#define FogErrorManagerFreeRaw(pMemory, pszFile, nLine, nUnused) \
+#define ErrorManagerFreeRaw(pMemory, pszFile, nLine, nUnused) \
 	ErrorManagerFree((void *)(pMemory), (const char *)(pszFile), (int)(nLine), (int)(nUnused))
 #define FogDataArraysSprintf DataArraysSprintf
 

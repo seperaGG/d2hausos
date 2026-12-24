@@ -12,7 +12,6 @@
 #include <process.h>
 #include "Safesock.h"
 #include "BnclientImports.h"
-#include "BnclientLinkNames.h"
 
 void __cdecl SLogWrite(DWORD dwLog, const char *pszFormat, ...);
 
