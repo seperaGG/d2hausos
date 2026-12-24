@@ -1,8 +1,8 @@
 #define D2_THIS_FILE "C:\\D2\\Source\\D2BNClient\\BNetGW.cpp"
 #define BNGATEWAYACCESS_API __declspec(dllexport)
 #include "Bnclient.h"
-#include "D2Macros.h"
-#include "StormImports.h"
+#include "Macros.h"
+#include "Storm.h"
 #include <stdlib.h>
 
 #define ENTRIES_PER_GATEWAY		3
@@ -33,7 +33,7 @@ void __stdcall BNGatewayAccess::Load()
 		BnclientLogPrintf("Obsolete gateway list (%d) - autodeleting", regionListVersion);
 		fChosen = FALSE;
 		Unload();
-		StormSRegDeleteValue("Configuration", "Diablo II Battle.net gateways", 2);
+		SRegDeleteValue("Configuration", "Diablo II Battle.net gateways", 2);
 	}
 	if (!regionList)
 		WriteDefaultGatewayList();
@@ -44,7 +44,7 @@ void __stdcall BNGatewayAccess::Load()
 	count = -2;
 	for (nBytes = 0; nBytes < regionListSize; nBytes += nLength)
 	{
-		nLength = StormSStrLen(p) + 1;
+		nLength = SStrLen(p) + 1;
 		p += nLength;
 		count++;
 	}
@@ -53,7 +53,7 @@ void __stdcall BNGatewayAccess::Load()
 	D2ASSERT((count % ENTRIES_PER_GATEWAY) == 0);
 	nGateways = count / ENTRIES_PER_GATEWAY;
 	p = regionList;
-	p += StormSStrLen(p) + 1;
+	p += SStrLen(p) + 1;
 	nGateway = (int)strtoul(p, &pszEnd, 10);
 	fChosen = FALSE;
 	if (nGateway < 1 || nGateway > nGateways)
@@ -68,7 +68,7 @@ int BNGatewayAccess::GetSystemTimeZone()
 	TIME_ZONE_INFORMATION tZone;
 	LANGID wLangId;
 
-	StormSMemZero(&tZone, sizeof(tZone));
+	SMemZero(&tZone, sizeof(tZone));
 	GetTimeZoneInformation(&tZone);
 	wLangId = GetUserDefaultLangID();
 	if (PRIMARYLANGID(wLangId) == LANG_ENGLISH && SUBLANGID(wLangId) == SUBLANG_ENGLISH_AUS)
@@ -115,25 +115,25 @@ void __stdcall BNGatewayAccess::Unload()
 	if (fChosen && regionList)
 	{
 		BnclientLogPrintf("Recording gateway list selection");
-		pList = regionList; p = pList; p += StormSStrLen(p) + 1;
+		pList = regionList; p = pList; p += SStrLen(p) + 1;
 		p[0] = (char)('0' + nGateway / 10);
 		p[1] = (char)('0' + nGateway % 10);
 		pszValue = fOverride ? "Override Battle.net gateways" : "Diablo II Battle.net gateways";
 #line 171
 		D2ASSERT(regionList[regionListSize-1] == 0 && regionList[regionListSize-2] == 0);
-		StormSRegSaveData("Configuration", pszValue, 130, regionList, regionListSize);
+		SRegSaveData("Configuration", pszValue, 130, regionList, regionListSize);
 	}
 	if (regionList)
 	{
 #line 184
-		StormSMemFree(regionList, D2_THIS_FILE, __LINE__, 0);
+		SMemFree(regionList, D2_THIS_FILE, __LINE__, 0);
 		regionList = NULL;
 		regionListSize = 0;
 	}
 	if (realmsList)
 	{
 #line 190
-		StormSMemFree(realmsList, D2_THIS_FILE, __LINE__, 0);
+		SMemFree(realmsList, D2_THIS_FILE, __LINE__, 0);
 		realmsList = NULL;
 	}
 }
@@ -151,7 +151,7 @@ char * BNGatewayAccess::Nth(int nGateway)
 	nBytes = 0;
 	for (nText = 1; nText < ENTRIES_PER_GATEWAY * nGateway && nBytes < regionListSize; nText++)
 	{
-		nLength = StormSStrLen(p) + 1;
+		nLength = SStrLen(p) + 1;
 		p += nLength;
 		nBytes += nLength;
 	}
@@ -172,7 +172,7 @@ int __stdcall BNGatewayAccess::GMT(int nGateway)
 
 	p = Nth(nGateway);
 	if (*p)
-		p += StormSStrLen(p) + 1;
+		p += SStrLen(p) + 1;
 	return strtol(p, &pszEnd, 10);
 }
 
@@ -182,9 +182,9 @@ char * __stdcall BNGatewayAccess::Name(int nGateway)
 
 	p = Nth(nGateway);
 	if (*p)
-		p += StormSStrLen(p) + 1;
+		p += SStrLen(p) + 1;
 	if (*p)
-		p += StormSStrLen(p) + 1;
+		p += SStrLen(p) + 1;
 	return p;
 }
 
@@ -197,11 +197,11 @@ char * __stdcall BNGatewayAccess::Realm(int nGateway)
 	p = realmsList;
 	while (*p)
 	{
-		if (!StormSStrCmpI(p, pszDns, 2147483647))
-			return p + StormSStrLen(p) + 1;
-		p += StormSStrLen(p) + 1;
+		if (!SStrCmpI(p, pszDns, 0x7fffffff))
+			return p + SStrLen(p) + 1;
+		p += SStrLen(p) + 1;
 		if (*p)
-			p += StormSStrLen(p) + 1;
+			p += SStrLen(p) + 1;
 	}
 	return "";
 }
@@ -224,15 +224,15 @@ void BNGatewayAccess::GetGatewayList(const char *pszValue)
 #line 312
 	D2ASSERT(regionList == NULL);
 	dwBytes = 0;
-	if (!StormSRegLoadData("Configuration", pszValue, 130, 0, 0, &dwBytes) || !dwBytes)
+	if (!SRegLoadData("Configuration", pszValue, 130, 0, 0, &dwBytes) || !dwBytes)
 		return;
 	regionListSize = dwBytes;
 #line 328
-	regionList = (char *)StormSMemAlloc(dwBytes, D2_THIS_FILE, __LINE__, 0);
-	if (!StormSRegLoadData("Configuration", pszValue, 130, regionList, regionListSize, 0))
+	regionList = (char *)SMemAlloc(dwBytes, D2_THIS_FILE, __LINE__, 0);
+	if (!SRegLoadData("Configuration", pszValue, 130, regionList, regionListSize, 0))
 	{
 #line 336
-		StormSMemFree(regionList, D2_THIS_FILE, __LINE__, 0);
+		SMemFree(regionList, D2_THIS_FILE, __LINE__, 0);
 		regionList = NULL;
 		regionListSize = 0;
 	}
@@ -264,7 +264,7 @@ void BNGatewayAccess::GetBattlenetRealmsList()
 	BOOL loaded;
 
 	dwSize = 0;
-	loaded = StormSFileLoadFile("Data\\Global\\Realms.bin", (void **)&realmsList, &dwSize, 0, NULL);
+	loaded = SFileLoadFile("Data\\Global\\Realms.bin", (void **)&realmsList, &dwSize, 0, NULL);
 #line 378
 	D2ASSERT(loaded);
 }
@@ -277,7 +277,7 @@ void BNGatewayAccess::WriteDefaultGatewayList()
 
 	BnclientLogPrintf("Writing default gateway list");
 	dwSize = 0;
-	loaded = StormSFileLoadFile("DATA\\GLOBAL\\gateways.txt", (void **)&pszIni, &dwSize, 0, NULL);
+	loaded = SFileLoadFile("DATA\\GLOBAL\\gateways.txt", (void **)&pszIni, &dwSize, 0, NULL);
 #line 440
 	D2ASSERT(loaded);
 	if (pszIni)
@@ -381,9 +381,9 @@ void __stdcall BNGatewayAccess::UpdateGatewaysFromIni(char *pszIni)
 		regionListVersion = dwVersion;
 		bufferlength = 2 * strlen(pszIni);
 #line 598
-		buffer = (char *)StormSMemAlloc(bufferlength, D2_THIS_FILE, __LINE__, 0);
+		buffer = (char *)SMemAlloc(bufferlength, D2_THIS_FILE, __LINE__, 0);
 		sprintf(buffer, "%d", dwVersion);
-		curr = buffer + StormSStrLen(buffer) + 1;
+		curr = buffer + SStrLen(buffer) + 1;
 		*curr++ = '0';
 		*curr++ = '0';
 		*curr++ = 0;
@@ -395,7 +395,7 @@ void __stdcall BNGatewayAccess::UpdateGatewaysFromIni(char *pszIni)
 			if (!pszLine)
 				break;
 			nLength = SkipToEOL(pszLine, pszEnd) - pszLine;
-			StormSStrCopy(curr, pszLine, nLength + 1);
+			SStrCopy(curr, pszLine, nLength + 1);
 			pszHost = curr;
 			pszServer = FindSection(pszIni, pszHost);
 			if (!pszServer)
@@ -405,24 +405,24 @@ void __stdcall BNGatewayAccess::UpdateGatewaysFromIni(char *pszIni)
 			if (pszValue)
 			{
 				nLength = SkipToEOL(pszValue, pszEnd) - pszValue;
-				StormSStrCopy(curr, pszValue, nLength + 1);
+				SStrCopy(curr, pszValue, nLength + 1);
 			}
 			else
 			{
 				nLength = 1;
-				StormSStrCopy(curr, "0", 2);
+				SStrCopy(curr, "0", 2);
 			}
 			curr += nLength + 1;
 			pszValue = FindKey(pszServer, "ENU");
 			if (pszValue)
 			{
 				nLength = SkipToEOL(pszValue, pszEnd) - pszValue;
-				StormSStrCopy(curr, pszValue, nLength + 1);
+				SStrCopy(curr, pszValue, nLength + 1);
 			}
 			else
 			{
 				nLength = strlen(pszHost);
-				StormSStrCopy(curr, pszHost, nLength + 1);
+				SStrCopy(curr, pszHost, nLength + 1);
 			}
 			curr += nLength + 1;
 		}

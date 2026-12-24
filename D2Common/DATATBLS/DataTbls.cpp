@@ -44,7 +44,7 @@ void __fastcall DataTblsResolveNames(void *pRecords, int nRows, int nStride, int
 		pszKey = (char *)pRecords + nKeyOffset;
 		pwszDest = (Unicode *)((BYTE *)pRecords + nNameOffset);
 		memset(pwszDest, 0, nNameLength);
-		pwszString = (Unicode *)D2LangStrGetStringByKey(pszKey);
+		pwszString = (Unicode *)StrGetStringByKey(pszKey);
 		if (pwszString == NULL)
 		{
 			Unicode::strcpy(wszName, wszOpen);
@@ -456,14 +456,14 @@ void * __stdcall DataTblsAllocAndTokenize(HD2ARCHIVE hArchive, char *pszName, vo
 	}
 	else
 	{
-		hExcel = FogExcelOpen(pbData, nSize);
-		nRows = (int)FogExcelGetRowCount(hExcel);
+		hExcel = ExcelOpen(pbData, nSize);
+		nRows = (int)ExcelGetRowCount(hExcel);
 		nByteSize = nRows * nStride;
 #line 935
 		pRecords = D2ALLOCPOOL(NULL, nByteSize);
 		memset(pRecords, 0, nByteSize);
-		FogExcelReadRecords(hExcel, pDescriptors, pRecords, nRows, nStride);
-		FogExcelClose(hExcel);
+		ExcelReadRecords(hExcel, pDescriptors, pRecords, nRows, nStride);
+		ExcelClose(hExcel);
 	}
 	if (pnRows)
 		*pnRows = nRows;

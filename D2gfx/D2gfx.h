@@ -2,9 +2,8 @@
 #define D2RE_D2GFX_D2GFX_H
 
 #include <windows.h>
-#include "D2gfxLinkNames.h"
 #include <stdarg.h>
-#include "FogImports.h"
+#include "Fog.h"
 
 void __cdecl ErrorManagerReport(int nLevel, const char *pszFile, int nLine, const char *pszFormat, ...);
 
@@ -162,10 +161,10 @@ void __stdcall D2GfxSetGamma(DWORD dwGamma);
 void __fastcall D2GfxLoadGammaContrast(void);
 BOOL __fastcall D2GfxQueryRenderer(int nOption, int nValue);
 
-DWORD __stdcall ScaleSetPalette(PALETTEENTRY *ptEntries);
-void __stdcall ScaleSetEnvInfo(D2GFXENVINFO *ptEnvInfo);
+DWORD __stdcall D2GfxScaleSetPalette(PALETTEENTRY *ptEntries);
+void __stdcall D2GfxScaleSetEnvInfo(D2GFXENVINFO *ptEnvInfo);
 
-void __fastcall WindowHideAppBars(void);
-void __fastcall WindowShowAppBars(void);
+void __fastcall D2GfxWindowHideAppBars(void);
+void __fastcall D2GfxWindowShowAppBars(void);
 
 #endif

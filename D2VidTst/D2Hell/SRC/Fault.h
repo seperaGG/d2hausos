@@ -22,7 +22,7 @@ private:
 #define STORM_TYPENAME(T)	(((const char *)&typeid(T)) + 8)
 
 #define STORM_FREE(p, pszType) \
-	(DWORD)StormSMemFree(p, pszType, STORMLINE_TYPE, 0)
+	(DWORD)SMemFree(p, pszType, STORMLINE_TYPE, 0)
 
 template <class T> struct TSLink
 {
@@ -129,7 +129,7 @@ template <class T> struct TSList
 	{
 		T *ptElement;
 
-		ptElement = new (StormSMemAlloc(sizeof(T) + dwExtraBytes, STORM_TYPENAME(T), STORMLINE_TYPE, dwFlags | 8)) T;
+		ptElement = new (SMemAlloc(sizeof(T) + dwExtraBytes, STORM_TYPENAME(T), STORMLINE_TYPE, dwFlags | 8)) T;
 		if (nWhere)
 			LinkNode(ptElement, nWhere, NULL);
 		return ptElement;

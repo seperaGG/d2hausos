@@ -2,7 +2,7 @@
 #include "FogLocal.h"
 #include <winsock.h>
 #include "FogLocalAsync.h"
-#include "StormImports.h"
+#include "Storm.h"
 #include "Safesock.h"
 #include "D2QSQueue.h"
 #include "D2Macros.h"
@@ -42,7 +42,7 @@ void __stdcall D2QSSocketSetDispatcher(D2QSSOCKET *pSocket, D2QSDISPATCH fpDispa
 	}
 }
 
-BOOL __stdcall D2QSSocketSend(D2QSSOCKET *pSocket, const BYTE *pbData, WORD wBytes)
+BOOL __stdcall D2QSSocketSend(D2QSSOCKET *pSocket, const BYTE *lpData, WORD wBytes)
 {
 	D2QSMSGHEADER tMsg;
 	BYTE abBuffer[MAXBUFFERSIZE];
@@ -53,12 +53,12 @@ BOOL __stdcall D2QSSocketSend(D2QSSOCKET *pSocket, const BYTE *pbData, WORD wByt
 	tMsg.wBytes = wBytes + sizeof(tMsg.wBytes);
 #line 52
 	D2ASSERT(tMsg.wBytes < MAXBUFFERSIZE);
-	if (!pbData)
+	if (!lpData)
 		wBytes = 0;
 	nTotal = wBytes + sizeof(tMsg.wBytes);
 	SMemCopy(abBuffer, &tMsg.wBytes, sizeof(tMsg.wBytes));
-	if (pbData && nTotal < MAXBUFFERSIZE)
-		SMemCopy(abBuffer + sizeof(tMsg.wBytes), pbData, wBytes);
+	if (lpData && nTotal < MAXBUFFERSIZE)
+		SMemCopy(abBuffer + sizeof(tMsg.wBytes), lpData, wBytes);
 	return nTotal == SafesockSend(pSocket->ptConnection, (const char *)abBuffer, nTotal);
 }
 
@@ -265,11 +265,11 @@ D2QSSOCKET * __stdcall D2QSSocketCreate(const char *szIpAddr, DWORD nPort, const
 	{
 		for (i = 0; i < (int)(sizeof(D2QSSOCKET) / sizeof(DWORD)); i++)
 			((DWORD *)pSocket)[i] = 0;
-		StormSStrCopy(pSocket->szIpAddr, szIpAddr, sizeof(pSocket->szIpAddr));
+		SStrCopy(pSocket->szIpAddr, szIpAddr, sizeof(pSocket->szIpAddr));
 		if (pszName)
-			StormSStrCopy(pSocket->szName, pszName, sizeof(pszName));
+			SStrCopy(pSocket->szName, pszName, sizeof(pszName));
 		else
-			StormSStrCopy(pSocket->szName, "UNKNOWN", sizeof(pSocket->szName));
+			SStrCopy(pSocket->szName, "UNKNOWN", sizeof(pSocket->szName));
 		pSocket->dwPort = nPort;
 		D2QSQueueInit(&pSocket->tQueue);
 		pSocket->nHeaderSize = 2;

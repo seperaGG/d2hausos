@@ -12,9 +12,8 @@
 #include <process.h>
 #include "Safesock.h"
 #include "BnclientImports.h"
-#include "BnclientLinkNames.h"
 
-extern "C" DWORD __cdecl StormOrdinal548(DWORD dwLog, const char *pszFormat, ...);
+void __cdecl SLogWrite(DWORD dwLog, const char *pszFormat, ...);
 
 #define NUM_BNMESSAGES		66
 #define MAX_SIMULTANEOUS_CONNECTS	32

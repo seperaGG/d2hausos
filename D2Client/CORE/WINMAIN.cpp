@@ -74,19 +74,8 @@ static const char *sgapszAppModeNames[11] =
 	"Test",
 	"Composite",
 };
-static struct
-{
-	const char *pszDefaultGameDescription;
-	BOOL fExitOnReturn;
-} sgtAppNameBlock =
-{
-	"",
-	1,
-};
-typedef const char *T_sgpszDefaultGameDescription;
-#define sgpszDefaultGameDescription (*(T_sgpszDefaultGameDescription *)((BYTE *)&sgtAppNameBlock + 0))
-typedef BOOL T_sgfExitOnReturn;
-#define sgfExitOnReturn (*(T_sgfExitOnReturn *)((BYTE *)&sgtAppNameBlock + 4))
+static const char *sgpszDefaultGameDescription = "";
+static BOOL sgfExitOnReturn = 1;
 char sgszExePath[260];
 int sganModeStack[APPMODE_STACK_SIZE];
 INIT_PARAMS *sgptInitParams;
@@ -139,7 +128,7 @@ static void ClientUsage(void)
 		sgfUsageTold = TRUE;
 		dwSize = 15;
 		GetUserNameA(szUser, &dwSize);
-		if (StormSStrCmp(szUser, "rseis", 2147483647))
+		if (SStrCmp(szUser, "rseis", 2147483647))
 			MessageBoxA(NULL, sgapszUsage[0], sgpszTitle, 0);
 	}
 }
@@ -178,7 +167,7 @@ static BOOL __stdcall ClientCmdPlay(CLIENTCMDARG *ptArg, DWORD dwArg)
 
 static BOOL __stdcall ClientCmdSet(CLIENTCMDARG *ptArg, DWORD dwArg)
 {
-	return StormSRegSaveString("Diablo II", "Default Command Line", 0, ptArg->pszValue);
+	return SRegSaveString("Diablo II", "Default Command Line", 0, ptArg->pszValue);
 }
 
 static BOOL __stdcall ClientCmdMode(CLIENTCMDARG *ptArg, DWORD dwArg)
@@ -201,10 +190,10 @@ void __cdecl ClientDeactivate(void)
 {
 	HWND hWnd;
 
-	hWnd = D2gfxWindowGetHandle();
+	hWnd = D2GfxWindowGetHandle();
 	if (hWnd)
 		SendMessageA(hWnd, WM_ACTIVATEAPP, 0, 0);
-	WindowShowAppBars();
+	D2GfxWindowShowAppBars();
 }
 
 INIT_PARAMS * __fastcall ClientGetParams(void)
@@ -296,7 +285,7 @@ static __inline BOOL ClientReadCmdLine(INIT_PARAMS *ptParams)
 	char szCmdLine[260];
 	DWORD i;
 
-	StormSCmdRegisterArgList(sgatCmdOptions, 8);
+	SCmdRegisterArgList(sgatCmdOptions, 8);
 	for (i = 0; i < 1; i++)
 	{
 		if (!sgapfnStart[i]())
@@ -304,8 +293,8 @@ static __inline BOOL ClientReadCmdLine(INIT_PARAMS *ptParams)
 	}
 	if (!GameOptionsCopy(ptParams))
 		return FALSE;
-	if (StormSRegLoadString("Diablo II", "Default Command Line", 0, szCmdLine, 260))
-		StormSCmdProcess(szCmdLine, 0, ClientCmdLineError, ClientCmdLineUnknown);
+	if (SRegLoadString("Diablo II", "Default Command Line", 0, szCmdLine, 260))
+		SCmdProcess(szCmdLine, 0, ClientCmdLineError, ClientCmdLineUnknown);
 	{
 		DWORD dwSize;
 
@@ -325,7 +314,7 @@ int __stdcall ClientMain(HINSTANCE hInstance, INIT_PARAMS *ptParams)
 
 	sgptInitParams = ptParams;
 	MemPoolSystemCompact(0);
-	FogMemPoolSystemDisable(0, 1);
+	MemPoolSystemDisable(0, 1);
 	sghDllInst = hInstance;
 	GetModuleFileNameA(hInstance, sgszExePath, 260);
 	if (!ClientReadCmdLine(ptParams))
@@ -341,10 +330,10 @@ int __stdcall ClientMain(HINSTANCE hInstance, INIT_PARAMS *ptParams)
 	{
 		char szLocale[4];
 
-		D2LangStrGetLanguageName(szLocale, 0);
-		FogErrorManagerLog("%s is locale\n", szLocale);
+		StrGetLanguageName(szLocale, 0);
+		ErrorManagerLog("%s is locale\n", szLocale);
 	}
-	D2CommonDataTblsLoadAll(D2WinArchiveGetArchive(), 0, ptParams->dwGameType == 6);
+	DataTblsLoadAll(D2WinArchiveGetArchive(), 0, ptParams->dwGameType == 6);
 	sgfExitOnReturn = TRUE;
 	gnAppMode = APPMODE_START;
 	while (gnAppMode != APPMODE_EXIT)
@@ -355,10 +344,10 @@ int __stdcall ClientMain(HINSTANCE hInstance, INIT_PARAMS *ptParams)
 		D2ASSERT(gnAppMode > APPMODE_CONTINUE);
 	}
 	D2WinCloseParent();
-	D2CommonDataTblsFreeAll();
+	DataTblsFreeAll();
 	StrDeleteTable();
 	LngFree();
-	D2CommonProfDump();
+	ProfDump();
 	MsgShutdownLocalServer();
 	if (sgfExitOnReturn)
 		nResult = 0;

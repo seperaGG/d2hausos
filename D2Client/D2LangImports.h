@@ -3,13 +3,13 @@
 
 #include "D2Lang.imports.h"
 
-#ifndef D2LangStrNewTable
-#define D2LangStrNewTable(hArchive, pszLanguage) \
+#ifndef StrNewTable
+#define StrNewTable(hArchive, pszLanguage) \
 	((BOOL)D2LangOrdinal10000((DWORD)(hArchive), (DWORD)(pszLanguage)))
 #endif
 
-#ifndef D2LangStrGetStringByKey
-#define D2LangStrGetStringByKey(pszKey) \
+#ifndef StrGetStringByKey
+#define StrGetStringByKey(pszKey) \
 	((void *)D2LangOrdinal10003((DWORD)(pszKey)))
 #endif
 
@@ -18,23 +18,23 @@
 	((void *)D2LangOrdinal10004((WORD)(wStringId)))
 #endif
 
-#ifndef D2LangStrGetLanguageName
-#define D2LangStrGetLanguageName(pszDst, eField) \
+#ifndef StrGetLanguageName
+#define StrGetLanguageName(pszDst, eField) \
 	D2LangOrdinal10006((DWORD)(pszDst), (DWORD)(eField))
 #endif
 
-#ifndef D2LangStrGetUseLanguage
-#define D2LangStrGetUseLanguage() \
+#ifndef StrGetUseLanguage
+#define StrGetUseLanguage() \
 	((int)D2LangOrdinal10007())
 #endif
 
-#ifndef D2LangStrFormatInt
-#define D2LangStrFormatInt(pszDst, nValue, nMaxLength) \
+#ifndef StrFormatInt
+#define StrFormatInt(pszDst, nValue, nMaxLength) \
 	D2LangOrdinal10009((DWORD)(pszDst), (DWORD)(nValue), (DWORD)(nMaxLength))
 #endif
 
-#ifndef D2LangStrFormatUnsigned
-#define D2LangStrFormatUnsigned(pszDst, nValue, nMaxLength) \
+#ifndef StrFormatUnsigned
+#define StrFormatUnsigned(pszDst, nValue, nMaxLength) \
 	D2LangOrdinal10010((DWORD)(pszDst), (DWORD)(nValue), (DWORD)(nMaxLength))
 #endif
 
@@ -255,26 +255,26 @@
 	((void *)Unicode::win2Unicode((Unicode *)(DWORD)(pszDst), (const char *)(DWORD)(pszSrc), (int)(nCount)))
 #endif
 
-#ifndef D2LangStrNewTableRaw
-#define D2LangStrNewTableRaw D2LangOrdinal10000
+#ifndef StrNewTableRaw
+#define StrNewTableRaw D2LangOrdinal10000
 #endif
-#ifndef D2LangStrGetStringByKeyRaw
-#define D2LangStrGetStringByKeyRaw D2LangOrdinal10003
+#ifndef StrGetStringByKeyRaw
+#define StrGetStringByKeyRaw D2LangOrdinal10003
 #endif
-#ifndef D2LangStrGetStringByIndexRaw
-#define D2LangStrGetStringByIndexRaw D2LangOrdinal10004
+#ifndef StrGetStringByIndexRaw
+#define StrGetStringByIndexRaw D2LangOrdinal10004
 #endif
-#ifndef D2LangStrGetLanguageNameRaw
-#define D2LangStrGetLanguageNameRaw D2LangOrdinal10006
+#ifndef StrGetLanguageNameRaw
+#define StrGetLanguageNameRaw D2LangOrdinal10006
 #endif
-#ifndef D2LangStrGetUseLanguageRaw
-#define D2LangStrGetUseLanguageRaw D2LangOrdinal10007
+#ifndef StrGetUseLanguageRaw
+#define StrGetUseLanguageRaw D2LangOrdinal10007
 #endif
-#ifndef D2LangStrFormatIntRaw
-#define D2LangStrFormatIntRaw D2LangOrdinal10009
+#ifndef StrFormatIntRaw
+#define StrFormatIntRaw D2LangOrdinal10009
 #endif
-#ifndef D2LangStrFormatUnsignedRaw
-#define D2LangStrFormatUnsignedRaw D2LangOrdinal10010
+#ifndef StrFormatUnsignedRaw
+#define StrFormatUnsignedRaw D2LangOrdinal10010
 #endif
 #ifndef D2LangUnicodeConstructRaw
 #define D2LangUnicodeConstructRaw D2LangOrdinal10014_ThisCall

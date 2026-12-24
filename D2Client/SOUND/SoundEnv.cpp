@@ -40,7 +40,7 @@ static inline BYTE SoundEnvIsRaining(void)
 	hUnit = UnitGetPlayer();
 #line 50
 	D2ASSERT(hUnit);
-	return D2CommonLvlTblsGetRain(D2CommonDungeonRoomGetLevelId(D2CommonUnitGetPathRoom(hUnit)));
+	return LvlTblsGetRain(D2CommonDungeonRoomGetLevelId(UnitGetPathRoom(hUnit)));
 }
 
 static inline float SoundEnvGetRainStrength(void)
@@ -94,7 +94,7 @@ void __fastcall SoundEnvUpdate(DWORD dwTick)
 	dwSpot = 0;
 	nRain = 0;
 	fNight = FALSE;
-	nNow = D2CommonEnvGetCycle(ghAct);
+	nNow = EnvGetCycle(ghAct);
 	if (nNow < 1 || nNow > 3)
 		fNight = TRUE;
 	eSoundEnviron = SoundHdrGetPlayerSoundEnv();

@@ -1,8 +1,8 @@
 #define D2_THIS_FILE "C:\\D2\\Source\\D2Gdi\\Src\\gdiCore.cpp"
 #include "gdiCore.h"
-#include "StormImports.h"
+#include "Storm.h"
 #include "D2GdiImports.h"
-#include "D2Macros.h"
+#include "Macros.h"
 
 char gszRegistrationBlock2[128] = "REGISTRATION_BLOCK";
 int gnDisplaySizes[4] = { 640, 800, 480, 600 };
@@ -106,13 +106,13 @@ static void __fastcall GdiCreateBackBuffer(BOOL fWide)
 	{
 		gnBufferWidth = 800;
 		gnBufferHeight = 600;
-		FogErrorManagerLog("Opening GDI window at 800x600...");
+		ErrorManagerLog("Opening GDI window at 800x600...");
 	}
 	else
 	{
 		gnBufferWidth = 640;
 		gnBufferHeight = 480;
-		FogErrorManagerLog("Opening GDI window at 640x480...");
+		ErrorManagerLog("Opening GDI window at 640x480...");
 	}
 	memset(&tBmi, 0, sizeof(tBmi));
 	tBmi.bmiHeader.biSize = sizeof(BITMAPINFOHEADER);

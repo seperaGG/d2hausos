@@ -3,7 +3,7 @@
 
 #include <windows.h>
 #include <stddef.h>
-#include "StormImports.h"
+#include "Storm.h"
 
 #define STORMLINE_TYPE		(-2)
 #define LINK_AFTER			1
@@ -21,8 +21,8 @@ private:
 };
 
 #define STORM_TYPENAME(T)	(((const char *)&typeid(T)) + 8)
-#define STORM_ALLOC(nSize, pszType, dwFlags)	StormSMemAlloc(nSize, pszType, STORMLINE_TYPE, dwFlags)
-#define STORM_FREE(p, pszType)	StormSMemFree(p, pszType, STORMLINE_TYPE, 0)
+#define STORM_ALLOC(nSize, pszType, dwFlags)	SMemAlloc(nSize, pszType, STORMLINE_TYPE, dwFlags)
+#define STORM_FREE(p, pszType)	SMemFree(p, pszType, STORMLINE_TYPE, 0)
 
 inline void *__cdecl operator new(size_t nBytes, void *pMemory)
 {
@@ -189,7 +189,7 @@ public:
 	}
 	void __cdecl operator delete(void *pMemory)
 	{
-		StormSMemFree(pMemory, "delete", -1, 0);
+		SMemFree(pMemory, "delete", -1, 0);
 	}
 	void __cdecl operator delete(void *pMemory, size_t nExtraBytes, DWORD dwFlags)
 	{

@@ -1,5 +1,5 @@
 #include "Bnclient.h"
-#include "StormImports.h"
+#include "Storm.h"
 
 static DWORD sgdwCdKeyToken;
 static const signed char sgacKeyDigits[256] =
@@ -53,13 +53,13 @@ BOOL __fastcall BnMessQueueSendCDKey(void)
 	else
 	{
 		tMessage.dwCDKeyLoadState = dwLoadState;
-		tMessage.dwKeyLength = StormSStrLen(pszKey);
+		tMessage.dwKeyLength = SStrLen(pszKey);
 		tMessage.dwProduct = tHashed.dwProduct;
 		tMessage.dwValue1 = tHashed.dwValue1;
 		tMessage.dwNonce = tHashed.dwNonce;
 		tMessage.dwToken = tHashed.dwToken;
 		GridHash(tMessage.abHash, &tHashed, sizeof(tHashed));
-		fSent = BnConnectSend(54, &tMessage, StormSStrCopy(tMessage.szName, pszName, sizeof(tMessage.szName)) + offsetof(BNMSG36, szName) + 1) != 0;
+		fSent = BnConnectSend(54, &tMessage, SStrCopy(tMessage.szName, pszName, sizeof(tMessage.szName)) + offsetof(BNMSG36, szName) + 1) != 0;
 	}
 	GridFreeCDKey();
 	if (!fSent)
@@ -86,7 +86,7 @@ static BOOL __fastcall BnCDKeyDecode(const char *pszKey, DWORD *pdwProduct, DWOR
 	*pdwValue2 = 0;
 	if (!pszKey)
 		return FALSE;
-	StormSStrCopy(szKey, pszKey, sizeof(szKey));
+	SStrCopy(szKey, pszKey, sizeof(szKey));
 	dwChecksum = 0;
 	dwBit = 1;
 	for (i = 0; i < 16; i += 2)
@@ -135,9 +135,9 @@ static BOOL __fastcall BnCDKeyDecode(const char *pszKey, DWORD *pdwProduct, DWOR
 		char szValue1[7];
 		char szValue2[9];
 
-		StormSStrCopy(szProduct, szKey, sizeof(szProduct));
-		StormSStrCopy(szValue1, szKey + 2, sizeof(szValue1));
-		StormSStrCopy(szValue2, szKey + 8, sizeof(szValue2));
+		SStrCopy(szProduct, szKey, sizeof(szProduct));
+		SStrCopy(szValue1, szKey + 2, sizeof(szValue1));
+		SStrCopy(szValue2, szKey + 8, sizeof(szValue2));
 		*pdwProduct = strtoul(szProduct, NULL, 16);
 		*pdwValue1 = strtoul(szValue1, NULL, 16);
 		*pdwValue2 = strtoul(szValue2, NULL, 16);

@@ -1,6 +1,6 @@
 #include "Bnclient.h"
-#include "FogImports.h"
-#include "StormImports.h"
+#include "Fog.h"
+#include "Storm.h"
 #include "BnConnect.h"
 
 static DWORD sgdwLoginResult = 255;
@@ -54,10 +54,10 @@ static __inline int BnConnectSendInline(BYTE bMessage, const void *pData, DWORD 
 	if (!pData)
 		dwLength = 0;
 	dwSize = dwLength + sizeof(tHeader);
-	StormSMemCopy(abBuffer, &tHeader, sizeof(tHeader));
+	SMemCopy(abBuffer, &tHeader, sizeof(tHeader));
 	if (pData && dwSize < sizeof(abBuffer))
-		StormSMemCopy(abBuffer + sizeof(tHeader), pData, dwLength);
-	return FogSafesockSend(sgptConnection, (const char *)abBuffer, dwSize);
+		SMemCopy(abBuffer + sizeof(tHeader), pData, dwLength);
+	return SafesockSend(sgptConnection, (const char *)abBuffer, dwSize);
 }
 
 DWORD WINAPI BnConnectPump(LPVOID pArg)
@@ -82,12 +82,12 @@ DWORD WINAPI BnConnectPump(LPVOID pArg)
 	{
 		if (!sgptConnection || sgfAbort || sgptConnection->fClosing)
 			break;
-		fReadable = FogSafesockCanRead(sgptConnection);
+		fReadable = SafesockCanRead(sgptConnection);
 		if (!sgptConnection || sgfAbort || sgptConnection->fClosing)
 			break;
 		if (fReadable)
 		{
-			nRead = FogSafesockRecv(sgptConnection, (char *)abBuffer + nFill, 8192 - nFill);
+			nRead = SafesockRecv(sgptConnection, (char *)abBuffer + nFill, 8192 - nFill);
 			if (nRead <= 0)
 			{
 				BnConnectSetCancelled();
@@ -110,7 +110,7 @@ DWORD WINAPI BnConnectPump(LPVOID pArg)
 BOOL __fastcall BnConnectGetPeerName(SOCKADDR *ptAddress, int *pnLength)
 {
 	if (sgptConnection)
-		return FogSafesockGetPeerName(sgptConnection, ptAddress, pnLength);
+		return SafesockGetPeerName(sgptConnection, ptAddress, pnLength);
 	return FALSE;
 }
 
@@ -262,10 +262,10 @@ BOOL __fastcall BDClientId(BYTE *pbData, DWORD dwLength)
 	dwAuthority = pdwData[1];
 	dwId = pdwData[2];
 	dwToken = pdwData[3];
-	StormSRegSaveValue("Configuration", "Registration Version", 2, pdwData[0]);
-	StormSRegSaveValue("Configuration", "Registration Authority", 2, dwAuthority);
-	StormSRegSaveValue("Configuration", "Client ID", 2, dwId);
-	StormSRegSaveValue("Configuration", "Client Token", 2, dwToken);
+	SRegSaveValue("Configuration", "Registration Version", 2, pdwData[0]);
+	SRegSaveValue("Configuration", "Registration Authority", 2, dwAuthority);
+	SRegSaveValue("Configuration", "Client ID", 2, dwId);
+	SRegSaveValue("Configuration", "Client Token", 2, dwToken);
 	BnclientLogControl(2, 4);
 	BnclientLogPrintf("client acknowledged");
 	BnclientLogControl(2, -4);
@@ -332,13 +332,13 @@ BOOL __fastcall BnConnectOnVersionVerdict(BYTE *pbData, DWORD dwLength)
 	BYTE *pbList;
 	DWORD dwList;
 
-	StormSRegSaveData("Patch", "Patches", 130, "", 1);
+	SRegSaveData("Patch", "Patches", 130, "", 1);
 	if (dwResult == 1)
 	{
 		pbList = pbData + sizeof(DWORD);
 		dwList = dwLength - sizeof(DWORD);
 		BnDownloadSetPatchList(pbList, dwList);
-		StormSRegSaveData("Patch", "Patches", 130, pbList, dwList);
+		SRegSaveData("Patch", "Patches", 130, pbList, dwList);
 		tNone.dwLowDateTime = 0;
 		tNone.dwHighDateTime = 0;
 		BnDownloadFile(BNDL_PATCH, 2, 0, 0, &tNone, (const char *)pbList, NULL);
@@ -404,7 +404,7 @@ BOOL __fastcall BnConnectOnCDKeyReply(BYTE *pbData, DWORD dwLength)
 		break;
 	case 5:
 		BnMessQueueForceReason(6);
-		StormSStrCopy(sgszCDKeyText, pbData + sizeof(DWORD), sizeof(sgszCDKeyText));
+		SStrCopy(sgszCDKeyText, (const char *)pbData + sizeof(DWORD), sizeof(sgszCDKeyText));
 		BnMessQueueSetInfo(sgszCDKeyText);
 		break;
 	}
@@ -413,7 +413,7 @@ BOOL __fastcall BnConnectOnCDKeyReply(BYTE *pbData, DWORD dwLength)
 
 BOOL __fastcall BnConnectOnServerList(BYTE *pbData, DWORD dwLength)
 {
-	StormSRegSaveString("Configuration", "Server List", 2, (const char *)pbData + sizeof(DWORD));
+	SRegSaveString("Configuration", "Server List", 2, (const char *)pbData + sizeof(DWORD));
 	return TRUE;
 }
 

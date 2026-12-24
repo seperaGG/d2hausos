@@ -1,37 +1,37 @@
 #define D2_THIS_FILE "C:\\D2\\Source\\D2Cmp\\SRC\\TileCache.cpp"
 #include "D2Cmp.h"
 
-#include "D2Macros.h"
+#include "Macros.h"
 
 #define TILECACHE_BLOCKS 4096
 
 static D2LRUCACHE sgtTileCache;
-static BOOL sgbTileCacheInit;
+static BOOL sgbTileCacheReady;
 static DWORD sgdwTileCacheSize;
 static void(__fastcall *sgpfnHardwareFreeCallback)(D2TILE *ptTile);
 
 void __fastcall TileCacheFreeBlock(D2LRUBLOCK *ptBlock);
 
-void WINAPI TileCacheInit(void *pPool, DWORD dwSize)
+void WINAPI D2CMPTileCacheInit(D2POOLSYSTEM *pPool, DWORD dwSize)
 {
 	sgdwTileCacheSize = dwSize;
 	memset(&sgtTileCache, 0, sizeof(sgtTileCache));
 	LRUCacheInit(&sgtTileCache, pPool, dwSize, TileCacheFreeBlock, TILECACHE_BLOCKS);
-	sgbTileCacheInit = TRUE;
+	sgbTileCacheReady = TRUE;
 }
 
-void WINAPI TileCacheShutdown(BOOL bFree)
+void WINAPI D2CMPTileCacheShutdown(BOOL bFree)
 {
-	if (!sgbTileCacheInit)
+	if (!sgbTileCacheReady)
 	{
-		TileProjectsFreeAll();
+		D2CMPTileProjectsFreeAll();
 		return;
 	}
 	if (bFree)
 		LRUCacheDestroy(&sgtTileCache);
 	memset(&sgtTileCache, 0, sizeof(sgtTileCache));
 	sgdwTileCacheSize = 0;
-	TileProjectsFreeAll();
+	D2CMPTileProjectsFreeAll();
 }
 
 void __fastcall TileCacheFreeBlock(D2LRUBLOCK *ptBlock)
@@ -49,7 +49,7 @@ void __fastcall TileCacheFreeBlock(D2LRUBLOCK *ptBlock)
 	ptTile->ptLRUCache = NULL;
 }
 
-BOOL WINAPI TileCacheLoadTile(D2TILE *ptTile, DWORD dwUnused, DWORD dwUnused2)
+BOOL WINAPI D2CMPTileCacheLoadTile(D2TILE *ptTile, DWORD dwUnused, DWORD dwUnused2)
 {
 	HANDLE hFile;
 
@@ -96,7 +96,7 @@ void __fastcall TileCacheSetHardwareFree(void(__fastcall *pfnFree)(D2TILE *ptTil
 	sgpfnHardwareFreeCallback = pfnFree;
 }
 
-void WINAPI TileCacheGetStats(DWORD *pdwSize, DWORD *pdwAllocs, DWORD *pdwUses, DWORD *pdwPercent)
+void WINAPI D2CMPTileCacheGetStats(DWORD *pdwSize, DWORD *pdwAllocs, DWORD *pdwUses, DWORD *pdwPercent)
 {
 	*pdwSize = sgdwTileCacheSize;
 	*pdwUses = sgtTileCache.dwNumUses;
@@ -107,13 +107,13 @@ void WINAPI TileCacheGetStats(DWORD *pdwSize, DWORD *pdwAllocs, DWORD *pdwUses, 
 		*pdwPercent = (DWORD)-1;
 }
 
-void __fastcall TileCacheResetStats(void)
+void __fastcall D2CMPTileCacheResetStats(void)
 {
 	sgtTileCache.dwNumUses = 0;
 	sgtTileCache.dwNumAllocs = 0;
 }
 
-void __fastcall TileCacheFlush(void)
+void __fastcall D2CMPTileCacheFlush(void)
 {
 	LRUCacheDestroy(&sgtTileCache);
 }
@@ -135,18 +135,18 @@ void __fastcall TileCacheReleaseProject(D2TILEPROJECT *ptProject)
 	}
 }
 
-void WINAPI TileCacheNothing1(void)
+void WINAPI D2CMPTileCacheNothing1(void)
 {
 }
 
-void WINAPI TileCacheNothing2(void)
+void WINAPI D2CMPTileCacheNothing2(void)
 {
 }
 
-void WINAPI TileCacheNothing3(DWORD dwArg1, DWORD dwArg2)
+void WINAPI D2CMPTileCacheNothing3(DWORD dwArg1, DWORD dwArg2)
 {
 }
 
-void WINAPI TileCacheNothing4(void)
+void WINAPI D2CMPTileCacheNothing4(void)
 {
 }

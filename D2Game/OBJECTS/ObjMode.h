@@ -64,7 +64,6 @@ void __fastcall ObjectModeTrapChainLightning(GAME *ptGame, UNIT *hObject);
 void __fastcall ObjectModeTrapFireBolt(GAME *ptGame, UNIT *hObject);
 void __fastcall ObjectModeTrapPoison(GAME *ptGame, UNIT *hObject);
 void __fastcall ObjectModeTrapNova(GAME *ptGame, UNIT *hObject);
-void __fastcall ObjectModeTrapSetOff(OBJOPERATE *pObjectParam, BYTE bTrapType);
 
 void __fastcall ObjectModeShrineRefillLife(OBJOPERATE *pObjectParam, SHRINESTXT *ptShrineData);
 void __fastcall ObjectModeShrineRefillMana(OBJOPERATE *pObjectParam, SHRINESTXT *ptShrineData);
@@ -74,7 +73,6 @@ void __fastcall ObjectModeShrineManaToLife(OBJOPERATE *pObjectParam, SHRINESTXT 
 void __fastcall ObjectModeShrineReverse(OBJOPERATE *pObjectParam, SHRINESTXT *ptShrineData);
 void __fastcall ObjectModeShrinePortal(OBJOPERATE *pObjectParam, SHRINESTXT *ptShrineData);
 void __fastcall ObjectModeShrineGem(OBJOPERATE *pObjectParam, SHRINESTXT *ptShrineData);
-BOOL __fastcall ObjectModeCreateGem(GAME *ptGame, UNIT *hPlayer, int nItemIndex, UNIT *hOldItem);
 void __fastcall ObjectModeShrineExploding(OBJOPERATE *pObjectParam, SHRINESTXT *ptShrineData);
 BOOL __fastcall ObjectModeShrineExplodingTest(UNIT *hUnit);
 void __fastcall ObjectModeShrineMonster(OBJOPERATE *pObjectParam, SHRINESTXT *ptShrineData);
@@ -108,4 +106,6 @@ UNIT *__fastcall ObjectDropOne(OBJOPERATE *pObjectParam, int nMode);
 
 void __fastcall ObjectModeReset(GAME *ptGame, UNIT *hObject);
 
+void __fastcall ObjectModeTrapSetOff(OBJOPERATE *pObjectParam, BYTE bTrapType);
+BOOL __fastcall ObjectModeCreateGem(GAME *ptGame, UNIT *hPlayer, int nItemIndex, UNIT *hOldItem);
 #endif

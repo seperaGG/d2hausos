@@ -267,7 +267,7 @@ static int __fastcall ITEMSModsApplyStat(int eMods, HUNIT hOwner, HUNIT hItem, v
 #line 396
 	D2ASSERT(hStatsList);
 	if (fRemove)
-		nValue = -(int)StatsListGetValueB(hStatsList, nStatId);
+		nValue = -(int)StatsListGetValueA(hStatsList, nStatId);
 	StatsListAddValue(hStatsList, nStatId, nValue);
 	if (!fAbs)
 	{

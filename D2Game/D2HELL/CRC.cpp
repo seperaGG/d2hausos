@@ -2,7 +2,7 @@
 
 #include <windows.h>
 #include "D2Macros.h"
-#include "FogImports.h"
+#include "Fog.imports.h"
 #include "CRC.h"
 
 static const DWORD sgdwCrcTable[256] =

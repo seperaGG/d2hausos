@@ -17,8 +17,8 @@ DATAARRAY * __fastcall DataArraysCreate(const char *pszName, int nCount, int nEl
 		for (i = 0; i < (int)(sizeof(DATAARRAY) / sizeof(DWORD)); i++)
 			((DWORD *)lptDataArray)[i] = 0;
 		strncpy(lptDataArray->szName, pszName, 256);
-		lptDataArray->nElementSize = nElementSize;
 		lptDataArray->nCount = nCount;
+		lptDataArray->nElementSize = nElementSize;
 		lptDataArray->pbElements = (BYTE *)(lptDataArray + 1);
 		lptDataArray->fValid = FALSE;
 	}

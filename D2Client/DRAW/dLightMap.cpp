@@ -71,8 +71,8 @@ LIGHT * __fastcall DLightMapCreateLight(UNIT *ptUnit, int nType, int nRadius, BY
 			ptLight->fClientId = 1;
 		else
 			ptLight->fClientId = 0;
-		ptLight->nX = (int)((D2CommonUnitGetXFixed(ptUnit) >> 13) + 4);
-		ptLight->nY = (int)((D2CommonUnitGetYFixed(ptUnit) >> 13) + 4);
+		ptLight->nX = (int)((UnitGetXFixed(ptUnit) >> 13) + 4);
+		ptLight->nY = (int)((UnitGetYFixed(ptUnit) >> 13) + 4);
 		ptLight->nRadius = nRadius * 8;
 		ptLight->nTargetRadius = nRadius * 8;
 		ptLight->nType = nType;
@@ -203,12 +203,12 @@ static inline DWORD DLightMapRoom(DWORD hRoom)
 	dwLight = (DWORD)QuestsFXGetRoomLight(hRoom, &bRed, &bGreen, &bBlue);
 	if (!bRed && !bGreen && !bBlue)
 	{
-		D2CommonDungeonRoomGetLight(hRoom, &bLight, &bRed, &bGreen, &bBlue);
+		DungeonRoomGetLight(hRoom, &bLight, &bRed, &bGreen, &bBlue);
 		dwLight = bLight;
 		if (!bRed && !bGreen && !bBlue)
 		{
-			D2CommonEnvGetColor(ghAct, &bRed, &bGreen, &bBlue);
-			dwLight = D2CommonEnvGetIntensity(ghAct);
+			EnvGetColor(ghAct, &bRed, &bGreen, &bBlue);
+			dwLight = EnvGetIntensity(ghAct);
 		}
 	}
 	return ((((DWORD)bBlue << 8 | bGreen) << 8 | bRed) << 8) | dwLight;
@@ -246,7 +246,7 @@ static void __fastcall DLightMapFillRoomLight(BOOL fClear)
 	int i;
 
 	ptPlayer = UnitGetPlayer();
-	if (!ptPlayer || !(hRoom = D2CommonUnitGetPathRoom(ptPlayer)) || fClear)
+	if (!ptPlayer || !(hRoom = UnitGetPathRoom(ptPlayer)) || fClear)
 	{
 		DLightMapFillRect(0, 0, 47, 0, 47);
 		return;
@@ -283,7 +283,7 @@ void __fastcall DLightMapInit(void)
 {
 	int i;
 
-	D2CommonDungeonActSetRoomMadeCallback(ghAct, DLightMapInvalidateForRoom);
+	DungeonActSetRoomMadeCallback(ghAct, DLightMapInvalidateForRoom);
 	sganReciprocals[0] = 0;
 	for (i = 1; i < 256; i++)
 		sganReciprocals[i] = 65536 / i;
@@ -649,7 +649,7 @@ static void __fastcall DLightMapFillStaticMap(LIGHT *ptLight)
 	hSrcUnit = DLightMapUnit(ptLight);
 	if (!hSrcUnit)
 		return;
-	hRoom = D2CommonUnitGetPathRoom(hSrcUnit);
+	hRoom = UnitGetPathRoom(hSrcUnit);
 #line 890
 	D2ASSERT(hRoom);
 	nUnitX = (int)D2CommonUnitGetX(hSrcUnit) - 32;
@@ -657,7 +657,7 @@ static void __fastcall DLightMapFillStaticMap(LIGHT *ptLight)
 	for (j = 0; j < 64; j++)
 		for (i = 0; i < 64; i++)
 		{
-			if (D2CommonCollisnTestPoint(hRoom, i + nUnitX, j + nUnitY, 34))
+			if (CollisnTestPoint(hRoom, i + nUnitX, j + nUnitY, 34))
 				sgaanLightWays[j][i] = 16;
 			else
 				sgaanLightWays[j][i] = 0;
@@ -741,11 +741,11 @@ static inline void DLightMapSetWindow(void)
 	sgnLightMapEndY = sgnLightMapY + 48;
 	DLightMapFillRoomLight(FALSE);
 	ptPlayer = UnitGetPlayer();
-	if (ptPlayer && (hRoom = D2CommonUnitGetPathRoom(ptPlayer)) != 0)
+	if (ptPlayer && (hRoom = UnitGetPathRoom(ptPlayer)) != 0)
 	{
 		for (nY = 0; nY < 48; nY++)
 			for (nX = 0; nX < 48; nX++)
-				if (D2CommonCollisnTestPoint(hRoom, sgnLightMapX + nX, sgnLightMapY + nY, 34))
+				if (CollisnTestPoint(hRoom, sgnLightMapX + nX, sgnLightMapY + nY, 34))
 					sgaatLightMap[nY][nX].dwBlocked = 1;
 	}
 }
@@ -758,8 +758,8 @@ static inline void DLightMapUpdateLight(LIGHT *ptLight)
 
 	if (!ptLight->dwEnded && (hSrcUnit = DLightMapUnit(ptLight)) != NULL)
 	{
-		nX = (int)D2CommonUnitGetXFixed(hSrcUnit);
-		nY = (int)D2CommonUnitGetYFixed(hSrcUnit);
+		nX = (int)UnitGetXFixed(hSrcUnit);
+		nY = (int)UnitGetYFixed(hSrcUnit);
 		ptLight->nX = (nX >> 13) + 4;
 		ptLight->nY = (nY >> 13) + 4;
 	}
@@ -838,7 +838,7 @@ void __fastcall DLightMapInvalidateForRoom(DWORD hRoom)
 		hSrcUnit = DLightMapUnit(ptLight);
 #line 1180
 		D2ASSERT(hSrcUnit);
-		hUnitRoom = D2CommonUnitGetPathRoom(hSrcUnit);
+		hUnitRoom = UnitGetPathRoom(hSrcUnit);
 		if (hUnitRoom == hRoom)
 			continue;
 		nX = (int)D2CommonUnitGetX(hSrcUnit);
@@ -882,7 +882,7 @@ void __fastcall DLightMapGetLightAt(int nX, int nY, BYTE *pbLight, BYTE *pbRed, 
 
 void __fastcall DLightMapHandToRenderer(void)
 {
-	D2gfxScaleSetDebugLightGrid(sgaanLightShades, sgaatLightMap, sgptLights->nX, sgptLights->nY);
+	D2GfxScaleSetDebugLightGrid(sgaanLightShades, sgaatLightMap, sgptLights->nX, sgptLights->nY);
 }
 
 int __fastcall DLightMapCalcLength(int nX, int nY)

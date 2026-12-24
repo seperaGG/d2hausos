@@ -2,7 +2,7 @@
 #include "../FogLocal.h"
 #include <ctype.h>
 #include "D2Macros.h"
-#include "StormImports.h"
+#include "Storm.h"
 #include "../FogLocalSafesock.h"
 
 void __stdcall FogStringCapitalize(char *pszString)

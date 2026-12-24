@@ -1,7 +1,7 @@
 #define D2_THIS_FILE "C:\\D2\\Source\\D2Cmp\\SRC\\Codec.cpp"
 #include "D2Cmp.h"
-#include "D2Macros.h"
-#include "FogImports.h"
+#include "Macros.h"
+#include "Fog.h"
 
 #define DWORD_BITS			32
 
@@ -154,10 +154,10 @@ static const DWORD sgcdwSignMasks[DWORD_BITS] =
 
 static D2DCCCELL sgtCells[CODEC_CELLS];
 static D2DCCBLOCK sgtBlocks[CODEC_BLOCKS];
-static BYTE sgabValues[CODEC_VALUES];
-static BYTE sgabPixels[CODEC_PIXELS];
-static CRITICAL_SECTION sgtCodecLock;
-static BOOL sgfCodecInit;
+static BYTE sgabLevels[CODEC_VALUES];
+static BYTE sgabSource[CODEC_PIXELS];
+static CRITICAL_SECTION sgtLock;
+static BOOL sgfInit;
 
 static void __fastcall CodecSkipBits(D2BITBUFFER *ptBuffer, int nBits);
 static void __fastcall CodecAlignBits(D2BITBUFFER *ptBuffer);
@@ -353,7 +353,7 @@ BOOL __fastcall CodecEncodeCel(D2DCCCELL *curcell, D2CEL *pCel, BYTE *pbData)
 	if (dest != &pCel->abData[pCel->dwDataSize])
 	{
 #line 1234
-		FogErrorManagerLog(CODEC_DESTERROR, dest, &pCel->abData[pCel->dwDataSize], D2_THIS_FILE, __LINE__);
+		ErrorManagerLog(CODEC_DESTERROR, dest, &pCel->abData[pCel->dwDataSize], D2_THIS_FILE, __LINE__);
 		return FALSE;
 	}
 	return TRUE;
@@ -361,16 +361,16 @@ BOOL __fastcall CodecEncodeCel(D2DCCCELL *curcell, D2CEL *pCel, BYTE *pbData)
 
 BOOL __fastcall CodecReadHeader(const char *pszFileName, D2CELDATA *ptCelData)
 {
-	DWORD hFile;
+	HANDLE hFile;
 	DWORD dwRead;
 	D2DCCHEADER header;
 	DWORD dwSize;
 	BOOL fRead;
 
-	FogSafesockOpenStormFile(pszFileName, &hFile);
+	SafesockOpenStormFile(pszFileName, &hFile);
 	if (!hFile)
 		return FALSE;
-	fRead = FogSafesockReadStormFile(hFile, &header, sizeof(header), &dwRead, 0, 0, 0)
+	fRead = SafesockReadStormFile(hFile, &header, sizeof(header), &dwRead, 0, 0, 0)
 		&& dwRead == sizeof(header) && header.bSignature == CODEC_SIGNATURE;
 	if (fRead)
 	{
@@ -382,20 +382,20 @@ BOOL __fastcall CodecReadHeader(const char *pszFileName, D2CELDATA *ptCelData)
 #line 1273
 		D2ASSERT(header.spriteDirections <= 32);
 		dwSize = header.spriteDirections * sizeof(DWORD);
-		fRead = FogSafesockReadStormFile(hFile, ptCelData->adwDirOffsets, dwSize, &dwRead, 0, 0, 0) && dwRead == dwSize;
+		fRead = SafesockReadStormFile(hFile, ptCelData->adwDirOffsets, dwSize, &dwRead, 0, 0, 0) && dwRead == dwSize;
 	}
 	if (!fRead)
 	{
-		FogSafesockCloseStormFile(hFile);
+		SafesockCloseStormFile(hFile);
 		return FALSE;
 	}
-	ptCelData->adwDirOffsets[header.spriteDirections] = FogSafesockGetStormFileSize(hFile, 0);
-	FogSafesockCloseStormFile(hFile);
+	ptCelData->adwDirOffsets[header.spriteDirections] = SafesockGetStormFileSize(hFile, 0);
+	SafesockCloseStormFile(hFile);
 	ptCelData->bFlags |= CELDATAFLAG_DCC;
 	return TRUE;
 }
 
-static __inline BYTE *CodecAllocCels(DWORD *pdwData, void *pPool, D2CELDATA *ptCelData, D2GFXBLOCK *ptGfxBlock, int nFirst, int nCount, DWORD *pdwSize)
+static __inline BYTE *CodecAllocCels(DWORD *pdwData, D2POOLSYSTEM *pPool, D2CELDATA *ptCelData, D2GFXBLOCK *ptGfxBlock, int nFirst, int nCount, DWORD *pdwSize)
 {
 	int nEnd;
 	int dir;
@@ -413,7 +413,7 @@ static __inline BYTE *CodecAllocCels(DWORD *pdwData, void *pPool, D2CELDATA *ptC
 	return (BYTE *)D2ALLOCPOOL(pPool, *pdwSize);
 }
 
-BYTE * __fastcall CodecDecodeSprite(DWORD *pdwData, void *pPool, int nSize, D2CELDATA *ptCelData, D2GFXBLOCK *ptGfxBlock, int nFirst, int nCount, DWORD *pdwSize, const char *pszFileName)
+BYTE * __fastcall CodecDecodeSprite(DWORD *pdwData, D2POOLSYSTEM *pPool, int nSize, D2CELDATA *ptCelData, D2GFXBLOCK *ptGfxBlock, int nFirst, int nCount, DWORD *pdwSize, const char *pszFileName)
 {
 	D2BITBUFFER tBuffer;
 	D2DCCSPRITE sprite;
@@ -463,7 +463,7 @@ BYTE * __fastcall CodecDecodeSprite(DWORD *pdwData, void *pPool, int nSize, D2CE
 	BOOL fMore;
 	int nSum;
 
-	EnterCriticalSection(&sgtCodecLock);
+	EnterCriticalSection(&sgtLock);
 	sprite.dwVersion = ptCelData->tHeader[0];
 	sprite.directions = ptCelData->tHeader[CELHDR_DIRS];
 	sprite.nFramesPerDir = ptCelData->tHeader[CELHDR_FRAMES];
@@ -548,7 +548,7 @@ BYTE * __fastcall CodecDecodeSprite(DWORD *pdwData, void *pPool, int nSize, D2CE
 		tDeltas = tBuffer;
 		nBits = 0;
 		tKeep2 = tKeep;
-		tValues.pbValues = sgabValues;
+		tValues.pbValues = sgabLevels;
 		tValues.nNumValues = 0;
 		CodecBlockValues(&tDir, sgtBlocks, nKeepSize ? &tKeep2 : NULL, &tCodes, nLiteralSize ? &tLiteral : NULL, nBytesSize ? &tBytes : NULL, &tDeltas, &tValues, &nBits);
 		CodecSkipBits(&tBuffer, nBits);
@@ -563,7 +563,7 @@ BYTE * __fastcall CodecDecodeSprite(DWORD *pdwData, void *pPool, int nSize, D2CE
 #line 1563
 			D2ASSERT(top >= 0);
 			curcell->nStride = tDir.nWidth;
-			curcell->image = &sgabPixels[tDir.nWidth * top + left];
+			curcell->image = &sgabSource[tDir.nWidth * top + left];
 		}
 
 		pbValues = tValues.pbValues;
@@ -597,13 +597,13 @@ BYTE * __fastcall CodecDecodeSprite(DWORD *pdwData, void *pPool, int nSize, D2CE
 					D2ASSERT(curcell->image);
 					if (!CodecEncodeCel(curcell, pCel, pCel->abData))
 					{
-						FogErrorManagerLog("Sprite Decompression Error -- File:%s", pszFileName);
-						FogErrorManagerLog("Dir:%d  Cell#:%d  Wid:%d  Ht:%d  OffX:%d  OffY:%d", dir, tWalk.nCell, pCel->dwWidth, pCel->dwHeight, pCel->nOffsetX, pCel->nOffsetY);
-						FogErrorManagerLog("ControlSize:%d", pCel->dwDataSize);
+						ErrorManagerLog("Sprite Decompression Error -- File:%s", pszFileName);
+						ErrorManagerLog("Dir:%d  Cell#:%d  Wid:%d  Ht:%d  OffX:%d  OffY:%d", dir, tWalk.nCell, pCel->dwWidth, pCel->dwHeight, pCel->nOffsetX, pCel->nOffsetY);
+						ErrorManagerLog("ControlSize:%d", pCel->dwDataSize);
 						nSum = 0;
 						for (i = 0; i < nSize; i++)
 							nSum += ((BYTE *)pdwData)[i];
-						FogErrorManagerLog("Buffer -- Len:%d  Checksum:%d", nSize, nSum);
+						ErrorManagerLog("Buffer -- Len:%d  Checksum:%d", nSize, nSum);
 #line 1623
 						D2FATAL("Error decompressing sprite");
 					}
@@ -614,7 +614,7 @@ BYTE * __fastcall CodecDecodeSprite(DWORD *pdwData, void *pPool, int nSize, D2CE
 		}
 		CodecAlignBits(&tBuffer);
 	}
-	LeaveCriticalSection(&sgtCodecLock);
+	LeaveCriticalSection(&sgtLock);
 	return pbBuffer;
 }
 
@@ -885,19 +885,19 @@ static void __fastcall CodecMapValues(D2DCCVALUES *ptValues, D2DCCMAP *ptColors)
 
 void __fastcall CodecInit(void)
 {
-	if (!sgfCodecInit)
+	if (!sgfInit)
 	{
-		InitializeCriticalSection(&sgtCodecLock);
-		sgfCodecInit = TRUE;
+		InitializeCriticalSection(&sgtLock);
+		sgfInit = TRUE;
 	}
 }
 
 void __fastcall CodecShutdown(void)
 {
-	if (sgfCodecInit)
+	if (sgfInit)
 	{
-		EnterCriticalSection(&sgtCodecLock);
-		sgfCodecInit = FALSE;
-		DeleteCriticalSection(&sgtCodecLock);
+		EnterCriticalSection(&sgtLock);
+		sgfInit = FALSE;
+		DeleteCriticalSection(&sgtLock);
 	}
 }
