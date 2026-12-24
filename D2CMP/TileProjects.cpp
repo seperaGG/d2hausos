@@ -1,6 +1,6 @@
 #define D2_THIS_FILE "C:\\Projects\\Diablo2\\Source\\D2CMP\\SRC\\TileProjects.cpp"
 #include "D2Cmp.h"
-#include "D2Macros.h"
+#include "Macros.h"
 
 typedef struct D2TILEPROJECTRECORD D2TILEPROJECTRECORD;
 
@@ -14,7 +14,7 @@ struct D2TILEPROJECTRECORD
 
 static D2TILEPROJECTRECORD *sgptTileProjects;
 
-void __cdecl TileProjectsFreeAll(void)
+void __cdecl D2CMPTileProjectsFreeAll(void)
 {
 	D2TILEPROJECTRECORD *ptRecord;
 	D2TILEPROJECTRECORD *ptNext;
@@ -22,7 +22,7 @@ void __cdecl TileProjectsFreeAll(void)
 	for (ptRecord = sgptTileProjects; ptRecord; ptRecord = ptNext)
 	{
 		ptNext = ptRecord->ptNext;
-		TileProjectFree(ptRecord->ptProject, FALSE);
+		D2CMPTileProjectFree(ptRecord->ptProject, FALSE);
 		ptRecord->ptProject = NULL;
 		FindTilesFree(ptRecord->pptFindTiles);
 		ptRecord->pptFindTiles = NULL;
@@ -44,7 +44,7 @@ D2FINDTILEKEY **WINAPI TileProjectsFind(const char *szName)
 	return NULL;
 }
 
-D2TILEPROJECT *WINAPI TileProjectsGet(D2FINDTILEKEY ***pptHash, const char *szName)
+D2TILEPROJECT *WINAPI D2CMPTileProjectsGet(D2FINDTILEKEY ***pptHash, const char *szName)
 {
 	D2TILEPROJECTRECORD *ptRecord;
 	D2TILEPROJECT *ptProject = NULL;

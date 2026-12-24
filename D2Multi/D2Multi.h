@@ -8,7 +8,7 @@
 #include "D2WinTypes.h"
 #include "D2MultiExt.h"
 #include "D2MultiImports.h"
-#include "D2Macros.h"
+#include "Macros.h"
 
 #ifndef INVALID_FILE_ATTRIBUTES
 #define INVALID_FILE_ATTRIBUTES ((DWORD) - 1)
@@ -37,14 +37,14 @@ enum
 	MULTIMODE_FRONTEND = 4
 };
 
-typedef BOOL(__stdcall *PFNCHATDONE)(DWORD dwArg);
+typedef BOOL(__stdcall *PFNCHATDONE)(_PARAMS *ptMsg);
 
 #define NUM_COMEVENTS 24
 #define MAX_CHARNAMES 1024
 #define USERS_SHOWN 11
 
-typedef D2WINCONTROL *CHATLOBBY[NUM_LOBBY_CONTROLS];
-typedef D2WINCONTROL *CHATBUTTONS[NUM_LOBBY_BUTTONS];
+typedef void *CHATLOBBY[NUM_LOBBY_CONTROLS];
+typedef void *CHATBUTTONS[NUM_LOBBY_BUTTONS];
 typedef char CHATREPLYNAME[256];
 
 struct D2CHATUSER
@@ -71,6 +71,7 @@ extern D2WIN_STRUCT gatControls[NUM_CONTROLS];
 
 extern WORD gwNextToken;
 extern CHATREPLYNAME gszReplyName;
+extern char gchBlank;
 extern BNCLIENTINTERFACE *gptComInt;
 extern DWORD gdwAdId;
 extern CHATLOBBY gahLobby;
@@ -80,10 +81,9 @@ extern WORD gwRequestToken;
 extern WORD gwGameInfoToken;
 extern int gnRequest;
 extern HCELFILE ghCelAd;
-extern D2WINCONTROL *ghUserList;
+extern void *ghUserList;
 extern BOOL gfNotify;
-extern D2WINCONTROL *ghChatEdit;
-extern char gchBlank;
+extern void *ghChatEdit;
 extern D2CHATUSER *gptSelectedUnit;
 extern BOOL gfPopupOpen;
 
@@ -91,9 +91,9 @@ void __fastcall ChatDlgClearPanels(void);
 void __fastcall ChatDlgLoadCels(void);
 void __fastcall ChatDlgFreeCels(void);
 BOOL __fastcall ChatDlgFocusChat(void);
-BOOL __stdcall ChatDlgCallStored(DWORD dwArg);
+BOOL __stdcall ChatDlgCallStored(_PARAMS *ptMsg);
 BOOL __stdcall ChatDlgSetCallback(DWORD dwUnused, PFNCHATDONE lpCallback);
-BOOL __fastcall ChatDlgOkBox(const WORD *pwszText, PFNCHATDONE pfnDone);
+BOOL __fastcall ChatDlgOkBox(const Unicode *pwszText, PFNCHATDONE pfnDone);
 BOOL __fastcall ChatDlgShowNames(BOOL fShow);
 BOOL __fastcall ChatDlgResetLobbyButtons(void);
 BOOL __fastcall ChatDlgCancelQueue(void);
@@ -106,23 +106,23 @@ const char *__fastcall ChatDlgGetAccountName(const char *pszName);
 void __fastcall ChatDlgGetCharName(const char *pszName, char *pszChar);
 extern BOOL gfOpenBattleNet;
 void __fastcall ChatDlgClosePanels(void);
-BOOL __stdcall ChatDlgIdle(int nPass);
-BOOL __stdcall ChatDlgWaitDone(DWORD dwArg);
+BOOL __stdcall ChatDlgIdle(DWORD dwPass);
+BOOL __stdcall ChatDlgWaitDone(DWORD dwPass);
 int __fastcall ChatDlgRealmLost(void);
 BOOL __fastcall ChatDlgMain(INIT_PARAMS *ptParams);
 BOOL __fastcall ChatDlgCreateGame(D2MCPGAMECREATE *ptGame, const char *pszServerIp);
 BOOL __fastcall ChatDlgJoinGame(WORD wGameId, const char *pszName, const char *pszPassword, const char *pszServerIp);
 int __fastcall ChatDlgRun(INIT_PARAMS *ptParams);
-BOOL __fastcall ChatDlgAddLine(const WORD *pwszText, DWORD dwColor);
-BOOL __fastcall ChatDlgSetTitle(const WORD *pwszText);
-BOOL __stdcall ChatDlgOnLeave(DWORD dwArg);
-BOOL __stdcall ChatDlgChatEnter(const WORD *pwszText);
+BOOL __fastcall ChatDlgAddLine(const Unicode *pwszText, DWORD dwColor);
+BOOL __fastcall ChatDlgSetTitle(const Unicode *pwszText);
+BOOL __stdcall ChatDlgOnLeave(_PARAMS *ptMsg);
+BOOL __stdcall ChatDlgChatEnter(const Unicode *pwszText);
 BOOL __fastcall ChatDlgSendText(char *pszText, BOOL fWhisper);
 void __fastcall ChatDlgDestroyPanelChildren(void);
-void __fastcall ChatDlgMessageBox(const WORD *pwszText, PFNCHATDONE pfnDone);
-void __fastcall ChatDlgMessageBoxCancel(const WORD *pwszText, PFNCHATDONE pfnDone);
-void __fastcall ChatDlgGreyRadio(D2WINCONTROL *ptControl);
-BOOL __stdcall ChatDlgProfileIdle(int nPass);
+void __fastcall ChatDlgMessageBox(const Unicode *pwszText, PFNCHATDONE pfnDone);
+void __fastcall ChatDlgMessageBoxCancel(const Unicode *pwszText, PFNCHATDONE pfnDone);
+void __fastcall ChatDlgGreyRadio(void *ptControl);
+BOOL __stdcall ChatDlgProfileIdle(DWORD dwPass);
 BOOL __fastcall ChatDlgGetProfile(const char *pszAccount, char *pszSex, char *pszAge, char *pszLocation, char *pszDescription);
 int __fastcall ChatDlgSetProfile(const char *pszAccount, const char *pszSex, const char *pszAge, const char *pszLocation, const char *pszDescription);
 
@@ -163,8 +163,8 @@ BOOL __fastcall ComCallbackEventWhisper(DWORD dwFlags, DWORD dwArg, const char *
 BOOL __fastcall ComCallbackEventWhisperSent(DWORD dwFlags, DWORD dwArg, const char *pszName, const char *pszText);
 BOOL __fastcall ComCallbackEventFalse(DWORD dwFlags, DWORD dwArg, const char *pszName, const char *pszText);
 void __fastcall ComCallbackUpdateButtons(void);
-void __fastcall ComCallbackAppendColor(WORD *pszSrc, int nColor);
-void __fastcall ComCallbackPrependColor(WORD *pszSrc, int nColor);
+void __fastcall ComCallbackAppendColor(Unicode *pszSrc, int nColor);
+void __fastcall ComCallbackPrependColor(Unicode *pszSrc, int nColor);
 
 struct GATEGAME;
 const char *__fastcall GateNextString(const char *pszStr);
@@ -186,8 +186,8 @@ BOOL __stdcall GateOnPlayersUp(_PARAMS *ptMsg);
 BOOL __stdcall GateOnPlayersDown(_PARAMS *ptMsg);
 BOOL __stdcall GateOnLevelUp(_PARAMS *ptMsg);
 BOOL __stdcall GateOnLevelDown(_PARAMS *ptMsg);
-BOOL __stdcall GateCreateIdle(int nPass);
-BOOL __stdcall GateQueueIdle(int nPass);
+BOOL __stdcall GateCreateIdle(DWORD dwPass);
+BOOL __stdcall GateQueueIdle(DWORD dwPass);
 void __fastcall GateOpenQueue(void);
 void __fastcall GateSetLevelRestriction(void);
 BOOL __stdcall GateOnQueueTimer(_PARAMS *ptMsg);

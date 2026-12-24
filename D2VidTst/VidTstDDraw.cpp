@@ -22,18 +22,18 @@ BOOL __fastcall DDrawDetect(HINSTANCE hInstance)
 
 	try
 	{
-		ptInfo = (VIDTSTSYSINFO *)FogErrorManagerGetSysInfo();
+		ptInfo = (VIDTSTSYSINFO *)ErrorManagerGetSysInfo();
 		if (ptInfo->dwOsType == 3 && !(ptInfo->fVersion >= 5.0f))
 			sgfDirectX3Only = TRUE;
 		if (sgfDirectX3Only)
-			FogErrorManagerLog("Restricted to DirectX 3 support.");
-		FogErrorManagerLog("Detecting boards which support DirectDraw...");
+			ErrorManagerLog("Restricted to DirectX 3 support.");
+		ErrorManagerLog("Detecting boards which support DirectDraw...");
 		sgnDDrawDevices = 0;
 		SetLastError(0);
 		sghDDrawWindow = CreateWindowExA(WS_EX_APPWINDOW, gszEnumClass, sgszDDrawWindowName, WS_POPUP | WS_MINIMIZE, 0, 0, 640, 480, NULL, NULL, hInstance, NULL);
 		if (!sghDDrawWindow)
 		{
-			FogErrorManagerLog("***** Failed to create window for DirectDraw enumeration= %d", GetLastError());
+			ErrorManagerLog("***** Failed to create window for DirectDraw enumeration= %d", GetLastError());
 			return FALSE;
 		}
 		hResult = DirectDrawEnumerateA(sEnumerateDDrawDevices, NULL);
@@ -42,16 +42,16 @@ BOOL __fastcall DDrawDetect(HINSTANCE hInstance)
 	}
 	catch (...)
 	{
-		FogErrorManagerLog(" ** Caught a failure in DDrawDetect ** ");
+		ErrorManagerLog(" ** Caught a failure in DDrawDetect ** ");
 	}
 	if (sghDDrawWindow)
 	{
 		DestroyWindow(sghDDrawWindow);
-		FogErrorManagerLog("Destroyed DDraw window.");
+		ErrorManagerLog("Destroyed DDraw window.");
 	}
 	if (!sgnDDrawDevices)
 	{
-		FogErrorManagerLog("Found no valid DirectDraw devices to use!");
+		ErrorManagerLog("Found no valid DirectDraw devices to use!");
 		return FALSE;
 	}
 	try
@@ -60,7 +60,7 @@ BOOL __fastcall DDrawDetect(HINSTANCE hInstance)
 	}
 	catch (...)
 	{
-		FogErrorManagerLog(" ** Caught a failure in DDrawDetect ** ");
+		ErrorManagerLog(" ** Caught a failure in DDrawDetect ** ");
 	}
 	return FALSE;
 }
@@ -90,7 +90,7 @@ BOOL __stdcall sEnumerateDDrawDevices(GUID *ptGuid, LPSTR pszDescription, LPSTR 
 		{
 			if (sgnDDrawDevices >= VIDTST_DISPLAYS)
 			{
-				FogErrorManagerLog("***** Exceeded Maximum Display Count (%d >= %d)", sgnDDrawDevices, VIDTST_DISPLAYS);
+				ErrorManagerLog("***** Exceeded Maximum Display Count (%d >= %d)", sgnDDrawDevices, VIDTST_DISPLAYS);
 				return FALSE;
 			}
 			ptInfoDev = &sgatDDrawDevices[sgnDDrawDevices];
@@ -121,12 +121,12 @@ BOOL __stdcall sEnumerateDDrawDevices(GUID *ptGuid, LPSTR pszDescription, LPSTR 
 					strncpy(ptInfoDev->szName, tId.szName, 256);
 				else
 					strncpy(ptInfoDev->szName, pszName, 256);
-				FogErrorManagerLog("\tChecking capabilities of %s...", ptInfoDev->szName);
+				ErrorManagerLog("\tChecking capabilities of %s...", ptInfoDev->szName);
 			}
 			else
 			{
 				strncpy(ptInfoDev->szName, pszName, 256);
-				FogErrorManagerLog("\tChecking capabilities of %s...", ptInfoDev->szName);
+				ErrorManagerLog("\tChecking capabilities of %s...", ptInfoDev->szName);
 			}
 			hResult = sgpDDraw->lpVtbl->pfnSetCooperativeLevel(sgpDDraw, sghDDrawWindow, VIDTST_COOPERATIVE);
 			if (hResult != 0)
@@ -142,7 +142,7 @@ BOOL __stdcall sEnumerateDDrawDevices(GUID *ptGuid, LPSTR pszDescription, LPSTR 
 			}
 			if (!ptInfoDev->nModes)
 			{
-				FogErrorManagerLog("\t\tCouldn't find any valid display modes.");
+				ErrorManagerLog("\t\tCouldn't find any valid display modes.");
 				break;
 			}
 			f32 = FALSE;
@@ -167,27 +167,27 @@ BOOL __stdcall sEnumerateDDrawDevices(GUID *ptGuid, LPSTR pszDescription, LPSTR 
 			}
 			if (f32)
 			{
-				FogErrorManagerLog("\t\tSupports 32 bit cutscenes.");
+				ErrorManagerLog("\t\tSupports 32 bit cutscenes.");
 				ptInfoDev->dwFlags |= gdwBitMasks[1];
 			}
 			else if (f24)
 			{
-				FogErrorManagerLog("\t\tSupports 24 bit cutscenes.");
+				ErrorManagerLog("\t\tSupports 24 bit cutscenes.");
 				ptInfoDev->dwFlags |= gdwBitMasks[2];
 			}
 			else if (!f16)
 			{
-				FogErrorManagerLog("\t\tCouldn't find valid display mode for cutscenes.");
+				ErrorManagerLog("\t\tCouldn't find valid display mode for cutscenes.");
 				fFail = TRUE;
 			}
 			if (!fUi)
 			{
-				FogErrorManagerLog("\t\tCouldn't find valid display mode for user interface screens.");
+				ErrorManagerLog("\t\tCouldn't find valid display mode for user interface screens.");
 				fFail = TRUE;
 			}
 			if (!fGame)
 			{
-				FogErrorManagerLog("\t\tCouldn't find valid display mode for game screens.");
+				ErrorManagerLog("\t\tCouldn't find valid display mode for game screens.");
 				break;
 			}
 			if (fFail)
@@ -207,7 +207,7 @@ BOOL __stdcall sEnumerateDDrawDevices(GUID *ptGuid, LPSTR pszDescription, LPSTR 
 			}
 			ptInfoDev->dwVidMemTotal = tCaps.dwVidMemTotal;
 			ptInfoDev->dwVidMemFree = tCaps.dwVidMemFree;
-			FogErrorManagerLog("\t\tVideo Memory Total= %2.3f MB, Free= %2.3f MB", ptInfoDev->dwVidMemTotal / VIDTST_MB, tCaps.dwVidMemFree / VIDTST_MB);
+			ErrorManagerLog("\t\tVideo Memory Total= %2.3f MB, Free= %2.3f MB", ptInfoDev->dwVidMemTotal / VIDTST_MB, tCaps.dwVidMemFree / VIDTST_MB);
 
 			if (sgnDDrawDevices == 0)
 			{
@@ -226,11 +226,11 @@ BOOL __stdcall sEnumerateDDrawDevices(GUID *ptGuid, LPSTR pszDescription, LPSTR 
 				gfDDraw1Found = RECOMMEND_FOUND;
 			}
 			sgnDDrawDevices++;
-			FogErrorManagerLog("\t\tPassed requirements for Diablo II.");
+			ErrorManagerLog("\t\tPassed requirements for Diablo II.");
 		}
 		catch (...)
 		{
-			FogErrorManagerLog(" ** Caught a failure in sEnumerateDDrawDevices ** ");
+			ErrorManagerLog(" ** Caught a failure in sEnumerateDDrawDevices ** ");
 			if (sgnDDrawDevices == 0)
 				gatVideoSlots[0].dwRecommend = 0;
 			else if (sgnDDrawDevices == 1)
@@ -256,7 +256,7 @@ BOOL __stdcall sEnumerateDDrawDevices(GUID *ptGuid, LPSTR pszDescription, LPSTR 
 	}
 	catch (...)
 	{
-		FogErrorManagerLog(" ** Couldn't clean up sEnumerateDDrawDevices ** ");
+		ErrorManagerLog(" ** Couldn't clean up sEnumerateDDrawDevices ** ");
 	}
 	return TRUE;
 }
@@ -278,7 +278,7 @@ BOOL __stdcall VidTstEnumDDrawModes(VTSURFDESC1 *ptDesc, VTDDRAWDEVICE *ptDevice
 			goto stop;
 		if (ptDevice->nModes >= VIDTST_MODES)
 		{
-			FogErrorManagerLog("***** Exceeded Maximum Display Mode Count (%d >= %d)", ptDevice->nModes, VIDTST_MODES);
+			ErrorManagerLog("***** Exceeded Maximum Display Mode Count (%d >= %d)", ptDevice->nModes, VIDTST_MODES);
 			goto stop;
 		}
 		if (ptDesc->dwBits == 32 && ptDesc->dwWidth == 640 && ptDesc->dwHeight == 480)
@@ -332,7 +332,7 @@ BOOL __stdcall VidTstEnumDDrawModes(VTSURFDESC1 *ptDesc, VTDDRAWDEVICE *ptDevice
 				hResult = sgpDDraw->lpVtbl->pfnCreateSurface(sgpDDraw, &tDesc, &ptPrimary, NULL);
 				if (hResult != 0)
 				{
-					FogErrorManagerLog("Failed to open window for triple buffering.  Trying double buffered...");
+					ErrorManagerLog("Failed to open window for triple buffering.  Trying double buffered...");
 					memset(&tDesc, 0, sizeof(tDesc));
 					tDesc.dwSize = sizeof(tDesc);
 					tDesc.field_04 = 33;
@@ -342,7 +342,7 @@ BOOL __stdcall VidTstEnumDDrawModes(VTSURFDESC1 *ptDesc, VTDDRAWDEVICE *ptDevice
 				}
 				if (hResult != 0)
 				{
-					FogErrorManagerLog("Failed to open window for double buffering.  Trying single buffered...");
+					ErrorManagerLog("Failed to open window for double buffering.  Trying single buffered...");
 					memset(&tDesc, 0, sizeof(tDesc));
 					tDesc.dwSize = sizeof(tDesc);
 					tDesc.field_04 = 1;
@@ -722,5 +722,5 @@ void __fastcall VidTstLogDDrawError(const char *pszCall, HRESULT hResult)
 		break;
 	}
 	sprintf(szText, "***** DirectDraw error: %s - %s (0x%x)", pszCall, pszName, hResult);
-	FogErrorManagerLog(szText);
+	ErrorManagerLog(szText);
 }

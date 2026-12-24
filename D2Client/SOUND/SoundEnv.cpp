@@ -86,7 +86,7 @@ void __fastcall SoundEnvUpdate(DWORD dwTick)
 	dwSpot = 0;
 	nRain = 0;
 	fNight = FALSE;
-	nNow = D2CommonEnvGetCycle(ghAct);
+	nNow = EnvGetCycle(ghAct);
 	if (nNow < 1 || nNow > 3)
 		fNight = TRUE;
 	eSoundEnviron = SoundHdrGetPlayerSoundEnv();

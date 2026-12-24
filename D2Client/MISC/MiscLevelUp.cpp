@@ -34,17 +34,17 @@ void __fastcall LevelUpUpdateButtons(void)
 	ptPlayer = UnitGetPlayer();
 	if (UIGetState(6))
 	{
-		if (!D2CommonStatsUnitGetBaseValue(ptPlayer, 4))
+		if (!StatsUnitGetBaseValue(ptPlayer, 4))
 			UIChangeState(6, 1, 0);
 	}
-	else if (D2CommonStatsUnitGetBaseValue(ptPlayer, 4) && !UIGetState(2))
+	else if (StatsUnitGetBaseValue(ptPlayer, 4) && !UIGetState(2))
 		UIChangeState(6, 0, 0);
 	if (UIGetState(7))
 	{
-		if (!D2CommonStatsUnitGetBaseValue(ptPlayer, 5))
+		if (!StatsUnitGetBaseValue(ptPlayer, 5))
 			UIChangeState(7, 1, 0);
 	}
-	else if (D2CommonStatsUnitGetBaseValue(ptPlayer, 5) && !UIGetState(4))
+	else if (StatsUnitGetBaseValue(ptPlayer, 5) && !UIGetState(4))
 		UIChangeState(7, 0, 0);
 }
 
@@ -89,14 +89,14 @@ static __inline void LevelUpDrawStatsButtonBar(D2CELCONTEXT *ptCelContext)
 {
 	if (LevelUpTestStatsButtonBar() && !UIGetState(9))
 		D2WinFontSetHoverText(D2LangStrGetStringByIndex(3986), 221, 550, 0, 1);
-	D2gfxScaleDrawCel(ptCelContext, 206, gnScreenHeight - 8, -1, 5, 0);
+	D2GfxScaleDrawCel(ptCelContext, 206, gnScreenHeight - 8, -1, 5, 0);
 }
 
 static __inline void LevelUpDrawSkillsButtonBar(D2CELCONTEXT *ptCelContext)
 {
 	if (LevelUpTestSkillsButtonBar() && !UIGetState(9))
 		D2WinFontSetHoverText(D2LangStrGetStringByIndex(3987), 578, 550, 0, 1);
-	D2gfxScaleDrawCel(ptCelContext, 563, gnScreenHeight - 8, -1, 5, 0);
+	D2GfxScaleDrawCel(ptCelContext, 563, gnScreenHeight - 8, -1, 5, 0);
 }
 
 void __stdcall LevelUpOnStatsLButtonDown(_PARAMS *ptMsg)
@@ -120,7 +120,7 @@ void __stdcall LevelUpOnStatsLButtonDown(_PARAMS *ptMsg)
 				return;
 			ptMsg->dwHandled = 1;
 			ptMsg->dwResult = 0;
-			StormSMsgBreakHandlerChain(ptMsg);
+			SMsgBreakHandlerChain(ptMsg);
 			return;
 		}
 	}
@@ -133,7 +133,7 @@ void __stdcall LevelUpOnStatsLButtonDown(_PARAMS *ptMsg)
 			return;
 		ptMsg->dwHandled = 1;
 		ptMsg->dwResult = 0;
-		StormSMsgBreakHandlerChain(ptMsg);
+		SMsgBreakHandlerChain(ptMsg);
 		return;
 	}
 	ptMsg->dwHandled = 0;
@@ -160,7 +160,7 @@ void __stdcall LevelUpOnSkillsLButtonDown(_PARAMS *ptMsg)
 				return;
 			ptMsg->dwHandled = 1;
 			ptMsg->dwResult = 0;
-			StormSMsgBreakHandlerChain(ptMsg);
+			SMsgBreakHandlerChain(ptMsg);
 			return;
 		}
 	}
@@ -173,7 +173,7 @@ void __stdcall LevelUpOnSkillsLButtonDown(_PARAMS *ptMsg)
 			return;
 		ptMsg->dwHandled = 1;
 		ptMsg->dwResult = 0;
-		StormSMsgBreakHandlerChain(ptMsg);
+		SMsgBreakHandlerChain(ptMsg);
 		return;
 	}
 	ptMsg->dwHandled = 0;
@@ -197,7 +197,7 @@ void __stdcall LevelUpOnStatsLButtonUp(_PARAMS *ptMsg)
 			UIChangeState(2, 0, 0);
 			ptMsg->dwHandled = 1;
 			ptMsg->dwResult = 0;
-			StormSMsgBreakHandlerChain(ptMsg);
+			SMsgBreakHandlerChain(ptMsg);
 			return;
 		}
 	}
@@ -207,7 +207,7 @@ void __stdcall LevelUpOnStatsLButtonUp(_PARAMS *ptMsg)
 		UIChangeState(2, 0, 0);
 		ptMsg->dwHandled = 1;
 		ptMsg->dwResult = 0;
-		StormSMsgBreakHandlerChain(ptMsg);
+		SMsgBreakHandlerChain(ptMsg);
 		return;
 	}
 	sgdwListbox1013ddf4 = 0;
@@ -232,7 +232,7 @@ void __stdcall LevelUpOnSkillsLButtonUp(_PARAMS *ptMsg)
 			UIChangeState(4, 0, 0);
 			ptMsg->dwHandled = 1;
 			ptMsg->dwResult = 0;
-			StormSMsgBreakHandlerChain(ptMsg);
+			SMsgBreakHandlerChain(ptMsg);
 			return;
 		}
 	}
@@ -242,7 +242,7 @@ void __stdcall LevelUpOnSkillsLButtonUp(_PARAMS *ptMsg)
 		UIChangeState(4, 0, 0);
 		ptMsg->dwHandled = 1;
 		ptMsg->dwResult = 0;
-		StormSMsgBreakHandlerChain(ptMsg);
+		SMsgBreakHandlerChain(ptMsg);
 		return;
 	}
 	sgdwListbox1013ddf8 = 0;
@@ -283,12 +283,12 @@ void __fastcall LevelUpDrawStatsButton(void)
 	tCelContext.dwDirection = 0;
 	tCelContext.hCelFile = sghLevelSocket;
 	tCelContext.dwFrame = 0;
-	nWidth = (int)D2CMPCelGetWidth(CelContextGetCel(&tCelContext));
+	nWidth = (int)D2CMPCelGetWidth(D2CMPCelContextGetCel(&tCelContext));
 	nTextWidth = D2WinFontGetTextWidth(D2LangStrGetStringByIndex(3986));
 	if (D2GfxGetResolution() != 2)
 	{
 		D2WinFontDrawText(D2LangStrGetStringByIndex(3986), nWidth / 2 - nTextWidth / 2 + nX + 1, gnScreenHeight - 142, 0, 0);
-		D2gfxScaleDrawCel(&tCelContext, nX, gnScreenHeight - 105, -1, 5, 0);
+		D2GfxScaleDrawCel(&tCelContext, nX, gnScreenHeight - 105, -1, 5, 0);
 	}
 	memset(&tCelContext, 0, sizeof(tCelContext));
 	tCelContext.dwDirection = 0;
@@ -304,10 +304,10 @@ void __fastcall LevelUpDrawStatsButton(void)
 		tCelContext.dwFrame = 1;
 	else
 		tCelContext.dwFrame = 0;
-	nWidth = (int)D2CMPCelGetWidth(CelContextGetCel(&tCelContext));
+	nWidth = (int)D2CMPCelGetWidth(D2CMPCelContextGetCel(&tCelContext));
 	nTextWidth = D2WinFontGetTextWidth(D2LangStrGetStringByIndex(3986));
 	if (D2GfxGetResolution() != 2)
-		D2gfxScaleDrawCel(&tCelContext, nX + 3, gnScreenHeight - 109, -1, 5, 0);
+		D2GfxScaleDrawCel(&tCelContext, nX + 3, gnScreenHeight - 109, -1, 5, 0);
 	else
 		LevelUpDrawStatsButtonBar(&tCelContext);
 }
@@ -346,12 +346,12 @@ void __fastcall LevelUpDrawSkillsButton(void)
 	tCelContext.dwDirection = 0;
 	tCelContext.hCelFile = sghLevelSocket;
 	tCelContext.dwFrame = 0;
-	nWidth = (int)D2CMPCelGetWidth(CelContextGetCel(&tCelContext));
+	nWidth = (int)D2CMPCelGetWidth(D2CMPCelContextGetCel(&tCelContext));
 	nTextWidth = D2WinFontGetTextWidth(D2LangStrGetStringByIndex(3987));
 	if (D2GfxGetResolution() != 2)
 	{
 		D2WinFontDrawText(D2LangStrGetStringByIndex(3987), nWidth / 2 - nTextWidth / 2 + nX + 1, gnScreenHeight - 142, 0, 0);
-		D2gfxScaleDrawCel(&tCelContext, nX, gnScreenHeight - 105, -1, 5, 0);
+		D2GfxScaleDrawCel(&tCelContext, nX, gnScreenHeight - 105, -1, 5, 0);
 	}
 	memset(&tCelContext, 0, sizeof(tCelContext));
 	tCelContext.dwDirection = 0;
@@ -367,10 +367,10 @@ void __fastcall LevelUpDrawSkillsButton(void)
 		tCelContext.dwFrame = 1;
 	else
 		tCelContext.dwFrame = 0;
-	nWidth = (int)D2CMPCelGetWidth(CelContextGetCel(&tCelContext));
+	nWidth = (int)D2CMPCelGetWidth(D2CMPCelContextGetCel(&tCelContext));
 	nTextWidth = D2WinFontGetTextWidth(D2LangStrGetStringByIndex(3987));
 	if (D2GfxGetResolution() != 2)
-		D2gfxScaleDrawCel(&tCelContext, nX + 3, gnScreenHeight - 109, -1, 5, 0);
+		D2GfxScaleDrawCel(&tCelContext, nX + 3, gnScreenHeight - 109, -1, 5, 0);
 	else
 		LevelUpDrawSkillsButtonBar(&tCelContext);
 }

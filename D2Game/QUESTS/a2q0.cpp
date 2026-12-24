@@ -158,14 +158,14 @@ void __fastcall A2Q0Init(QUEST *pQuest  )
 	pQuest->pActiveFilter = A2Q0Active;
 #line 172
 	pPlayers = (QUESTPLAYERS *)D2ALLOCPOOL(pQuest->ptGame->pMemPool, sizeof(QUESTPLAYERS));
-	pQuest->pQuestRecord = pPlayers;
+	pQuest->pQuestRecord = (QUESTBITARRAY *)pPlayers;
 	QuestsPlayersClear(pPlayers);
 }
 
 void __fastcall A2Q0Met(QUEST *pQuest  , QUESTPARAM *pqParam )
 {
 	GAME *ptGame;
-	void *pRecord;
+	QUESTBITARRAY *pRecord;
 	WORD wNpcClass;
 	WORD wMessage;
 
@@ -176,9 +176,9 @@ void __fastcall A2Q0Met(QUEST *pQuest  , QUESTPARAM *pqParam )
 		if (wMessage != 253)
 			return;
 		ptGame = pqParam->ptGame;
-		pRecord = ((PLRINFO *)D2CommonUnitGetPlrInfo(pqParam->hPlayer))
+		pRecord = ((PLRINFO *)UnitGetPlrInfo(pqParam->hPlayer))
 			->apQuestRecords[ptGame->bDifficultyLevel];
-		D2CommonQuestRecordSetBit(pRecord, 8, 0);
+		QuestRecordSetBit(pRecord, 8, 0);
 		QuestsSetRecordBit(pqParam->ptGame, 8, 13);
 		return;
 	}
@@ -190,7 +190,7 @@ void __fastcall A2Q0Talk(QUEST *pQuest  , QUESTPARAM *pqParam )
 {
 	GAME *ptGame;
 	int nNpcClass;
-	void *pRecord;
+	QUESTBITARRAY *pRecord;
 	QUESTPLAYERS *pPlayers;
 	UNIT *hPlayer;
 
@@ -198,17 +198,17 @@ void __fastcall A2Q0Talk(QUEST *pQuest  , QUESTPARAM *pqParam )
 	nNpcClass = pqParam->hEventUnit->dwClassId;
 	hPlayer = pqParam->hPlayer;
 	pRecord
-		= ((PLRINFO *)D2CommonUnitGetPlrInfo(hPlayer))->apQuestRecords[ptGame->bDifficultyLevel];
+		= ((PLRINFO *)UnitGetPlrInfo(hPlayer))->apQuestRecords[ptGame->bDifficultyLevel];
 	if (nNpcClass == 201)
 	{
-		if (!D2CommonStepTestGridBit(pRecord, 8, 0))
+		if (!StepTestGridBit(pRecord, 8, 0))
 			QuestsNpcTable(pQuest, (void *)pqParam->field_14, nNpcClass, 0);
 		return;
 	}
 	if (nNpcClass != 244)
 		return;
 	pPlayers = (QUESTPLAYERS *)pQuest->pQuestRecord;
-	if (D2CommonStepTestGridBit(pRecord, 4, 14) != 1)
+	if (StepTestGridBit(pRecord, 4, 14) != 1)
 		return;
 	if (QuestsPlayersFind(pPlayers, pqParam->hPlayer->dwId))
 		return;
@@ -218,7 +218,7 @@ void __fastcall A2Q0Talk(QUEST *pQuest  , QUESTPARAM *pqParam )
 
 BYTE __fastcall A2Q0Active(QUEST *pQuest  , int nNpcClass, UNIT *hPlayer  , void *pPlayerRecord, DWORD dwUnused)
 {
-	if (nNpcClass == 201 && !D2CommonStepTestGridBit(pPlayerRecord, 8, 0))
+	if (nNpcClass == 201 && !StepTestGridBit((QUESTBITARRAY *)pPlayerRecord, 8, 0))
 		return TRUE;
 	return FALSE;
 }

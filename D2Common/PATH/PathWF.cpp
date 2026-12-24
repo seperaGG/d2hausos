@@ -307,16 +307,16 @@ int __fastcall PathWFTurningSquares(struct TARGETCOORD tStart, DWORD *padwSteps,
 	return nOut;
 }
 
-static int PathWFBuildLine(struct TARGETCOORD tFrom, struct TARGETCOORD tTo, int nReach, int *pnLineDir, struct TARGETCOORD *ptLine)
+static int PathWFBuildLine(struct TARGETCOORD tFrom, struct TARGETCOORD tTo, int nMax, int *pnLineDir, struct TARGETCOORD *ptLine)
 {
-	int nMax;
 	int nDX, nDY;
 	int nStepX, nStepY;
 	WORD wX, wY;
 	int nCount;
 	int nError;
+	int nLeft;
 
-	nMax = nReach - 1;
+	nMax--;
 	*pnLineDir = 0;
 	nDX = (int)tTo.wX - (int)tFrom.wX;
 	nDY = (int)tTo.wY - (int)tFrom.wY;
@@ -337,7 +337,7 @@ static int PathWFBuildLine(struct TARGETCOORD tFrom, struct TARGETCOORD tTo, int
 		nStepY = 1;
 	if (nDX == 0)
 	{
-		if (0 < nDY)
+		if (nDY > 0)
 		{
 			wY = tFrom.wY;
 			*pnLineDir = nStepY > 0 ? 2 : 0;
@@ -346,11 +346,12 @@ static int PathWFBuildLine(struct TARGETCOORD tFrom, struct TARGETCOORD tTo, int
 				ptLine[-1].wX = 0;
 				return 0;
 			}
-			for (nCount = 0; nCount < nDY; nCount++)
+			for (nLeft = nDY; nLeft != 0; nLeft--)
 			{
 				wY += (WORD)nStepY;
 				ptLine[nCount].wX = tFrom.wX;
 				ptLine[nCount].wY = wY;
+				nCount++;
 			}
 		}
 	}
@@ -366,11 +367,12 @@ static int PathWFBuildLine(struct TARGETCOORD tFrom, struct TARGETCOORD tTo, int
 				ptLine[-1].wX = 0;
 				return 0;
 			}
-			for (nCount = 0; nCount != nDX; nCount++)
+			for (nLeft = nDX; nLeft != 0; nLeft--)
 			{
 				wX += (WORD)nStepX;
 				ptLine[nCount].wX = wX;
 				ptLine[nCount].wY = tFrom.wY;
+				nCount++;
 			}
 		}
 		else if (nDX >= nDY)
@@ -382,7 +384,7 @@ static int PathWFBuildLine(struct TARGETCOORD tFrom, struct TARGETCOORD tTo, int
 				return 0;
 			}
 			nError = 0;
-			for (nCount = 0; nCount != nDX; nCount++)
+			for (nLeft = nDX; nLeft != 0; nLeft--)
 			{
 				wX += (WORD)nStepX;
 				nError += nDY;
@@ -393,6 +395,7 @@ static int PathWFBuildLine(struct TARGETCOORD tFrom, struct TARGETCOORD tTo, int
 				}
 				ptLine[nCount].wX = wX;
 				ptLine[nCount].wY = wY;
+				nCount++;
 			}
 		}
 		else
@@ -404,7 +407,7 @@ static int PathWFBuildLine(struct TARGETCOORD tFrom, struct TARGETCOORD tTo, int
 				return 0;
 			}
 			nError = 0;
-			for (nCount = 0; nCount != nDY; nCount++)
+			for (nLeft = nDY; nLeft != 0; nLeft--)
 			{
 				wY += (WORD)nStepY;
 				nError += nDX;
@@ -415,6 +418,7 @@ static int PathWFBuildLine(struct TARGETCOORD tFrom, struct TARGETCOORD tTo, int
 				}
 				ptLine[nCount].wX = wX;
 				ptLine[nCount].wY = wY;
+				nCount++;
 			}
 		}
 	}
@@ -445,8 +449,8 @@ int __fastcall PathWFFindLineDetour(PTPATHINFO ptPathInfo)
 	dwPattern = ptPathInfo->dwCollisionPattern;
 	dwMask = ptPathInfo->dwCollisionTestMask;
 	i = 0;
-	tTarget = ptPathInfo->tTargetCoord;
 	tStart = ptPathInfo->tStartCoord;
+	tTarget = ptPathInfo->tTargetCoord;
 	tFrom = tStart;
 	nReach = ptPath->bDistMax;
 	if (ptPath->hTarget != NULL && ptPath->bDistMax < 40)

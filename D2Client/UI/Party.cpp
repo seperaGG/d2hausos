@@ -172,13 +172,13 @@ static void UIPartyDrawBackground(void)
 	tCelContext.hCelFile = sghParty;
 	tCelContext.dwDirection = 0;
 	tCelContext.dwFrame = 0;
-	D2gfxScaleDrawCel(&tCelContext, gnUiPanelX, gnScreenHeight + gnUiPanelY - 224, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, gnUiPanelX, gnScreenHeight + gnUiPanelY - 224, -1, 5, 0);
 	tCelContext.dwFrame = 1;
-	D2gfxScaleDrawCel(&tCelContext, gnUiPanelX + 256, gnScreenHeight + gnUiPanelY - 224, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, gnUiPanelX + 256, gnScreenHeight + gnUiPanelY - 224, -1, 5, 0);
 	tCelContext.dwFrame = 2;
-	D2gfxScaleDrawCel(&tCelContext, gnUiPanelX, gnScreenHeight + gnUiPanelY - 48, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, gnUiPanelX, gnScreenHeight + gnUiPanelY - 48, -1, 5, 0);
 	tCelContext.dwFrame = 3;
-	D2gfxScaleDrawCel(&tCelContext, gnUiPanelX + 256, gnScreenHeight + gnUiPanelY - 48, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, gnUiPanelX + 256, gnScreenHeight + gnUiPanelY - 48, -1, 5, 0);
 }
 
 static void UIPartyDrawOwnName(void)
@@ -282,7 +282,7 @@ static void UIPartyDrawCloseButton(void)
 	tCelContext.hCelFile = UILoadBuySellFile();
 	tCelContext.dwDirection = 0;
 	tCelContext.dwFrame = (sgdwCloseButtonHeld != 0) + 10;
-	D2gfxScaleDrawCel(&tCelContext, gnUiPanelX + 278, 421 - gnUiPanelY, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, gnUiPanelX + 278, 421 - gnUiPanelY, -1, 5, 0);
 }
 
 void __fastcall UIPartyDraw(void)
@@ -307,7 +307,7 @@ static void __fastcall UIPartyDrawCelFrame(HCELFILE hCel, int nX, int nY, DWORD 
 	tCelContext.dwDirection = 0;
 	tCelContext.hCelFile = hCel;
 	tCelContext.dwFrame = dwFrame;
-	D2gfxScaleDrawCel(&tCelContext, nX + gnUiPanelX, nY - gnUiPanelY, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, nX + gnUiPanelX, nY - gnUiPanelY, -1, 5, 0);
 }
 
 static void __fastcall UIPartyDrawRowLevel(int nLevel, int nY, DWORD dwColor)
@@ -460,34 +460,34 @@ static void __fastcall UIPartyDrawRowButtonAndBoxes(PARTYREC *ptRec, int nY)
 			case 1:
 				if (dwFrame < 4 || dwFrame > 7)
 					tCelContext.dwFrame = 4;
-				D2gfxScaleDrawCel(&tCelContext, ptButton->nX + gnUiPanelX, ptButton->nY - gnUiPanelY, -1, 5, 0);
+				D2GfxScaleDrawCel(&tCelContext, ptButton->nX + gnUiPanelX, ptButton->nY - gnUiPanelY, -1, 5, 0);
 				break;
 			case 2:
 				if (dwFrame < 12 || dwFrame > 15)
 					tCelContext.dwFrame = 12;
 				if (ClientTestHardcore())
-					D2gfxScaleDrawCel(&tCelContext, ptButton->nX + gnUiPanelX, ptButton->nY - gnUiPanelY, -1, 5, 0);
+					D2GfxScaleDrawCel(&tCelContext, ptButton->nX + gnUiPanelX, ptButton->nY - gnUiPanelY, -1, 5, 0);
 				break;
 			case 3:
 				if (dwFrame > 3)
 					tCelContext.dwFrame = 0;
-				D2gfxScaleDrawCel(&tCelContext, ptButton->nX + gnUiPanelX, ptButton->nY - gnUiPanelY, -1, 5, 0);
+				D2GfxScaleDrawCel(&tCelContext, ptButton->nX + gnUiPanelX, ptButton->nY - gnUiPanelY, -1, 5, 0);
 				break;
 			case 4:
 				if (dwFrame < 8 || dwFrame > 11)
 					tCelContext.dwFrame = 8;
-				D2gfxScaleDrawCel(&tCelContext, ptButton->nX + gnUiPanelX, ptButton->nY - gnUiPanelY, -1, 5, 0);
+				D2GfxScaleDrawCel(&tCelContext, ptButton->nX + gnUiPanelX, ptButton->nY - gnUiPanelY, -1, 5, 0);
 				break;
 			default:
-				D2gfxScaleDrawCel(&tCelContext, ptButton->nX + gnUiPanelX, ptButton->nY - gnUiPanelY, -1, 5, 0);
+				D2GfxScaleDrawCel(&tCelContext, ptButton->nX + gnUiPanelX, ptButton->nY - gnUiPanelY, -1, 5, 0);
 				break;
 			}
 		}
 		if (ptButton->dwButtonIndex != 1)
 			continue;
 		fRed = FALSE;
-		dwRoom = D2CommonUnitGetPathRoom(ptPlayer);
-		if (!dwRoom || !D2CommonDungeonRoomIsTown(dwRoom))
+		dwRoom = UnitGetPathRoom(ptPlayer);
+		if (!dwRoom || !DungeonRoomIsTown(dwRoom))
 			fRed = TRUE;
 		if (ptRec->nLevel < 9 && !PlayerListGetFlagsMasked(ptPlayer->dwId, ptRec->dwUnitId, 8))
 			fRed = TRUE;
@@ -554,9 +554,9 @@ static void __fastcall UIPartyDrawPartyBars(void)
 		tCelContext.hCelFile = sghPartyBar;
 		tCelContext.dwDirection = 0;
 		tCelContext.dwFrame = 0;
-		D2gfxScaleDrawCel(&tCelContext, gnUiPanelX + 12, nY - gnUiPanelY, -1, 5, 0);
+		D2GfxScaleDrawCel(&tCelContext, gnUiPanelX + 12, nY - gnUiPanelY, -1, 5, 0);
 		tCelContext.dwFrame = 1;
-		D2gfxScaleDrawCel(&tCelContext, gnUiPanelX + 267, nY - gnUiPanelY, -1, 5, 0);
+		D2GfxScaleDrawCel(&tCelContext, gnUiPanelX + 267, nY - gnUiPanelY, -1, 5, 0);
 	}
 }
 
@@ -694,11 +694,11 @@ static void __fastcall UIPartyDrawBoxHints(void)
 	ptRec = sgptPartyRows;
 	ptRoster = RosterGetNext(NULL);
 	ptPlayer = UnitGetPlayer();
-	dwRoom = D2CommonUnitGetPathRoom(ptPlayer);
+	dwRoom = UnitGetPathRoom(ptPlayer);
 	fInTown = FALSE;
 	ptRoster = RosterGetNext(ptRoster);
 	sgbHintFrameColor = (BYTE)D2WinPaletteGetColor(0, 0, 0);
-	if (dwRoom && D2CommonDungeonRoomIsTown(dwRoom))
+	if (dwRoom && DungeonRoomIsTown(dwRoom))
 		fInTown = TRUE;
 	while (ptRec)
 	{
@@ -869,7 +869,7 @@ void __stdcall UIPartyOnLButtonDown(_PARAMS *ptMsg)
 		sgdwCloseButtonHeld = 1;
 		ptMsg->dwHandled = 1;
 		ptMsg->dwResult = 0;
-		StormSMsgBreakHandlerChain(ptMsg);
+		SMsgBreakHandlerChain(ptMsg);
 		return;
 	}
 	if (nCursorX < gnScreenWidth / 2)
@@ -893,13 +893,13 @@ void __stdcall UIPartyOnLButtonDown(_PARAMS *ptMsg)
 						{
 							ptMsg->dwHandled = 1;
 							ptMsg->dwResult = 0;
-							StormSMsgBreakHandlerChain(ptMsg);
+							SMsgBreakHandlerChain(ptMsg);
 							return;
 						}
 						if (ptRec->atButtons[i].dwButtonIndex == 1)
 						{
-							dwRoom = D2CommonUnitGetPathRoom(ptPlayer);
-							if (!dwRoom || !D2CommonDungeonRoomIsTown(dwRoom))
+							dwRoom = UnitGetPathRoom(ptPlayer);
+							if (!dwRoom || !DungeonRoomIsTown(dwRoom))
 								continue;
 						}
 					}
@@ -911,7 +911,7 @@ void __stdcall UIPartyOnLButtonDown(_PARAMS *ptMsg)
 					sgdwRowBoxHeld = 1;
 					ptMsg->dwHandled = 1;
 					ptMsg->dwResult = 0;
-					StormSMsgBreakHandlerChain(ptMsg);
+					SMsgBreakHandlerChain(ptMsg);
 					return;
 				}
 				nBottom = ptRec->atButtons[i].nY;
@@ -926,7 +926,7 @@ void __stdcall UIPartyOnLButtonDown(_PARAMS *ptMsg)
 				sgdwRowBoxHeld = 1;
 				ptMsg->dwHandled = 1;
 				ptMsg->dwResult = 0;
-				StormSMsgBreakHandlerChain(ptMsg);
+				SMsgBreakHandlerChain(ptMsg);
 				return;
 			}
 			ptRec = ptRec->ptNext;
@@ -937,7 +937,7 @@ void __stdcall UIPartyOnLButtonDown(_PARAMS *ptMsg)
 		}
 		ptMsg->dwHandled = 1;
 		ptMsg->dwResult = 0;
-		StormSMsgBreakHandlerChain(ptMsg);
+		SMsgBreakHandlerChain(ptMsg);
 		return;
 	}
 	ptMsg->dwHandled = 0;
@@ -972,7 +972,7 @@ void __stdcall UIPartyOnLButtonUp(_PARAMS *ptMsg)
 			GameButtonsClear();
 			ptMsg->dwHandled = 1;
 			ptMsg->dwResult = 0;
-			StormSMsgBreakHandlerChain(ptMsg);
+			SMsgBreakHandlerChain(ptMsg);
 			return;
 		}
 		nX = (int)CursorGetX();
@@ -983,7 +983,7 @@ void __stdcall UIPartyOnLButtonUp(_PARAMS *ptMsg)
 			GameButtonsClear();
 			ptMsg->dwHandled = 1;
 			ptMsg->dwResult = 0;
-			StormSMsgBreakHandlerChain(ptMsg);
+			SMsgBreakHandlerChain(ptMsg);
 			return;
 		}
 		if (sgdwRowBoxHeld)
@@ -1011,13 +1011,13 @@ void __stdcall UIPartyOnLButtonUp(_PARAMS *ptMsg)
 								{
 									ptMsg->dwHandled = 1;
 									ptMsg->dwResult = 0;
-									StormSMsgBreakHandlerChain(ptMsg);
+									SMsgBreakHandlerChain(ptMsg);
 									return;
 								}
 								if (ptRec->atButtons[i].dwButtonIndex == 1)
 								{
-									dwRoom = D2CommonUnitGetPathRoom(ptPlayer);
-									if (!dwRoom || !D2CommonDungeonRoomIsTown(dwRoom))
+									dwRoom = UnitGetPathRoom(ptPlayer);
+									if (!dwRoom || !DungeonRoomIsTown(dwRoom))
 										continue;
 								}
 							}
@@ -1089,7 +1089,7 @@ void __stdcall UIPartyOnLButtonUp(_PARAMS *ptMsg)
 						GameButtonsClear();
 						ptMsg->dwHandled = 1;
 						ptMsg->dwResult = 0;
-						StormSMsgBreakHandlerChain(ptMsg);
+						SMsgBreakHandlerChain(ptMsg);
 						return;
 					}
 					ptRec = ptRec->ptNext;
@@ -1113,7 +1113,7 @@ void __stdcall UIPartyOnLButtonUp(_PARAMS *ptMsg)
 		GameButtonsClear();
 		ptMsg->dwHandled = 1;
 		ptMsg->dwResult = 0;
-		StormSMsgBreakHandlerChain(ptMsg);
+		SMsgBreakHandlerChain(ptMsg);
 		return;
 	}
 	ptMsg->dwHandled = 0;

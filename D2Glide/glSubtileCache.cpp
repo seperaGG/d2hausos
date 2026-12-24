@@ -1,8 +1,8 @@
 #define D2_THIS_FILE "C:\\Projects\\Diablo2\\Source\\D2Glide\\Src\\glSubtileCache.cpp"
 #include "glCaches.h"
-#include "StormImports.h"
+#include "Storm.h"
 #include "D2GlideImports.h"
-#include "D2Macros.h"
+#include "Macros.h"
 
 #define INVALID_HARDWARE_ADDRESS	0
 

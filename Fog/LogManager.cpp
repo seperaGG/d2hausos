@@ -2,7 +2,7 @@
 #include "FogLocal.h"
 #include <stdio.h>
 #include <string.h>
-#include "StormImports.h"
+#include "Storm.h"
 #include "FogLocalSafesock.h"
 #include "FogStormTpl.h"
 #include "D2Macros.h"
@@ -77,7 +77,7 @@ static __inline void LogManagerCreateLogDir(char *pszDir)
 	pszDir[0] = 0;
 	if (ErrorManagerGetModuleDir(pszDir, MAX_PATH))
 	{
-		StormSStrAppend(pszDir, "\\", MAX_PATH);
+		SStrAppend(pszDir, "\\", MAX_PATH);
 		SafesockCreateDirectories(pszDir);
 	}
 }
@@ -220,9 +220,9 @@ void __cdecl ErrorManagerLogHex(const char *pszLog, const char *pszPrefix, const
 	sgtQueueLock.Enter(TRUE);
 	ptMessage = sgtMessages.NewNode(0, nLength + 1, 0);
 	sgtQueueLock.Leave(TRUE);
-	StormSStrCopy(ptMessage->m_szText, pszPrefix, 2147483647);
+	SStrCopy(ptMessage->m_szText, pszPrefix, 2147483647);
 	ptMessage->m_nLength = nLength + 1;
-	StormSStrCopy(ptMessage->m_szLog, pszLog, sizeof(ptMessage->m_szLog));
+	SStrCopy(ptMessage->m_szLog, pszLog, sizeof(ptMessage->m_szLog));
 	GetLocalTime(&ptMessage->m_tTime);
 	ptMessage->m_fTimestamp = TRUE;
 	ptMessage->m_pbData = (const BYTE *)pData;
@@ -353,11 +353,11 @@ static void __fastcall LogManagerQueue(const char *pszLog, BOOL fTimestamp, BOOL
 	ptMessage = sgtMessages.NewNode(0, nLength + 1, 0);
 	sgtQueueLock.Leave(TRUE);
 	pszEnd = ptMessage->m_szText;
-	pszEnd += StormSStrCopy(pszEnd, szText, 2147483647);
+	pszEnd += SStrCopy(pszEnd, szText, 2147483647);
 	if (fNewline == TRUE)
-		StormSStrCopy(pszEnd, "\n", 2147483647);
+		SStrCopy(pszEnd, "\n", 2147483647);
 	ptMessage->m_nLength = nLength + 1;
-	StormSStrCopy(ptMessage->m_szLog, pszLog, sizeof(ptMessage->m_szLog));
+	SStrCopy(ptMessage->m_szLog, pszLog, sizeof(ptMessage->m_szLog));
 	GetLocalTime(&ptMessage->m_tTime);
 	ptMessage->m_fTimestamp = fTimestamp == TRUE;
 	ptMessage->m_pbData = NULL;
@@ -420,7 +420,7 @@ static FILE *__fastcall ErrorManagerOpenLog(const char *pszLog, int *pnSlot)
 	return pFile;
 }
 
-void __fastcall LogManagerWriteHex(Message *ptMessage)
+void __fastcall LogManagerWriteHex(Message *printMsg)
 {
 	SYSTEMTIME tTime;
 	char szTime[32];
@@ -437,23 +437,23 @@ void __fastcall LogManagerWriteHex(Message *ptMessage)
 	BYTE c;
 	int nSlot;
 
-	pFile = ErrorManagerOpenLog(ptMessage->m_szLog, &nSlot);
+	pFile = ErrorManagerOpenLog(printMsg->m_szLog, &nSlot);
 	if (!pFile)
 		return;
 	GetLocalTime(&tTime);
 	SStrPrintf(szTime, sizeof(szTime), "%02d:%02d:%02d.%03d  ", tTime.wHour, tTime.wMinute, tTime.wSecond, tTime.wMilliseconds);
-	StormSStrCopy(szBlank, "              ", sizeof(szBlank));
-	pbData = ptMessage->m_pbData;
-	nBytes = ptMessage->m_nBytes;
+	SStrCopy(szBlank, "              ", sizeof(szBlank));
+	pbData = printMsg->m_pbData;
+	nBytes = printMsg->m_nBytes;
 	fFirst = TRUE;
 	while (nBytes > 0)
 	{
-		fprintf(pFile, ptMessage->m_fRelative ? "%s%s%04X:" : "%s%s%08X:", fFirst ? szTime : szBlank, ptMessage->m_szText, ptMessage->m_fRelative ? pbData - ptMessage->m_pbData : (INT_PTR)pbData);
+		fprintf(pFile, printMsg->m_fRelative ? "%s%s%04X:" : "%s%s%08X:", fFirst ? szTime : szBlank, printMsg->m_szText, printMsg->m_fRelative ? pbData - printMsg->m_pbData : (INT_PTR)pbData);
 		fFirst = FALSE;
 		nLine = (int)nBytes < 16 ? nBytes : 16;
 		szLine[0] = 0;
 		if (IsBadReadPtr(pbData, nLine))
-			StormSStrCopy(szLine, "<unreadable>", 2147483647);
+			SStrCopy(szLine, "<unreadable>", 2147483647);
 		else
 		{
 			for (i = 0; i < nLine; i++)
@@ -462,7 +462,7 @@ void __fastcall LogManagerWriteHex(Message *ptMessage)
 				SStrPrintf(szLine + nLength, sizeof(szLine) - nLength, (i & 3) ? "%02X" : " %02X", pbData[i]);
 			}
 			for (j = (16 - nLine) * 9 / 4 + 2; j; j--)
-				StormSStrAppend(szLine, " ", sizeof(szLine));
+				SStrAppend(szLine, " ", sizeof(szLine));
 			nLength = strlen(szLine);
 			for (i = 0; i < nLine; i++)
 			{

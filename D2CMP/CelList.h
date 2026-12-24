@@ -3,7 +3,7 @@
 
 #include <windows.h>
 #include <stddef.h>
-#include "StormImports.h"
+#include "Storm.h"
 #include "D2Cmp.h"
 
 #define STORMLINE_TYPE		(-2)
@@ -26,13 +26,13 @@ private:
 #define STORM_TYPENAME(T)	(((const char *)&typeid(T)) + 8)
 
 #define STORM_ALLOC(nSize, pszType, dwFlags) \
-	(StormSMemAlloc(nSize, pszType, STORMLINE_TYPE, \
+	(SMemAlloc(nSize, pszType, STORMLINE_TYPE, \
 	dwFlags))
 #define STORM_REALLOC(p, nSize, pszType, dwFlags) \
-	(StormSMemReAlloc(p, nSize, pszType, \
+	(SMemReAlloc(p, nSize, pszType, \
 	STORMLINE_TYPE, dwFlags))
 #define STORM_FREE(p, pszType) \
-	(DWORD)StormSMemFree(p, pszType, STORMLINE_TYPE, 0)
+	(DWORD)SMemFree(p, pszType, STORMLINE_TYPE, 0)
 
 #ifndef D2RE_PLACEMENT_NEW
 #define D2RE_PLACEMENT_NEW

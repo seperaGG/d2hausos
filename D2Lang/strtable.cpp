@@ -3,13 +3,14 @@
 #include "D2Lang.h"
 #include "strtable.h"
 #include "Archive.h"
-#include "D2Macros.h"
+#include "Macros.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
 #define NUM_LANGUAGES		13
 
+static STRMISSING *sgptMissing = NULL;
 static STRTABLEHEADER *sghStringTable = NULL;
 static Unicode **sgpUnicode = NULL;
 static Unicode **sgpPatchUnicode = NULL;
@@ -23,11 +24,10 @@ static int sgnRefCount = 0;
 static HD2ARCHIVE sghD2ArchiveData = NULL;
 static HD2ARCHIVE sghD2ArchivePatch = NULL;
 static HD2ARCHIVE sghD2ArchiveExpansion = NULL;
-static STRMISSING *sgptMissing;
-static Unicode sgwSuffixThousands('K');
-static Unicode sgwSuffixMillions('M');
-static Unicode sgwSuffixBillions('B');
-static Unicode sgwSuffixTrillions('T');
+static Unicode sgtGroupThousandSuffix('K');
+static Unicode sgtGroupMillionSuffix('M');
+static Unicode sgtGroupBillionSuffix('B');
+static Unicode sgtGroupTrillionSuffix('T');
 static BYTE sgbUseLoaded = 0;
 static int sgnUseLanguage = 0;
 
@@ -152,7 +152,7 @@ Unicode * __fastcall StrGetString(STRTABLEHEADER *hStringTable, Unicode **pUnico
 	pNode = (STRTABLENODE *)(lpDefine + pHeader->usNumElements);
 	if (usStr >= pHeader->usNumElements)
 	{
-		FogErrorManagerLog("%d string id requested but larger than number of elements:%d\n", usStr, pHeader->usNumElements);
+		ErrorManagerLog("%d string id requested but larger than number of elements:%d\n", usStr, pHeader->usNumElements);
 		usStr = 500;
 	}
 #line 270
@@ -360,33 +360,33 @@ BOOL __fastcall StrNewTable(HD2ARCHIVE hArchive, const char *pszLanguage, BOOL f
 		pszSuffix = StrGetString(sghStringTable, sgpUnicode, 5328);
 		Unicode::unicode2Win(szChar, pszSuffix, 5);
 		if (::strlen(szChar) > 1)
-			sgwSuffixThousands.wUnit = 'K';
+			sgtGroupThousandSuffix.wUnit = 'K';
 		else
-			sgwSuffixThousands.wUnit = (WORD)(signed char)szChar[0];
+			sgtGroupThousandSuffix.wUnit = (WORD)(signed char)szChar[0];
 #line 607
 		D2ASSERT(sghStringTable != NULL);
 		pszSuffix = StrGetString(sghStringTable, sgpUnicode, 5329);
 		Unicode::unicode2Win(szChar, pszSuffix, 5);
 		if (::strlen(szChar) > 1)
-			sgwSuffixMillions.wUnit = 'M';
+			sgtGroupMillionSuffix.wUnit = 'M';
 		else
-			sgwSuffixMillions.wUnit = (WORD)(signed char)szChar[0];
+			sgtGroupMillionSuffix.wUnit = (WORD)(signed char)szChar[0];
 #line 607
 		D2ASSERT(sghStringTable != NULL);
 		pszSuffix = StrGetString(sghStringTable, sgpUnicode, 5330);
 		Unicode::unicode2Win(szChar, pszSuffix, 5);
 		if (::strlen(szChar) > 1)
-			sgwSuffixBillions.wUnit = 'B';
+			sgtGroupBillionSuffix.wUnit = 'B';
 		else
-			sgwSuffixBillions.wUnit = (WORD)(signed char)szChar[0];
+			sgtGroupBillionSuffix.wUnit = (WORD)(signed char)szChar[0];
 #line 607
 		D2ASSERT(sghStringTable != NULL);
 		pszSuffix = StrGetString(sghStringTable, sgpUnicode, 5331);
 		Unicode::unicode2Win(szChar, pszSuffix, 5);
 		if (::strlen(szChar) > 1)
-			sgwSuffixTrillions.wUnit = 'T';
+			sgtGroupTrillionSuffix.wUnit = 'T';
 		else
-			sgwSuffixTrillions.wUnit = (WORD)(signed char)szChar[0];
+			sgtGroupTrillionSuffix.wUnit = (WORD)(signed char)szChar[0];
 	}
 	return TRUE;
 }
@@ -483,7 +483,7 @@ static WORD __fastcall StrFindKey(STRTABLEHEADER *pTable, Unicode **psTable, con
 	return 65535;
 }
 
-WORD __stdcall StrGetStringIndexByKey(const char *pszKey, Unicode **ppString)
+WORD __stdcall StrGetStringIdByKey(const char *pszKey, Unicode **ppString)
 {
 	WORD wIndex;
 
@@ -524,7 +524,7 @@ Unicode * __fastcall StrGetStringByKey(const char *pszKey)
 {
 	Unicode *pszString = NULL;
 
-	StrGetStringIndexByKey(pszKey, &pszString);
+	StrGetStringIdByKey(pszKey, &pszString);
 	return pszString;
 }
 void __fastcall StrDeleteTable(void)
@@ -941,16 +941,16 @@ void __stdcall StrFormatUInt64Suffix(Unicode *pszDst, unsigned __int64 nValue, i
 				pszDst[i].wUnit = 0;
 				break;
 			case 1:
-				pszDst[i].wUnit = sgwSuffixThousands.wUnit;
+				pszDst[i].wUnit = sgtGroupThousandSuffix.wUnit;
 				break;
 			case 2:
-				pszDst[i].wUnit = sgwSuffixMillions.wUnit;
+				pszDst[i].wUnit = sgtGroupMillionSuffix.wUnit;
 				break;
 			case 3:
-				pszDst[i].wUnit = sgwSuffixBillions.wUnit;
+				pszDst[i].wUnit = sgtGroupBillionSuffix.wUnit;
 				break;
 			case 4:
-				pszDst[i].wUnit = sgwSuffixTrillions.wUnit;
+				pszDst[i].wUnit = sgtGroupTrillionSuffix.wUnit;
 				break;
 			}
 			if (!nLen)

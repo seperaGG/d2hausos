@@ -2,7 +2,7 @@
 #define D2RE_D2GAME_STORMTABLES_H
 
 #include <windows.h>
-#include "StormImports.h"
+#include "Storm.imports.h"
 class type_info;
 
 #define LIST_UNKNOWNOFFSET	((int)0xCCCCCCCD)
@@ -13,13 +13,13 @@ class type_info;
 
 #define STORMLINE_TYPE		(-2)
 #define STORM_ALLOC(nSize, pszType, dwFlags) \
-	(StormSMemAlloc(nSize, pszType, STORMLINE_TYPE, \
+	(SMemAlloc(nSize, pszType, STORMLINE_TYPE, \
 	dwFlags))
 #define STORM_REALLOC(p, nSize, pszType, dwFlags) \
-	(StormSMemReAlloc(p, nSize, pszType, \
+	(SMemReAlloc(p, nSize, pszType, \
 	STORMLINE_TYPE, dwFlags))
 #define STORM_FREE(p, pszType) \
-	(DWORD)StormSMemFree(p, pszType, STORMLINE_TYPE, 0)
+	(DWORD)SMemFree(p, pszType, STORMLINE_TYPE, 0)
 
 struct SGAMEDATA;
 #define TAG_EXPLICITLIST	((const char *)&typeid(TSExplicitList<SGAMEDATA, (int)0xDDDDDDDD>) + 8)

@@ -10,7 +10,7 @@ struct AIFINDUNIT
 };
 typedef struct AIFINDUNIT AIFINDUNIT;
 
-void __fastcall DebugRoll(GAME *ptGame, UNIT *hAttacker, UNIT *hTarget, int nChance, int nRoll, const char *pszName);
+void __fastcall DebugRoll(GAME *ptGame, UNIT *hAttacker, UNIT *hTarget, int nChance, int nRoll, char *pszName);
 void __fastcall DebugResist(GAME *ptGame, UNIT *hAttacker, UNIT *hTarget, int nOld, int nResist, int nReduce, int nNew, const char *pszName, DWORD dwArg);
 AIGENERAL *__fastcall AiGeneralNew(GAME *ptGame);
 void __fastcall AiSetParam(UNIT *hUnit, int nIndex, DWORD dwValue);

@@ -1,20 +1,20 @@
 LIBRARY Fog
 EXPORTS
-    FogOrdinal10023 @10023 NONAME
-    @FogOrdinal10043@16 @10043 NONAME
-    FogOrdinal10029 @10029 NONAME
-    @FogOrdinal10042@16 @10042 NONAME
-    @FogOrdinal10109@4 @10109 NONAME
-    @FogOrdinal10111@20 @10111 NONAME
-    @FogOrdinal10107@28 @10107 NONAME
-    @FogOrdinal10108@4 @10108 NONAME
-    FogOrdinal10085@4 @10085 NONAME
+    ErrorManagerAssert @10023 NONAME
+    @ErrorManagerFree@16 @10043 NONAME
+    ErrorManagerLog @10029 NONAME
+    @ErrorManagerAlloc@16 @10042 NONAME
+    @SafesockCloseHandle@4 @10109 NONAME
+    @SafesockWriteFile@20 @10111 NONAME
+    @SafesockCreateFile@28 @10107 NONAME
+    ?SafesockDeleteFile@@YIHPBD@Z @10108 NONAME
+    D2QSSocketReadSevenBitPair@4 @10085 NONAME
     gdwInvBitMasks DATA
     gdwBitMasks DATA
-    @FogOrdinal10013@0 @10013 NONAME
-    FogOrdinal10138@4 @10138 NONAME
-    @FogOrdinal10014@4 @10014 NONAME
-    @FogOrdinal10227@0 @10227 NONAME
+    @SafesockGetLocalAddress@0 @10013 NONAME
+    FogStringCapitalize@4 @10138 NONAME
+    @SafesockAddressToString@4 @10014 NONAME
+    @FogIsExpansion@0 @10227 NONAME
     PERFORMANCE_ACCUMULATOR DATA
     PERFORMANCE_ACCUMULATOR_INDEX DATA
     PERFORMANCE_FREQUENCY_TICKS_PER_MICROSEC DATA

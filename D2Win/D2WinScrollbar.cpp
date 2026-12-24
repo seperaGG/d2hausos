@@ -1,8 +1,8 @@
 #define D2_THIS_FILE "C:\\Projects\\Diablo2\\Source\\D2Win\\Src\\D2WinScrollbar.cpp"
 #include "D2Win.h"
-#include "D2Macros.h"
+#include "Macros.h"
 
-BOOL __fastcall D2WinScrollbarDraw(D2WINSCROLLBAR *ptScrollbarData);
+BOOL __fastcall D2WinScrollbarDraw(D2WINSCROLLBAR *ptChild);
 static BOOL __stdcall D2WinScrollbarMouseDown(_PARAMS *ptMsg);
 static BOOL __stdcall D2WinScrollbarMouseUp(_PARAMS *ptMsg);
 
@@ -39,20 +39,29 @@ D2WINSCROLLBAR * __fastcall D2WinScrollbarCreate(int nX, int nY, int nWidth, int
 	return ptScrollbarData;
 }
 
-DWORD __fastcall D2WinScrollbarDestroy(D2WINSCROLLBAR *ptScrollbarData)
+DWORD __fastcall D2WinScrollbarDestroy(void *hChild)
 {
+	D2WINSCROLLBAR *ptScrollbarData;
+
+	ptScrollbarData = (D2WINSCROLLBAR *)hChild;
 	return D2WinMainFreeChild(ptScrollbarData);
 }
 
-extern "C" int __fastcall D2WinScrollbarGetMaxValue(D2WINSCROLLBAR *ptScrollbarData)
+extern "C" int __fastcall D2WinScrollbarGetMaxValue(void *hChild)
 {
+	D2WINSCROLLBAR *ptScrollbarData;
+
+	ptScrollbarData = (D2WINSCROLLBAR *)hChild;
 #line 75
 	D2ASSERT(ptScrollbarData->eType == D2WIN_SCROLLBAR);
 	return ptScrollbarData->nMaxValue;
 }
 
-BOOL __fastcall D2WinScrollbarSetMaxValue(D2WINSCROLLBAR *ptScrollbarData, int nMaxValue)
+BOOL __fastcall D2WinScrollbarSetMaxValue(void *hChild, int nMaxValue)
 {
+	D2WINSCROLLBAR *ptScrollbarData;
+
+	ptScrollbarData = (D2WINSCROLLBAR *)hChild;
 #line 86
 	D2ASSERT(ptScrollbarData->eType == D2WIN_SCROLLBAR);
 	if (nMaxValue > 0)
@@ -62,8 +71,11 @@ BOOL __fastcall D2WinScrollbarSetMaxValue(D2WINSCROLLBAR *ptScrollbarData, int n
 	return TRUE;
 }
 
-BOOL __fastcall D2WinScrollbarSetValue(D2WINSCROLLBAR *ptScrollbarData, int nValue)
+BOOL __fastcall D2WinScrollbarSetValue(void *hChild, int nValue)
 {
+	D2WINSCROLLBAR *ptScrollbarData;
+
+	ptScrollbarData = (D2WINSCROLLBAR *)hChild;
 #line 101
 	D2ASSERT(ptScrollbarData->eType == D2WIN_SCROLLBAR);
 	if (nValue > ptScrollbarData->nMaxValue)
@@ -72,18 +84,24 @@ BOOL __fastcall D2WinScrollbarSetValue(D2WINSCROLLBAR *ptScrollbarData, int nVal
 	return TRUE;
 }
 
-int __fastcall D2WinScrollbarGetValue(D2WINSCROLLBAR *ptScrollbarData)
+int __fastcall D2WinScrollbarGetValue(void *hChild)
 {
+	D2WINSCROLLBAR *ptScrollbarData;
+
+	ptScrollbarData = (D2WINSCROLLBAR *)hChild;
 #line 116
 	D2ASSERT(ptScrollbarData->eType == D2WIN_SCROLLBAR);
 	return ptScrollbarData->nValue;
 }
 
-BOOL __fastcall D2WinScrollbarSetTextBox(D2WINSCROLLBAR *ptScrollbarData, D2WINCONTROL *ptTextBox)
+BOOL __fastcall D2WinScrollbarSetTextBox(void *hChild, void *ptTextBox)
 {
+	D2WINSCROLLBAR *ptScrollbarData;
+
+	ptScrollbarData = (D2WINSCROLLBAR *)hChild;
 #line 127
 	D2ASSERT(ptScrollbarData->eType == D2WIN_SCROLLBAR);
-	ptScrollbarData->ptTextBox = ptTextBox;
+	ptScrollbarData->ptTextBox = (D2WINCONTROL *)ptTextBox;
 	return TRUE;
 }
 
@@ -122,15 +140,21 @@ BOOL __fastcall D2WinScrollbarOnWheel(_PARAMS *ptMsg, D2WINSCROLLBAR *ptScrollba
 	return FALSE;
 }
 
-void __fastcall D2WinScrollbarSetPageStep(D2WINSCROLLBAR *ptScrollbarData, int nPageStep)
+void __fastcall D2WinScrollbarSetPageStep(void *hChild, int nPageStep)
 {
+	D2WINSCROLLBAR *ptScrollbarData;
+
+	ptScrollbarData = (D2WINSCROLLBAR *)hChild;
 #line 202
 	D2ASSERT(ptScrollbarData->eType == D2WIN_SCROLLBAR);
 	ptScrollbarData->nPageStep = nPageStep;
 }
 
-int __fastcall D2WinScrollbarGetPageStep(D2WINSCROLLBAR *ptScrollbarData)
+int __fastcall D2WinScrollbarGetPageStep(void *hChild)
 {
+	D2WINSCROLLBAR *ptScrollbarData;
+
+	ptScrollbarData = (D2WINSCROLLBAR *)hChild;
 #line 210
 	D2ASSERT(ptScrollbarData->eType == D2WIN_SCROLLBAR);
 	return ptScrollbarData->nPageStep;
@@ -167,21 +191,21 @@ BOOL __fastcall D2WinScrollbarDraw(D2WINSCROLLBAR *ptChild)
 	memset(&tCelContext, 0, sizeof(tCelContext));
 	tCelContext.dwDirection = 0;
 	tCelContext.hCelFile = hCelFile;
-	tCelContext.dwFrame = (ptScrollbarData->fDownHeld ? 2 : 0) + 1;
-	D2gfxScaleDrawCel(&tCelContext, nX, nY, -1, 5, 0);
+	tCelContext.dwFrame = ptScrollbarData->fDownHeld ? 3 : 1;
+	D2GfxScaleDrawCel(&tCelContext, nX, nY, -1, 5, 0);
 	tCelContext.dwFrame = 5;
 	if (10 < ptScrollbarData->nHeight - 10)
 	{
 		for (n = 10; n < ptScrollbarData->nHeight - 10;)
 		{
 			nY -= 10; n += 10;
-			D2gfxScaleDrawCel(&tCelContext, nX, nY, -1, 5, 0);
+			D2GfxScaleDrawCel(&tCelContext, nX, nY, -1, 5, 0);
 		}
 	}
 	tCelContext.dwFrame = ptScrollbarData->fUpHeld ? 2 : 0;
-	D2gfxScaleDrawCel(&tCelContext, nX, ptScrollbarData->nY - ptScrollbarData->nHeight + 9, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, nX, ptScrollbarData->nY - ptScrollbarData->nHeight + 9, -1, 5, 0);
 	tCelContext.dwFrame = 4;
-	D2gfxScaleDrawCel(&tCelContext, nX, (ptScrollbarData->nHeight - 30) * ptScrollbarData->nValue / ptScrollbarData->nMaxValue - ptScrollbarData->nHeight + ptScrollbarData->nY + 19, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, nX, (ptScrollbarData->nHeight - 30) * ptScrollbarData->nValue / ptScrollbarData->nMaxValue - ptScrollbarData->nHeight + ptScrollbarData->nY + 19, -1, 5, 0);
 	return TRUE;
 }
 

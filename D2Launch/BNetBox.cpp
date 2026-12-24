@@ -1,12 +1,12 @@
 #include "D2Launch.h"
 
-static D2WINCONTROL *sgptConnectStage = 0;
-static D2WINCONTROL *sgptConnectDots = 0;
+static void *sgptConnectStage = 0;
+static void *sgptConnectDots = 0;
 static int sgnConnectString = 0;
 static HANDLE sghConnect = 0;
 static DWORD sgdwConnectStart = 0;
 
-BOOL __stdcall BNetConnectLoop(DWORD dwArg)
+BOOL __stdcall BNetConnectLoop(DWORD dwPass)
 {
 	BNetConnectShow();
 	if (!sghConnect)
@@ -49,7 +49,7 @@ void __fastcall BNetConnectBox(void)
 	D2WinChildSetOnTop(ptChild, TRUE);
 	ptChild = MainMenusCreateBoxChild(221);
 	D2WinChildSetOnTop(ptChild, TRUE);
-	D2WinTextBoxAddColorLineUnicode(ptChild, (const WORD *)D2LangStrGetStringByIndex(5171), 0, 0);
+	D2WinTextBoxAddColorLineUnicode(ptChild, StrGetStringByIndex(5171), 0, 0);
 	sgptConnectStage = MainMenusCreateBoxChild(222);
 	D2WinChildSetOnTop(sgptConnectStage, TRUE);
 	sgptConnectDots = MainMenusCreateBoxChild(223);
@@ -98,7 +98,7 @@ void __fastcall BNetConnectShow(void)
 	}
 	D2WinClearTextBox(sgptConnectStage);
 	if (sgnConnectString >= 0)
-		D2WinTextBoxAddColorLineUnicode(sgptConnectStage, (const WORD *)D2LangStrGetStringByIndex(sgnConnectString), 0, 0);
+		D2WinTextBoxAddColorLineUnicode(sgptConnectStage, StrGetStringByIndex(sgnConnectString), 0, 0);
 	nDots = (int)((GetTickCount() - sgdwConnectStart) / 250 % 20 + 1);
 	sprintf(szDots, "%.*s", nDots, "....................");
 	D2WinClearTextBox(sgptConnectDots);

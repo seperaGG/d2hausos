@@ -1,5 +1,12 @@
 #define D2_THIS_FILE "C:\\Projects\\Diablo2\\Source\\D2Multi\\Src\\Gate.cpp"
 #include "D2Multi.h"
+#include "D2MCPGame.h"
+
+struct D2MCPGAMEQUERY
+{
+	char field_00[20];
+	DWORD dwFlags;
+};
 
 #define NUM_GAMES			1000
 #define LIST_REFRESH_TICKS	5000
@@ -36,73 +43,73 @@ static GATEGAMES sgatShown = { 0 };
 static GATEGAMES sgatGames = { 0 };
 static GATEINFONAME sgszInfoName = { 0 };
 static DWORD PLACEHOLDER_UnreferencedData_10045738[2] = { 0 };
-static D2WINCONTROL *sghGameList = 0;
-static D2WINCONTROL *sghGameInfo = 0;
-static D2WINCONTROL *sghJoinBckg = 0;
-static D2WINCONTROL *sghJoinOk = 0;
-static D2WINCONTROL *sghJoinCancel = 0;
-static D2WINCONTROL *sghJoinName = 0;
-static D2WINCONTROL *sghJoinPassword = 0;
-static D2WINCONTROL *sghJoinText35 = 0;
-static D2WINCONTROL *sghJoinText36 = 0;
-static D2WINCONTROL *sghJoinText37 = 0;
-static D2WINCONTROL *sghJoinText38 = 0;
-static D2WINCONTROL *sghCreateBckg = 0;
-static D2WINCONTROL *sghCreateText57 = 0;
-static D2WINCONTROL *sghCreateText58 = 0;
-static D2WINCONTROL *sghCreateText59 = 0;
-static D2WINCONTROL *sghCreateText60 = 0;
-static D2WINCONTROL *sghCreateText61 = 0;
-static D2WINCONTROL *sghCreateText62 = 0;
-static D2WINCONTROL *sghCreateText63 = 0;
-static D2WINCONTROL *sghCreate83 = 0;
-static D2WINCONTROL *sghCreate84 = 0;
-static D2WINCONTROL *sghPlayersUp = 0;
-static D2WINCONTROL *sghPlayersDown = 0;
-static D2WINCONTROL *sghLevelUp = 0;
-static D2WINCONTROL *sghLevelDown = 0;
-static D2WINCONTROL *sghCreate82 = 0;
-static D2WINCONTROL *sghCreateOk = 0;
-static D2WINCONTROL *sghCreateName = 0;
-static D2WINCONTROL *sghCreatePassword = 0;
-static D2WINCONTROL *sghCreateDesc = 0;
-static D2WINCONTROL *sghCreatePlayers = 0;
-static D2WINCONTROL *sghCreateLevel = 0;
-static D2WINCONTROL *sghLevelCheck = 0;
-static D2WINCONTROL *sghCreate71 = 0;
-static D2WINCONTROL *sghCreateCancel = 0;
-static D2WINCONTROL *sghNormal = 0;
-static D2WINCONTROL *sghNightmare = 0;
-static D2WINCONTROL *sghHell = 0;
-static D2WINCONTROL *sghNormalText = 0;
-static D2WINCONTROL *sghNightmareText = 0;
-static D2WINCONTROL *sghHellText = 0;
-static D2WINCONTROL *sghProfileBckg = 0;
-static D2WINCONTROL *sghProfileAccount = 0;
-static D2WINCONTROL *sghProfileSex = 0;
-static D2WINCONTROL *sghProfileAge = 0;
-static D2WINCONTROL *sghProfileLocation = 0;
-static D2WINCONTROL *sghProfileDescription = 0;
-static D2WINCONTROL *sghMyProfileBckg = 0;
-static D2WINCONTROL *sghMyProfileAccount = 0;
-static D2WINCONTROL *sghMyProfileSex = 0;
-static D2WINCONTROL *sghMyProfileAge = 0;
-static D2WINCONTROL *sghMyProfileLocation = 0;
-static D2WINCONTROL *sghMyProfileDescription = 0;
-static D2WINCONTROL *sghMyProfileCancel = 0;
-static D2WINCONTROL *sghPanelText131 = 0;
-static D2WINCONTROL *sghPanelText132 = 0;
-static D2WINCONTROL *sghPanelText133 = 0;
-static D2WINCONTROL *sghPanelText134 = 0;
-static D2WINCONTROL *sghPanelText135 = 0;
-static D2WINCONTROL *sghPanelOk = 0;
-static D2WINCONTROL *sghPanelLadder = 0;
-static D2WINCONTROL *sghPanelText138 = 0;
+static void *sghGameList = 0;
+static void *sghGameInfo = 0;
+static void *sghJoinBckg = 0;
+static void *sghJoinOk = 0;
+static void *sghJoinCancel = 0;
+static void *sghJoinName = 0;
+static void *sghJoinPassword = 0;
+static void *sghJoinText35 = 0;
+static void *sghJoinText36 = 0;
+static void *sghJoinText37 = 0;
+static void *sghJoinText38 = 0;
+static void *sghCreateBckg = 0;
+static void *sghCreateText57 = 0;
+static void *sghCreateText58 = 0;
+static void *sghCreateText59 = 0;
+static void *sghCreateText60 = 0;
+static void *sghCreateText61 = 0;
+static void *sghCreateText62 = 0;
+static void *sghCreateText63 = 0;
+static void *sghCreate83 = 0;
+static void *sghCreate84 = 0;
+static void *sghPlayersUp = 0;
+static void *sghPlayersDown = 0;
+static void *sghLevelUp = 0;
+static void *sghLevelDown = 0;
+static void *sghCreate82 = 0;
+static void *sghCreateOk = 0;
+static void *sghCreateName = 0;
+static void *sghCreatePassword = 0;
+static void *sghCreateDesc = 0;
+static void *sghCreatePlayers = 0;
+static void *sghCreateLevel = 0;
+static void *sghLevelCheck = 0;
+static void *sghCreate71 = 0;
+static void *sghCreateCancel = 0;
+static void *sghNormal = 0;
+static void *sghNightmare = 0;
+static void *sghHell = 0;
+static void *sghNormalText = 0;
+static void *sghNightmareText = 0;
+static void *sghHellText = 0;
+static void *sghProfileBckg = 0;
+static void *sghProfileAccount = 0;
+static void *sghProfileSex = 0;
+static void *sghProfileAge = 0;
+static void *sghProfileLocation = 0;
+static void *sghProfileDescription = 0;
+static void *sghMyProfileBckg = 0;
+static void *sghMyProfileAccount = 0;
+static void *sghMyProfileSex = 0;
+static void *sghMyProfileAge = 0;
+static void *sghMyProfileLocation = 0;
+static void *sghMyProfileDescription = 0;
+static void *sghMyProfileCancel = 0;
+static void *sghPanelText131 = 0;
+static void *sghPanelText132 = 0;
+static void *sghPanelText133 = 0;
+static void *sghPanelText134 = 0;
+static void *sghPanelText135 = 0;
+static void *sghPanelOk = 0;
+static void *sghPanelLadder = 0;
+static void *sghPanelText138 = 0;
 static int sgnPanel = 0;
-static D2WINCONTROL *sghPopupTitle = 0;
-static D2WINCONTROL *sghPopupText = 0;
-static D2WINCONTROL *sghPopupClose = 0;
-static D2WINCONTROL *sghPopupBckg = 0;
+static void *sghPopupTitle = 0;
+static void *sghPopupText = 0;
+static void *sghPopupClose = 0;
+static void *sghPopupBckg = 0;
 BOOL gfPopupOpen = 0;
 static BOOL sgfQueueCancel = 0;
 static int sgnShown = 0;
@@ -119,16 +126,16 @@ static GATENUMBER sgszMaxPlayers = "4";
 static int sgnInfoToken = -1;
 static int sgnLastRow = -2;
 
-static BOOL __stdcall GateNameKey(D2WINEDITBOX *ptEdit, int nPos, char *pchKey);
-static BOOL __stdcall GateNamePost(DWORD dwZero);
-static BOOL __stdcall GateGameNameKey(D2WINEDITBOX *ptEdit, int nPos, char *pchKey);
-static BOOL __stdcall GateDescKey(D2WINEDITBOX *ptEdit, int nPos, char *pchKey);
-static BOOL __stdcall GatePasswordKey(D2WINEDITBOX *ptEdit, int nPos, char *pchKey);
-static BOOL __stdcall GateCreateNamePost(DWORD dwZero);
-static BOOL __stdcall GatePlayersPost(DWORD dwZero);
-static BOOL __stdcall GateLevelPost(DWORD dwZero);
+static BOOL __stdcall GateNameKey(void *hEditBox, int nPos, char *pchKey);
+static BOOL __stdcall GateNamePost(_PARAMS *ptMsg);
+static BOOL __stdcall GateGameNameKey(void *hEditBox, int nPos, char *pchKey);
+static BOOL __stdcall GateDescKey(void *hEditBox, int nPos, char *pchKey);
+static BOOL __stdcall GatePasswordKey(void *hEditBox, int nPos, char *pchKey);
+static BOOL __stdcall GateCreateNamePost(_PARAMS *ptMsg);
+static BOOL __stdcall GatePlayersPost(_PARAMS *ptMsg);
+static BOOL __stdcall GateLevelPost(_PARAMS *ptMsg);
 static void __fastcall GateUpdateCreateOk(void);
-static BOOL __stdcall GateOnQueueBoxCancel(DWORD dwArg);
+static BOOL __stdcall GateOnQueueBoxCancel(_PARAMS *ptMsg);
 
 const char * __fastcall GateNextString(const char *pszStr)
 {
@@ -159,29 +166,29 @@ BOOL __fastcall GateLevelTooHigh(const char *pszLevel)
 
 void __fastcall GateRequestList(void)
 {
-	BYTE *pbList;
+	char *pszList;
 	const char *pszText;
 	GATEGAME *ptGame;
 	int nIndex;
 
-	pbList = gptComInt->pfnRequest09(NULL, NULL);
-	if (pbList)
+	pszList = (char *)gptComInt->pfnRequest09(NULL, NULL);
+	if (pszList)
 	{
-		sgnGames = *(int *)pbList;
-		pbList += 4;
+		sgnGames = *(int *)pszList;
+		pszList += 4;
 		nIndex = 0;
 		ptGame = &sgatGames[0];
 		{
 			while (nIndex < sgnGames)
 			{
-				pbList += 12;
+				pszList += 12;
 				ptGame->wId = 1;
-				ptGame->dwAddress = *(DWORD *)pbList;
-				pbList += 20;
-				strcpy(ptGame->szName, (const char *)pbList);
+				ptGame->dwAddress = *(DWORD *)pszList;
+				pszList += 20;
+				strcpy(ptGame->szName, pszList);
 				if (sghGameList)
-					D2WinTextBoxAddLineUTF(sghGameList, pbList);
-				pszText = GateNextString((const char *)pbList);
+					D2WinTextBoxAddLineUTF(sghGameList, pszList);
+				pszText = GateNextString(pszList);
 				pszText = GateNextString(pszText);
 				if (GateLevelTooHigh(pszText))
 					sgnGames--;
@@ -191,7 +198,7 @@ void __fastcall GateRequestList(void)
 					nIndex++;
 					ptGame++;
 				}
-				pbList = (BYTE *)GateNextString(pszText);
+				pszList = (char *)GateNextString(pszText);
 			}
 		}
 	}
@@ -225,37 +232,37 @@ void __fastcall GateOpenJoin(void)
 
 	if (ChatDlgRealmLost() == -1)
 	{
-		ChatDlgOkBox((const WORD *)D2LangStrGetStringByIndex(5139), NULL);
+		ChatDlgOkBox(StrGetStringByIndex(5139), NULL);
 		return;
 	}
-	sghJoinBckg = (D2WINCONTROL *)D2WinCreateChild(&gatControls[39]);
-	sghJoinText35 = (D2WINCONTROL *)D2WinCreateChild(&gatControls[40]);
-	D2WinTextBoxAddLineUnicode(sghJoinText35, (const WORD *)D2LangStrGetStringByIndex(5151));
-	sghJoinText36 = (D2WINCONTROL *)D2WinCreateChild(&gatControls[41]);
-	D2WinTextBoxAddLineUnicode(sghJoinText36, (const WORD *)D2LangStrGetStringByIndex(5274));
-	sghJoinText37 = (D2WINCONTROL *)D2WinCreateChild(&gatControls[42]);
-	D2WinTextBoxAddLineUnicode(sghJoinText37, (const WORD *)D2LangStrGetStringByIndex(5225));
-	sghJoinText38 = (D2WINCONTROL *)D2WinCreateChild(&gatControls[43]);
-	D2WinTextBoxAddLineUnicode(sghJoinText38, (const WORD *)D2LangStrGetStringByIndex(5275));
-	sghJoinOk = (D2WINCONTROL *)D2WinCreateChild(&gatControls[47]);
-	sghJoinCancel = (D2WINCONTROL *)D2WinCreateChild(&gatControls[97]);
+	sghJoinBckg = D2WinCreateChild(&gatControls[39]);
+	sghJoinText35 = D2WinCreateChild(&gatControls[40]);
+	D2WinTextBoxAddLineUnicode(sghJoinText35, StrGetStringByIndex(5151));
+	sghJoinText36 = D2WinCreateChild(&gatControls[41]);
+	D2WinTextBoxAddLineUnicode(sghJoinText36, StrGetStringByIndex(5274));
+	sghJoinText37 = D2WinCreateChild(&gatControls[42]);
+	D2WinTextBoxAddLineUnicode(sghJoinText37, StrGetStringByIndex(5225));
+	sghJoinText38 = D2WinCreateChild(&gatControls[43]);
+	D2WinTextBoxAddLineUnicode(sghJoinText38, StrGetStringByIndex(5275));
+	sghJoinOk = D2WinCreateChild(&gatControls[47]);
+	sghJoinCancel = D2WinCreateChild(&gatControls[97]);
 	D2WinSetEscapeButton(sghJoinCancel);
-	sghJoinName = (D2WINCONTROL *)D2WinCreateChild(&gatControls[44]);
+	sghJoinName = D2WinCreateChild(&gatControls[44]);
 	D2WinEditBoxSetMaxLength(sghJoinName, 16);
 	D2WinEditBoxSetKeyProc(sghJoinName, GateNameKey);
 	D2WinEditBoxSetKeyPostProc(sghJoinName, GateNamePost);
-	sghJoinPassword = (D2WINCONTROL *)D2WinCreateChild(&gatControls[45]);
+	sghJoinPassword = D2WinCreateChild(&gatControls[45]);
 	D2WinEditBoxSetMaxLength(sghJoinPassword, 16);
 	D2WinEditBoxSetKeyProc(sghJoinPassword, GatePasswordKey);
 	D2WinEditBoxSetTabNext(sghJoinName, sghJoinPassword);
 	D2WinEditBoxSetTabNext(sghJoinPassword, sghJoinName);
-	sghGameList = (D2WINCONTROL *)D2WinCreateChild(&gatControls[46]);
-	if (D2MCPClientD2MCPIsConnected())
+	sghGameList = D2WinCreateChild(&gatControls[46]);
+	if (D2MCPIsConnected())
 	{
 		D2WinTextBoxSetNumColumns(sghGameList, 2);
 		D2WinTextBoxSetColumnX(sghGameList, 1, 135);
 	}
-	sghGameInfo = (D2WINCONTROL *)D2WinCreateChild(&gatControls[52]);
+	sghGameInfo = D2WinCreateChild(&gatControls[52]);
 	dwElapsed = GetTickCount() - sgdwListTick;
 	if (dwElapsed >= LIST_REFRESH_TICKS)
 	{
@@ -284,7 +291,7 @@ void __fastcall GateRefreshList(void)
 		do
 			gwNextToken++;
 		while (!gwNextToken);
-		D2MCPClientToMCPSendGameListQuery(&tQuery, gwNextToken);
+		ToMCPSendGameListQuery(&tQuery, gwNextToken);
 		gwRequestToken = gwNextToken;
 	}
 	else
@@ -303,7 +310,7 @@ void __fastcall GateShowList(void)
 	BOOL fNoRealm;
 	int nRow;
 	int i;
-	const WORD *pwszRow;
+	const Unicode *pwszRow;
 
 	if (!sghGameList)
 		return;
@@ -320,7 +327,7 @@ void __fastcall GateShowList(void)
 	sgnShown = sgnGames;
 	if (!sgnGames)
 		return;
-	fNoRealm = !D2MCPClientD2MCPIsConnected();
+	fNoRealm = !D2MCPIsConnected();
 	memcpy(sgatShown, sgatGames, sgnGames * sizeof(GATEGAME));
 	for (i = 0; i < sgnShown; i++)
 	{
@@ -348,7 +355,7 @@ void __fastcall GateShowList(void)
 		D2WinTextBoxSetTop(sghGameList, 0);
 }
 
-static BOOL __stdcall GateNameKey(D2WINEDITBOX *ptEdit, int nPos, char *pchKey)
+static BOOL __stdcall GateNameKey(void *hEditBox, int nPos, char *pchKey)
 {
 	char chKey;
 
@@ -371,10 +378,10 @@ static BOOL __stdcall GateNameKey(D2WINEDITBOX *ptEdit, int nPos, char *pchKey)
 	return FALSE;
 }
 
-static BOOL __stdcall GateNamePost(DWORD dwZero)
+static BOOL __stdcall GateNamePost(_PARAMS *ptMsg)
 {
 	char szName[256];
-	const WORD *pwszName;
+	const Unicode *pwszName;
 	BOOL fEnable;
 
 	pwszName = D2WinEditBoxGetString(sghJoinName);
@@ -399,7 +406,7 @@ void __fastcall GateRequestInfo(void)
 {
 	if (sgnInfoToken == -1)
 		return;
-	D2MCPClientToMCPSendGameDetailsQuery(sgszInfoName, sgnInfoToken);
+	ToMCPSendGameDetailsQuery(sgszInfoName, sgnInfoToken);
 	gwGameInfoToken = (WORD)sgnInfoToken;
 	sgnInfoToken = -1;
 }
@@ -424,7 +431,7 @@ BOOL __stdcall GateOnListClick(_PARAMS *ptMsg)
 		char szName[256];
 	} t;
 	int nRow;
-	const WORD *pwszRow;
+	const Unicode *pwszRow;
 	GATEGAME *ptGame;
 	const char *pszName;
 
@@ -437,7 +444,7 @@ BOOL __stdcall GateOnListClick(_PARAMS *ptMsg)
 			GateOnJoin(NULL);
 			return FALSE;
 		}
-		if (D2MCPClientD2MCPIsConnected())
+		if (D2MCPIsConnected())
 		{
 			pwszRow = D2WinTextBoxGetSelectedLine(sghGameList);
 			if (pwszRow)
@@ -578,8 +585,8 @@ void __fastcall GateSetLevelRestriction(void)
 		D2WinChildSetEnabled(sghCreateLevel, TRUE);
 		D2WinChildSetEnabled(sghLevelUp, TRUE);
 		D2WinChildSetEnabled(sghLevelDown, TRUE);
-		D2WinTextBoxAddColorLineUnicode(sghCreateText62, (const WORD *)D2LangStrGetStringByIndex(5259), 4, 0);
-		D2WinTextBoxAddColorLineUnicode(sghCreateText63, (const WORD *)D2LangStrGetStringByIndex(5260), 4, 0);
+		D2WinTextBoxAddColorLineUnicode(sghCreateText62, StrGetStringByIndex(5259), 4, 0);
+		D2WinTextBoxAddColorLineUnicode(sghCreateText63, StrGetStringByIndex(5260), 4, 0);
 	}
 	else
 	{
@@ -590,37 +597,37 @@ void __fastcall GateSetLevelRestriction(void)
 		D2WinChildSetEnabled(sghCreateLevel, FALSE);
 		D2WinChildSetEnabled(sghLevelUp, FALSE);
 		D2WinChildSetEnabled(sghLevelDown, FALSE);
-		D2WinTextBoxAddColorLineUnicode(sghCreateText62, (const WORD *)D2LangStrGetStringByIndex(5259), 5, 0);
-		D2WinTextBoxAddColorLineUnicode(sghCreateText63, (const WORD *)D2LangStrGetStringByIndex(5260), 5, 0);
+		D2WinTextBoxAddColorLineUnicode(sghCreateText62, StrGetStringByIndex(5259), 5, 0);
+		D2WinTextBoxAddColorLineUnicode(sghCreateText63, StrGetStringByIndex(5260), 5, 0);
 	}
 	GateUpdateCreateOk();
 }
 
 void __fastcall GateOpenQueue(void)
 {
-	sghCreateBckg = (D2WINCONTROL *)D2WinCreateChild(&gatControls[22]);
-	sghCreateText57 = (D2WINCONTROL *)D2WinCreateChild(&gatControls[151]);
-	D2WinTextBoxAddLineUnicode(sghCreateText57, (const WORD *)D2LangStrGetStringByIndex(5150));
-	sghCreateText58 = (D2WINCONTROL *)D2WinCreateChild(&gatControls[152]);
-	D2WinTextBoxAddLineUnicode(sghCreateText58, (const WORD *)D2LangStrGetStringByIndex(10820));
+	sghCreateBckg = D2WinCreateChild(&gatControls[22]);
+	sghCreateText57 = D2WinCreateChild(&gatControls[151]);
+	D2WinTextBoxAddLineUnicode(sghCreateText57, StrGetStringByIndex(5150));
+	sghCreateText58 = D2WinCreateChild(&gatControls[152]);
+	D2WinTextBoxAddLineUnicode(sghCreateText58, StrGetStringByIndex(10820));
 	D2WinTextBoxAddColorLineUTF(sghCreateText58, " ", 0);
 	Unicode awszText[200];
 	Unicode awszPosition[100];
 	char szPosition[100];
-	sprintf(szPosition, "%d ", D2MCPClientD2MCPGetQueuePosition());
+	sprintf(szPosition, "%d ", D2MCPGetQueuePosition());
 	Unicode::toUnicode(awszPosition, szPosition, 50);
-	Unicode::strcpy(awszText, (const Unicode *)D2LangStrGetStringByIndex(10823));
-	Unicode::strcat(awszText, (const Unicode *)D2LangStrGetStringByIndex(3994));
+	Unicode::strcpy(awszText, (const Unicode *)StrGetStringByIndex(10823));
+	Unicode::strcat(awszText, (const Unicode *)StrGetStringByIndex(3994));
 	Unicode awszZero[3];
 	char szZero[4];
 	wsprintfA(szZero, "%d", 0);
 	Unicode::win2Unicode(awszZero, szZero, 2);
 	Unicode::strcat(awszText, awszZero);
 	Unicode::strcat(awszText, awszPosition);
-	D2WinTextBoxAddLineUnicode(sghCreateText58, (const WORD *)awszText);
-	sghCreateCancel = (D2WINCONTROL *)D2WinCreateChild(&gatControls[154]);
+	D2WinTextBoxAddLineUnicode(sghCreateText58, awszText);
+	sghCreateCancel = D2WinCreateChild(&gatControls[154]);
 	D2WinSetEscapeButton(sghCreateCancel);
-	sghCreateOk = (D2WINCONTROL *)D2WinCreateChild(&gatControls[155]);
+	sghCreateOk = D2WinCreateChild(&gatControls[155]);
 	ChatDlgShowNames(FALSE);
 }
 
@@ -641,69 +648,69 @@ void __fastcall GateOpenCreate(void)
 
 	if (ChatDlgRealmLost() == -1)
 	{
-		ChatDlgOkBox((const WORD *)D2LangStrGetStringByIndex(5139), NULL);
+		ChatDlgOkBox(StrGetStringByIndex(5139), NULL);
 		return;
 	}
-	if (D2MCPClientD2MCPGetQueueReply())
+	if (D2MCPGetQueueReply())
 	{
 		GateOpenQueue();
 		return;
 	}
 	gptParams->bDifficulty = 0;
-	sghCreateBckg = (D2WINCONTROL *)D2WinCreateChild(&gatControls[61]);
-	sghCreateText57 = (D2WINCONTROL *)D2WinCreateChild(&gatControls[62]);
-	D2WinTextBoxAddLineUnicode(sghCreateText57, (const WORD *)D2LangStrGetStringByIndex(5150));
-	sghCreateText58 = (D2WINCONTROL *)D2WinCreateChild(&gatControls[63]);
-	D2WinTextBoxAddLineUnicode(sghCreateText58, (const WORD *)D2LangStrGetStringByIndex(5274));
-	sghCreateText59 = (D2WINCONTROL *)D2WinCreateChild(&gatControls[64]);
-	D2WinTextBoxAddLineUnicode(sghCreateText59, (const WORD *)D2LangStrGetStringByIndex(5256));
-	sghCreateText60 = (D2WINCONTROL *)D2WinCreateChild(&gatControls[65]);
-	D2WinTextBoxAddLineUnicode(sghCreateText60, (const WORD *)D2LangStrGetStringByIndex(5257));
-	if (D2MCPClientD2MCPIsConnected())
+	sghCreateBckg = D2WinCreateChild(&gatControls[61]);
+	sghCreateText57 = D2WinCreateChild(&gatControls[62]);
+	D2WinTextBoxAddLineUnicode(sghCreateText57, StrGetStringByIndex(5150));
+	sghCreateText58 = D2WinCreateChild(&gatControls[63]);
+	D2WinTextBoxAddLineUnicode(sghCreateText58, StrGetStringByIndex(5274));
+	sghCreateText59 = D2WinCreateChild(&gatControls[64]);
+	D2WinTextBoxAddLineUnicode(sghCreateText59, StrGetStringByIndex(5256));
+	sghCreateText60 = D2WinCreateChild(&gatControls[65]);
+	D2WinTextBoxAddLineUnicode(sghCreateText60, StrGetStringByIndex(5257));
+	if (D2MCPIsConnected())
 	{
-		sghCreateText61 = (D2WINCONTROL *)D2WinCreateChild(&gatControls[66]);
-		D2WinTextBoxAddLineUnicode(sghCreateText61, (const WORD *)D2LangStrGetStringByIndex(5258));
+		sghCreateText61 = D2WinCreateChild(&gatControls[66]);
+		D2WinTextBoxAddLineUnicode(sghCreateText61, StrGetStringByIndex(5258));
 	}
-	sghCreateOk = (D2WINCONTROL *)D2WinCreateChild(&gatControls[74]);
-	sghCreateCancel = (D2WINCONTROL *)D2WinCreateChild(&gatControls[97]);
+	sghCreateOk = D2WinCreateChild(&gatControls[74]);
+	sghCreateCancel = D2WinCreateChild(&gatControls[97]);
 	D2WinSetEscapeButton(sghCreateCancel);
-	sghCreateName = (D2WINCONTROL *)D2WinCreateChild(&gatControls[69]);
+	sghCreateName = D2WinCreateChild(&gatControls[69]);
 	D2WinEditBoxSetMaxLength(sghCreateName, 16);
 	D2WinEditBoxSetKeyProc(sghCreateName, GateGameNameKey);
 	D2WinEditBoxSetKeyPostProc(sghCreateName, GateCreateNamePost);
-	sghCreatePassword = (D2WINCONTROL *)D2WinCreateChild(&gatControls[70]);
+	sghCreatePassword = D2WinCreateChild(&gatControls[70]);
 	D2WinEditBoxSetMaxLength(sghCreatePassword, 16);
 	D2WinEditBoxSetKeyProc(sghCreatePassword, GatePasswordKey);
-	sghCreateDesc = (D2WINCONTROL *)D2WinCreateChild(&gatControls[71]);
+	sghCreateDesc = D2WinCreateChild(&gatControls[71]);
 	D2WinEditBoxSetMaxLength(sghCreateDesc, 32);
 	D2WinEditBoxSetKeyProc(sghCreateDesc, GateDescKey);
 	sprintf(sgszLevelDiff, "%d", 4);
 	sprintf(sgszMaxPlayers, "%d", 4);
-	if (D2MCPClientD2MCPIsConnected())
+	if (D2MCPIsConnected())
 	{
-		sghCreatePlayers = (D2WINCONTROL *)D2WinCreateChild(&gatControls[72]);
+		sghCreatePlayers = D2WinCreateChild(&gatControls[72]);
 		D2WinEditBoxSetStringUTF(sghCreatePlayers, sgszMaxPlayers);
 		D2WinEditBoxSetMaxLength(sghCreatePlayers, 3);
-		D2WinEditBoxSetKeyProc(sghCreatePlayers, D2WinEditBoxNumericCallbackRaw);
+		D2WinEditBoxSetKeyProc(sghCreatePlayers, D2WinEditBoxNumericCallback);
 		D2WinEditBoxSetKeyPostProc(sghCreatePlayers, GatePlayersPost);
-		sghLevelCheck = (D2WINCONTROL *)D2WinCreateChild(&gatControls[75]);
+		sghLevelCheck = D2WinCreateChild(&gatControls[75]);
 		D2WinButtonSetPressed(sghLevelCheck, TRUE);
-		sghCreate71 = (D2WINCONTROL *)D2WinCreateChild(&gatControls[76]);
-		sghCreateLevel = (D2WINCONTROL *)D2WinCreateChild(&gatControls[73]);
+		sghCreate71 = D2WinCreateChild(&gatControls[76]);
+		sghCreateLevel = D2WinCreateChild(&gatControls[73]);
 		D2WinEditBoxSetStringUTF(sghCreateLevel, sgszLevelDiff);
 		D2WinEditBoxSetMaxLength(sghCreateLevel, 3);
-		D2WinEditBoxSetKeyProc(sghCreateLevel, D2WinEditBoxNumericCallbackRaw);
+		D2WinEditBoxSetKeyProc(sghCreateLevel, D2WinEditBoxNumericCallback);
 		D2WinEditBoxSetKeyPostProc(sghCreateLevel, GateLevelPost);
 		D2WinChildSetEnabled(sghCreateLevel, FALSE);
-		sghCreateText62 = (D2WINCONTROL *)D2WinCreateChild(&gatControls[67]);
-		D2WinTextBoxAddColorLineUnicode(sghCreateText62, (const WORD *)D2LangStrGetStringByIndex(5259), 5, 0);
-		sghCreateText63 = (D2WINCONTROL *)D2WinCreateChild(&gatControls[68]);
-		D2WinTextBoxAddColorLineUnicode(sghCreateText63, (const WORD *)D2LangStrGetStringByIndex(5260), 5, 0);
-		sghPlayersUp = (D2WINCONTROL *)D2WinCreateChild(&gatControls[83]);
-		sghPlayersDown = (D2WINCONTROL *)D2WinCreateChild(&gatControls[84]);
-		sghLevelUp = (D2WINCONTROL *)D2WinCreateChild(&gatControls[85]);
-		sghLevelDown = (D2WINCONTROL *)D2WinCreateChild(&gatControls[86]);
-		sghCreate82 = (D2WINCONTROL *)D2WinCreateChild(&gatControls[87]);
+		sghCreateText62 = D2WinCreateChild(&gatControls[67]);
+		D2WinTextBoxAddColorLineUnicode(sghCreateText62, StrGetStringByIndex(5259), 5, 0);
+		sghCreateText63 = D2WinCreateChild(&gatControls[68]);
+		D2WinTextBoxAddColorLineUnicode(sghCreateText63, StrGetStringByIndex(5260), 5, 0);
+		sghPlayersUp = D2WinCreateChild(&gatControls[83]);
+		sghPlayersDown = D2WinCreateChild(&gatControls[84]);
+		sghLevelUp = D2WinCreateChild(&gatControls[85]);
+		sghLevelDown = D2WinCreateChild(&gatControls[86]);
+		sghCreate82 = D2WinCreateChild(&gatControls[87]);
 		D2WinButtonSetFirstCel(sghPlayersDown, 2);
 		D2WinButtonSetFirstCel(sghLevelDown, 2);
 		D2WinChildSetVisible(sghCreate82, TRUE);
@@ -718,8 +725,8 @@ void __fastcall GateOpenCreate(void)
 		D2WinEditBoxSetTabNext(sghCreatePlayers, sghCreateLevel);
 		D2WinEditBoxSetTabNext(sghCreateLevel, sghCreateName);
 		dwValue = 4;
-		if (!StormSRegLoadValue("Diablo II", "LVL_REST", 0, &dwValue))
-			StormSRegSaveValue("Diablo II", "LVL_REST", 0, dwValue);
+		if (!SRegLoadValue("Diablo II", "LVL_REST", 0, (DWORD *)&dwValue))
+			SRegSaveValue("Diablo II", "LVL_REST", 0, dwValue);
 		else
 		{
 			char szLevel[2] = "4";
@@ -735,8 +742,8 @@ void __fastcall GateOpenCreate(void)
 			GateSetLevelRestriction();
 		}
 		dwValue = 4;
-		if (!StormSRegLoadValue("Diablo II", "MAX_PLAYER", 0, &dwValue))
-			StormSRegSaveValue("Diablo II", "MAX_PLAYER", 0, dwValue);
+		if (!SRegLoadValue("Diablo II", "MAX_PLAYER", 0, (DWORD *)&dwValue))
+			SRegSaveValue("Diablo II", "MAX_PLAYER", 0, dwValue);
 		{
 			char szPlayers[2] = "4";
 
@@ -752,36 +759,36 @@ void __fastcall GateOpenCreate(void)
 		D2WinEditBoxSetTabNext(sghCreateName, sghCreatePassword);
 		D2WinEditBoxSetTabNext(sghCreatePassword, sghCreateDesc);
 		D2WinEditBoxSetTabNext(sghCreateDesc, sghCreateName);
-		sghCreateText61 = (D2WINCONTROL *)D2WinCreateChild(&gatControls[66]);
-		D2WinTextBoxAddColorLineUnicode(sghCreateText61, (const WORD *)D2LangStrGetStringByIndex(5258), 5, 0);
-		sghCreateText62 = (D2WINCONTROL *)D2WinCreateChild(&gatControls[67]);
-		D2WinTextBoxAddColorLineUnicode(sghCreateText62, (const WORD *)D2LangStrGetStringByIndex(5259), 5, 0);
-		sghCreateText63 = (D2WINCONTROL *)D2WinCreateChild(&gatControls[68]);
-		D2WinTextBoxAddColorLineUnicode(sghCreateText63, (const WORD *)D2LangStrGetStringByIndex(5260), 5, 0);
-		sghCreate71 = (D2WINCONTROL *)D2WinCreateChild(&gatControls[76]);
+		sghCreateText61 = D2WinCreateChild(&gatControls[66]);
+		D2WinTextBoxAddColorLineUnicode(sghCreateText61, StrGetStringByIndex(5258), 5, 0);
+		sghCreateText62 = D2WinCreateChild(&gatControls[67]);
+		D2WinTextBoxAddColorLineUnicode(sghCreateText62, StrGetStringByIndex(5259), 5, 0);
+		sghCreateText63 = D2WinCreateChild(&gatControls[68]);
+		D2WinTextBoxAddColorLineUnicode(sghCreateText63, StrGetStringByIndex(5260), 5, 0);
+		sghCreate71 = D2WinCreateChild(&gatControls[76]);
 		D2WinChildSetVisible(sghCreate71, TRUE);
-		sghCreate82 = (D2WINCONTROL *)D2WinCreateChild(&gatControls[87]);
+		sghCreate82 = D2WinCreateChild(&gatControls[87]);
 		D2WinChildSetVisible(sghCreate82, TRUE);
 		D2WinChildSetEnabled(sghCreate82, FALSE);
-		sghCreate83 = (D2WINCONTROL *)D2WinCreateChild(&gatControls[88]);
+		sghCreate83 = D2WinCreateChild(&gatControls[88]);
 		D2WinChildSetVisible(sghCreate83, TRUE);
-		sghCreate84 = (D2WINCONTROL *)D2WinCreateChild(&gatControls[89]);
+		sghCreate84 = D2WinCreateChild(&gatControls[89]);
 		D2WinChildSetVisible(sghCreate84, TRUE);
 		D2WinChildSetEnabled(sghCreate84, FALSE);
 	}
 	nDifficulty = 0;
-	if (!StormSRegLoadValue("Diablo II", "DIFF_LEVEL", 0, &nDifficulty))
-		StormSRegSaveValue("Diablo II", "DIFF_LEVEL", 0, 0);
+	if (!SRegLoadValue("Diablo II", "DIFF_LEVEL", 0, (DWORD *)&nDifficulty))
+		SRegSaveValue("Diablo II", "DIFF_LEVEL", 0, 0);
 	fDifficulty = FALSE;
 	nSteps = (gptParams->wCharFlags >> 8) & 31;
-	sghHell = (D2WINCONTROL *)D2WinCreateChild(&gatControls[79]);
-	sghHellText = (D2WINCONTROL *)D2WinCreateChild(&gatControls[82]);
-	sghNightmare = (D2WINCONTROL *)D2WinCreateChild(&gatControls[78]);
-	sghNightmareText = (D2WINCONTROL *)D2WinCreateChild(&gatControls[81]);
+	sghHell = D2WinCreateChild(&gatControls[79]);
+	sghHellText = D2WinCreateChild(&gatControls[82]);
+	sghNightmare = D2WinCreateChild(&gatControls[78]);
+	sghNightmareText = D2WinCreateChild(&gatControls[81]);
 	fExpansion = gptParams->wCharFlags & 32;
 	if ((!fExpansion && nSteps >= 8) || nSteps >= 10)
 	{
-		D2WinTextBoxAddColorLineUnicode(sghHellText, (const WORD *)D2LangStrGetStringByIndex(10015), 4, 0);
+		D2WinTextBoxAddColorLineUnicode(sghHellText, StrGetStringByIndex(10015), 4, 0);
 		if (nDifficulty == 2)
 		{
 			D2WinButtonSetPressed(sghHell, TRUE);
@@ -792,12 +799,12 @@ void __fastcall GateOpenCreate(void)
 	}
 	else
 	{
-		D2WinTextBoxAddColorLineUnicode(sghHellText, (const WORD *)D2LangStrGetStringByIndex(10015), 5, 0);
+		D2WinTextBoxAddColorLineUnicode(sghHellText, StrGetStringByIndex(10015), 5, 0);
 		ChatDlgGreyRadio(sghHell);
 	}
 	if ((!fExpansion && nSteps >= 4) || nSteps >= 5)
 	{
-		D2WinTextBoxAddColorLineUnicode(sghNightmareText, (const WORD *)D2LangStrGetStringByIndex(10016), 4, 0);
+		D2WinTextBoxAddColorLineUnicode(sghNightmareText, StrGetStringByIndex(10016), 4, 0);
 		if (nDifficulty == 1)
 		{
 			D2WinButtonSetPressed(sghNightmare, TRUE);
@@ -808,19 +815,19 @@ void __fastcall GateOpenCreate(void)
 	}
 	else
 	{
-		D2WinTextBoxAddColorLineUnicode(sghNightmareText, (const WORD *)D2LangStrGetStringByIndex(10016), 5, 0);
+		D2WinTextBoxAddColorLineUnicode(sghNightmareText, StrGetStringByIndex(10016), 5, 0);
 		ChatDlgGreyRadio(sghNightmare);
 	}
-	sghNormalText = (D2WINCONTROL *)D2WinCreateChild(&gatControls[80]);
-	D2WinTextBoxAddColorLineUnicode(sghNormalText, (const WORD *)D2LangStrGetStringByIndex(10017), 4, 0);
-	sghNormal = (D2WINCONTROL *)D2WinCreateChild(&gatControls[77]);
+	sghNormalText = D2WinCreateChild(&gatControls[80]);
+	D2WinTextBoxAddColorLineUnicode(sghNormalText, StrGetStringByIndex(10017), 4, 0);
+	sghNormal = D2WinCreateChild(&gatControls[77]);
 	if (!fDifficulty)
 	{
 		D2WinButtonSetPressed(sghNormal, TRUE);
 		sgnDifficulty = 0;
 	}
 	D2WinSetKeyFocus(sghCreateName);
-	if (D2MCPClientD2MCPIsConnected())
+	if (D2MCPIsConnected())
 		GateOnLevelCheck(NULL);
 }
 
@@ -871,8 +878,8 @@ BOOL __stdcall GateOnLevelCheck(_PARAMS *ptMsg)
 		D2WinChildSetEnabled(sghCreateLevel, TRUE);
 		D2WinChildSetEnabled(sghLevelUp, TRUE);
 		D2WinChildSetEnabled(sghLevelDown, TRUE);
-		D2WinTextBoxAddColorLineUnicode(sghCreateText62, (const WORD *)D2LangStrGetStringByIndex(5259), 4, 0);
-		D2WinTextBoxAddColorLineUnicode(sghCreateText63, (const WORD *)D2LangStrGetStringByIndex(5260), 4, 0);
+		D2WinTextBoxAddColorLineUnicode(sghCreateText62, StrGetStringByIndex(5259), 4, 0);
+		D2WinTextBoxAddColorLineUnicode(sghCreateText63, StrGetStringByIndex(5260), 4, 0);
 	}
 	else
 	{
@@ -883,8 +890,8 @@ BOOL __stdcall GateOnLevelCheck(_PARAMS *ptMsg)
 		D2WinChildSetEnabled(sghCreateLevel, FALSE);
 		D2WinChildSetEnabled(sghLevelUp, FALSE);
 		D2WinChildSetEnabled(sghLevelDown, FALSE);
-		D2WinTextBoxAddColorLineUnicode(sghCreateText62, (const WORD *)D2LangStrGetStringByIndex(5259), 5, 0);
-		D2WinTextBoxAddColorLineUnicode(sghCreateText63, (const WORD *)D2LangStrGetStringByIndex(5260), 5, 0);
+		D2WinTextBoxAddColorLineUnicode(sghCreateText62, StrGetStringByIndex(5259), 5, 0);
+		D2WinTextBoxAddColorLineUnicode(sghCreateText63, StrGetStringByIndex(5260), 5, 0);
 	}
 	GateUpdateCreateOk();
 	return TRUE;
@@ -893,11 +900,11 @@ BOOL __stdcall GateOnLevelCheck(_PARAMS *ptMsg)
 BOOL __stdcall GateOnPlayersUp(_PARAMS *ptMsg)
 {
 	char szValue[5];
-	const WORD *pwszValue;
+	const Unicode *pwszValue;
 	int nValue;
 
 	pwszValue = D2WinEditBoxGetString(sghCreatePlayers);
-	D2LangUnicodetoUtf(szValue, pwszValue, 5);
+	Unicode::toUtf(szValue, pwszValue, 5);
 	nValue = atoi(szValue);
 	if (nValue < MAX_PLAYERS)
 		nValue++;
@@ -909,11 +916,11 @@ BOOL __stdcall GateOnPlayersUp(_PARAMS *ptMsg)
 BOOL __stdcall GateOnPlayersDown(_PARAMS *ptMsg)
 {
 	char szValue[5];
-	const WORD *pwszValue;
+	const Unicode *pwszValue;
 	int nValue;
 
 	pwszValue = D2WinEditBoxGetString(sghCreatePlayers);
-	D2LangUnicodetoUtf(szValue, pwszValue, 5);
+	Unicode::toUtf(szValue, pwszValue, 5);
 	nValue = atoi(szValue);
 	if (nValue > 1)
 		nValue--;
@@ -925,11 +932,11 @@ BOOL __stdcall GateOnPlayersDown(_PARAMS *ptMsg)
 BOOL __stdcall GateOnLevelUp(_PARAMS *ptMsg)
 {
 	char szValue[5];
-	const WORD *pwszValue;
+	const Unicode *pwszValue;
 	int nValue;
 
 	pwszValue = D2WinEditBoxGetString(sghCreateLevel);
-	D2LangUnicodetoUtf(szValue, pwszValue, 5);
+	Unicode::toUtf(szValue, pwszValue, 5);
 	nValue = atoi(szValue);
 	if (nValue < MAX_LEVEL_DIFF)
 		nValue++;
@@ -941,11 +948,11 @@ BOOL __stdcall GateOnLevelUp(_PARAMS *ptMsg)
 BOOL __stdcall GateOnLevelDown(_PARAMS *ptMsg)
 {
 	char szValue[5];
-	const WORD *pwszValue;
+	const Unicode *pwszValue;
 	int nValue;
 
 	pwszValue = D2WinEditBoxGetString(sghCreateLevel);
-	D2LangUnicodetoUtf(szValue, pwszValue, 5);
+	Unicode::toUtf(szValue, pwszValue, 5);
 	nValue = atoi(szValue);
 	if (nValue > 0)
 		nValue--;
@@ -954,7 +961,7 @@ BOOL __stdcall GateOnLevelDown(_PARAMS *ptMsg)
 	return TRUE;
 }
 
-static BOOL __stdcall GateGameNameKey(D2WINEDITBOX *ptEdit, int nPos, char *pchKey)
+static BOOL __stdcall GateGameNameKey(void *hEditBox, int nPos, char *pchKey)
 {
 	char chKey;
 
@@ -976,7 +983,7 @@ static BOOL __stdcall GateGameNameKey(D2WINEDITBOX *ptEdit, int nPos, char *pchK
 	return FALSE;
 }
 
-static BOOL __stdcall GateDescKey(D2WINEDITBOX *ptEdit, int nPos, char *pchKey)
+static BOOL __stdcall GateDescKey(void *hEditBox, int nPos, char *pchKey)
 {
 	char chKey;
 
@@ -986,7 +993,7 @@ static BOOL __stdcall GateDescKey(D2WINEDITBOX *ptEdit, int nPos, char *pchKey)
 	return FALSE;
 }
 
-static BOOL __stdcall GatePasswordKey(D2WINEDITBOX *ptEdit, int nPos, char *pchKey)
+static BOOL __stdcall GatePasswordKey(void *hEditBox, int nPos, char *pchKey)
 {
 	char chKey;
 
@@ -996,19 +1003,19 @@ static BOOL __stdcall GatePasswordKey(D2WINEDITBOX *ptEdit, int nPos, char *pchK
 	return FALSE;
 }
 
-static BOOL __stdcall GateCreateNamePost(DWORD dwZero)
+static BOOL __stdcall GateCreateNamePost(_PARAMS *ptMsg)
 {
 	GateUpdateCreateOk();
 	return TRUE;
 }
 
-static BOOL __stdcall GatePlayersPost(DWORD dwZero)
+static BOOL __stdcall GatePlayersPost(_PARAMS *ptMsg)
 {
 	GateUpdateCreateOk();
 	return TRUE;
 }
 
-static BOOL __stdcall GateLevelPost(DWORD dwZero)
+static BOOL __stdcall GateLevelPost(_PARAMS *ptMsg)
 {
 	GateUpdateCreateOk();
 	return TRUE;
@@ -1023,7 +1030,7 @@ static void __fastcall GateUpdateCreateOk(void)
 	} t;
 	BOOL fPlayers;
 	BOOL fLevel;
-	const WORD *pwszText;
+	const Unicode *pwszText;
 	int nLength;
 	int nValue;
 
@@ -1038,7 +1045,7 @@ static void __fastcall GateUpdateCreateOk(void)
 		if (t.szText[0] != ' ' && nLength >= 1 && t.szText[nLength - 1] != ' ')
 			t.fName = TRUE;
 	}
-	if (D2MCPClientD2MCPIsConnected())
+	if (D2MCPIsConnected())
 	{
 		pwszText = D2WinEditBoxGetString(sghCreatePlayers);
 		if (pwszText)
@@ -1077,7 +1084,7 @@ static void __fastcall GateUpdateCreateOk(void)
 	D2WinChildSetEnabled(sghCreateOk, t.fName && fPlayers && fLevel);
 }
 
-BOOL __stdcall GateCreateIdle(int nPass)
+BOOL __stdcall GateCreateIdle(DWORD dwPass)
 {
 	DWORD dwResult;
 
@@ -1086,10 +1093,10 @@ BOOL __stdcall GateCreateIdle(int nPass)
 	return TRUE;
 }
 
-BOOL __stdcall GateQueueIdle(int nPass)
+BOOL __stdcall GateQueueIdle(DWORD dwPass)
 {
-	D2MCPClientD2MCPPoll();
-	if (D2MCPClientD2MCPGetQueueReply() || D2MCPClientD2MCPGetGameId() || D2MCPClientD2MCPGetStatus() || sgfQueueCancel)
+	D2MCPPoll();
+	if (D2MCPGetQueueReply() || D2MCPGetGameId() || D2MCPGetStatus() || sgfQueueCancel)
 		D2WinQuitLoop();
 	return TRUE;
 }
@@ -1116,10 +1123,10 @@ BOOL __stdcall GateOnCreate(_PARAMS *ptMsg)
 		char szName[256];
 		char szStat[512];
 	} t;
-	const WORD *pwszName;
-	const WORD *pwszPassword;
-	const WORD *pwszDesc;
-	const WORD *pwszValue;
+	const Unicode *pwszName;
+	const Unicode *pwszPassword;
+	const Unicode *pwszDesc;
+	const Unicode *pwszValue;
 	BOOL fHardcore;
 	BOOL fExpansion;
 
@@ -1133,18 +1140,19 @@ BOOL __stdcall GateOnCreate(_PARAMS *ptMsg)
 		return FALSE;
 	pwszPassword = D2WinEditBoxGetString(sghCreatePassword);
 	pwszDesc = D2WinEditBoxGetString(sghCreateDesc);
-	if (D2MCPClientD2MCPIsConnected())
+	if (D2MCPIsConnected())
 	{
 		t.dwResult = (DWORD)D2WinEditBoxGetString(sghCreatePlayers);
 		t.tCreate.field_44 = 1;
 		if (D2WinButtonIsPressed(sghLevelCheck))
 		{
-			Unicode::unicode2Win(t.szNumber, D2WinEditBoxGetString(sghCreateLevel), 3);
+			pwszValue = D2WinEditBoxGetString(sghCreateLevel);
+			Unicode::unicode2Win(t.szNumber, pwszValue, 3);
 			t.tCreate.bLevelDifference = (BYTE)atoi(t.szNumber);
 		}
 		else
 			t.tCreate.bLevelDifference = 255;
-		Unicode::unicode2Win(t.szNumber, (const WORD *)t.dwResult, 3);
+		Unicode::unicode2Win(t.szNumber, (const Unicode *)t.dwResult, 3);
 		t.tCreate.bMaxPlayers = (BYTE)atoi(t.szNumber);
 	}
 	Unicode::unicode2Win(t.tCreate.szGameName, pwszName, 16);
@@ -1156,7 +1164,7 @@ BOOL __stdcall GateOnCreate(_PARAMS *ptMsg)
 	t.tCreate.dwFlags = (t.tCreate.dwFlags & ~28672) | (sgnDifficulty << 12);
 	if (strlen(t.tCreate.szGameName) < 1)
 		return FALSE;
-	if (!D2MCPClientD2MCPIsConnected())
+	if (!D2MCPIsConnected())
 	{
 		fHardcore = gptParams->wCharFlags & 4;
 		fExpansion = gptParams->wCharFlags & 32;
@@ -1165,53 +1173,53 @@ BOOL __stdcall GateOnCreate(_PARAMS *ptMsg)
 		if (fExpansion)
 			gptParams->dwGameFlags |= 1048576;
 		t.szStat[0] = (char)((fHardcore ? 3 : 0) + sgnDifficulty + '1');
-		StormSStrCopy(&t.szStat[1], t.tCreate.szDescription, 2147483647);
+		SStrCopy(&t.szStat[1], t.tCreate.szDescription, 2147483647);
 		gptComInt->pfnSend1C(t.tCreate.szGameName, t.tCreate.szPassword, t.szStat);
-		ChatDlgMessageBoxCancel((const WORD *)D2LangStrGetStringByIndex(5243), NULL);
+		ChatDlgMessageBoxCancel(StrGetStringByIndex(5243), NULL);
 		D2WinLoop(GateCreateIdle);
 		ChatDlgDestroyPanelChildren();
 		gptComInt->pfnGet1C(&t.dwResult);
 		if (!t.dwResult)
 		{
-			ChatDlgMessageBoxCancel((const WORD *)D2LangStrGetStringByIndex(5138), NULL);
+			ChatDlgMessageBoxCancel(StrGetStringByIndex(5138), NULL);
 			return TRUE;
 		}
 	}
 	else
 	{
 		pwszValue = D2WinEditBoxGetString(sghCreatePlayers);
-		D2LangUnicodetoUtf(t.szValue, pwszValue, 5);
-		StormSRegSaveValue("Diablo II", "MAX_PLAYER", 0, atoi(t.szValue));
-		StormSRegSaveValue("Diablo II", "DIFF_LEVEL", 0, sgnDifficulty);
+		Unicode::toUtf(t.szValue, pwszValue, 5);
+		SRegSaveValue("Diablo II", "MAX_PLAYER", 0, atoi(t.szValue));
+		SRegSaveValue("Diablo II", "DIFF_LEVEL", 0, sgnDifficulty);
 		if (!D2WinButtonIsPressed(sghLevelCheck))
-			StormSRegSaveValue("Diablo II", "LVL_REST", 0, 666);
+			SRegSaveValue("Diablo II", "LVL_REST", 0, 666);
 		else
 		{
 			pwszValue = D2WinEditBoxGetString(sghCreateLevel);
-			D2LangUnicodetoUtf(t.szValue, pwszValue, 5);
-			StormSRegSaveValue("Diablo II", "LVL_REST", 0, atoi(t.szValue));
+			Unicode::toUtf(t.szValue, pwszValue, 5);
+			SRegSaveValue("Diablo II", "LVL_REST", 0, atoi(t.szValue));
 		}
 	}
-	ChatDlgCreateGame(&t.tCreate, FogSafesockGetLocalAddress());
-	if (!D2MCPClientD2MCPIsConnected())
+	ChatDlgCreateGame(&t.tCreate, SafesockGetLocalAddress());
+	if (!D2MCPIsConnected())
 	{
-		ChatDlgMessageBoxCancel((const WORD *)D2LangStrGetStringByIndex(5243), NULL);
+		ChatDlgMessageBoxCancel(StrGetStringByIndex(5243), NULL);
 		GateCloseCreate();
 		return TRUE;
 	}
 	sgfQueueCancel = FALSE;
-	ChatDlgMessageBoxCancel((const WORD *)D2LangStrGetStringByIndex(5243), GateOnQueueBoxCancel);
+	ChatDlgMessageBoxCancel(StrGetStringByIndex(5243), GateOnQueueBoxCancel);
 	D2WinLoop(GateQueueIdle);
 	ChatDlgDestroyPanelChildren();
 	if (sgfQueueCancel)
 		ChatDlgCancelQueue();
 	GateCloseCreate();
-	if (D2MCPClientD2MCPGetQueueReply())
+	if (D2MCPGetQueueReply())
 		GateOpenQueue();
 	return TRUE;
 }
 
-static BOOL __stdcall GateOnQueueBoxCancel(DWORD dwArg)
+static BOOL __stdcall GateOnQueueBoxCancel(_PARAMS *ptMsg)
 {
 	sgfQueueCancel = TRUE;
 	return TRUE;
@@ -1219,21 +1227,21 @@ static BOOL __stdcall GateOnQueueBoxCancel(DWORD dwArg)
 
 int __fastcall GateFindGame(const char *pszName, const char *pszPassword, GATEGAME *ptGame)
 {
-	BYTE *pbList;
+	char *pszList;
 	const char *pszText;
 	int nCount;
 
-	pbList = gptComInt->pfnRequest09(pszName, pszPassword);
-	if (pbList) {
-		nCount = *(int *)pbList;
+	pszList = (char *)gptComInt->pfnRequest09(pszName, pszPassword);
+	if (pszList) {
+		nCount = *(int *)pszList;
 		if (nCount < 1)
 			return 0;
-		pbList += 4 + 12;
+		pszList += 4 + 12;
 		ptGame->wId = 1;
-		ptGame->dwAddress = *(DWORD *)pbList;
-		pbList += 20;
-		strcpy(ptGame->szName, (const char *)pbList);
-		pszText = GateNextString((const char *)pbList);
+		ptGame->dwAddress = *(DWORD *)pszList;
+		pszList += 20;
+		strcpy(ptGame->szName, pszList);
+		pszText = GateNextString(pszList);
 		pszText = GateNextString(pszText);
 		if (GateLevelTooHigh(pszText))
 			return 0;
@@ -1248,8 +1256,8 @@ BOOL __stdcall GateOnJoin(_PARAMS *ptMsg)
 	GATEGAME tGame;
 	char szName[256];
 	char szPassword[256];
-	const WORD *pwszName;
-	const WORD *pwszPassword;
+	const Unicode *pwszName;
+	const Unicode *pwszPassword;
 	int i;
 
 	if (!D2WinChildGetEnabled(sghJoinOk))
@@ -1262,33 +1270,33 @@ BOOL __stdcall GateOnJoin(_PARAMS *ptMsg)
 	Unicode::unicode2Win(szPassword, pwszPassword, sizeof(szPassword));
 	(void)FogStringCapitalize(szName);
 	(void)FogStringCapitalize(szPassword);
-	if (D2MCPClientD2MCPIsConnected())
+	if (D2MCPIsConnected())
 	{
 		ChatDlgJoinGame(0, szName, szPassword, NULL);
 		GateCloseJoin();
-		ChatDlgMessageBoxCancel((const WORD *)D2LangStrGetStringByIndex(5243), NULL);
+		ChatDlgMessageBoxCancel(StrGetStringByIndex(5243), NULL);
 		return TRUE;
 	}
 	for (i = 0; i < sgnGames; i++)
 	{
 		if (!strcmp(sgatShown[i].szName, szName))
 		{
-			ChatDlgJoinGame(sgatShown[i].wId, szName, szPassword, FogSafesockAddressToString(sgatShown[i].dwAddress));
+			ChatDlgJoinGame(sgatShown[i].wId, szName, szPassword, SafesockAddressToString(sgatShown[i].dwAddress));
 			GateCloseJoin();
-			ChatDlgMessageBoxCancel((const WORD *)D2LangStrGetStringByIndex(5243), NULL);
+			ChatDlgMessageBoxCancel(StrGetStringByIndex(5243), NULL);
 			return TRUE;
 		}
 	}
 	if (GateFindGame(szName, szPassword, &tGame))
 	{
 		if (!(strcmp(tGame.szName, szName))) {
-			ChatDlgJoinGame(tGame.wId, szName, szPassword, FogSafesockAddressToString(tGame.dwAddress));
+			ChatDlgJoinGame(tGame.wId, szName, szPassword, SafesockAddressToString(tGame.dwAddress));
 			GateCloseJoin();
-			ChatDlgMessageBoxCancel((const WORD *)D2LangStrGetStringByIndex(5243), NULL);
+			ChatDlgMessageBoxCancel(StrGetStringByIndex(5243), NULL);
 			return TRUE; }
 		return FALSE;
 	}
-	ChatDlgMessageBox((const WORD *)D2LangStrGetStringByIndex(5137), NULL);
+	ChatDlgMessageBox(StrGetStringByIndex(5137), NULL);
 	return FALSE;
 }
 
@@ -1362,39 +1370,39 @@ void __fastcall GateShowMyProfile(const char *pszCharName, BOOL fHardcore, BOOL 
 		return;
 	ChatDlgClearPanels();
 	sgnPanel = 2;
-	sghMyProfileBckg = (D2WINCONTROL *)D2WinCreateChild(&gatControls[126]);
-	sghMyProfileAccount = (D2WINCONTROL *)D2WinCreateChild(&gatControls[127]);
+	sghMyProfileBckg = D2WinCreateChild(&gatControls[126]);
+	sghMyProfileAccount = D2WinCreateChild(&gatControls[127]);
 	D2WinTextBoxAddLineUTF(sghMyProfileAccount, pszAccount);
-	sghMyProfileSex = (D2WINCONTROL *)D2WinCreateChild(&gatControls[128]);
+	sghMyProfileSex = D2WinCreateChild(&gatControls[128]);
 	D2WinEditBoxSetStringUTF(sghMyProfileSex, t.szSex);
 	D2WinEditBoxSetMaxLength(sghMyProfileSex, 8);
-	sghMyProfileAge = (D2WINCONTROL *)D2WinCreateChild(&gatControls[129]);
+	sghMyProfileAge = D2WinCreateChild(&gatControls[129]);
 	D2WinEditBoxSetStringUTF(sghMyProfileAge, t.szAge);
 	D2WinEditBoxSetMaxLength(sghMyProfileAge, 4);
-	D2WinEditBoxSetKeyProc(sghMyProfileAge, D2WinEditBoxNumericCallbackRaw);
-	sghMyProfileLocation = (D2WINCONTROL *)D2WinCreateChild(&gatControls[130]);
+	D2WinEditBoxSetKeyProc(sghMyProfileAge, D2WinEditBoxNumericCallback);
+	sghMyProfileLocation = D2WinCreateChild(&gatControls[130]);
 	D2WinEditBoxSetStringUTF(sghMyProfileLocation, t.szLocation);
 	D2WinEditBoxSetMaxLength(sghMyProfileLocation, 40);
-	sghMyProfileDescription = (D2WINCONTROL *)D2WinCreateChild(&gatControls[131]);
+	sghMyProfileDescription = D2WinCreateChild(&gatControls[131]);
 	D2WinEditBoxSetStringUTF(sghMyProfileDescription, t.szDescription);
 	D2WinEditBoxSetMaxLength(sghMyProfileDescription, 200);
-	sghMyProfileCancel = (D2WINCONTROL *)D2WinCreateChild(&gatControls[143]);
+	sghMyProfileCancel = D2WinCreateChild(&gatControls[143]);
 	D2WinSetEscapeButton(sghMyProfileCancel);
-	sghPanelOk = (D2WINCONTROL *)D2WinCreateChild(&gatControls[144]);
+	sghPanelOk = D2WinCreateChild(&gatControls[144]);
 	if (!gfOpenBattleNet)
-		sghPanelLadder = (D2WINCONTROL *)D2WinCreateChild(&gatControls[145]);
-	sghPanelText131 = (D2WINCONTROL *)D2WinCreateChild(&gatControls[138]);
-	D2WinTextBoxAddLineUnicode(sghPanelText131, (const WORD *)D2LangStrGetStringByIndex(5267));
-	sghPanelText132 = (D2WINCONTROL *)D2WinCreateChild(&gatControls[139]);
-	D2WinTextBoxAddLineUnicode(sghPanelText132, (const WORD *)D2LangStrGetStringByIndex(5268));
-	sghPanelText133 = (D2WINCONTROL *)D2WinCreateChild(&gatControls[140]);
-	D2WinTextBoxAddLineUnicode(sghPanelText133, (const WORD *)D2LangStrGetStringByIndex(5269));
-	sghPanelText134 = (D2WINCONTROL *)D2WinCreateChild(&gatControls[141]);
-	D2WinTextBoxAddLineUnicode(sghPanelText134, (const WORD *)D2LangStrGetStringByIndex(5270));
-	sghPanelText135 = (D2WINCONTROL *)D2WinCreateChild(&gatControls[142]);
-	D2WinTextBoxAddLineUnicode(sghPanelText135, (const WORD *)D2LangStrGetStringByIndex(5271));
-	sghPanelText138 = (D2WINCONTROL *)D2WinCreateChild(&gatControls[146]);
-	D2WinTextBoxAddLineUnicode(sghPanelText138, (const WORD *)D2LangStrGetStringByIndex(5266));
+		sghPanelLadder = D2WinCreateChild(&gatControls[145]);
+	sghPanelText131 = D2WinCreateChild(&gatControls[138]);
+	D2WinTextBoxAddLineUnicode(sghPanelText131, StrGetStringByIndex(5267));
+	sghPanelText132 = D2WinCreateChild(&gatControls[139]);
+	D2WinTextBoxAddLineUnicode(sghPanelText132, StrGetStringByIndex(5268));
+	sghPanelText133 = D2WinCreateChild(&gatControls[140]);
+	D2WinTextBoxAddLineUnicode(sghPanelText133, StrGetStringByIndex(5269));
+	sghPanelText134 = D2WinCreateChild(&gatControls[141]);
+	D2WinTextBoxAddLineUnicode(sghPanelText134, StrGetStringByIndex(5270));
+	sghPanelText135 = D2WinCreateChild(&gatControls[142]);
+	D2WinTextBoxAddLineUnicode(sghPanelText135, StrGetStringByIndex(5271));
+	sghPanelText138 = D2WinCreateChild(&gatControls[146]);
+	D2WinTextBoxAddLineUnicode(sghPanelText138, StrGetStringByIndex(5266));
 	D2WinEditBoxSetTabNext(sghMyProfileDescription, sghMyProfileSex);
 	D2WinEditBoxSetTabNext(sghMyProfileSex, sghMyProfileAge);
 	D2WinEditBoxSetTabNext(sghMyProfileAge, sghMyProfileLocation);
@@ -1426,35 +1434,35 @@ void __fastcall GateShowProfile(const char *pszName, const char *pszCharName, BO
 		return;
 	ChatDlgClearPanels();
 	sgnPanel = 1;
-	sghProfileBckg = (D2WINCONTROL *)D2WinCreateChild(&gatControls[132]);
-	sghProfileAccount = (D2WINCONTROL *)D2WinCreateChild(&gatControls[133]);
+	sghProfileBckg = D2WinCreateChild(&gatControls[132]);
+	sghProfileAccount = D2WinCreateChild(&gatControls[133]);
 	D2WinTextBoxAddLineUTF(sghProfileAccount, pszAccount);
-	sghProfileSex = (D2WINCONTROL *)D2WinCreateChild(&gatControls[134]);
+	sghProfileSex = D2WinCreateChild(&gatControls[134]);
 	D2WinTextBoxAddLineUTF(sghProfileSex, tProfile.szSex);
-	sghProfileAge = (D2WINCONTROL *)D2WinCreateChild(&gatControls[135]);
+	sghProfileAge = D2WinCreateChild(&gatControls[135]);
 	D2WinTextBoxAddLineUTF(sghProfileAge, tProfile.szAge);
-	sghProfileLocation = (D2WINCONTROL *)D2WinCreateChild(&gatControls[136]);
+	sghProfileLocation = D2WinCreateChild(&gatControls[136]);
 	D2WinTextBoxAddLineUTF(sghProfileLocation, tProfile.szLocation);
-	sghProfileDescription = (D2WINCONTROL *)D2WinCreateChild(&gatControls[137]);
+	sghProfileDescription = D2WinCreateChild(&gatControls[137]);
 	char szDelim[] = "\r\n";
 	for (pszLine = strtok(tProfile.szDescription, szDelim); pszLine; pszLine = strtok(NULL, szDelim))
 		D2WinTextBoxAddLineUTF(sghProfileDescription, pszLine);
-	sghPanelOk = (D2WINCONTROL *)D2WinCreateChild(&gatControls[144]);
+	sghPanelOk = D2WinCreateChild(&gatControls[144]);
 	D2WinSetEscapeButton(sghPanelOk);
 	if (!gfOpenBattleNet)
-		sghPanelLadder = (D2WINCONTROL *)D2WinCreateChild(&gatControls[145]);
-	sghPanelText131 = (D2WINCONTROL *)D2WinCreateChild(&gatControls[138]);
-	D2WinTextBoxAddLineUnicode(sghPanelText131, (const WORD *)D2LangStrGetStringByIndex(5267));
-	sghPanelText132 = (D2WINCONTROL *)D2WinCreateChild(&gatControls[139]);
-	D2WinTextBoxAddLineUnicode(sghPanelText132, (const WORD *)D2LangStrGetStringByIndex(5268));
-	sghPanelText133 = (D2WINCONTROL *)D2WinCreateChild(&gatControls[140]);
-	D2WinTextBoxAddLineUnicode(sghPanelText133, (const WORD *)D2LangStrGetStringByIndex(5269));
-	sghPanelText134 = (D2WINCONTROL *)D2WinCreateChild(&gatControls[141]);
-	D2WinTextBoxAddLineUnicode(sghPanelText134, (const WORD *)D2LangStrGetStringByIndex(5270));
-	sghPanelText135 = (D2WINCONTROL *)D2WinCreateChild(&gatControls[142]);
-	D2WinTextBoxAddLineUnicode(sghPanelText135, (const WORD *)D2LangStrGetStringByIndex(5271));
-	sghPanelText138 = (D2WINCONTROL *)D2WinCreateChild(&gatControls[146]);
-	D2WinTextBoxAddLineUnicode(sghPanelText138, (const WORD *)D2LangStrGetStringByIndex(5266));
+		sghPanelLadder = D2WinCreateChild(&gatControls[145]);
+	sghPanelText131 = D2WinCreateChild(&gatControls[138]);
+	D2WinTextBoxAddLineUnicode(sghPanelText131, StrGetStringByIndex(5267));
+	sghPanelText132 = D2WinCreateChild(&gatControls[139]);
+	D2WinTextBoxAddLineUnicode(sghPanelText132, StrGetStringByIndex(5268));
+	sghPanelText133 = D2WinCreateChild(&gatControls[140]);
+	D2WinTextBoxAddLineUnicode(sghPanelText133, StrGetStringByIndex(5269));
+	sghPanelText134 = D2WinCreateChild(&gatControls[141]);
+	D2WinTextBoxAddLineUnicode(sghPanelText134, StrGetStringByIndex(5270));
+	sghPanelText135 = D2WinCreateChild(&gatControls[142]);
+	D2WinTextBoxAddLineUnicode(sghPanelText135, StrGetStringByIndex(5271));
+	sghPanelText138 = D2WinCreateChild(&gatControls[146]);
+	D2WinTextBoxAddLineUnicode(sghPanelText138, StrGetStringByIndex(5266));
 	ChatDlgFocusChat();
 	strcpy(sgszProfileCharName, pszCharName);
 	sgfProfileHardcore = fHardcore;
@@ -1518,7 +1526,7 @@ BOOL __stdcall GateOnPanelLadder(_PARAMS *ptMsg)
 
 void __fastcall GateGetProfileCharName(char *pszDest)
 {
-	StormSStrCopy(pszDest, sgszProfileCharName, 2147483647);
+	SStrCopy(pszDest, sgszProfileCharName, 2147483647);
 }
 
 BOOL __stdcall GateOnPanelCancel(_PARAMS *ptMsg)
@@ -1534,10 +1542,10 @@ BOOL __stdcall GateOnPanelOk(_PARAMS *ptMsg)
 		const char *pszAccount;
 		GATEPROFILE tProfile;
 	} t;
-	const WORD *pwszSex;
-	const WORD *pwszAge;
-	const WORD *pwszLocation;
-	const WORD *pwszDescription;
+	const Unicode *pwszSex;
+	const Unicode *pwszAge;
+	const Unicode *pwszLocation;
+	const Unicode *pwszDescription;
 
 	if (sgnPanel == 2)
 	{
@@ -1564,169 +1572,169 @@ BOOL __fastcall GateOpenPopup(void)
 	D2WinButtonSetPressed(gahLobby[6], FALSE);
 	D2WinButtonSetPressed(gahLobby[8], FALSE);
 	D2WinButtonSetPressed(gahLobby[9], FALSE);
-	sghPopupBckg = (D2WINCONTROL *)D2WinCreateChild(&gatControls[147]);
-	sghPopupTitle = (D2WINCONTROL *)D2WinCreateChild(&gatControls[148]);
-	D2WinTextBoxAddLineUnicode(sghPopupTitle, (const WORD *)D2LangStrGetStringByIndex(686));
-	sghPopupText = (D2WINCONTROL *)D2WinCreateChild(&gatControls[149]);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(687));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(688));
+	sghPopupBckg = D2WinCreateChild(&gatControls[147]);
+	sghPopupTitle = D2WinCreateChild(&gatControls[148]);
+	D2WinTextBoxAddLineUnicode(sghPopupTitle, StrGetStringByIndex(686));
+	sghPopupText = D2WinCreateChild(&gatControls[149]);
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(687));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(688));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(689));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(689));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(690));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(690));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(691));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(691));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(692));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(692));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(693));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(693));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(694));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(695));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(694));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(695));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(696));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(10857));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(697));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(698));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(699));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(10858));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(701));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(696));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(10857));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(697));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(698));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(699));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(10858));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(701));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(702));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(703));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(702));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(703));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(704));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(705));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(704));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(705));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(706));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(706));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(707));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(707));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(708));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(708));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(709));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(709));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(710));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(711));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(710));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(711));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(712));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(712));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(713));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(714));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(715));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(713));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(714));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(715));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(716));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(717));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(718));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(716));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(717));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(718));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(719));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(720));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(719));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(720));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(721));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(721));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(722));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(722));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(10091));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(10091));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(10092));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(10092));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(723));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(723));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(724));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(10843));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(724));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(10843));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(10844));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(10844));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(10845));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(10845));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(10003));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(10004));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(730));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(10003));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(10004));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(730));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(10838));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(10839));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(10838));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(10839));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(731));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(732));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(731));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(732));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(10005));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(10006));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(735));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(10005));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(10006));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(735));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(10007));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(10008));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(738));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(10007));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(10008));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(738));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(739));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(740));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(739));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(740));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(741));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(742));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(741));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(742));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(743));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(744));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(743));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(744));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(745));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(746));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(745));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(746));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(10009));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(748));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(10009));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(748));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(749));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(750));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(749));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(750));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(10010));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(752));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(10010));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(752));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(10011));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(754));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(10011));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(754));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(755));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(756));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(755));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(756));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(10012));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(10013));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(759));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(10012));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(10013));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(759));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(760));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(761));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(760));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(761));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(762));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(763));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(762));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(763));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(764));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(765));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(764));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(765));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(766));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(767));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(766));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(767));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(768));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(769));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(768));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(769));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(10014));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(771));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(10014));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(771));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(772));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(772));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(773));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(773));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(774));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(774));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(775));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(10840));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(777));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(778));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(779));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(780));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(781));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(782));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(783));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(784));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(785));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(786));
-	D2WinTextBoxAddLineUnicode(sghPopupText, (const WORD *)D2LangStrGetStringByIndex(787));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(775));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(10840));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(777));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(778));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(779));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(780));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(781));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(782));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(783));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(784));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(785));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(786));
+	D2WinTextBoxAddLineUnicode(sghPopupText, StrGetStringByIndex(787));
 	D2WinTextBoxAddColorLineUTF(sghPopupText, " ", 0);
-	sghPopupClose = (D2WINCONTROL *)D2WinCreateChild(&gatControls[150]);
+	sghPopupClose = D2WinCreateChild(&gatControls[150]);
 	D2WinSetEscapeButton(sghPopupClose);
 	gfPopupOpen = TRUE;
 	D2WinTextBoxSetTop(sghPopupText, 0);

@@ -1,14 +1,14 @@
 LIBRARY D2Net
 EXPORTS
     ?D2NetGetRemoteConnection@@YGKXZ @10017 NONAME
-    ?ClientReceiveGameMessage@@YGHPAEK@Z @10007 NONAME
+    ?D2NetClientReceiveGameMessage@@YGHPAEK@Z @10007 NONAME
     ?D2NetGetCltSysMsg@@YGHPAEK@Z @10008 NONAME
     D2NetOrdinal10005@12 @10005 NONAME
-    ?ClientPollConnect@@YGHXZ @10025 NONAME
+    ?D2NetClientPollConnect@@YGHXZ @10025 NONAME
     ?D2NetClientInit@@YGKHPBD@Z @10000 NONAME
-    ?ServerSetMaxConnections@@YGXK@Z @10026 NONAME
-    ?ServerSetBlocking@@YGKK@Z @10023 NONAME
-    ?ServerInit@@YGPAUQSERVER@@HH@Z @10003 NONAME
-    ?ServerShutdown@@YAXXZ @10004 NONAME
+    ?D2NetServerSetMaxConnections@@YGXK@Z @10026 NONAME
+    ?D2NetServerSetBlocking@@YGKK@Z @10023 NONAME
+    ?D2NetServerInit@@YGPAUQSERVER@@HH@Z @10003 NONAME
+    ?D2NetServerShutdown@@YAXXZ @10004 NONAME
     ?D2NetClientClose@@YGHXZ @10001 NONAME
     ?D2NetGetServerMessageSize@@YIHPBEHPAH@Z @10030 NONAME

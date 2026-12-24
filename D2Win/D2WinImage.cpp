@@ -1,11 +1,12 @@
 #define D2_THIS_FILE "C:\\Projects\\Diablo2\\Source\\D2Win\\Src\\D2WinImage.cpp"
 #include "D2Win.h"
-#include "D2Macros.h"
+#include "D2CMP.h"
+#include "Macros.h"
 
 BOOL __fastcall D2WinImageDraw(D2WINIMAGE *ptImageData);
 static BOOL __stdcall D2WinImageMouseDown(_PARAMS *ptMsg);
 
-D2WINIMAGE * __fastcall D2WinImageCreate(int nX, int nY, int nWidth, int nHeight, HCELFILE hCelFile, PFNWINMSG pfnCallback, D2WINHOTSPOT *ptHotSpots, PFNWINMSG pfnKey)
+D2WINIMAGE *__fastcall D2WinImageCreate(int nX, int nY, int nWidth, int nHeight, HCELFILE hCelFile, PFNWINMSG pfnCallback, D2WINHOTSPOT *ptHotSpots, PFNWINMSG pfnKey)
 {
 	D2WINIMAGE *ptImageData;
 
@@ -34,8 +35,11 @@ D2WINIMAGE * __fastcall D2WinImageCreate(int nX, int nY, int nWidth, int nHeight
 	return ptImageData;
 }
 
-BOOL __stdcall D2WinImageSetCelFile(D2WINIMAGE *ptImageData, HCELFILE hCelFile, D2WINHOTSPOT *ptHotSpots)
+BOOL __stdcall D2WinImageSetCelFile(void *hChild, HCELFILE hCelFile, D2WINHOTSPOT *ptHotSpots)
 {
+	D2WINIMAGE *ptImageData;
+
+	ptImageData = (D2WINIMAGE *)hChild;
 #line 62
 	D2ASSERT(ptImageData->eType == D2WIN_IMAGE);
 	ptImageData->hCelFile = hCelFile;
@@ -43,8 +47,11 @@ BOOL __stdcall D2WinImageSetCelFile(D2WINIMAGE *ptImageData, HCELFILE hCelFile, 
 	return TRUE;
 }
 
-BOOL __stdcall D2WinImageSetPosition(D2WINIMAGE *ptImageData, int nX, int nY)
+BOOL __stdcall D2WinImageSetPosition(void *hChild, int nX, int nY)
 {
+	D2WINIMAGE *ptImageData;
+
+	ptImageData = (D2WINIMAGE *)hChild;
 #line 75
 	D2ASSERT(ptImageData->eType == D2WIN_IMAGE);
 	ptImageData->nX = nX;
@@ -52,15 +59,20 @@ BOOL __stdcall D2WinImageSetPosition(D2WINIMAGE *ptImageData, int nX, int nY)
 	return TRUE;
 }
 
-DWORD __fastcall D2WinImageDestroy(D2WINIMAGE *ptImageData)
+DWORD __fastcall D2WinImageDestroy(void *hChild)
 {
+	D2WINIMAGE *ptImageData;
+
+	ptImageData = (D2WINIMAGE *)hChild;
 	return D2WinMainFreeChild(ptImageData);
 }
 
-BOOL __stdcall D2WinImageSetCel(D2WINIMAGE *ptImageData, int nCel)
+BOOL __stdcall D2WinImageSetCel(void *hChild, int nCel)
 {
 	int nLast;
+	D2WINIMAGE *ptImageData;
 
+	ptImageData = (D2WINIMAGE *)hChild;
 #line 97
 	D2ASSERT(ptImageData->eType == D2WIN_IMAGE);
 	nLast = (int)D2CMPCelFileGetNumFrames(ptImageData->hCelFile);
@@ -72,16 +84,22 @@ BOOL __stdcall D2WinImageSetCel(D2WINIMAGE *ptImageData, int nCel)
 	return TRUE;
 }
 
-BOOL __stdcall D2WinImageSetDrawMode(D2WINIMAGE *ptImageData, DWORD dwDrawMode)
+BOOL __stdcall D2WinImageSetDrawMode(void *hChild, DWORD dwDrawMode)
 {
+	D2WINIMAGE *ptImageData;
+
+	ptImageData = (D2WINIMAGE *)hChild;
 #line 115
 	D2ASSERT(ptImageData->eType == D2WIN_IMAGE);
 	ptImageData->dwDrawMode = 5;
 	return TRUE;
 }
 
-int __stdcall D2WinImageGetCels(D2WINIMAGE *ptImageData)
+int __stdcall D2WinImageGetCels(void *hChild)
 {
+	D2WINIMAGE *ptImageData;
+
+	ptImageData = (D2WINIMAGE *)hChild;
 #line 127
 	D2ASSERT(ptImageData->eType == D2WIN_IMAGE);
 	return (int)D2CMPCelFileGetNumFrames(ptImageData->hCelFile);
@@ -113,7 +131,7 @@ BOOL __fastcall D2WinImageDraw(D2WINIMAGE *ptImageData)
 		{
 			for (nCol = 0; nCol < nCols; nCol++)
 			{
-				D2gfxScaleDrawCel(&tCelContext, nLeft + nCol * 256, nY + 256, -1, ptImageData->dwDrawMode, 0);
+				D2GfxScaleDrawCel(&tCelContext, nLeft + nCol * 256, nY + 256, -1, ptImageData->dwDrawMode, 0);
 				tCelContext.dwFrame++;
 			}
 			nY += 256;
@@ -122,7 +140,7 @@ BOOL __fastcall D2WinImageDraw(D2WINIMAGE *ptImageData)
 		{
 			for (nCol = 0; nCol < nCols; nCol++)
 			{
-				D2gfxScaleDrawCel(&tCelContext, nLeft + nCol * 256, ptImageData->nY, -1, ptImageData->dwDrawMode, 0);
+				D2GfxScaleDrawCel(&tCelContext, nLeft + nCol * 256, ptImageData->nY, -1, ptImageData->dwDrawMode, 0);
 				tCelContext.dwFrame++;
 			}
 		}

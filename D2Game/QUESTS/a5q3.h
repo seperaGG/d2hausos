@@ -19,7 +19,7 @@ BOOL __fastcall A5Q3TestWaiting(GAME *ptGame);
 void __fastcall A5Q3NpcSeen(GAME *ptGame);
 void __fastcall A5Q3ObjInitFrozenNpc(OBJINIT *ptInit);
 BOOL __fastcall A5Q3OperateFrozenNpc(OBJOPERATE *pObjectParam);
-void __fastcall A5Q3ObjectPreset(GAME *ptGame, UNIT *hObject, void *pSource);
-void __fastcall A5Q3ObjectPresetB(GAME *ptGame, UNIT *hObject, void *pSource);
+void __fastcall A5Q3ObjectPreset(GAME *ptGame, UNIT *hObject, PRESETFILELIST *pSource);
+void __fastcall A5Q3ObjectPresetB(GAME *ptGame, UNIT *hObject, PRESETFILELIST *pSource);
 
 #endif

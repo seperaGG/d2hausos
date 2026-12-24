@@ -47,7 +47,7 @@ static void __fastcall ViewUpdateShakeSound(int nShake);
 void __fastcall ViewEndShake(void);
 
 #define WALL2_DRAW(ptSeed, nBound) \
-	((nBound) ? (int)D2CommonSeedRand(ptSeed, nBound) : 0)
+	((nBound) ? (int)SeedRand(ptSeed, nBound) : 0)
 
 void __fastcall ViewInitGouraudTables(void)
 {
@@ -285,7 +285,7 @@ void __fastcall ViewCalcGamePosition(DWORD hView, int nX, int nY, int *plGameX, 
 	D2ASSERT(plGameX);
 #line 468
 	D2ASSERT(plGameY);
-	D2CommonEnvComputeTileBoundsPair(((CLIENTVIEW *)hView)->nX + nX, ((CLIENTVIEW *)hView)->nY + nY, plGameX, plGameY);
+	EnvComputeTileBoundsPair(((CLIENTVIEW *)hView)->nX + nX, ((CLIENTVIEW *)hView)->nY + nY, plGameX, plGameY);
 }
 
 void __fastcall ViewUpdate(DWORD hView, DWORD dwArg)
@@ -326,8 +326,8 @@ static void ViewDrawStars(void)
 
 	if (!sgfStarsMade)
 	{
-		D2CommonSeedInit(sgptViewSeed);
-		D2CommonSeedSet(sgptViewSeed, D2CommonSeedInvent(sgdwScreenShakeStart));
+		SeedInit(sgptViewSeed);
+		SeedSet(sgptViewSeed, SeedInvent(sgdwScreenShakeStart));
 		for (i = 0; i < 8; i++)
 		{
 			nGrey = i * 128 / 7 + 128;
@@ -347,7 +347,7 @@ static void ViewDrawStars(void)
 		sgfStarsMade = TRUE;
 	}
 	for (i = 0; i < 256; i++)
-		D2gfxScaleDrawLine(sganNightStarPosX[i], sganNightStarPosY[i], sganNightStarPosX[i], sganNightStarPosY[i], sgabViewStarGrey[i], 255);
+		D2GfxScaleDrawLine(sganNightStarPosX[i], sganNightStarPosY[i], sganNightStarPosX[i], sganNightStarPosY[i], sgabViewStarGrey[i], 255);
 	ViewMoveStars();
 }
 
@@ -366,26 +366,26 @@ void __fastcall ViewDrawWorld(DWORD dwView)
 
 	if (!hView->tRect.right && !hView->tRect.bottom)
 		return;
-	D2gfxScaleApply();
-	sgdwScaleMode = D2gfxScaleGet();
+	D2GfxScaleApply();
+	sgdwScaleMode = D2GfxScaleGet();
 	if (D2GfxGetPerspective())
 	{
 		ptUnit = UnitGetPlayer();
-		nX = (int)D2CommonUnitGetXFixed(ptUnit);
-		nY = (int)D2CommonUnitGetYFixed(ptUnit);
+		nX = (int)UnitGetXFixed(ptUnit);
+		nY = (int)UnitGetYFixed(ptUnit);
 		int nShakeX = 0;
 		int nShakeY = 0;
 		if (sgnShakeAmplitude)
 		{
 			nShakeX = sgnShakeOffsetX << 16;
 			nShakeY = sgnShakeOffsetY << 16;
-			D2CommonEnvScreenToTilePair(&nShakeX, &nShakeY);
+			EnvScreenToTilePair(&nShakeX, &nShakeY);
 			nX += nShakeX;
 			nY += nShakeY;
 		}
-		D2gfxScaleSetPerspectiveCenter(nX, nY);
+		D2GfxScaleSetPerspectiveCenter(nX, nY);
 	}
-	dwFrame = GameGetFrame();
+	dwFrame = GameGetFrameNumber();
 	if (dwFrame > sgdwLastDrawFrame)
 	{
 		sgdwLastDrawFrame = dwFrame;
@@ -393,7 +393,7 @@ void __fastcall ViewDrawWorld(DWORD dwView)
 	}
 	DWallUpdateFrameLight();
 	ptPlayer = UnitGetPlayer();
-	hRoom = D2CommonUnitGetPathRoom(ptPlayer);
+	hRoom = UnitGetPathRoom(ptPlayer);
 	if (D2CommonDungeonRoomGetLevelId(hRoom) == 74)
 		ViewDrawStars();
 	if (D2CommonDungeonRoomGetLevelId(hRoom) == 120)
@@ -415,7 +415,7 @@ void __fastcall ViewDrawWorld(DWORD dwView)
 		DFloorDrawTilesAbove(dwView);
 	if (sgfDrawLightMap)
 		DLightMapHandToRenderer();
-	D2gfxScaleReset();
+	D2GfxScaleReset();
 	EnvDrawWeather();
 	DWallDrawCover();
 }
@@ -425,15 +425,15 @@ void __fastcall ViewMakeStar(int nStar, BOOL fRight)
 	if (fRight)
 		sganNightStarPosX[nStar] = (int)(D2CommonSeedNext(sgptViewSeed) & 7) + gnViewWidth - 1;
 	else
-		sganNightStarPosX[nStar] = (int)D2CommonSeedRand(sgptViewSeed, gnViewWidth);
-	sganNightStarPosY[nStar] = (int)D2CommonSeedRand(sgptViewSeed, gnVisibleHeight);
-	sganViewStarSpeed[nStar] = -1 - (int)D2CommonSeedRand(sgptViewSeed, 5);
-	sgabViewStarGrey[nStar] = sgabViewGrey[D2CommonSeedRand(sgptViewSeed, 8) & 255];
+		sganNightStarPosX[nStar] = (int)SeedRand(sgptViewSeed, gnViewWidth);
+	sganNightStarPosY[nStar] = (int)SeedRand(sgptViewSeed, gnVisibleHeight);
+	sganViewStarSpeed[nStar] = -1 - (int)SeedRand(sgptViewSeed, 5);
+	sgabViewStarGrey[nStar] = sgabViewGrey[SeedRand(sgptViewSeed, 8) & 255];
 }
 
 void __fastcall ViewDrawSummit(UNIT *ptPlayer)
 {
-	static int nStartX = (int)D2CommonUnitGetScreenX(ptPlayer);
+	static int nStartX = (int)UnitGetScreenX(ptPlayer);
 	D2CELCONTEXT tCel;
 	char szFile[260];
 	int nPixel, nTile, nX;
@@ -444,7 +444,7 @@ void __fastcall ViewDrawSummit(UNIT *ptPlayer)
 		sgbSummitStartSet = TRUE;
 		nStartX = 10063;
 	}
-	sgnViewSummitScroll = (int)D2CommonUnitGetScreenX(ptPlayer) - nStartX;
+	sgnViewSummitScroll = (int)UnitGetScreenX(ptPlayer) - nStartX;
 	nPixel = sgnViewSummitScroll / 8;
 	nX = nPixel % 256;
 	nTile = nPixel / 256 % 4;
@@ -467,45 +467,45 @@ void __fastcall ViewDrawSummit(UNIT *ptPlayer)
 	{
 		tCel.hCelFile = sghViewSummit;
 		tCel.dwFrame = nTile;
-		D2gfxScaleDrawCel(&tCel, nX, 256, -1, 5, 0);
+		D2GfxScaleDrawCel(&tCel, nX, 256, -1, 5, 0);
 		tCel.dwFrame = (nTile + 1) % 4;
-		D2gfxScaleDrawCel(&tCel, nX + 256, 256, -1, 5, 0);
+		D2GfxScaleDrawCel(&tCel, nX + 256, 256, -1, 5, 0);
 		tCel.dwFrame = (nTile + 2) % 4;
-		D2gfxScaleDrawCel(&tCel, nX + 512, 256, -1, 5, 0);
+		D2GfxScaleDrawCel(&tCel, nX + 512, 256, -1, 5, 0);
 		tCel.dwFrame = (nTile + 3) % 4;
-		D2gfxScaleDrawCel(&tCel, nX + 768, 256, -1, 5, 0);
+		D2GfxScaleDrawCel(&tCel, nX + 768, 256, -1, 5, 0);
 		if (nX > 0)
 		{
 			tCel.dwFrame = (nTile + 3) % 4;
-			D2gfxScaleDrawCel(&tCel, nX - 256, 256, -1, 5, 0);
+			D2GfxScaleDrawCel(&tCel, nX - 256, 256, -1, 5, 0);
 		}
 		tCel.dwFrame = nTile + 4;
-		D2gfxScaleDrawCel(&tCel, nX, 512, -1, 5, 0);
+		D2GfxScaleDrawCel(&tCel, nX, 512, -1, 5, 0);
 		tCel.dwFrame = (nTile + 1) % 4 + 4;
-		D2gfxScaleDrawCel(&tCel, nX + 256, 512, -1, 5, 0);
+		D2GfxScaleDrawCel(&tCel, nX + 256, 512, -1, 5, 0);
 		tCel.dwFrame = (nTile + 2) % 4 + 4;
-		D2gfxScaleDrawCel(&tCel, nX + 512, 512, -1, 5, 0);
+		D2GfxScaleDrawCel(&tCel, nX + 512, 512, -1, 5, 0);
 		tCel.dwFrame = (nTile + 3) % 4 + 4;
-		D2gfxScaleDrawCel(&tCel, nX + 768, 512, -1, 5, 0);
+		D2GfxScaleDrawCel(&tCel, nX + 768, 512, -1, 5, 0);
 		if (nX > 0)
 		{
 			tCel.dwFrame = (nTile + 3) % 4 + 4;
-			D2gfxScaleDrawCel(&tCel, nX - 256, 512, -1, 5, 0);
+			D2GfxScaleDrawCel(&tCel, nX - 256, 512, -1, 5, 0);
 		}
 		if (D2GfxGetResolution() == 2)
 		{
 			tCel.dwFrame = nTile + 8;
-			D2gfxScaleDrawCel(&tCel, nX, 768, -1, 5, 0);
+			D2GfxScaleDrawCel(&tCel, nX, 768, -1, 5, 0);
 			tCel.dwFrame = (nTile + 1) % 4 + 8;
-			D2gfxScaleDrawCel(&tCel, nX + 256, 768, -1, 5, 0);
+			D2GfxScaleDrawCel(&tCel, nX + 256, 768, -1, 5, 0);
 			tCel.dwFrame = (nTile + 2) % 4 + 8;
-			D2gfxScaleDrawCel(&tCel, nX + 512, 768, -1, 5, 0);
+			D2GfxScaleDrawCel(&tCel, nX + 512, 768, -1, 5, 0);
 			tCel.dwFrame = (nTile + 3) % 4 + 8;
-			D2gfxScaleDrawCel(&tCel, nX + 768, 768, -1, 5, 0);
+			D2GfxScaleDrawCel(&tCel, nX + 768, 768, -1, 5, 0);
 			if (nX > 0)
 			{
 				tCel.dwFrame = (nTile + 3) % 4 + 8;
-				D2gfxScaleDrawCel(&tCel, nX - 256, 768, -1, 5, 0);
+				D2GfxScaleDrawCel(&tCel, nX - 256, 768, -1, 5, 0);
 			}
 		}
 	}
@@ -513,13 +513,13 @@ void __fastcall ViewDrawSummit(UNIT *ptPlayer)
 	{
 		if (!sgbCloudsMade)
 		{
-			D2CommonSeedInit(sgptViewCloudSeed);
-			D2CommonSeedSet(sgptViewCloudSeed, D2CommonSeedInvent(GetTickCount()));
+			SeedInit(sgptViewCloudSeed);
+			SeedSet(sgptViewCloudSeed, SeedInvent(GetTickCount()));
 			for (i = 0; i < 10; i++)
 			{
-				sganCloudX[i] = (int)D2CommonSeedRand(sgptViewCloudSeed, gnViewWidth * 16);
-				sganViewCloudY[i] = (int)D2CommonSeedRand(sgptViewCloudSeed, 250);
-				sganViewCloudSpeed[i] = (int)D2CommonSeedRand(sgptViewCloudSeed, 16) + 8;
+				sganCloudX[i] = (int)SeedRand(sgptViewCloudSeed, gnViewWidth * 16);
+				sganViewCloudY[i] = (int)SeedRand(sgptViewCloudSeed, 250);
+				sganViewCloudSpeed[i] = (int)SeedRand(sgptViewCloudSeed, 16) + 8;
 			}
 			sgbCloudsMade = TRUE;
 		}
@@ -529,7 +529,7 @@ void __fastcall ViewDrawSummit(UNIT *ptPlayer)
 			if (sganCloudX[i] > (gnViewWidth + 368) * 16)
 			{
 				sganCloudX[i] = -5888;
-				sganViewCloudY[i] = (int)D2CommonSeedRand(sgptViewCloudSeed, 300);
+				sganViewCloudY[i] = (int)SeedRand(sgptViewCloudSeed, 300);
 			}
 		}
 		for (i = 0; i < 10; i++)
@@ -537,9 +537,9 @@ void __fastcall ViewDrawSummit(UNIT *ptPlayer)
 			tCel.hCelFile = sghViewCloud;
 			nX = sganCloudX[i] / 16;
 			tCel.dwFrame = 0;
-			D2gfxScaleDrawCel(&tCel, nX, sganViewCloudY[i], 3722304989, 3, 0);
+			D2GfxScaleDrawCel(&tCel, nX, sganViewCloudY[i], 3722304989, 3, 0);
 			tCel.dwFrame = 1;
-			D2gfxScaleDrawCel(&tCel, nX + 256, sganViewCloudY[i], 3722304989, 3, 0);
+			D2GfxScaleDrawCel(&tCel, nX + 256, sganViewCloudY[i], 3722304989, 3, 0);
 		}
 	}
 }

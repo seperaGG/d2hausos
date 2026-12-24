@@ -82,7 +82,7 @@ typedef float(__stdcall *PFNENVANGLE)(int nAngle);
 #define FogCosine ((PFNENVANGLE)D2QSSocketCosine)
 #define FogSine ((PFNENVANGLE)D2QSSocketSine)
 
-#define D2ASSERTEXPR(e) ((e) ? (void)0 : (FogErrorManagerAssert(#e, D2_THIS_FILE, __LINE__), exit(-1)))
+#define D2ASSERTEXPR(e) ((e) ? (void)0 : (ErrorManagerAssert(#e, D2_THIS_FILE, __LINE__), exit(-1)))
 #define NUMBER_OF_RAIN_STATES 4
 #define NUM_SNOW_SHAPES 8
 #define NUM_ENVIRONMENTS 4
@@ -110,12 +110,12 @@ static const RECT sgatEnvSnowLine[9] =
 
 static __inline int EnvRand(D2SEED *ptSeed, DWORD dwMax)
 {
-	return dwMax ? D2CommonSeedRand(ptSeed, dwMax) : 0;
+	return dwMax ? SeedRand(ptSeed, dwMax) : 0;
 }
 
 static __inline int EnvRandRange(D2SEED *ptSeed, int nBase, DWORD dwRange)
 {
-	return nBase + (dwRange ? D2CommonSeedRand(ptSeed, dwRange) : 0);
+	return nBase + (dwRange ? SeedRand(ptSeed, dwRange) : 0);
 }
 
 int __fastcall EnvStartActWeather(BOOL fForce);
@@ -159,7 +159,7 @@ static __inline void EnvSetLevelSnow(DWORD dwLevel)
 	case 112:
 		sgnEnvSnowWind = sgnEnvSnowWindCopy = 42;
 		sgnEnvSnowRange = sgnEnvSnowRangeCopy = 170;
-		sgnEnvPeak = D2CommonSeedRand(ptSeed, 56) + 32;
+		sgnEnvPeak = SeedRand(ptSeed, 56) + 32;
 		sgnEnvWanted = sgnEnvPeak;
 		break;
 	case 117:
@@ -167,7 +167,7 @@ static __inline void EnvSetLevelSnow(DWORD dwLevel)
 		sgnEnvSnowRange = 56;
 		sgnEnvSnowWindCopy = 28;
 		sgnEnvSnowRangeCopy = 56;
-		sgnEnvPeak = D2CommonSeedRand(ptSeed, 112) + 32;
+		sgnEnvPeak = SeedRand(ptSeed, 112) + 32;
 		sgnEnvWanted = sgnEnvPeak;
 		break;
 	case 120:
@@ -186,7 +186,7 @@ static __inline void EnvSetLevelSnow(DWORD dwLevel)
 		if (sgfEnvSnow)
 			sgfEnvStorm = FALSE;
 		else
-			sgfEnvStorm = D2CommonSeedRand(ptSeed, 1) != 0;
+			sgfEnvStorm = SeedRand(ptSeed, 1) != 0;
 		return;
 	}
 }
@@ -219,7 +219,7 @@ void __fastcall EnvSetRainState(int eState)
 		break;
 	case 1:
 		EnvStartActWeather(FALSE);
-		sgnEnvPeak = D2CommonSeedRand((D2SEED *)&hCtrlUnit->tSeed, 224) + 32;
+		sgnEnvPeak = SeedRand((D2SEED *)&hCtrlUnit->tSeed, 224) + 32;
 		break;
 	case 2:
 		EnvSetLevelSnow(D2CommonDungeonRoomGetLevelId(UnitGetControlRoom()));
@@ -249,16 +249,16 @@ static __inline void EnvInitWind(void)
 	if (hCtrlUnit)
 	{
 		ptSeed = (D2SEED *)&hCtrlUnit->tSeed;
-		sgnEnvTurn = D2CommonSeedRand(ptSeed, 375) + 125;
-		sgnEnvFlash = D2CommonSeedRand(ptSeed, 1500) + 500;
-		nA = D2CommonSeedRand(ptSeed, 71) + 92;
+		sgnEnvTurn = SeedRand(ptSeed, 375) + 125;
+		sgnEnvFlash = SeedRand(ptSeed, 1500) + 500;
+		nA = SeedRand(ptSeed, 71) + 92;
 		sgnEnvAngle = nA;
 		sgnEnvAngleTo = nA;
 	}
 	else
 	{
 #line 399
-		FogErrorManagerLog("Env problem with latency at line %d of file %s", __LINE__, D2_THIS_FILE);
+		ErrorManagerLog("Env problem with latency at line %d of file %s", __LINE__, D2_THIS_FILE);
 		sgnEnvTurn = 312;
 		sgnEnvFlash = 1250;
 		sgnEnvAngle = 127;
@@ -283,7 +283,7 @@ int __fastcall EnvStartActWeather(BOOL fForce)
 	if (!hRoom)
 		return 0;
 	dwLevel = D2CommonDungeonRoomGetLevelId(hRoom);
-	if (D2CommonDrlgGetActNum(0, dwLevel) != 4)
+	if (DrlgGetActNum(0, dwLevel) != 4)
 	{
 		EnvStopSnow();
 		EnvInitWind();
@@ -309,7 +309,7 @@ int __fastcall EnvStartActWeather(BOOL fForce)
 		nDry = 0;
 		break;
 	}
-	if ((int)D2CommonSeedRand(ptSeed, 100) < nDry && !fForce)
+	if ((int)SeedRand(ptSeed, 100) < nDry && !fForce)
 	{
 		EnvStopSnow();
 		return 0;
@@ -342,9 +342,9 @@ void __fastcall EnvLoadLevel(DWORD dwLevel)
 	sgadwEnvPhaseLen[1] = 250;
 	sgadwEnvPhaseLen[2] = 3000;
 	sgadwEnvPhaseLen[3] = 125;
-	if (D2CommonDrlgGetActNum(0, dwLevel) == 2)
+	if (DrlgGetActNum(0, dwLevel) == 2)
 		sgadwEnvPhaseLen[2] = sgadwEnvPhaseLen[2] * 3;
-	if (D2CommonDrlgGetActNum(0, dwLevel) == 4)
+	if (DrlgGetActNum(0, dwLevel) == 4)
 		sgadwEnvPhaseLen[2] = sgadwEnvPhaseLen[2] * 3;
 	sgadwEnvPhaseRand[1] = 250;
 	sgadwEnvPhaseRand[2] = 3000;
@@ -495,17 +495,17 @@ void __fastcall EnvAddSplash(int nX, int nY, int nGameX, int nGameY)
 	tSplash = (ENVSPLASH *)sgptEnvSplashes->pbElements + (short)((int)dwHandle >> 16);
 	if (D2GfxGetPerspective())
 	{
-		tSplash->nX = (D2CommonSeedRand(ptSeed, 5) << 16) + nGameX;
-		tSplash->nY = (D2CommonSeedRand(ptSeed, 5) << 16) + nGameY;
+		tSplash->nX = (SeedRand(ptSeed, 5) << 16) + nGameX;
+		tSplash->nY = (SeedRand(ptSeed, 5) << 16) + nGameY;
 	}
 	else
 	{
-		nRow = D2CommonSeedRand(ptSeed, 80);
+		nRow = SeedRand(ptSeed, 80);
 		nHalf = nRow - 40;
 		if (nHalf < 0)
 			nHalf = -nHalf;
 		nHalf = 80 - (int)((DWORD)nHalf << 1);
-		nDraw = nHalf * 2 != 0 ? D2CommonSeedRand(ptSeed, nHalf * 2) : 0;
+		nDraw = nHalf * 2 != 0 ? SeedRand(ptSeed, nHalf * 2) : 0;
 		tSplash->nX = nDraw - nHalf + nX;
 		tSplash->nY = nRow + nY;
 	}
@@ -534,16 +534,16 @@ void __fastcall EnvAddBubble(int nX, int nY, int nGameX, int nGameY)
 	tSplash = (ENVSPLASH *)sgptEnvBubbles->pbElements + (short)((int)dwHandle >> 16);
 	if (D2GfxGetPerspective())
 	{
-		tSplash->nX = ((D2CommonSeedRand(ptSeed, 5) - 2) << 16) + nGameX;
-		tSplash->nY = ((D2CommonSeedRand(ptSeed, 5) - 2) << 16) + nGameY;
+		tSplash->nX = ((SeedRand(ptSeed, 5) - 2) << 16) + nGameX;
+		tSplash->nY = ((SeedRand(ptSeed, 5) - 2) << 16) + nGameY;
 	}
 	else
 	{
-		nRow = D2CommonSeedRand(ptSeed, 80);
+		nRow = SeedRand(ptSeed, 80);
 		nDist = nRow - 40;
 		nHalf = nDist < 0 ? -nDist : nDist;
 		nHalf = 80 - (int)((DWORD)nHalf << 1);
-		nDraw = nHalf * 2 != 0 ? D2CommonSeedRand(ptSeed, nHalf * 2) : 0;
+		nDraw = nHalf * 2 != 0 ? SeedRand(ptSeed, nHalf * 2) : 0;
 		tSplash->nX = nDraw - nHalf + nX;
 		tSplash->nY = nY + nRow - 30;
 	}
@@ -557,14 +557,14 @@ static __inline void EnvGetLevelWeather(BOOL *pfRain, BOOL *pfBubbles)
 	UNIT *ptUnit;
 	DWORD hLevel;
 
-	ptUnit = UnitGetPlayer();
+	ptUnit = UnitGetControlUnit();
 	*pfRain = FALSE;
 	*pfBubbles = FALSE;
 	if (ptUnit)
 	{
-		hLevel = D2CommonDungeonRoomGetLevelId(D2CommonUnitGetPathRoom(ptUnit));
-		*pfRain = D2CommonLvlTblsGetRain(hLevel) != 0;
-		*pfBubbles = D2CommonLvlTblsGetMud(hLevel) != 0;
+		hLevel = D2CommonDungeonRoomGetLevelId(UnitGetPathRoom(ptUnit));
+		*pfRain = LvlTblsGetRain(hLevel) != 0;
+		*pfBubbles = LvlTblsGetMud(hLevel) != 0;
 	}
 }
 
@@ -685,7 +685,7 @@ void __fastcall EnvUpdateWeather(void)
 		FogDataArraysReset(sgptEnvBubbles);
 	sgfEnvRained = fRain;
 	sgfEnvBubbled = fBubbles;
-	dwTick = GameGetFrame();
+	dwTick = GameGetFrameNumber();
 	hCtrlUnit = UnitGetPlayer();
 #line 1349
 	D2ASSERT(hCtrlUnit);
@@ -725,7 +725,7 @@ static __inline void EnvGetSnowColorOf(DWORD dwLevelUnused, BOOL fLight, int nSi
 	int nPeriodOfDay;
 	int nShade;
 
-	nPeriodOfDay = D2CommonEnvGetCycleValue(ghAct);
+	nPeriodOfDay = EnvGetCycleValue(ghAct);
 #line 852
 	D2ASSERTEXPR(nPeriodOfDay >= 0 && nPeriodOfDay < NUM_ENVIRONMENTS);
 	if (pbAlpha)
@@ -772,12 +772,12 @@ void __fastcall EnvAddDrop(D2SEED *ptSeed)
 	tParticle->nX = EnvRand(ptSeed, gnScreenWidth);
 	tParticle->nYEnd = EnvRand(ptSeed, gnScreenHeight - 87) + 40;
 	tParticle->nY = EnvRand(ptSeed, tParticle->nYEnd + 20) - 20;
-	tParticle->nPhase = D2CommonSeedRand(ptSeed, 512);
+	tParticle->nPhase = SeedRand(ptSeed, 512);
 	flDepth = (float)(tParticle->nYEnd - 40) / (gnScreenHeight - 87);
 	if (sgfEnvSnow)
 	{
 		tParticle->bAlpha = 255;
-		if ((int)D2CommonSeedRand(ptSeed, 100) < 15)
+		if ((int)SeedRand(ptSeed, 100) < 15)
 			tParticle->nLinger = 1;
 		else
 			tParticle->nLinger = 1;
@@ -790,8 +790,8 @@ void __fastcall EnvAddDrop(D2SEED *ptSeed)
 	}
 	else
 	{
-		dwColor = D2CommonSeedRand(ptSeed, 12);
-		switch ((DWORD)D2CommonEnvGetCycleValue(ghAct))
+		dwColor = SeedRand(ptSeed, 12);
+		switch ((DWORD)EnvGetCycleValue(ghAct))
 		{
 		case 2:
 			tParticle->bColor = sgabEnvColor2[dwColor];
@@ -837,13 +837,13 @@ void __fastcall EnvUpdateWind(D2SEED *ptSeed)
 	{
 		if (sgfEnvSnow)
 		{
-			sgnEnvTurn = D2CommonSeedRand(ptSeed, 875) + 250;
+			sgnEnvTurn = SeedRand(ptSeed, 875) + 250;
 			sgnEnvAngleTo = EnvRandRange(ptSeed, sgnEnvSnowWind, sgnEnvSnowRange);
 		}
 		else
 		{
-			sgnEnvTurn = D2CommonSeedRand(ptSeed, 375) + 125;
-			sgnEnvAngleTo = D2CommonSeedRand(ptSeed, 71) + 92;
+			sgnEnvTurn = SeedRand(ptSeed, 375) + 125;
+			sgnEnvAngleTo = SeedRand(ptSeed, 71) + 92;
 		}
 	}
 	if (sgfEnvStorm)
@@ -880,16 +880,16 @@ void __fastcall EnvDrawWeather(void)
 			}
 			else
 			{
-				nX = D2CommonSeedRand(ptSeed, 1500) + 500;
+				nX = SeedRand(ptSeed, 1500) + 500;
 				sgfEnvSecondFlash = 0;
 				sgnEnvFlash = nX;
 				if (sgfEnvThunder)
 				{
-					dwInst = SoundInstCreateOrReuse(202, NULL, D2CommonSeedRand(ptSeed, 50) + 25, 0, 0);
+					dwInst = SoundInstCreateOrReuse(202, NULL, SeedRand(ptSeed, 50) + 25, 0, 0);
 					if (dwInst)
 					{
-						nY = D2CommonSeedRand(ptSeed, 400);
-						SoundInstSetHandlePlace(dwInst, D2CommonSeedRand(ptSeed, 400) - 200, nY - 200, 0);
+						nY = SeedRand(ptSeed, 400);
+						SoundInstSetHandlePlace(dwInst, SeedRand(ptSeed, 400) - 200, nY - 200, 0);
 					}
 				}
 				else
@@ -915,7 +915,7 @@ void __fastcall EnvDrawWeather(void)
 				nLeft = nQuarter * 2;
 				break;
 			}
-			D2gfxScaleFillSpan(nLeft, 0, nRight, nBottom, 255, 5);
+			D2GfxScaleFillSpan(nLeft, 0, nRight, nBottom, 255, 5);
 			return;
 		}
 	}
@@ -950,9 +950,9 @@ void __fastcall EnvDrawWeather(void)
 			if (ptParticle->nSize >= NUM_SNOW_SHAPES || ptParticle->nSize < 0)
 				continue;
 			ptLine = &sgatEnvSnowLine[ptParticle->nSize];
-			D2gfxScaleDrawLine(ptParticle->nX + ptLine->left, ptParticle->nY + ptLine->top, ptParticle->nX + ptLine->right, ptParticle->nY + ptLine->bottom, ptParticle->bColor, ptParticle->bAlpha);
+			D2GfxScaleDrawLine(ptParticle->nX + ptLine->left, ptParticle->nY + ptLine->top, ptParticle->nX + ptLine->right, ptParticle->nY + ptLine->bottom, ptParticle->bColor, ptParticle->bAlpha);
 			ptLine = &sgatEnvSnowLine[ptParticle->nSize + 1];
-			D2gfxScaleDrawLine(ptParticle->nX + ptLine->left, ptParticle->nY + ptLine->top, ptParticle->nX + ptLine->right, ptParticle->nY + ptLine->bottom, ptParticle->bColor, ptParticle->bAlpha);
+			D2GfxScaleDrawLine(ptParticle->nX + ptLine->left, ptParticle->nY + ptLine->top, ptParticle->nX + ptLine->right, ptParticle->nY + ptLine->bottom, ptParticle->bColor, ptParticle->bAlpha);
 		}
 		else if (ptParticle->fLanded)
 		{
@@ -962,7 +962,7 @@ void __fastcall EnvDrawWeather(void)
 			nY = ptParticle->nY;
 			if (nY < 0 || nY >= nBottom)
 				continue;
-			D2gfxScaleDrawLine(nX, nY, nX, nY, ptParticle->bColor, ptParticle->bAlpha);
+			D2GfxScaleDrawLine(nX, nY, nX, nY, ptParticle->bColor, ptParticle->bAlpha);
 		}
 		else
 		{
@@ -983,7 +983,7 @@ void __fastcall EnvDrawWeather(void)
 				if (nX2 < nLeft || nX2 >= nRight || nY2 < 0 || nY2 >= nBottom)
 					continue;
 			}
-			D2gfxScaleDrawLine(nX, nY, nX2, nY2, ptParticle->bColor, ptParticle->bAlpha);
+			D2GfxScaleDrawLine(nX, nY, nX2, nY2, ptParticle->bColor, ptParticle->bAlpha);
 		}
 	}
 }
@@ -1024,15 +1024,15 @@ void __fastcall EnvDrawCelArray(DATAARRAY *ptArray, HCELFILE *phCelFiles)
 		{
 			int nX, nY;
 
-			if (D2gfxScaleTestPerspectiveRange(tSplash->nX, tSplash->nY))
+			if (D2GfxScaleTestPerspectiveRange(tSplash->nX, tSplash->nY))
 			{
-				D2gfxScaleProjectPoint(tSplash->nX, tSplash->nY, 0, &nX, &nY);
+				D2GfxScaleProjectPoint(tSplash->nX, tSplash->nY, 0, &nX, &nY);
 				nX += nShift;
 				if (nX >= nLeft && nX < nRight && nY >= 0 && nY < nBottom)
 				{
 					tContext.hCelFile = phCelFiles[tSplash->nWhichRain];
 					tContext.dwFrame = tSplash->nFrame;
-					if (D2gfxScaleDrawCel(&tContext, nX, nY, -1, 3, 0))
+					if (D2GfxScaleDrawCel(&tContext, nX, nY, -1, 3, 0))
 						continue;
 				}
 			}
@@ -1046,7 +1046,7 @@ void __fastcall EnvDrawCelArray(DATAARRAY *ptArray, HCELFILE *phCelFiles)
 				continue;
 			tContext.hCelFile = phCelFiles[tSplash->nWhichRain];
 			tContext.dwFrame = tSplash->nFrame;
-			D2gfxScaleDrawCel(&tContext, nDrawX, nDrawY, -1, 3, 0);
+			D2GfxScaleDrawCel(&tContext, nDrawX, nDrawY, -1, 3, 0);
 		}
 	}
 }

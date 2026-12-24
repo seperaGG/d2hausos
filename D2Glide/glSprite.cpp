@@ -1,9 +1,9 @@
 #define D2_THIS_FILE "C:\\Projects\\Diablo2\\Source\\D2Glide\\Src\\glSprite.cpp"
 #include "glCore.h"
 #include "glCaches.h"
-#include "StormImports.h"
+#include "Storm.h"
 #include "D2GlideImports.h"
-#include "D2Macros.h"
+#include "Macros.h"
 #include "glMinMax.h"
 
 #define DECOMPRESSION_BUFFER_SIZE 65536
@@ -71,7 +71,7 @@ void __fastcall GlideSpriteOpen(void)
 	sgpbDecompressionBuffer = (BYTE *)D2ALLOC2(65536);
 #line 77
 	sgpbHighlightBuffer = (BYTE *)D2ALLOC2(65536);
-	CelSetHardwareFree((PFNFREEHARDWARE)GlideSpriteCelFreed);
+	D2CMPCelSetHardwareFree((PFNFREEHARDWARE)GlideSpriteCelFreed);
 	sgfSpriteTmuByCache = FALSE;
 	sgnSpriteTmu = gnTmuCount > 1;
 	if (gnTmuCount > 1 && !GlideIsInGame())
@@ -100,12 +100,12 @@ static void __fastcall GlideSpriteCelFreed(GLTEXLOCATION *ptLocations)
 	int nItem;
 	int i;
 
-	for (i = 5; i; i--, ptLocations++)
+	for (i = 0; i < 5; i++)
 	{
-		nCache = ptLocations->nWhichCache - 1;
+		nCache = ptLocations[i].nWhichCache - 1;
 		if (nCache < 0)
 			continue;
-		nItem = ptLocations->nIndex - 1;
+		nItem = ptLocations[i].nIndex - 1;
 		if (nItem < 0)
 			continue;
 		((GLTEXCACHEITEM *)gatTextureCache[nCache].tItems)[nItem].ptLocations = NULL;
@@ -117,15 +117,15 @@ static inline void GlideSpriteGetInfo(GLSPRITEINFO *ptInfo, D2CELCONTEXT *ptCelC
 #line 206
 	D2ASSERT(ptCelContext->hCel);
 	ptInfo->ptCelContext = ptCelContext;
-	ptInfo->nWidth = CelGetWidth(ptCelContext->hCel);
-	ptInfo->nXOffset = CelGetOffsetX(ptCelContext->hCel);
-	ptInfo->nHeight = CelGetHeight(ptCelContext->hCel);
-	ptInfo->nYOffset = CelGetOffsetY(ptCelContext->hCel);
+	ptInfo->nWidth = D2CMPCelGetWidth(ptCelContext->hCel);
+	ptInfo->nXOffset = D2CMPCelGetOffsetX(ptCelContext->hCel);
+	ptInfo->nHeight = D2CMPCelGetHeight(ptCelContext->hCel);
+	ptInfo->nYOffset = D2CMPCelGetOffsetY(ptCelContext->hCel);
 }
 
 static inline BOOL GlideSpriteLoadInfo(GLSPRITEINFO *ptInfo, D2CELCONTEXT *ptCelContext)
 {
-	if (!SpriteCacheGetContextCel(ptCelContext, 0, 1))
+	if (!D2CMPSpriteCacheGetContextCel(ptCelContext, 0, 1))
 		return FALSE;
 	GlideSpriteGetInfo(ptInfo, ptCelContext);
 	return TRUE;
@@ -372,7 +372,7 @@ static BOOL __fastcall GlideSpriteLoadTexture(GLSPRITEINFO *ptInfo, const BYTE *
 
 #line 301
 	D2ASSERT(ptInfo->ptCelContext->hCel);
-	ptLocations = (GLTEXLOCATION *)CelGetSlot(ptInfo->ptCelContext->hCel);
+	ptLocations = (GLTEXLOCATION *)D2CMPCelGetSlot(ptInfo->ptCelContext->hCel);
 	nAsked = nSlot;
 	if (nSlot == 4)
 		nSlot = 1;
@@ -416,10 +416,10 @@ static BOOL __fastcall GlideSpriteLoadTexture(GLSPRITEINFO *ptInfo, const BYTE *
 		{
 		case 1:
 		case 4:
-			CelContextDraw(ptInfo->ptCelContext, -ptInfo->nXOffset, ptInfo->nTexHeight - ptInfo->nYOffset - 1, 0, 0, sgpbDecompressionBuffer, ptInfo->nTexHeight, ptInfo->nTexWidth, 0, 0, pbPreMap);
+			D2CMPCelContextDraw(ptInfo->ptCelContext, -ptInfo->nXOffset, ptInfo->nTexHeight - ptInfo->nYOffset - 1, 0, 0, sgpbDecompressionBuffer, ptInfo->nTexHeight, ptInfo->nTexWidth, 0, 0, pbPreMap);
 			break;
 		case 2:
-			CelContextDraw(ptInfo->ptCelContext, -ptInfo->nXOffset, ptInfo->nTexHeight - ptInfo->nYOffset - 1, 0, 0, sgpbDecompressionBuffer, ptInfo->nTexHeight, ptInfo->nTexWidth, 0, 0, pbPreMap);
+			D2CMPCelContextDraw(ptInfo->ptCelContext, -ptInfo->nXOffset, ptInfo->nTexHeight - ptInfo->nYOffset - 1, 0, 0, sgpbDecompressionBuffer, ptInfo->nTexHeight, ptInfo->nTexWidth, 0, 0, pbPreMap);
 			pbTo = sgpbDecompressionBuffer;
 			pbMap = gptEnvInfo->pbColorMap;
 			for (n = 0; n < ptInfo->nTexSize; n++)
@@ -430,7 +430,7 @@ static BOOL __fastcall GlideSpriteLoadTexture(GLSPRITEINFO *ptInfo, const BYTE *
 			}
 			break;
 		case 3:
-			CelContextDraw(ptInfo->ptCelContext, 1 - ptInfo->nXOffset, ptInfo->nTexHeight - ptInfo->nYOffset - 2, 0, 0, sgpbDecompressionBuffer, ptInfo->nTexHeight, ptInfo->nTexWidth, 0, 0, 0);
+			D2CMPCelContextDraw(ptInfo->ptCelContext, 1 - ptInfo->nXOffset, ptInfo->nTexHeight - ptInfo->nYOffset - 2, 0, 0, sgpbDecompressionBuffer, ptInfo->nTexHeight, ptInfo->nTexWidth, 0, 0, 0);
 #line 429
 			D2ASSERT(sgpbHighlightBuffer);
 #line 430
@@ -612,7 +612,7 @@ void __fastcall GlideSpriteDrawRows(D2CELCONTEXT *ptCelContext, int nX, int nY, 
 	float fPerTexel;
 
 	GlideSpriteSetAlpha(nMode);
-	if (!SpriteCacheGetContextCel(ptCelContext, 0, 1))
+	if (!D2CMPSpriteCacheGetContextCel(ptCelContext, 0, 1))
 		return;
 	GlideSpriteGetInfo(&tInfo, ptCelContext);
 	GlideSpriteSetTexSize(&tInfo);
@@ -701,7 +701,7 @@ void __fastcall GlideSpriteDrawClipped(D2CELCONTEXT *ptCelContext, int nX, int n
 	float fPerTexelV;
 
 	GlideSpriteSetAlpha(nMode);
-	if (!SpriteCacheGetContextCel(ptCelContext, 0, 1))
+	if (!D2CMPSpriteCacheGetContextCel(ptCelContext, 0, 1))
 		return;
 	GlideSpriteGetInfo(&tInfo, ptCelContext);
 	GlideSpriteSetTexSize(&tInfo);
@@ -777,7 +777,7 @@ void __fastcall GlideSpriteDrawShadow(D2CELCONTEXT *ptCelContext, int nX, int nY
 	float fBottom;
 	float fX;
 
-	if (!SpriteCacheGetContextCel(ptCelContext, 0, 1))
+	if (!D2CMPSpriteCacheGetContextCel(ptCelContext, 0, 1))
 		return;
 	ptInfo = &tInfo;
 	GlideSpriteGetInfo(ptInfo, ptCelContext);
@@ -865,7 +865,7 @@ void __fastcall GlideSpriteDrawHighlight(D2CELCONTEXT *ptCelContext, int nX, int
 	GLSPRITEINFO tInfo;
 
 	GlideSpriteSetAlpha(0);
-	if (!SpriteCacheGetContextCel(ptCelContext, 0, 1))
+	if (!D2CMPSpriteCacheGetContextCel(ptCelContext, 0, 1))
 		return;
 	GlideSpriteGetInfo(&tInfo, ptCelContext);
 	tInfo.nWidth += 2;

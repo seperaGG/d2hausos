@@ -506,13 +506,12 @@ void __fastcall PresetFreeFile(PTPRESETDS1 *pptFile)
 	PTPRESETCACHE ptNode;
 	PTPRESETCACHE ptPrev;
 
-	if (!*pptFile)
+	if (*pptFile == NULL)
 		return;
 	sLockPresetCache();
 	ptPrev = NULL;
 	for (ptNode = sgptPresetCache; ptNode && ptNode->ptFile != *pptFile; ptNode = ptNode->ptNext)
 		ptPrev = ptNode;
-	D2_OPAQUE(ptNode);
 	InterlockedDecrement(&ptNode->lRefCount);
 	if (ptNode && ptNode->lRefCount <= 0)
 	{

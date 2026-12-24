@@ -1,13 +1,13 @@
 LIBRARY D2Sound
 EXPORTS
-    @D2soundOrdinal10034@4 @10034 NONAME
-    @D2soundOrdinal10069@0 @10069 NONAME
-    @D2soundOrdinal10042@0 @10042 NONAME
-    @D2soundOrdinal10039@4 @10039 NONAME
-    @D2soundOrdinal10037@0 @10037 NONAME
-    @D2soundOrdinal10040@0 @10040 NONAME
-    @D2soundOrdinal10038@4 @10038 NONAME
-    @D2soundOrdinal10036@0 @10036 NONAME
-    @D2soundOrdinal10027@4 @10027 NONAME
-    @D2soundOrdinal10031@0 @10031 NONAME
-    @D2soundOrdinal10029@4 @10029 NONAME
+    ?D2SoundSmpMusicSetState@@YIXK@Z @10034 NONAME
+    ?D2SoundGetOptionsMusic@@YIKXZ @10069 NONAME
+    ?D2SoundFastFadeAll@@YIXXZ @10042 NONAME
+    ?D2SoundFastPlay@@YIXPBD@Z @10039 NONAME
+    ?D2SoundFastShutdown@@YIXXZ @10037 NONAME
+    ?D2SoundFastIsPlaying@@YIHXZ @10040 NONAME
+    ?D2SoundFastLoad@@YIXPBD@Z @10038 NONAME
+    ?D2SoundFastInit@@YIXXZ @10036 NONAME
+    ?D2SoundSmpSetMasterVolume@@YIXH@Z @10027 NONAME
+    ?D2SoundSmpMusicStop@@YIXXZ @10031 NONAME
+    ?D2SoundSmpFadeOutMaster@@YIXH@Z @10029 NONAME

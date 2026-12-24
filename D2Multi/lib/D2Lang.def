@@ -1,15 +1,15 @@
 LIBRARY D2Lang
 EXPORTS
-    @D2LangOrdinal10004@4 @10004 NONAME
+    ?StrGetStringByIndex@@YIPAUUnicode@@G@Z @10004 NONAME
     ?unicode2Win@Unicode@@SIPADPADPBU1@H@Z
     ??_FUnicode@@QAEXXZ
-    @D2LangOrdinal10001@0 @10001 NONAME
-    @D2LangOrdinal10007@0 @10007 NONAME
+    ?StrDeleteTable@@YIXXZ @10001 NONAME
+    ?StrGetUseLanguage@@YI?AW4ELANGUAGE@@XZ @10007 NONAME
     ?win2Unicode@Unicode@@SIPAU1@PAU1@PBDH@Z
-    @D2LangOrdinal10000@12 @10000 NONAME
+    ?StrNewTable@@YIHPAUHD2ARCHIVE__@@PBDH@Z @10000 NONAME
     ?toUnicode@Unicode@@SIPAU1@PAU1@PBDH@Z
     ?strlen@Unicode@@SIHPBU1@@Z
-    D2LangOrdinal10012@16 @10012 NONAME
+    ?StrFormatUInt64Suffix@@YGXPAUUnicode@@_KH@Z @10012 NONAME
     ?strcat@Unicode@@SIPAU1@PAU1@PBU1@@Z
     ?strcpy@Unicode@@SIPAU1@PAU1@PBU1@@Z
     ??0Unicode@@QAE@G@Z DATA

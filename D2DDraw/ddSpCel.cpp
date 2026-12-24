@@ -1,7 +1,7 @@
 #define D2_THIS_FILE "C:\\Projects\\Diablo2\\Source\\D2DDraw\\Src\\ddSpCel.cpp"
 #include "ddCore.h"
 #include "D2DDrawImports.h"
-#include "D2Macros.h"
+#include "Macros.h"
 #include "ddCel.h"
 
 static DWORD sgadwEnvKind[8] = {2, 2, 2, 1, 1, 0, 1, 0};
@@ -57,7 +57,7 @@ BOOL __fastcall DdDrawCel(D2CELCONTEXT *ptCelContext, int nX, int nY, DWORD dwCo
 	const BYTE *pbColorMap;
 	const BYTE *pbBlend;
 
-	if (!SpriteCacheGetContextCel(ptCelContext, 0, 1))
+	if (!D2CMPSpriteCacheGetContextCel(ptCelContext, 0, 1))
 		return FALSE;
 	ptCel = ptCelContext->hCel;
 	if (!DdCelIsVisible(ptCel, nX, nY, FALSE))
@@ -69,7 +69,7 @@ BOOL __fastcall DdDrawCel(D2CELCONTEXT *ptCelContext, int nX, int nY, DWORD dwCo
 		pbColorMap = gptEnvInfo->apbColorMaps[nColor >> 3];
 	if (nMode == 7)
 		pbColorMap = gptEnvInfo->pbBrightColorMap;
-	CelContextDraw(ptCelContext, nX, nY, gnDdClipLeft, gnDdClipRight, gpbSurface, gnBufferHeight, gnBufferWidth, pbColorMap, pbBlend, pbPreMap);
+	D2CMPCelContextDraw(ptCelContext, nX, nY, gnDdClipLeft, gnDdClipRight, gpbSurface, gnBufferHeight, gnBufferWidth, pbColorMap, pbBlend, pbPreMap);
 	return TRUE;
 }
 
@@ -82,7 +82,7 @@ BOOL __fastcall DdDrawCelPreMap(D2CELCONTEXT *ptCelContext, int nX, int nY, DWOR
 	const BYTE *pbPreMap;
 	const BYTE *pbBlend;
 
-	if (!SpriteCacheGetContextCel(ptCelContext, 0, 1))
+	if (!D2CMPSpriteCacheGetContextCel(ptCelContext, 0, 1))
 		return FALSE;
 	ptCel = ptCelContext->hCel;
 	if (!DdCelIsVisible(ptCel, nX, nY, FALSE))
@@ -97,6 +97,6 @@ BOOL __fastcall DdDrawCelPreMap(D2CELCONTEXT *ptCelContext, int nX, int nY, DWOR
 		pbColorMap = gptEnvInfo->pbBrightColorMap;
 	if (nPreMap)
 		pbPreMap = gptEnvInfo->apbPreMaps[nPreMap];
-	CelContextDraw(ptCelContext, nX, nY, gnDdClipLeft, gnDdClipRight, gpbSurface, gnBufferHeight, gnBufferWidth, pbColorMap, pbBlend, pbPreMap);
+	D2CMPCelContextDraw(ptCelContext, nX, nY, gnDdClipLeft, gnDdClipRight, gpbSurface, gnBufferHeight, gnBufferWidth, pbColorMap, pbBlend, pbPreMap);
 	return TRUE;
 }

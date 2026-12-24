@@ -3,7 +3,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "StormImports.h"
+#include "Storm.h"
 #include "FogLocalSafesock.h"
 #include "Safesock.h"
 
@@ -28,29 +28,31 @@ void __fastcall SafesockSetFileOptions(DWORD dwOption, DWORD dwOption2)
 	StormSetOption(3, &dwValue, sizeof(dwValue));
 }
 
-DWORD __fastcall SafesockOpenStormFile(DWORD dwFileName, DWORD dwFileHandleOut)
+BOOL __fastcall SafesockOpenStormFile(const char *pszFileName, HANDLE *phFile)
 {
-	return StormSFileOpenFile(dwFileName, dwFileHandleOut);
+	return SFileOpenFile(pszFileName, phFile);
 }
 
-DWORD __fastcall SafesockCloseStormFile(DWORD dwArg)
+BOOL __fastcall SafesockCloseStormFile(HANDLE hFile)
 {
-	return StormOrdinal253(dwArg);
+	return SFileCloseFile(hFile);
 }
 
-DWORD __fastcall SafesockReadStormFile(DWORD dwFile, DWORD dwBuffer, DWORD dwBytes, DWORD dwBytesReadOut, DWORD dwOverlapped, DWORD dwCallback, DWORD dwPriority)
+BOOL __fastcall SafesockReadStormFile(HANDLE hFile, void *pBuffer, DWORD dwBytes, DWORD *pdwRead, OVERLAPPED *ptOverlapped, FILECALLBACK *ptCallback, int nPriority)
 {
-	return StormSFileReadFileEx(dwFile, dwBuffer, dwBytes, dwBytesReadOut, dwOverlapped, dwPriority, dwCallback);
-}
-DWORD __fastcall SafesockGetStormFileSize(DWORD dwFile, DWORD dwFileSizeHighOut)
-{
-	return StormSFileGetFileSize(dwFile, dwFileSizeHighOut);
+	return SFileReadFileEx2(hFile, pBuffer, dwBytes, pdwRead, ptOverlapped, nPriority, ptCallback);
 }
 
-DWORD __fastcall SafesockSetStormFilePointer(DWORD dwFile, DWORD dwDistance, DWORD dwDistanceHighOut, DWORD dwMethod)
+DWORD __fastcall SafesockGetStormFileSize(HANDLE hFile, DWORD *pdwFileSizeHigh)
 {
-	return StormSFileSetFilePointer(dwFile, dwDistance, dwDistanceHighOut, dwMethod);
+	return SFileGetFileSize(hFile, pdwFileSizeHigh);
 }
+
+DWORD __fastcall SafesockSetStormFilePointer(HANDLE hFile, LONG lDistance, LONG *plDistanceHigh, DWORD dwMethod)
+{
+	return SFileSetFilePointer(hFile, lDistance, plDistanceHigh, dwMethod);
+}
+
 HANDLE __fastcall SafesockCreateFile(LPCSTR pszFileName, DWORD dwDesiredAccess, DWORD dwShareMode, LPSECURITY_ATTRIBUTES lpSecurityAttributes, DWORD dwCreationDisposition, DWORD dwFlagsAndAttributes, HANDLE hTemplateFile)
 {
 	return CreateFileA(pszFileName, dwDesiredAccess, dwShareMode, lpSecurityAttributes, dwCreationDisposition, dwFlagsAndAttributes, hTemplateFile);
@@ -167,7 +169,7 @@ BOOL __fastcall SafesockGetSavePath(char *pszPath, DWORD dwSize)
 	if (!*pszPath)
 	{
 		SafesockGetInstallPath(pszPath, dwSize);
-		StormSStrAppend(pszPath, "Save\\", dwSize);
+		SStrAppend(pszPath, "Save\\", dwSize);
 		SRegSaveString("Diablo II", "Save Path", 0, pszPath);
 	}
 	SafesockAddBackslash(pszPath, dwSize);

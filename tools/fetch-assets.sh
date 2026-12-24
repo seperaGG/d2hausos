@@ -2,9 +2,9 @@
 # fetch-assets.sh DIR : download the proprietary build inputs (icons, Storm's key and palette, the data tables)
 # from the d2hausos-assets repository into DIR, fresh on every build. The assets repository has one branch per game
 # version (v1.00, v1.01, v1.02, v1.03, v1.04b; 1.04c, 1.05, 1.05b, 1.06 and 1.06b read the v1.04b assets: none of the files
-# the 1.04c - 1.06b builds read differs, docs/v105/q105fp.md, docs/v105b/q105be.md, docs/v106/q106fp.md, docs/V106B.md;
-# 1.07 reads v1.07: v1.04b's files plus its two new expansion icons, Game/rsrc/103.ico and DiabloII/rsrc/101.ico,
-# docs/v107/q107b.md); BRANCH below defaults to the version this checkout builds, and D2_ASSETS_BRANCH names another one. DIR becomes a shallow copy of that
+# the 1.04c - 1.06b builds read differs;
+# 1.07 reads v1.07: v1.04b's files plus its two new expansion icons, Game/rsrc/103.ico and DiabloII/rsrc/101.ico);
+# BRANCH below defaults to the version this checkout builds, and D2_ASSETS_BRANCH names another one. DIR becomes a shallow copy of that
 # branch's latest commit; a DIR that is already a copy (of any branch) is moved to it, nothing of the old branch left.
 # D2_ASSETS_URL overrides the repository. The build reads DIR/<Module>/<section>/.
 set -e

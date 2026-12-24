@@ -1,9 +1,9 @@
 LIBRARY Storm
 EXPORTS
-    StormOrdinal403@16 @403 NONAME
-    StormOrdinal401@16 @401 NONAME
-    StormOrdinal494@8 @494 NONAME
-    StormOrdinal501@12 @501 NONAME
-    StormOrdinal423@16 @423 NONAME
-    StormOrdinal426@16 @426 NONAME
-    StormOrdinal571@8 @571 NONAME
+    SMemFree@16 @403 NONAME
+    SMemAlloc@16 @401 NONAME
+    SMemZero@8 @494 NONAME
+    SStrCopy@12 @501 NONAME
+    SRegLoadValue@16 @423 NONAME
+    SRegSaveValue@16 @426 NONAME
+    SStrChr@8 @571 NONAME

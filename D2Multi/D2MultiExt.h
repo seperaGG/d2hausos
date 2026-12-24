@@ -70,14 +70,14 @@ struct INIT_PARAMS
 	DWORD dwComInt;
 	BYTE abGameToken[4];
 	char szRealm[24];
-	BYTE bGamePassword;
-	BYTE field_21b[279];
+	char szGamePassword[24];
+	char szGameDescription[256];
 	BYTE bSkipToBnet;
 	BYTE bConnectMode;
 	BYTE bShownLogo;
 	BYTE field_335;
-	BYTE abChannel[32];
-	BYTE abFirstChannel[32];
+	char szChannel[32];
+	char szFirstChannel[32];
 };
 #pragma pack(pop)
 
@@ -158,45 +158,7 @@ struct BNAD
 	DWORD dwBytes;
 };
 
-struct D2QSSOCKET;
-typedef void(__fastcall *D2MCPWORDCALLBACK)(WORD wValue, BYTE *pbData);
-typedef void(__fastcall *D2MCPLADDERCALLBACK)(DWORD dwCount, DWORD dwSize, BYTE *pbEntries);
-typedef void(__fastcall *D2MCPNEWSCALLBACK)(DWORD dwType, DWORD dwLength, BYTE *pbData);
-struct D2MCPGAMECREATE
-{
-	char szGameName[16];
-	char szPassword[16];
-	char szDescription[32];
-	DWORD dwFlags;
-	BYTE field_44;
-	BYTE bLevelDifference;
-	BYTE bMaxPlayers;
-};
-
-struct D2MCPGAMEQUERY
-{
-	char field_00[20];
-	DWORD dwFlags;
-};
-
-struct D2MCPGAMEINFO
-{
-	BOOL fTrailingData;
-	WORD wToken;
-	WORD unobserved_06;
-	DWORD dwGameKey;
-	DWORD dwElapsedSeconds;
-	BYTE bLevel;
-	BYTE bLevelDifference;
-	BYTE bMaxPlayers;
-	BYTE unobserved_13;
-	DWORD dwNumPlayers;
-	DWORD dwStatus;
-	char szGameName[16];
-	char szDescription[32];
-	WORD awClasses[16];
-	WORD awLevels[16];
-	char aszPlayerNames[16][16];
-};
+struct D2MCPGAMECREATE;
+struct D2MCPGAMEINFO;
 
 #endif

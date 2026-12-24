@@ -31,81 +31,32 @@ extern "C" DWORD __stdcall FogOrdinal10151(DWORD, DWORD);
 #define FogSafesockResolve(pszHost) \
 	((const char *)FogOrdinal10015((DWORD)(pszHost)))
 
-#define FogQServerCreate(nMode, nNumMsgLists, nPort, fForce98, pfnParse, pfnAccept, pfnClose, pfnLocalSend) \
-	((void *)FogOrdinal10149((DWORD)(nMode), (DWORD)(nNumMsgLists), (DWORD)(nPort), (DWORD)(fForce98),      \
-		(DWORD)(pfnParse), (DWORD)(pfnAccept), (DWORD)(pfnClose), (DWORD)(pfnLocalSend)))
-
-#define FogQServerDestroy(ptServer, pbData, nBytes) \
-	((BOOL)FogOrdinal10152((DWORD)(ptServer), (DWORD)(pbData), (DWORD)(nBytes)))
-
-#define FogQServerWait(ptServer, dwMilliseconds) \
-	FogOrdinal10154((DWORD)(ptServer), (DWORD)(dwMilliseconds))
-
-#define FogQServerGetMessage(ptServer, nMsgType, pbBuffer, dwBuffSize) \
-	((int)FogOrdinal10156((DWORD)(ptServer), (DWORD)(nMsgType), (DWORD)(pbBuffer), (DWORD)(dwBuffSize)))
-
-#define FogQServerSend(ptServer, hSocket, pbData, nBytes) \
-	((int)FogOrdinal10157((DWORD)(ptServer), (DWORD)(hSocket), (DWORD)(pbData), (DWORD)(nBytes)))
-
-#define FogQServerGetAddressString(ptServer, hSocket, pszAddress) \
-	FogOrdinal10159((DWORD)(ptServer), (DWORD)(hSocket), (DWORD)(pszAddress))
-
-#define FogQServerDisconnect(ptServer, hSocket) \
-	FogOrdinal10162((DWORD)(ptServer), (DWORD)(hSocket))
-
-#define FogQServerClose(ptServer, hSocket) \
-	FogOrdinal10165((DWORD)(ptServer), (DWORD)(hSocket))
-
-#define FogQServerSetBlockHook(ptServer, pfnHook) \
-	FogOrdinal10170((DWORD)(ptServer), (DWORD)(pfnHook))
-
-#define FogQServerSetUnusedHook(ptServer, pfnHook) \
-	FogOrdinal10171((DWORD)(ptServer), (DWORD)(pfnHook))
-
-#define FogQServerSetClientValue(ptServer, hSocket, dwValue) \
-	FogOrdinal10172((DWORD)(ptServer), (DWORD)(hSocket), (DWORD)(dwValue))
-
-#define FogQServerGetClientValue(ptServer, hSocket) \
-	FogOrdinal10173((DWORD)(ptServer), (DWORD)(hSocket))
-
-#define FogQServerInject(ptServer, pbData, nBytes, hSocket) \
-	((BOOL)FogOrdinal10175((DWORD)(ptServer), (DWORD)(pbData), (DWORD)(nBytes), (DWORD)(hSocket)))
-
-#define FogQServerPump(ptServer, dwMilliseconds) \
-	((BOOL)FogOrdinal10177((DWORD)(ptServer), (DWORD)(dwMilliseconds)))
-
-#define FogQServerSetBlocking(ptServer, fBlocking) \
-	((BOOL)FogOrdinal10178((DWORD)(ptServer), (DWORD)(fBlocking)))
-
-#define FogQServerSetAddressLimit(ptServer, dwLimit) \
-	FogOrdinal10151((DWORD)(ptServer), (DWORD)(dwLimit))
-
-#define FogErrorManagerAssertRaw FogOrdinal10023
-#define FogErrorManagerHaltRaw FogOrdinal10024
-#define FogErrorManagerAllocRaw FogOrdinal10042
-#define FogErrorManagerFreeRaw FogOrdinal10043
+#define ErrorManagerAssertRaw FogOrdinal10023
+#define ErrorManagerHaltRaw FogOrdinal10024
+#define ErrorManagerAllocRaw FogOrdinal10042
+#define ErrorManagerFreeRaw FogOrdinal10043
 
 extern "C" DWORD __cdecl FogOrdinal10026(...);
-#define FogErrorManagerAlloc(nSize, pszFile, nLine, nUnused) \
+#define ErrorManagerAlloc(nSize, pszFile, nLine, nUnused) \
 	((void *)FogOrdinal10042((DWORD)(nSize), (DWORD)(pszFile), (DWORD)(nLine), (DWORD)(nUnused)))
 extern "C" DWORD __fastcall FogOrdinal10102(DWORD, DWORD);
 extern "C" DWORD __fastcall FogOrdinal10103(DWORD);
 extern "C" DWORD __fastcall FogOrdinal10104(DWORD, DWORD, DWORD, DWORD, DWORD, DWORD, DWORD);
 extern "C" DWORD __fastcall FogOrdinal10105(DWORD, DWORD);
 extern "C" DWORD __fastcall FogOrdinal10106(DWORD, DWORD, DWORD, DWORD);
-#define FogErrorManagerError(nLevel, pszMessage, pszFile, nLine) \
+#define ErrorManagerError(nLevel, pszMessage, pszFile, nLine) \
 	FogOrdinal10026((DWORD)(nLevel), (DWORD)(pszMessage), (DWORD)(pszFile), (DWORD)(nLine))
-#define FogErrorManagerHalt(pszMessage, pszFile, nLine) \
+#define ErrorManagerHalt(pszMessage, pszFile, nLine) \
 	FogOrdinal10024((const char *)(pszMessage), (const char *)(pszFile), (int)(nLine))
-#define FogErrorManagerAssertRaw FogOrdinal10023
-#define FogErrorManagerHaltRaw FogOrdinal10024
-#define FogErrorManagerAllocRaw FogOrdinal10042
-#define FogErrorManagerFreeRaw FogOrdinal10043
-#define FogSafesockOpenStormFileRaw FogOrdinal10102
-#define FogSafesockCloseStormFileRaw FogOrdinal10103
-#define FogSafesockReadStormFileRaw FogOrdinal10104
-#define FogSafesockGetStormFileSizeRaw FogOrdinal10105
-#define FogSafesockSetStormFilePointerRaw FogOrdinal10106
+#define ErrorManagerAssertRaw FogOrdinal10023
+#define ErrorManagerHaltRaw FogOrdinal10024
+#define ErrorManagerAllocRaw FogOrdinal10042
+#define ErrorManagerFreeRaw FogOrdinal10043
+#define SafesockOpenStormFileRaw FogOrdinal10102
+#define SafesockCloseStormFileRaw FogOrdinal10103
+#define SafesockReadStormFileRaw FogOrdinal10104
+#define SafesockGetStormFileSizeRaw FogOrdinal10105
+#define SafesockSetStormFilePointerRaw FogOrdinal10106
 
 extern "C" DWORD __cdecl FogOrdinal10018(...);
 extern "C" DWORD __cdecl FogOrdinal10022(...);
@@ -120,23 +71,22 @@ extern "C" DWORD __fastcall FogOrdinal10045(DWORD, DWORD, DWORD, DWORD, DWORD);
 extern "C" DWORD __fastcall FogOrdinal10046(DWORD, DWORD, DWORD, DWORD, DWORD);
 extern "C" __declspec(dllimport) DWORD gdwBitMasks[];
 #define FogDataArraysSprintf FogOrdinal10018
-#define FogErrorManagerGetSysInfo() ((void *)FogOrdinal10022())
-#define FogErrorManagerWarnRaw FogOrdinal10025
-#define FogErrorManagerLog FogOrdinal10029
-#define FogAsyncDataLoadRaw FogOrdinal10091
+#define ErrorManagerWarnRaw FogOrdinal10025
+#define ErrorManagerLog FogOrdinal10029
+#define AsyncDataLoadRaw FogOrdinal10091
 #define FogAsyncDataIsLoaded(ptAsyncData) ((BOOL)((DWORD(__fastcall *)(DWORD))FogOrdinal10092)((DWORD)(ptAsyncData)))
 #define FogAsyncDataGetBuffer(ptAsyncData) ((BYTE *)((DWORD(__fastcall *)(DWORD))FogOrdinal10094)((DWORD)(ptAsyncData)))
 #define FogAsyncDataGetSize(ptAsyncData) ((DWORD(__fastcall *)(DWORD))FogOrdinal10095)((DWORD)(ptAsyncData))
-#define FogAsyncDataFree(ptAsyncData) ((DWORD(__fastcall *)(DWORD))FogOrdinal10097)((DWORD)(ptAsyncData))
-#define FogErrorManagerPoolAllocRaw FogOrdinal10045
-#define FogErrorManagerPoolFreeRaw FogOrdinal10046
-#define FogSafesockOpenStormFile(dwFileName, dwFileHandleOut) \
+#define AsyncDataFree(ptAsyncData) ((DWORD(__fastcall *)(DWORD))FogOrdinal10097)((DWORD)(ptAsyncData))
+#define ErrorManagerPoolAllocRaw FogOrdinal10045
+#define ErrorManagerPoolFreeRaw FogOrdinal10046
+#define SafesockOpenStormFile(dwFileName, dwFileHandleOut) \
 	FogOrdinal10102((DWORD)(dwFileName), (DWORD)(dwFileHandleOut))
-#define FogSafesockCloseStormFile(dwArg) FogOrdinal10103((DWORD)(dwArg))
-#define FogSafesockReadStormFile(dwFile, dwBuffer, dwBytes, dwBytesReadOut, dwOverlapped, dwCallback, dwUnused) \
+#define SafesockCloseStormFile(dwArg) FogOrdinal10103((DWORD)(dwArg))
+#define SafesockReadStormFile(dwFile, dwBuffer, dwBytes, dwBytesReadOut, dwOverlapped, dwCallback, dwUnused) \
 	FogOrdinal10104((DWORD)(dwFile), (DWORD)(dwBuffer), (DWORD)(dwBytes), (DWORD)(dwBytesReadOut),              \
 		(DWORD)(dwOverlapped), (DWORD)(dwCallback), (DWORD)(dwUnused))
-#define FogSafesockGetStormFileSize(dwFile, dwFileSizeHighOut) \
+#define SafesockGetStormFileSize(dwFile, dwFileSizeHighOut) \
 	FogOrdinal10105((DWORD)(dwFile), (DWORD)(dwFileSizeHighOut))
 
 #endif

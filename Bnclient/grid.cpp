@@ -1,7 +1,7 @@
 #define D2_THIS_FILE "C:\\Projects\\Diablo2\\Source\\D2BNClient\\grid.cpp"
 #include "Bnclient.h"
-#include "D2Macros.h"
-#include "StormImports.h"
+#include "Macros.h"
+#include "Storm.h"
 
 #define GRID_KEYS 3
 #define GRID_BLOCK 64
@@ -311,25 +311,25 @@ static void __fastcall GridCopyCDKey(char **ppszKey, char **ppszOwner)
 	if (ppszKey)
 	{
 #line 407
-		*ppszKey = (char *)StormSMemAlloc(sgdwCDKeyBytes, (DWORD)D2_THIS_FILE, __LINE__, 0);
+		*ppszKey = (char *)SMemAlloc(sgdwCDKeyBytes, D2_THIS_FILE, __LINE__, 0);
 		memcpy(*ppszKey, sgpCDKey, sgdwCDKeyBytes);
 	}
 	if (ppszOwner)
 	{
 #line 412
-		*ppszOwner = (char *)StormSMemAlloc(sgdwOwnerBytes, (DWORD)D2_THIS_FILE, __LINE__, 0);
+		*ppszOwner = (char *)SMemAlloc(sgdwOwnerBytes, D2_THIS_FILE, __LINE__, 0);
 		memcpy(*ppszOwner, sgpOwner, sgdwOwnerBytes);
 	}
 	if (ppszKey && !GridDecryptText(*ppszKey, sgdwCDKeyBytes))
 	{
 #line 420
-		StormSMemFree(*ppszKey, (DWORD)D2_THIS_FILE, __LINE__, 0);
+		SMemFree(*ppszKey, D2_THIS_FILE, __LINE__, 0);
 		*ppszKey = NULL;
 	}
 	if (ppszOwner && !GridDecryptText(*ppszOwner, sgdwOwnerBytes))
 	{
 #line 424
-		StormSMemFree(*ppszOwner, (DWORD)D2_THIS_FILE, __LINE__, 0);
+		SMemFree(*ppszOwner, D2_THIS_FILE, __LINE__, 0);
 		*ppszOwner = NULL;
 	}
 }
@@ -340,13 +340,13 @@ static void __fastcall GridFreeCopies(char *pszKey, char *pszOwner)
 	{
 		memset(pszKey, 0, SStrLen(pszKey));
 #line 438
-		StormSMemFree(pszKey, (DWORD)D2_THIS_FILE, __LINE__, 0);
+		SMemFree(pszKey, D2_THIS_FILE, __LINE__, 0);
 	}
 	if (pszOwner)
 	{
 		memset(pszOwner, 0, SStrLen(pszOwner));
 #line 444
-		StormSMemFree(pszOwner, (DWORD)D2_THIS_FILE, __LINE__, 0);
+		SMemFree(pszOwner, D2_THIS_FILE, __LINE__, 0);
 	}
 }
 
@@ -356,7 +356,7 @@ DWORD __fastcall GridHashCDKey(void)
 	DWORD dwHash;
 
 	GridCopyCDKey(&pszKey, NULL);
-	dwHash = StormSStrHash(pszKey, 0, 0);
+	dwHash = SStrHash(pszKey, 0, 0);
 	GridFreeCopies(pszKey, NULL);
 	return dwHash;
 }
@@ -371,7 +371,7 @@ static DWORD __fastcall GridTextBytes(const char *psz, DWORD dwMax, DWORD dwByte
 	while (dwMax--)
 	{
 		n++;
-		if (!*psz++)
+		if (*psz++ == '\0')
 			return n;
 	}
 	return 0;

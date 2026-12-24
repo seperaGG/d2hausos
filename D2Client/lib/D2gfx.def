@@ -3,7 +3,7 @@ EXPORTS
     D2gfxOrdinal10077@20 @10077 NONAME
     @D2gfxOrdinal10005@0 @10005 NONAME
     D2gfxOrdinal10034@12 @10034 NONAME
-    ?WindowShowAppBars@@YIXXZ @10040 NONAME
+    ?D2GfxWindowShowAppBars@@YIXXZ @10040 NONAME
     @D2gfxOrdinal10027@0 @10027 NONAME
     ?D2GfxTogglePerspective@@YIXXZ @10009 NONAME
     ?D2GfxToggleBlendShadow@@YIXXZ @10012 NONAME
@@ -12,13 +12,13 @@ EXPORTS
     ?D2GfxQueryRenderer@@YIHHH@Z @10042 NONAME
     ?D2GfxGetMemoryBudget@@YIKXZ @10021 NONAME
     ?D2GfxGetDisplayType@@YIHXZ @10003 NONAME
-    ?ScaleDrawText@@YAXHHPBDZZ @10069 NONAME
+    ?D2GfxScaleDrawText@@YAXHHPBDZZ @10069 NONAME
     D2gfxOrdinal10079@36 @10079 NONAME
     D2gfxOrdinal10066@20 @10066 NONAME
     @D2gfxOrdinal10016@0 @10016 NONAME
     @D2gfxOrdinal10010@0 @10010 NONAME
     D2gfxOrdinal10070@16 @10070 NONAME
-    ?ScaleFillSpanSelect@@YGXHHHHKK@Z @10056 NONAME
+    ?D2GfxScaleFillSpanSelect@@YGXHHHHKK@Z @10056 NONAME
     D2gfxOrdinal10080@20 @10080 NONAME
     D2gfxOrdinal10081@24 @10081 NONAME
     D2gfxOrdinal10082@20 @10082 NONAME
@@ -26,13 +26,13 @@ EXPORTS
     D2gfxOrdinal10055@24 @10055 NONAME
     D2gfxOrdinal10072@24 @10072 NONAME
     D2gfxOrdinal10065@8 @10065 NONAME
-    ?WindowTestFullScreen@@YIHXZ @10028 NONAME
+    ?D2GfxWindowTestFullScreen@@YIHXZ @10028 NONAME
     ?D2GfxRelease@@YIXXZ @10001 NONAME
-    ?WindowDestroy@@YIHXZ @10024 NONAME
+    ?D2GfxWindowDestroy@@YIHXZ @10024 NONAME
     @D2gfxOrdinal10045@0 @10045 NONAME
     D2gfxOrdinal10058@4 @10058 NONAME
     D2gfxOrdinal10044@16 @10044 NONAME
-    ?ScaleSetVertexColor@@YGXKKK@Z @10050 NONAME
+    ?D2GfxScaleSetVertexColor@@YGXKKK@Z @10050 NONAME
     D2gfxOrdinal10026 @10026 NONAME
     ?D2GfxEnableVSync@@YIXXZ @10020 NONAME
     ?D2GfxSetBlitParam@@YIXK@Z @10022 NONAME
@@ -43,7 +43,7 @@ EXPORTS
     @D2gfxOrdinal10059@0 @10059 NONAME
     D2gfxOrdinal10067@24 @10067 NONAME
     D2gfxOrdinal10073@24 @10073 NONAME
-    ?ScaleDrawSpriteRows@@YGXPAUD2CELCONTEXT@@HHKKK@Z @10074 NONAME
+    ?D2GfxScaleDrawSpriteRows@@YGXPAUD2CELCONTEXT@@HHKKK@Z @10074 NONAME
     ?D2GfxSetFlatLighting@@YGXH@Z @10017 NONAME
     ?D2GfxSetBlendShadow@@YGXH@Z @10014 NONAME
     ?D2GfxGetPerspectiveAllowed@@YIHXZ @10007 NONAME
@@ -51,10 +51,10 @@ EXPORTS
     ?D2GfxHasGammaControl@@YIKXZ @10019 NONAME
     D2gfxOrdinal10008@4 @10008 NONAME
     ?D2GfxTestDisplayType3D@@YIHXZ @10006 NONAME
-    ?ScaleResetPerspectiveDepth@@YIKXZ @10068 NONAME
-    ?WindowHideCursor@@YGXH@Z @10029 NONAME
+    ?D2GfxScaleResetPerspectiveDepth@@YIKXZ @10068 NONAME
+    ?D2GfxWindowHideCursor@@YGXH@Z @10029 NONAME
     ?D2GfxTestDisplayTypeGlideOrUp@@YIHXZ @10047 NONAME
     D2gfxOrdinal10041@8 @10041 NONAME
-    ?ScaleDrawSpriteShadow@@YGXPAUD2CELCONTEXT@@HK@Z @10075 NONAME
+    ?D2GfxScaleDrawSpriteShadow@@YGXPAUD2CELCONTEXT@@HK@Z @10075 NONAME
     D2gfxOrdinal10076@16 @10076 NONAME
     D2gfxOrdinal10071@28 @10071 NONAME

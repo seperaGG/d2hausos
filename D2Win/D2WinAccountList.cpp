@@ -1,8 +1,8 @@
 #define D2_THIS_FILE "C:\\Projects\\Diablo2\\Source\\D2Win\\Src\\D2WinAccountList.cpp"
 #include "D2Win.h"
-#include "D2Macros.h"
+#include "Macros.h"
 
-void __fastcall D2WinAccountListClear(D2WINACCOUNTLIST *ptListData);
+void __fastcall D2WinAccountListClear(void *hChild);
 static BOOL __fastcall D2WinAccountListDraw(D2WINACCOUNTLIST *ptListData);
 static BOOL __stdcall D2WinAccountListMouseDown(_PARAMS *ptMsg);
 
@@ -44,19 +44,24 @@ D2WINACCOUNTLIST * __fastcall D2WinAccountListCreate(int nX, int nY, int nWidth,
 	return ptListData;
 }
 
-DWORD __fastcall D2WinAccountListDestroy(D2WINACCOUNTLIST *ptListData)
+DWORD __fastcall D2WinAccountListDestroy(void *hChild)
 {
+	D2WINACCOUNTLIST *ptListData;
+
+	ptListData = (D2WINACCOUNTLIST *)hChild;
 #line 80
 	D2ASSERT(ptListData->eType == D2WIN_ACCOUNTLIST);
 	D2WinAccountListClear(ptListData);
 	return D2WinMainFreeChild(ptListData);
 }
 
-void __fastcall D2WinAccountListClear(D2WINACCOUNTLIST *ptListData)
+void __fastcall D2WinAccountListClear(void *hChild)
 {
 	D2WINACCOUNT *ptAccount;
 	D2WINACCOUNT *ptNext;
+	D2WINACCOUNTLIST *ptListData;
 
+	ptListData = (D2WINACCOUNTLIST *)hChild;
 #line 93
 	D2ASSERT(ptListData->eType == D2WIN_ACCOUNTLIST);
 	for (ptAccount = ptListData->ptFirst; ptAccount; ptAccount = ptNext)
@@ -67,10 +72,12 @@ void __fastcall D2WinAccountListClear(D2WINACCOUNTLIST *ptListData)
 	}
 }
 
-void __fastcall D2WinAccountListAdd(D2WINACCOUNTLIST *ptListData, const char *pszName)
+void __fastcall D2WinAccountListAdd(void *hChild, const char *pszName)
 {
 	D2WINACCOUNT *ptAccount;
+	D2WINACCOUNTLIST *ptListData;
 
+	ptListData = (D2WINACCOUNTLIST *)hChild;
 #line 114
 	D2ASSERT(ptListData->eType == D2WIN_ACCOUNTLIST);
 #line 119
@@ -83,11 +90,13 @@ void __fastcall D2WinAccountListAdd(D2WINACCOUNTLIST *ptListData, const char *ps
 	ptListData->ptFirst = ptAccount;
 }
 
-BOOL __fastcall D2WinAccountListRemove(D2WINACCOUNTLIST *ptListData, const char *pszName)
+BOOL __fastcall D2WinAccountListRemove(void *hChild, const char *pszName)
 {
 	D2WINACCOUNT *ptAccount;
 	D2WINACCOUNT *ptPrev;
+	D2WINACCOUNTLIST *ptListData;
 
+	ptListData = (D2WINACCOUNTLIST *)hChild;
 #line 144
 	D2ASSERT(ptListData->eType == D2WIN_ACCOUNTLIST);
 	ptPrev = NULL;
@@ -108,8 +117,11 @@ BOOL __fastcall D2WinAccountListRemove(D2WINACCOUNTLIST *ptListData, const char 
 	return FALSE;
 }
 
-BOOL __fastcall D2WinAccountListGetSelected(D2WINACCOUNTLIST *ptListData, char *pszName)
+BOOL __fastcall D2WinAccountListGetSelected(void *hChild, char *pszName)
 {
+	D2WINACCOUNTLIST *ptListData;
+
+	ptListData = (D2WINACCOUNTLIST *)hChild;
 #line 185
 	D2ASSERT(ptListData->eType == D2WIN_ACCOUNTLIST);
 	if (ptListData->ptSelected) {
@@ -141,11 +153,11 @@ static BOOL __fastcall D2WinAccountListDraw(D2WINACCOUNTLIST *ptListData)
 			continue;
 		nX = nLeft + i % 6 * 120;
 		nY = nTop + i / 6 * 20;
-		D2gfxScaleFillSpan(nX, nY - 14, nX + 28, nY, 85, 5);
-		(void)D2LangUnicodewin2Unicode((WORD *)awszName, ptAccount->szName, 256);
-		D2WinFontDrawText((const WORD *)awszName, nX + 32, nY, 0, 0);
+		D2GfxScaleFillSpan(nX, nY - 14, nX + 28, nY, 85, 5);
+		Unicode::win2Unicode(awszName, ptAccount->szName, 256);
+		D2WinFontDrawText(awszName, nX + 32, nY, 0, 0);
 		if (ptAccount == ptListData->ptSelected)
-			D2gfxScaleFillSpan(nX - 1, nY - 16, nX + 118, nY + 1, 255, 1);
+			D2GfxScaleFillSpan(nX - 1, nY - 16, nX + 118, nY + 1, 255, 1);
 	}
 	return TRUE;
 }

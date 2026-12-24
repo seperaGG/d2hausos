@@ -1,27 +1,27 @@
 LIBRARY Fog
 EXPORTS
     gdwBitMasks DATA
-    FogOrdinal10023 @10023 NONAME
+    ErrorManagerAssert @10023 NONAME
     gdwInvBitMasks DATA
-    FogOrdinal10029 @10029 NONAME
-    @FogOrdinal10043@16 @10043 NONAME
-    @FogOrdinal10115@8 @10115 NONAME
-    FogOrdinal10085@4 @10085 NONAME
-    @FogOrdinal10042@16 @10042 NONAME
-    @FogOrdinal10013@0 @10013 NONAME
-    @FogOrdinal10108@4 @10108 NONAME
-    @FogOrdinal10109@4 @10109 NONAME
-    @FogOrdinal10110@20 @10110 NONAME
-    @FogOrdinal10107@28 @10107 NONAME
-    @FogOrdinal10191@4 @10191 NONAME
-    @FogOrdinal10114@4 @10114 NONAME
-    @FogOrdinal10103@4 @10103 NONAME
-    @FogOrdinal10104@28 @10104 NONAME
-    @FogOrdinal10105@8 @10105 NONAME
-    @FogOrdinal10102@8 @10102 NONAME
-    @FogOrdinal10015@4 @10015 NONAME
-    FogOrdinal10086@8 @10086 NONAME
-    @FogOrdinal10111@20 @10111 NONAME
+    ErrorManagerLog @10029 NONAME
+    @ErrorManagerFree@16 @10043 NONAME
+    @SafesockGetSavePath@8 @10115 NONAME
+    D2QSSocketReadSevenBitPair@4 @10085 NONAME
+    @ErrorManagerAlloc@16 @10042 NONAME
+    @SafesockGetLocalAddress@0 @10013 NONAME
+    @SafesockDeleteFile@4 @10108 NONAME
+    @SafesockCloseHandle@4 @10109 NONAME
+    @SafesockReadFile@20 @10110 NONAME
+    @SafesockCreateFile@28 @10107 NONAME
+    @CpuIsSlow@0 @10191 NONAME
+    @SafesockCreateDirectories@4 @10114 NONAME
+    @SafesockCloseStormFile@4 @10103 NONAME
+    @SafesockReadStormFile@28 @10104 NONAME
+    @SafesockGetStormFileSize@8 @10105 NONAME
+    @SafesockOpenStormFile@8 @10102 NONAME
+    @SafesockResolve@4 @10015 NONAME
+    D2QSSocketWriteSevenBitPair@8 @10086 NONAME
+    @SafesockWriteFile@20 @10111 NONAME
     PERFORMANCE_ACCUMULATOR DATA
     PERFORMANCE_ACCUMULATOR_INDEX DATA
     PERFORMANCE_FREQUENCY_TICKS_PER_MICROSEC DATA
@@ -29,5 +29,5 @@ EXPORTS
     gcsCriticalSectionTimer DATA
     gfTimeCriticalSections DATA
     gqwCriticalSectionTimer DATA
-    @FogOrdinal10227@0 @10227 NONAME
-    @FogOrdinal10112@16 @10112 NONAME
+    @FogIsExpansion@0 @10227 NONAME
+    @SafesockSetFilePointer@16 @10112 NONAME

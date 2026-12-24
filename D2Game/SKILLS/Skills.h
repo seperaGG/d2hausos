@@ -36,7 +36,6 @@ BOOL __fastcall SkillsLeftHandThrow(GAME *ptGame, UNIT *hUnit, int nLevel);
 void __fastcall SkillsTransmogrify(GAME *ptGame, UNIT *hUnit, UNIT *hItem);
 BOOL __fastcall SkillsIsClassSkill(UNIT *hUnit, int nSkillId);
 BOOL __fastcall SkillsStart(GAME *ptGame, UNIT *hUnit);
-BOOL __fastcall SkillsDispatch(GAME *ptGame, UNIT *hUnit, int eSkillId, int nLevel, int nTableColumn);
 void __fastcall SkillsUse(GAME *ptGame, UNIT *hUnit);
 void __fastcall SkillsEventPeriodic(GAME *ptGame, UNIT *hUnit);
 void __fastcall SkillsEventAura(GAME *ptGame, UNIT *hUnit);
@@ -75,4 +74,5 @@ UNIT *__fastcall SkillsFindCorpseNear(UNIT *hUnit, UNIT *hTarget, int nSkillId, 
 BOOL __fastcall SkillsTestCorpse(UNIT *hUnit, UNITFINDARGS *ptArgs);
 BOOL __fastcall SkillsTargetSpotIsFree(GAME *ptGame, UNIT *hUnit, int nMissile);
 
+BOOL __fastcall SkillsDispatch(GAME *ptGame, UNIT *hUnit, int eSkillId, int nLevel, int nTableColumn);
 #endif

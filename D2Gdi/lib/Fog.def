@@ -1,9 +1,9 @@
 LIBRARY Fog
 EXPORTS
-    FogOrdinal10029 @10029 NONAME
-    @FogOrdinal10042@16 @10042 NONAME
-    @FogOrdinal10043@16 @10043 NONAME
-    FogOrdinal10023 @10023 NONAME
+    ErrorManagerLog @10029 NONAME
+    @ErrorManagerAlloc@16 @10042 NONAME
+    @ErrorManagerFree@16 @10043 NONAME
+    ErrorManagerAssert @10023 NONAME
     gcsCriticalSectionTimer DATA
     gfTimeCriticalSections DATA
     gqwCriticalSectionTimer DATA

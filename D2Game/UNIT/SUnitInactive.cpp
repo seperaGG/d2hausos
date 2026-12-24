@@ -193,7 +193,7 @@ void __fastcall SUnitInactiveSaveAi(GAME *ptGame, UNIT *hUnit, INACTIVEMONSTER *
 static void SUnitInactiveFreeMonster(GAME *ptGame, INACTIVEMONSTER *ptRecord)
 {
 	if (ptRecord->dwAiCell)
-		D2CommonPresetFileListFree(ptGame->pMemPool, ptRecord->dwAiCell);
+		PresetFileListFree(ptGame->pMemPool, (PRESETFILELIST *)ptRecord->dwAiCell);
 #line 165
 	D2FREEPOOL(ptGame->pMemPool, ptRecord);
 }
@@ -203,8 +203,8 @@ static __inline INACTIVENODE *SUnitInactiveRoomNode(GAME *ptGame, GAMEROOM *hRoo
 	GAMERECT atRect[2];
 	DWORD dwAct;
 
-	D2CommonDungeonRoomCopyRects(hRoom, atRect);
-	dwAct = D2CommonGetActNum(D2CommonDungeonRoomGetLevelId(hRoom));
+	DungeonRoomCopyRects(hRoom, atRect);
+	dwAct = DrlgGetActNum(DungeonRoomGetLevelId(hRoom));
 	return SUnitInactiveFindNode(ptGame, dwAct, atRect[0].nX, atRect[0].nY, fCreate);
 }
 
@@ -217,8 +217,8 @@ static void SUnitInactiveTakeNode(GAME *ptGame, GAMEROOM *hRoom, INACTIVEITEM **
 
 	*ppUnits = NULL;
 	*ppItems = NULL;
-	dwAct = D2CommonGetActNum(D2CommonDungeonRoomGetLevelId(hRoom));
-	D2CommonDungeonRoomCopyRects(hRoom, atRect);
+	dwAct = DrlgGetActNum(DungeonRoomGetLevelId(hRoom));
+	DungeonRoomCopyRects(hRoom, atRect);
 	ptPrev = NULL;
 	for (ptNode = ptGame->ptInactive[dwAct]; ptNode; ptNode = ptNode->ptNext)
 	{
@@ -282,14 +282,14 @@ static void SUnitInactiveSaveUnit(GAME *ptGame, UNIT *hUnit)
 	INACTIVEITEM tItem;
 	INACTIVEITEM *ptItem;
 	int nSize;
-	void *ptInventory;
-	void *ptInvNode;
-	void *ptNextNode;
+	INVENTORY *ptInventory;
+	INVLISTNODE *ptInvNode;
+	INVLISTNODE *ptNextNode;
 	UNIT *hGem;
 
-	hRoom = (GAMEROOM *)D2CommonUnitGetPathRoom(hUnit);
-	bAct = D2CommonGetActNum(D2CommonDungeonRoomGetLevelId(hRoom));
-	D2CommonDungeonRoomCopyRects(hRoom, atRect);
+	hRoom = (GAMEROOM *)UnitGetPathRoom(hUnit);
+	bAct = DrlgGetActNum(DungeonRoomGetLevelId(hRoom));
+	DungeonRoomCopyRects(hRoom, atRect);
 	ptNode = ptGame->ptInactive[bAct];
 	ptPrev = NULL;
 	for (; ptNode; ptNode = ptNode->ptNext)
@@ -318,12 +318,12 @@ static void SUnitInactiveSaveUnit(GAME *ptGame, UNIT *hUnit)
 	eType = hUnit->eType;
 	if (eType == UNIT_ITEM)
 	{
-		tItem.dwOwnerId = D2CommonITEMSDataGetOwnerId(hUnit);
+		tItem.dwOwnerId = ITEMSDataGetOwnerId(hUnit);
 		tItem.ptNext = NULL;
-		tItem.wSize = (WORD)D2CommonITEMSPackItem(hUnit, tItem.abData, sizeof(tItem.abData), TRUE, TRUE, FALSE);
-		if (D2CommonITEMSGetTypeQuest(hUnit))
+		tItem.wSize = (WORD)ITEMSPackItem(hUnit, tItem.abData, sizeof(tItem.abData), TRUE, TRUE, FALSE);
+		if (ITEMSGetTypeQuest(hUnit))
 			tItem.nFrame = 0;
-		else if (D2CommonITEMSTestModTypeMagicOrAbove(hUnit))
+		else if (ITEMSTestModTypeMagicOrAbove(hUnit))
 			tItem.nFrame = ptGame->nFrame + FRAMES_GOODITEMKEPT;
 		else
 			tItem.nFrame = ptGame->nFrame + FRAMES_ITEMKEPT;
@@ -331,16 +331,16 @@ static void SUnitInactiveSaveUnit(GAME *ptGame, UNIT *hUnit)
 #line 544
 		ptItem = (INACTIVEITEM *)D2ALLOCPOOL(ptGame->pMemPool, nSize);
 		memcpy(ptItem, &tItem, nSize);
-		if (D2CommonITEMSGetTypeHasInv(hUnit))
+		if (ITEMSGetTypeHasInv(hUnit))
 		{
 			ptInventory = hUnit->ptInventory;
 			if (ptInventory)
 			{
-				for (ptInvNode = (void *)D2CommonINVENTORYGetCategoryListHead(ptInventory); ptInvNode; ptInvNode = ptNextNode)
+				for (ptInvNode = (INVLISTNODE *)INVENTORYGetCategoryListHead(ptInventory); ptInvNode; ptInvNode = ptNextNode)
 				{
-					ptNextNode = (void *)D2CommonINVENTORYNodeGetNext(ptInvNode);
-					hGem = (UNIT *)D2CommonINVENTORYNodeGetKeyA(ptInvNode);
-					D2CommonINVENTORYRemoveItem(ptInventory, hGem);
+					ptNextNode = (INVLISTNODE *)INVENTORYNodeGetNext(ptInvNode);
+					hGem = (UNIT *)INVENTORYNodeGetKeyA(ptInvNode);
+					INVENTORYRemoveItem(ptInventory, hGem);
 					SUnitFree(ptGame, hGem);
 				}
 			}
@@ -354,9 +354,8 @@ static void SUnitInactiveSaveUnit(GAME *ptGame, UNIT *hUnit)
 	ptRecord = (INACTIVEUNIT *)D2ALLOCPOOL(ptGame->pMemPool, sizeof(INACTIVEUNIT));
 	for (i = 0; i < (int)(sizeof(INACTIVEUNIT) / sizeof(DWORD)); i++)
 		((DWORD *)ptRecord)[i] = 0;
-#line 544
-	ptRecord->nX = (int)D2CommonUnitGetX(hUnit);
-	ptRecord->nY = (int)D2CommonUnitGetY(hUnit);
+	ptRecord->nX = (int)UnitGetX(hUnit);
+	ptRecord->nY = (int)UnitGetY(hUnit);
 	ptRecord->eType = eType;
 	ptRecord->dwClassId = hUnit->dwClassId;
 	switch (eType)
@@ -367,11 +366,11 @@ static void SUnitInactiveSaveUnit(GAME *ptGame, UNIT *hUnit)
 		break;
 	case UNIT_OBJECT:
 	{
-		ptObj = (MISSOBJECTSTXT *)D2CommonObjTblsGetObject(hUnit->dwClassId);
+		ptObj = (MISSOBJECTSTXT *)ObjTblsGetObject(hUnit->dwClassId);
 		if (hUnit->dwMode == OBJMODE_OPERATING && !ptObj->CycleAnim[OBJMODE_OPERATING] && ptObj->Mode[OBJMODE_OPENED])
 			hUnit->dwMode = OBJMODE_OPENED;
 		ptRecord->nMode = hUnit->dwMode;
-		if (D2CommonUnitTestObjectSubclassBitZero(hUnit))
+		if (UnitTestObjectSubclassBitZero(hUnit))
 		{
 			ptRecord->field_20 = (DWORD)EventGetFirstFrame(ptGame, hUnit, EVENT_5) >> 16;
 			ptRecord->field_24 = (DWORD)EventGetFirstFrame(ptGame, hUnit, EVENT_5) & 65535;
@@ -427,7 +426,7 @@ void __fastcall SUnitInactiveRestoreRoom(GAME *ptGame, GAMEROOM *hRoom)
 	BYTE bMax;
 	BYTE bCharges;
 	BYTE bCur;
-	int nUnitsUnused = (int)ptGame->nFrame + (int)ptGame->nFrame + (int)ptGame->nFrame + (int)ptGame->nFrame + (int)ptGame->nFrame + (int)ptGame->nFrame + (int)ptGame->nFrame + (int)ptGame->nFrame + (int)ptGame->nFrame + (int)ptGame->nFrame + (int)ptGame->nFrame + (int)ptGame->nFrame;
+	int nUnitsUnused = (int)ptGame->nFrame + (int)ptGame->nFrame + (int)ptGame->nFrame + (int)ptGame->nFrame + (int)ptGame->nFrame + (int)ptGame->nFrame + (int)ptGame->nFrame + (int)ptGame->nFrame + (int)ptGame->nFrame + (int)ptGame->nFrame + (int)ptGame->nFrame + (int)ptGame->nFrame + (int)ptGame->nFrame;
 
 	SUnitInactiveRestoreMonsters(ptGame, hRoom);
 	SUnitInactiveTakeNode(ptGame, hRoom, &ptNextItem, &ptNextUnit);
@@ -451,7 +450,7 @@ void __fastcall SUnitInactiveRestoreRoom(GAME *ptGame, GAMEROOM *hRoom)
 				case UNIT_PLAYER:
 #line 397
 					D2ASSERT(ptInactiveUnitPrev->nMode == PMODE_DEAD);
-					D2CommonUnitSetMode(hUnit, PMODE_DEAD);
+					UnitSetMode(hUnit, PMODE_DEAD);
 					break;
 				case UNIT_OBJECT:
 					ObjSetCharges(hUnit, ptInactiveUnitPrev->bField28);
@@ -469,8 +468,8 @@ void __fastcall SUnitInactiveRestoreRoom(GAME *ptGame, GAMEROOM *hRoom)
 		case UNIT_OBJECT:
 #line 423
 			D2ASSERT(hUnit);
-			ptObj = (MISSOBJECTSTXT *)D2CommonObjTblsGetObject(hUnit->dwClassId);
-			if (D2CommonUnitTestObjectSubclassBitZero(hUnit) && ptInactiveUnitPrev->nFrame)
+			ptObj = (MISSOBJECTSTXT *)ObjTblsGetObject(hUnit->dwClassId);
+			if (UnitTestObjectSubclassBitZero(hUnit) && ptInactiveUnitPrev->nFrame)
 			{
 				nEventFrame = (int)((DWORD)(WORD)ptInactiveUnitPrev->field_20 << 16 | (WORD)ptInactiveUnitPrev->field_24);
 				if (nEventFrame > 0)
@@ -480,7 +479,7 @@ void __fastcall SUnitInactiveRestoreRoom(GAME *ptGame, GAMEROOM *hRoom)
 					EventAdd(ptGame, hUnit, EVENT_5, nEventFrame);
 				}
 				ObjSetCharges(hUnit, ptInactiveUnitPrev->bField28);
-				D2CommonUnitSetObjectShrine(hUnit, D2CommonObjTblsGetShrine(ptInactiveUnitPrev->bField28));
+				UnitSetObjectShrine(hUnit, (DWORD)(SHRINESTXT *)ObjTblsGetShrine(ptInactiveUnitPrev->bField28));
 			}
 			else if (ptObj->SubClass & 32)
 			{
@@ -559,7 +558,7 @@ static void SUnitInactiveRestoreMonsters(GAME *ptGame, GAMEROOM *hRoom)
 	{
 		ptNextMonster = ptNode->ptMonsters;
 		fReleased = FALSE;
-		if (D2CommonDungeonRoomGetLevelId(hRoom) == LEVEL_6C && A4Q2MonstersReleased(ptGame))
+		if (DungeonRoomGetLevelId(hRoom) == LEVEL_6C && A4Q2MonstersReleased(ptGame))
 			fReleased = TRUE;
 		while (ptNextMonster)
 		{
@@ -590,7 +589,7 @@ static void SUnitInactiveRestoreMonsters(GAME *ptGame, GAMEROOM *hRoom)
 			wSpawnFlags = SPAWNFLAGS;
 			if (dwFlags & IM_NOCOUNT)
 				wSpawnFlags = SPAWNFLAGS_NOCOUNT;
-			if (((MONSTATSTXT *)D2CommonMonsterTblsGetStats(dwClassId))->bFlying)
+			if (((MONSTATSTXT *)MonsterTblsGetStats(dwClassId))->bFlying)
 				wSpawnFlags |= SPAWNFLAG_FLYING;
 			nKind = 0;
 			if (ptInactiveUnitPrev->dwFlags & IM_UNIQUE)
@@ -617,7 +616,7 @@ static void SUnitInactiveRestoreMonsters(GAME *ptGame, GAMEROOM *hRoom)
 
 					tPoint.nX = nX;
 					tPoint.nY = nY;
-					D2CommonCollisnFindFreeArea(hRoom, &tPoint, 1, FREEAREA_PATTERN, &hFreeRoom);
+					CollisnFindFreeArea(hRoom, &tPoint, 1, FREEAREA_PATTERN, &hFreeRoom);
 					if (hFreeRoom)
 						hUnit = MonsterSpawnWithArg(ptGame, hFreeRoom, tPoint.nX, tPoint.nY, (int)dwClassId, dwMode, ptInactiveUnitPrev->dwUnitId, SPAWN_RADIUS_NONE, wSpawnFlags);
 				}
@@ -638,16 +637,16 @@ static void SUnitInactiveRestoreMonsters(GAME *ptGame, GAMEROOM *hRoom)
 			if (hUnit)
 			{
 				AiRestoreOwner(ptGame, hUnit, ptInactiveUnitPrev->dwOwnerId, 1, dwFlags & IM_AIFLAG1, dwFlags & IM_AIFLAG2, ptInactiveUnitPrev->pAiList);
-				D2CommonStatsUnitSetValue(hUnit, STAT_EXPERIENCE, ptInactiveUnitPrev->nExperience);
+				StatsUnitSetValue(hUnit, STAT_EXPERIENCE, ptInactiveUnitPrev->nExperience);
 				if ((DWORD)(ptGame->nFrame - ptInactiveUnitPrev->nFrame) >= FRAMES_LIFEBACK)
 				{
-					D2CommonStatsUnitSetValue(hUnit, STAT_MAXLIFE, ptInactiveUnitPrev->nMaxLife);
-					D2CommonStatsUnitSetValue(hUnit, STAT_LIFE, ptInactiveUnitPrev->nMaxLife);
+					StatsUnitSetValue(hUnit, STAT_MAXLIFE, ptInactiveUnitPrev->nMaxLife);
+					StatsUnitSetValue(hUnit, STAT_LIFE, ptInactiveUnitPrev->nMaxLife);
 				}
 				else
 				{
-					D2CommonStatsUnitSetValue(hUnit, STAT_MAXLIFE, ptInactiveUnitPrev->nMaxLife);
-					D2CommonStatsUnitSetValue(hUnit, STAT_LIFE, ptInactiveUnitPrev->nLife);
+					StatsUnitSetValue(hUnit, STAT_MAXLIFE, ptInactiveUnitPrev->nMaxLife);
+					StatsUnitSetValue(hUnit, STAT_LIFE, ptInactiveUnitPrev->nLife);
 				}
 				AiThinkSet(ptGame, hUnit, MONDATA(hUnit)->ptAi, (int)ptInactiveUnitPrev->nAiKind);
 
@@ -679,7 +678,7 @@ static void SUnitInactiveRestoreMonsters(GAME *ptGame, GAMEROOM *hRoom)
 			else
 				AiFreeMinionList(ptGame, ptInactiveUnitPrev->pAiList);
 			nRegionLevel = (int)ptInactiveUnitPrev->dwRegionLevel;
-			nLevelId = (int)D2CommonDungeonRoomGetLevelId(hRoom);
+			nLevelId = (int)DungeonRoomGetLevelId(hRoom);
 			MonsterRegionRemove((DWORD *)&ptGame->pMonRegions, nRegionLevel, nLevelId, eOldAlign, dwMode == MONMODE_DEAD, (BOOL)(ptInactiveUnitPrev->dwFlags & IM_NOCOUNT), hUnit);
 			SUnitInactiveFreeMonster(ptGame, ptInactiveUnitPrev);
 		}
@@ -699,7 +698,7 @@ UNIT *__fastcall SUnitInactiveRestoreItem(GAME *ptGame, GAMEROOM *hRoom, INACTIV
 
 	nSize = ptRecord->wSize;
 	pbData = ptRecord->abData;
-	D2CommonITEMSUnpackBrief(pbData, nSize, TRUE, &tBrief);
+	ITEMSUnpackBrief(pbData, nSize, TRUE, &tBrief);
 	hItem = ITEMSCreateFromBuffer(ptGame, hRoom, pbData, nSize, TRUE, &tBrief, &nUsed, 87);
 	pbData += nUsed;
 	nSize -= nUsed;
@@ -709,11 +708,11 @@ UNIT *__fastcall SUnitInactiveRestoreItem(GAME *ptGame, GAMEROOM *hRoom, INACTIV
 		ptInventory = hItem->ptInventory;
 		for (; nSockets > 0; nSockets--)
 		{
-			D2CommonITEMSUnpackBrief(pbData, nSize, TRUE, &tBrief);
+			ITEMSUnpackBrief(pbData, nSize, TRUE, &tBrief);
 			hSocket = ITEMSCreateFromBuffer(ptGame, NULL, pbData, nSize, TRUE, &tBrief, &nUsed, 87);
 			pbData += nUsed;
 			nSize -= nUsed;
-			D2CommonINVENTORYAddItem(ptInventory, hSocket, 1);
+			INVENTORYAddItem(ptInventory, hSocket, 1);
 		}
 	}
 	return hItem;
@@ -775,20 +774,20 @@ void __fastcall SUnitInactiveRemoveUnit(GAME *ptGame, UNIT *hUnit)
 	BOOL fKeep, fDead, fHeld;
 	MONSTATSTXT *ptStats;
 
-	hRoom = (GAMEROOM *)D2CommonUnitGetPathRoom(hUnit);
+	hRoom = (GAMEROOM *)UnitGetPathRoom(hUnit);
 	eType = hUnit->eType;
 	dwClassId = hUnit->dwClassId;
 	fKeep = FALSE;
 	if (eType == UNIT_MONSTER)
 	{
-		hRoom = (GAMEROOM *)D2CommonUnitGetPathRoom(hUnit);
+		hRoom = (GAMEROOM *)UnitGetPathRoom(hUnit);
 		dwMode = hUnit->dwMode;
 		fKeep = FALSE;
 		fDead = FALSE;
 		if (SUnitIsDead(hUnit))
 			fDead = TRUE;
 		fHeld = FALSE;
-		if (D2CommonDrlgGetLevelSaveMonsters(D2CommonDungeonRoomGetLevelId(hRoom)))
+		if (DrlgGetLevelSaveMonsters(DungeonRoomGetLevelId(hRoom)))
 			fKeep = TRUE;
 		if (hUnit->dwFlags0 & UNITFLAG0_KEEP)
 			fKeep = TRUE;
@@ -798,14 +797,14 @@ void __fastcall SUnitInactiveRemoveUnit(GAME *ptGame, UNIT *hUnit)
 				hRoom = (GAMEROOM *)&ROOM5(hRoom)->tSeed;
 			else
 				hRoom = NULL;
-			if (D2CommonSeedRand(hRoom, 3))
+			if (SeedRand((D2SEED *)hRoom, 3))
 				fKeep = FALSE;
 		}
 		if (fDead)
 		{
-			if (D2CommonStatsUnitTestStateGroupC(hUnit))
+			if (StatsUnitTestStateGroupC(hUnit))
 				fKeep = FALSE;
-			if (!D2CommonStatsUnitGetAlignment(hUnit))
+			if (!StatsUnitGetAlignment(hUnit))
 				fKeep = FALSE;
 		}
 		if (hUnit->nTargetListNo < TARGET_LISTNO_MAX_REGULAR)
@@ -835,7 +834,7 @@ void __fastcall SUnitInactiveRemoveUnit(GAME *ptGame, UNIT *hUnit)
 		}
 		if (hUnit->dwFlags0 & UNITFLAG0_0200)
 			fKeep = FALSE;
-		ptStats = (MONSTATSTXT *)D2CommonMonsterTblsGetStats(hUnit->dwClassId);
+		ptStats = (MONSTATSTXT *)MonsterTblsGetStats(hUnit->dwClassId);
 		if (!ptStats->bRestore)
 			fKeep = FALSE;
 		if (ptStats->bRestore == 2)
@@ -845,7 +844,7 @@ void __fastcall SUnitInactiveRemoveUnit(GAME *ptGame, UNIT *hUnit)
 			hUnit->dwFlags |= UNITFLAG_HELD;
 			if (fKeep)
 				SUnitInactiveSave(ptGame, hUnit);
-			D2CommonUnitRoomLeave(hUnit);
+			UnitRoomLeave(hUnit);
 			return;
 		}
 		if (fKeep)
@@ -853,7 +852,7 @@ void __fastcall SUnitInactiveRemoveUnit(GAME *ptGame, UNIT *hUnit)
 		SUnitFree(ptGame, hUnit);
 		return;
 	}
-	if (D2CommonDrlgGetLevelSaveMonsters(D2CommonDungeonRoomGetLevelId(hRoom)) || (hUnit->dwFlags0 & UNITFLAG0_KEEP))
+	if (DrlgGetLevelSaveMonsters(DungeonRoomGetLevelId(hRoom)) || (hUnit->dwFlags0 & UNITFLAG0_KEEP))
 		fKeep = TRUE;
 	switch (eType)
 	{
@@ -863,7 +862,7 @@ void __fastcall SUnitInactiveRemoveUnit(GAME *ptGame, UNIT *hUnit)
 			EventRemoveByType(ptGame, hUnit, EVENT_1);
 			goto held;
 		}
-		ptObj = (MISSOBJECTSTXT *)D2CommonObjTblsGetObject(dwClassId);
+		ptObj = (MISSOBJECTSTXT *)ObjTblsGetObject(dwClassId);
 		if (!ptObj->Restore || (SUnitGetObjectFlags(hUnit) & 2))
 			fKeep = FALSE;
 		if (ptObj->RestoreVirgins && hUnit->dwMode)
@@ -871,7 +870,7 @@ void __fastcall SUnitInactiveRemoveUnit(GAME *ptGame, UNIT *hUnit)
 		EventRemoveByType(ptGame, hUnit, EVENT_1);
 		break;
 	case UNIT_PLAYER:
-		if (D2CommonStatsGetState(hUnit, UNITFLAG_7))
+		if (StatsGetState(hUnit, UNITFLAG_7))
 		{
 			EventRemoveByType(ptGame, hUnit, EVENT_1);
 			goto held;
@@ -894,7 +893,7 @@ void __fastcall SUnitInactiveRemoveUnit(GAME *ptGame, UNIT *hUnit)
 held:
 	hUnit->dwFlags |= UNITFLAG_HELD;
 	SUnitInactiveSave(ptGame, hUnit);
-	D2CommonUnitRoomLeave(hUnit);
+	UnitRoomLeave(hUnit);
 }
 
 void __fastcall SUnitInactiveSave(GAME *ptGame, UNIT *hUnit  )
@@ -919,14 +918,14 @@ void __fastcall SUnitInactiveSave(GAME *ptGame, UNIT *hUnit  )
 		int *peMods;
 		int i;
 
-		hRoom = (GAMEROOM *)D2CommonUnitGetPathRoom(hUnit);
+		hRoom = (GAMEROOM *)UnitGetPathRoom(hUnit);
 #line 1437
 		ptRecord = (INACTIVEMONSTER *)D2ALLOCPOOL(ptGame->pMemPool, sizeof(INACTIVEMONSTER));
 		for (i = 0; i < (int)(sizeof(INACTIVEMONSTER) / sizeof(DWORD)); i++)
 			((DWORD *)ptRecord)[i] = 0;
 		ptRecord->dwOwnerId = (DWORD)-1;
-		ptRecord->nX = (int)D2CommonUnitGetX(hUnit);
-		ptRecord->nY = (int)D2CommonUnitGetY(hUnit);
+		ptRecord->nX = (int)UnitGetX(hUnit);
+		ptRecord->nY = (int)UnitGetY(hUnit);
 		ptRecord->dwClassId = hUnit->dwClassId;
 		ptRecord->nFrame = ptGame->nFrame;
 		ptRecord->nAiKind = AiGetKind((AIRECORDHEAD *)MONDATA(hUnit)->ptAi);
@@ -945,7 +944,7 @@ void __fastcall SUnitInactiveSave(GAME *ptGame, UNIT *hUnit  )
 			ptRecord->dwFlags |= IM_MINION;
 		if (AiRecordTestFlags((AIRECORDHEAD *)ptMonData->pRegionRef, AIFLAG_02))
 			ptRecord->dwFlags |= IM_NOCOUNT;
-		nAlign = D2CommonStatsUnitGetAlignment(hUnit);
+		nAlign = StatsUnitGetAlignment(hUnit);
 		if (nAlign == 0)
 			ptRecord->dwFlags |= IM_ALIGN0;
 		else if (nAlign == 2)
@@ -957,9 +956,9 @@ void __fastcall SUnitInactiveSave(GAME *ptGame, UNIT *hUnit  )
 		D2ASSERT(UnitGetTargetListNo (hUnit) >= TARGET_LISTNO_MAX_REGULAR);
 		if (nListNo != TARGET_LISTNO_NULL)
 			ptRecord->dwFlags |= IM_INLIST;
-		ptRecord->nExperience = D2CommonStatsUnitGetValue(hUnit, STAT_EXPERIENCE);
-		ptRecord->nMaxLife = D2CommonStatsUnitCalcMaxHp(hUnit);
-		ptRecord->nLife = D2CommonStatsUnitGetValue(hUnit, STAT_LIFE);
+		ptRecord->nExperience = StatsUnitGetValue(hUnit, STAT_EXPERIENCE);
+		ptRecord->nMaxLife = StatsUnitCalcMaxHp(hUnit);
+		ptRecord->nLife = StatsUnitGetValue(hUnit, STAT_LIFE);
 		ptRecord->dwRegionLevel = MonsterRegionRefGetLevel(ptMonData->pRegionRef);
 		peMods = MonsterUniqueGetMods(ptUnique);
 		for (i = 0; i < NUM_UNIQUEMODS; i++)
@@ -979,8 +978,8 @@ void __fastcall SUnitInactiveSave(GAME *ptGame, UNIT *hUnit  )
 		ptRecord->dwUnitId = hUnit->dwId;
 		ptRecord->dwUnitFlags0 = hUnit->dwFlags0;
 		ptRecord->dwUnitFlags = hUnit->dwFlags;
-		D2CommonDungeonRoomCopyRects(hRoom, atRect);
-		dwAct = D2CommonGetActNum(D2CommonDungeonRoomGetLevelId(hRoom));
+		DungeonRoomCopyRects(hRoom, atRect);
+		dwAct = DrlgGetActNum(DungeonRoomGetLevelId(hRoom));
 		ptNode = SUnitInactiveFindNode(ptGame, dwAct, atRect[0].nX, atRect[0].nY, TRUE);
 		ptRecord->ptNext = ptNode->ptMonsters;
 		ptNode->ptMonsters = ptRecord;
@@ -1095,7 +1094,7 @@ void __fastcall SUnitInactiveRestoreAi(GAME *ptGame, UNIT *hUnit, INACTIVEMONSTE
 	DWORD dwClassId;
 
 	dwClassId = hUnit->dwClassId;
-	ptStats = (MONSTATSTXT *)D2CommonMonsterTblsGetStats(dwClassId);
+	ptStats = (MONSTATSTXT *)MonsterTblsGetStats(dwClassId);
 	if (ptStats->bInteract || ptStats->bIsNPC || ptStats->bInTown)
 	{
 		ptState = AiFindOrAddCommand(ptGame, hUnit, AISTATE_A, FALSE);
@@ -1108,7 +1107,7 @@ void __fastcall SUnitInactiveRestoreAi(GAME *ptGame, UNIT *hUnit, INACTIVEMONSTE
 		pdwCell = &ptRecord->dwAiCell;
 		ppCell = AiGetCell(hUnit);
 		if (*pdwCell)
-			D2CommonPresetInfoDetachFirstDword(pdwCell, ppCell);
+			PresetInfoDetachFirstDword((PRESETINFO *)pdwCell, (DWORD *)ppCell);
 	}
 	if (dwClassId == MONCLASS_10B || (int)ptRecord->wUniqueId - UNIQUE_FIRSTSUPER == SUPERUNIQUE_6 || dwClassId == MONCLASS_F3)
 	{
@@ -1122,9 +1121,9 @@ void __fastcall SUnitInactiveRestoreAi(GAME *ptGame, UNIT *hUnit, INACTIVEMONSTE
 			}
 		}
 	}
-	if (D2CommonMonsterUnitGetTypeLocalIndex(hUnit) == 68)
+	if (MonsterUnitGetTypeLocalIndex(hUnit) == 68)
 		AiSetParam(hUnit, 3, ptRecord->field_64);
-	if (D2CommonMonsterUnitGetTypeLocalIndex(hUnit) == 543)
+	if (MonsterUnitGetTypeLocalIndex(hUnit) == 543)
 		AiSetParam(hUnit, 1, ptRecord->field_64);
 	if (dwClassId == MONCLASS_138)
 	{
@@ -1151,7 +1150,7 @@ void __fastcall SUnitInactiveSaveAi(GAME *ptGame, UNIT *hUnit, INACTIVEMONSTER *
 	void **ppCell;
 
 	dwClassId = hUnit->dwClassId;
-	ptStats = (MONSTATSTXT *)D2CommonMonsterTblsGetStats(dwClassId);
+	ptStats = (MONSTATSTXT *)MonsterTblsGetStats(dwClassId);
 	if ((hUnit->dwFlags0 & UNITFLAG0_4000000) == UNITFLAG0_4000000)
 	{
 		ptRecord->field_64 = sgdwInactiveMarker;
@@ -1172,7 +1171,7 @@ void __fastcall SUnitInactiveSaveAi(GAME *ptGame, UNIT *hUnit, INACTIVEMONSTER *
 		}
 		ppCell = AiGetCell(hUnit);
 		if (*ppCell)
-			D2CommonPresetInfoDetachFirstDword(ppCell, &ptRecord->dwAiCell);
+			PresetInfoDetachFirstDword((PRESETINFO *)ppCell, &ptRecord->dwAiCell);
 	}
 	if (dwClassId == MONCLASS_10B || (int)ptRecord->wUniqueId - UNIQUE_FIRSTSUPER == SUPERUNIQUE_6 || dwClassId == MONCLASS_F3)
 	{
@@ -1183,9 +1182,9 @@ void __fastcall SUnitInactiveSaveAi(GAME *ptGame, UNIT *hUnit, INACTIVEMONSTER *
 			ptRecord->dwAiArg2 = ptState->dwArg2;
 		}
 	}
-	if (D2CommonMonsterUnitGetTypeLocalIndex(hUnit) == 68)
+	if (MonsterUnitGetTypeLocalIndex(hUnit) == 68)
 		ptRecord->field_64 = AiGetParam(hUnit, 3);
-	if (D2CommonMonsterUnitGetTypeLocalIndex(hUnit) == 543)
+	if (MonsterUnitGetTypeLocalIndex(hUnit) == 543)
 		ptRecord->field_64 = AiGetParam(hUnit, 1);
 	if (dwClassId == MONCLASS_138)
 		ptRecord->field_64 = hUnit->abComponentVariations[10];
@@ -1205,10 +1204,10 @@ BOOL __fastcall SUnitInactiveFindDeadMonster(GAME *ptGame, GAMEROOM *hRoomNear, 
 	D2ASSERT(ptGame);
 	D2ASSERT(hRoomNear);
 	D2ASSERT(nGameX && nGameY);
-	hRoom = (GAMEROOM *)D2CommonDungeonFindRoomGame(hRoomNear, nGameX, nGameY);
-	dwAct = D2CommonGetActNum(D2CommonDungeonRoomGetLevelId(hRoomNear));
+	hRoom = (GAMEROOM *)DungeonFindRoomGame(hRoomNear, nGameX, nGameY);
+	dwAct = DrlgGetActNum(DungeonRoomGetLevelId(hRoomNear));
 	if (!hRoom)
-		hRoom = (GAMEROOM *)D2CommonDungeonActFindRoomByPoint(ptGame->ptAct[dwAct], nGameX, nGameY);
+		hRoom = (GAMEROOM *)DungeonActFindRoomByPoint(ptGame->ptAct[dwAct], nGameX, nGameY);
 	if (hRoom)
 	{
 		for (hUnit = hRoom->ptUnitFirst; hUnit; hUnit = hUnit->ptRoomNext)

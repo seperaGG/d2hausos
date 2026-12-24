@@ -2,7 +2,7 @@
 
 #include "../D2game.h"
 #include "D2Macros.h"
-#include "D2CMPImports.h"
+#include "D2CMP.imports.h"
 #include "../GAME/Clients.h"
 #include "../GAME/Event.h"
 #include "../GAME/SCmd.h"
@@ -19,7 +19,7 @@
 #include "../AI/AiGeneral.h"
 #include "../GUILDS/Guilds.h"
 #include "MonsterSpawn.h"
-#include "FogImports.h"
+#include "Fog.imports.h"
 
 struct LEVELWARPS
 {
@@ -82,7 +82,7 @@ BOOL __fastcall MonsterFindSpawnPoint(GAME *ptGame, GAMEROOM *hRoom, DRLGLOGICNO
 
 	if (!ptArea)
 	{
-		D2CommonDungeonRoomCopyRects(hRoom, atRect);
+		DungeonRoomCopyRects(hRoom, atRect);
 		nX0 = atRect[0].left + 1;
 		nY0 = atRect[0].top + 1;
 		nWidth = atRect[0].right - 1;
@@ -93,8 +93,8 @@ BOOL __fastcall MonsterFindSpawnPoint(GAME *ptGame, GAMEROOM *hRoom, DRLGLOGICNO
 	else
 	{
 		CopyRect(&atRect[0], &ptArea->tRect);
-		D2CommonEnvTileToSubtile(&atRect[0].left, &atRect[0].top);
-		D2CommonEnvTileToSubtile(&atRect[0].right, &atRect[0].bottom);
+		EnvTileToSubtile((int *)&atRect[0].left, (int *)&atRect[0].top);
+		EnvTileToSubtile((int *)&atRect[0].right, (int *)&atRect[0].bottom);
 		bArea = TRUE;
 		nX0 = atRect[0].left + 1;
 		nY0 = atRect[0].top + 1;
@@ -108,17 +108,17 @@ BOOL __fastcall MonsterFindSpawnPoint(GAME *ptGame, GAMEROOM *hRoom, DRLGLOGICNO
 		ptSeed = NULL;
 	for (nTry = 0; nTry < 20; nTry++)
 	{
-		nX = (int)D2CommonSeedRand(ptSeed, nWidth) + nX0;
-		nY = (int)D2CommonSeedRand(ptSeed, nHeight) + nY0;
+		nX = (int)SeedRand(ptSeed, nWidth) + nX0;
+		nY = (int)SeedRand(ptSeed, nHeight) + nY0;
 		if (bAwayFromWarps && hRoom)
 		{
-			nLevelId = (int)D2CommonDungeonRoomGetLevelId(hRoom);
+			nLevelId = (int)DungeonRoomGetLevelId(hRoom);
 			if (nLevelId)
 			{
-				ptWarps = (LEVELWARPS *)D2CommonDungeonRoomGetLevelWarpX(hRoom);
+				ptWarps = (LEVELWARPS *)DungeonRoomGetLevelWarpX(hRoom);
 				if (ptWarps)
 				{
-					ptLevel = (LEVELSTXT *)D2CommonLvlTblsGetLevelData(nLevelId);
+					ptLevel = (LEVELSTXT *)LvlTblsGetLevelData(nLevelId);
 					nWarpDist = ptLevel->nWarpDist;
 					for (i = 0; i < ptWarps->nCount; i++)
 					{
@@ -128,10 +128,10 @@ BOOL __fastcall MonsterFindSpawnPoint(GAME *ptGame, GAMEROOM *hRoom, DRLGLOGICNO
 							goto lNext;
 					}
 
-					(void)D2CommonDungeonGetWarpRoom(ptGame->ptAct[D2CommonDrlgGetActNum(0, nLevelId)], nLevelId, 11, &nWarpX, &nWarpY);
+					DungeonGetWarpRoom(ptGame->ptAct[DrlgGetActNum(nLevelId)], nLevelId, 11, &nWarpX, &nWarpY);
 					if (nWarpX > 0 && nWarpY > 0)
 					{
-						D2CommonEnvTileToSubtile(&nWarpX, &nWarpY);
+						EnvTileToSubtile(&nWarpX, &nWarpY);
 						nDX = nX - nWarpX;
 						nDY = nY - nWarpY;
 						if (nDY * nDY + nDX * nDX < nWarpDist)
@@ -142,7 +142,7 @@ BOOL __fastcall MonsterFindSpawnPoint(GAME *ptGame, GAMEROOM *hRoom, DRLGLOGICNO
 		}
 		if (bArea)
 		{
-			if (D2CommonDungeonGetLogicValue(hRoom, nX, nY) != nLogic)
+			if (DungeonGetLogicValue(hRoom, nX, nY) != nLogic)
 				continue;
 			if (MonsterSpawnInArea(ptGame, hRoom, ptArea, nX, nY, nClass, 1, -1, 1))
 				break;
@@ -161,7 +161,7 @@ BOOL __fastcall MonsterFindSpawnPoint(GAME *ptGame, GAMEROOM *hRoom, DRLGLOGICNO
 static __inline int MonRandI(D2SEED *ptSeed, int n)
 {
 	if (n)
-		return (int)D2CommonSeedRand(ptSeed, n);
+		return (int)SeedRand(ptSeed, n);
 	return 0;
 }
 
@@ -171,7 +171,7 @@ static UNIT * __fastcall MonsterSpawnPlain(GAME *ptGame, GAMEROOM *hRoom, int nC
 	UNIT *hMonster;
 	DWORD dwFlags;
 
-	ptStats = (MONSTATSTXT *)D2CommonMonsterTblsGetStats(nClass);
+	ptStats = (MONSTATSTXT *)MonsterTblsGetStats(nClass);
 	if (nClass == 434)
 	{
 		nX--;
@@ -190,12 +190,12 @@ static UNIT * __fastcall MonsterSpawnPlain(GAME *ptGame, GAMEROOM *hRoom, int nC
 		{
 			if (nClass == 432)
 			{
-				SUnitCreate(2, 571, (int)D2CommonUnitGetX(hMonster), (int)D2CommonUnitGetY(hMonster), ptGame, hRoom, 1, 0, 0);
+				SUnitCreate(2, 571, (int)UnitGetX(hMonster), (int)UnitGetY(hMonster), ptGame, hRoom, 1, 0, 0);
 				return hMonster;
 			}
 			if (nClass == 433)
 			{
-				SUnitCreate(2, 572, (int)D2CommonUnitGetX(hMonster), (int)D2CommonUnitGetY(hMonster), ptGame, hRoom, 1, 0, 0);
+				SUnitCreate(2, 572, (int)UnitGetX(hMonster), (int)UnitGetY(hMonster), ptGame, hRoom, 1, 0, 0);
 				return hMonster;
 			}
 		}
@@ -234,7 +234,7 @@ UNIT * __fastcall MonsterSpawnClass(GAME *ptGame, GAMEROOM *hRoom, int nClass, i
 		int nLevelId;
 		int nOffset;
 
-		nLevelId = (int)D2CommonDungeonRoomGetLevelId(hRoom);
+		nLevelId = (int)DungeonRoomGetLevelId(hRoom);
 		dwFlags = 0;
 		if (nClass == 585)
 			dwFlags = 4;
@@ -271,7 +271,7 @@ UNIT * __fastcall MonsterSpawnClass(GAME *ptGame, GAMEROOM *hRoom, int nClass, i
 		MONREGION *ptRegion;
 		int nPicked;
 
-		ptRegion = (MONREGION *)D2CommonMonsterRegionArrayGetDword(&ptGame->pMonRegions, D2CommonDungeonRoomGetLevelIdChecked(hRoom));
+		ptRegion = (MONREGION *)MonsterRegionArrayGetDword((DWORD *)&ptGame->pMonRegions, DungeonRoomGetLevelIdChecked(hRoom));
 		nPicked = MonsterRegionPickClass(ptRegion, hRoom, &ptStats, 0, 1);
 		if (!ptStats)
 			return NULL;
@@ -286,7 +286,7 @@ UNIT * __fastcall MonsterSpawnClass(GAME *ptGame, GAMEROOM *hRoom, int nClass, i
 		int nPicked;
 		int nCount;
 
-		ptRegion = (MONREGION *)D2CommonMonsterRegionArrayGetDword(&ptGame->pMonRegions, D2CommonDungeonRoomGetLevelIdChecked(hRoom));
+		ptRegion = (MONREGION *)MonsterRegionArrayGetDword((DWORD *)&ptGame->pMonRegions, DungeonRoomGetLevelIdChecked(hRoom));
 		nPicked = MonsterRegionPickClass(ptRegion, hRoom, &ptStats, 0, 1);
 		if (!ptStats)
 			return NULL;
@@ -296,7 +296,7 @@ UNIT * __fastcall MonsterSpawnClass(GAME *ptGame, GAMEROOM *hRoom, int nClass, i
 		MonsterUniqueMakeChampion(ptGame, hMonster, 16);
 		if (!MonsterUniqueIsChampion(((MONSTERDATA *)hMonster->uTypeData)->ptUnique))
 			break;
-		for (nCount = (int)D2CommonSeedRand(&hMonster->tSeed, 3) + 1; nCount > 0; nCount--)
+		for (nCount = (int)SeedRand(&hMonster->tSeed, 3) + 1; nCount > 0; nCount--)
 		{
 			hMinion = MonsterSpawnMinion(ptGame, NULL, hMonster, nPicked, 1, 4, 0);
 			if (hMinion)
@@ -326,7 +326,7 @@ UNIT * __fastcall MonsterSpawnClass(GAME *ptGame, GAMEROOM *hRoom, int nClass, i
 		DWORD dwMode;
 
 		dwMode = dwArg;
-		nLevelId = (int)D2CommonDungeonRoomGetLevelId(hRoom);
+		nLevelId = (int)DungeonRoomGetLevelId(hRoom);
 		switch (nClass)
 		{
 		case 592:
@@ -370,12 +370,12 @@ UNIT * __fastcall MonsterSpawnClass(GAME *ptGame, GAMEROOM *hRoom, int nClass, i
 		{
 		int nPopClass;
 
-		nPopClass = (int)D2CommonMonsterResolvePopulationIndex(hRoom, nClass);
+		nPopClass = (int)MonsterResolvePopulationIndex(hRoom, nClass);
 		{
 		int nRunCount;
 		int nRunIndex;
 
-		D2CommonMonsterTblsGetRun(nPopClass, &nRunCount, &nRunIndex);
+		MonsterTblsGetRun(nPopClass, &nRunCount, &nRunIndex);
 		switch (nPopClass - nRunIndex)
 		{
 		case 19:
@@ -400,7 +400,7 @@ UNIT * __fastcall MonsterSpawnClass(GAME *ptGame, GAMEROOM *hRoom, int nClass, i
 		MONSTATSTXT *ptStats;
 		DWORD dwFlags;
 
-		ptStats = (MONSTATSTXT *)D2CommonMonsterTblsGetStats(nPopClass);
+		ptStats = (MONSTATSTXT *)MonsterTblsGetStats(nPopClass);
 		dwFlags = 0;
 		if (ptStats->bNeverCount)
 			dwFlags = 8;
@@ -417,7 +417,7 @@ UNIT * __fastcall MonsterSpawnClass(GAME *ptGame, GAMEROOM *hRoom, int nClass, i
 		{
 			int nFrame;
 
-			nFrame = ptGame->nFrame + D2CommonSeedRand(&hMonster->tSeed, 50) + 250;
+			nFrame = ptGame->nFrame + SeedRand(&hMonster->tSeed, 50) + 250;
 			EventAdd(ptGame, hMonster, 7, nFrame);
 		}
 		if (hMonster && dwMode == 12)
@@ -434,7 +434,7 @@ UNIT * __fastcall MonsterSpawnClass(GAME *ptGame, GAMEROOM *hRoom, int nClass, i
 		int nPopClass;
 		BYTE bMinGrp, bMaxGrp;
 
-		nLevelId = (int)D2CommonDungeonRoomGetLevelId(hRoom);
+		nLevelId = (int)DungeonRoomGetLevelId(hRoom);
 		switch (nClass)
 		{
 		case 599:
@@ -444,13 +444,13 @@ UNIT * __fastcall MonsterSpawnClass(GAME *ptGame, GAMEROOM *hRoom, int nClass, i
 			nClass = 453;
 			break;
 		}
-		nPopClass = (int)D2CommonMonsterResolvePopulationIndex(hRoom, nClass);
-		ptStats = (MONSTATSTXT *)D2CommonMonsterTblsGetStats(nPopClass);
+		nPopClass = (int)MonsterResolvePopulationIndex(hRoom, nClass);
+		ptStats = (MONSTATSTXT *)MonsterTblsGetStats(nPopClass);
 		bMinGrp = ptStats->bMinGrp;
 		bMaxGrp = ptStats->bMaxGrp;
 		if (!bMinGrp && !bMaxGrp || bMaxGrp < bMinGrp)
 			break;
-		ptArea = (DRLGLOGICNODE *)D2CommonDungeonRoomGetLogicNode(hRoom, nX, nY);
+		ptArea = (DRLGLOGICNODE *)DungeonRoomGetLogicNode(hRoom, nX, nY);
 		if (!ptArea)
 			break;
 		hLeader = MonsterSpawnInArea(ptGame, hRoom, ptArea, nX, nY, nPopClass, 1, -1, 0);
@@ -464,7 +464,7 @@ UNIT * __fastcall MonsterSpawnClass(GAME *ptGame, GAMEROOM *hRoom, int nClass, i
 	}
 	case 498:
 	case 517:
-		if (QuestsTestQuest(ptGame, 31) && D2CommonDungeonRoomGetLevelId(hRoom) == 110)
+		if (QuestsTestQuest(ptGame, 31) && DungeonRoomGetLevelId(hRoom) == 110)
 			nClass++;
 		hMonster = MonsterSpawnPlain(ptGame, hRoom, nClass, nX, nY, dwArg);
 		break;
@@ -501,8 +501,8 @@ static __inline UNIT *MonsterPopulateGroup(GAME *ptGame, GAMEROOM *hRoom, DRLGLO
 		return NULL;
 	bMinGrp--;
 	bMaxGrp--;
-	if (((MONSTATSTXT *)D2CommonMonsterTblsGetStats(nClass))->bOpensObject && nClass == 528)
-		SUnitCreate(2, 562, (int)D2CommonUnitGetX(hLeader), (int)D2CommonUnitGetY(hLeader), ptGame, hRoom, 1, 0, 0);
+	if (((MONSTATSTXT *)MonsterTblsGetStats(nClass))->bOpensObject && nClass == 528)
+		SUnitCreate(2, 562, (int)UnitGetX(hLeader), (int)UnitGetY(hLeader), ptGame, hRoom, 1, 0, 0);
 	for (nMinions = MonRandI(&hLeader->tSeed, bMaxGrp - bMinGrp + 1) + bMinGrp; nMinions > 0; nMinions--)
 		MonsterSpawnMinion(ptGame, ptArea, hLeader, nClass, 1, 3, 0);
 	return hLeader;
@@ -525,8 +525,8 @@ __inline void MonsterPopulateAreas(GAME *ptGame, GAMEROOM *hRoom)
 	int nKind;
 	int nMinions;
 
-	ptArea = (DRLGLOGICNODE *)D2CommonDungeonRoomGetLogicList(hRoom);
-	ptRegion = (MONREGION *)D2CommonMonsterRegionArrayGetDword(&ptGame->pMonRegions, D2CommonDungeonRoomGetLevelIdChecked(hRoom));
+	ptArea = (DRLGLOGICNODE *)DungeonRoomGetLogicList(hRoom);
+	ptRegion = (MONREGION *)MonsterRegionArrayGetDword((DWORD *)&ptGame->pMonRegions, DungeonRoomGetLevelIdChecked(hRoom));
 	if ((int)ptRegion->dwMonDen > 100000)
 		ptRegion->dwMonDen = 100000;
 	bSpawned = FALSE;
@@ -539,8 +539,8 @@ __inline void MonsterPopulateAreas(GAME *ptGame, GAMEROOM *hRoom)
 		CopyRect(&tRect, &ptArea->tRect);
 		if (!tRect.left && !tRect.right)
 			continue;
-		D2CommonEnvTileToSubtile(&tRect.left, &tRect.top);
-		D2CommonEnvTileToSubtile(&tRect.right, &tRect.bottom);
+		EnvTileToSubtile((int *)&tRect.left, (int *)&tRect.top);
+		EnvTileToSubtile((int *)&tRect.right, (int *)&tRect.bottom);
 		nTries = (tRect.bottom - tRect.top) / 3 * ((tRect.right - tRect.left) / 3);
 		if (hRoom)
 			ptSeed = &ROOM5(hRoom)->tSeed;
@@ -548,7 +548,7 @@ __inline void MonsterPopulateAreas(GAME *ptGame, GAMEROOM *hRoom)
 			ptSeed = NULL;
 		while (nTries > 0)
 		{
-			if (D2CommonSeedRand(ptSeed, 100000) > ptRegion->dwMonDen)
+			if (SeedRand(ptSeed, 100000) > ptRegion->dwMonDen)
 			{
 				nTries--;
 				continue;
@@ -568,7 +568,7 @@ __inline void MonsterPopulateAreas(GAME *ptGame, GAMEROOM *hRoom)
 				{
 					if (MonsterUniqueIsChampion(((MONSTERDATA *)hLeader->uTypeData)->ptUnique))
 					{
-						for (nMinions = (int)D2CommonSeedRand(&hLeader->tSeed, 3) + 1; nMinions > 0; nMinions--)
+						for (nMinions = (int)SeedRand(&hLeader->tSeed, 3) + 1; nMinions > 0; nMinions--)
 						{
 							hMinion = MonsterSpawnMinion(ptGame, ptArea, hLeader, nPicked, 1, 4, 0);
 							if (hMinion)
@@ -598,14 +598,14 @@ __inline void MonsterPopulateAreas(GAME *ptGame, GAMEROOM *hRoom)
 
 				bMaxGrp = 0;
 				bMinGrp = 0;
-				D2CommonMonsterTblsGetRun(nPicked, &nRunCount, &nRunIndex);
+				MonsterTblsGetRun(nPicked, &nRunCount, &nRunIndex);
 				if (nPicked - nRunIndex != 19 && nPicked - nRunIndex != 91)
 				{
 					bMinGrp = ptStats->bMinGrp;
 					bMaxGrp = ptStats->bMaxGrp;
 				}
 				hLeader = NULL;
-				if (!((struct MONSTATSSPAWN7 *)ptStats)->bSparsePopulate || D2CommonSeedRand(ptSeed, 100) <= ((struct MONSTATSSPAWN7 *)ptStats)->bSparsePopulate)
+				if (!((struct MONSTATSSPAWN7 *)ptStats)->bSparsePopulate || SeedRand(ptSeed, 100) <= ((struct MONSTATSSPAWN7 *)ptStats)->bSparsePopulate)
 					hLeader = MonsterPopulateGroup(ptGame, hRoom, ptArea, nPicked, bMinGrp, bMaxGrp);
 				break;
 			}
@@ -627,18 +627,18 @@ void __fastcall MonsterPopulateRoom(GAME *ptGame, GAMEROOM *hRoom)
 	MONREGION *ptRegion;
 	int nLevelId;
 
-	ptRegion = (MONREGION *)D2CommonMonsterRegionArrayGetDword(&ptGame->pMonRegions, D2CommonDungeonRoomGetLevelId(hRoom));
+	ptRegion = (MONREGION *)MonsterRegionArrayGetDword((DWORD *)&ptGame->pMonRegions, DungeonRoomGetLevelId(hRoom));
 	if (!ptRegion)
 		return;
 	ptRegion->dwRoomsPopulated++;
-	nLevelId = (int)D2CommonDungeonRoomGetLevelIdChecked(hRoom);
+	nLevelId = (int)DungeonRoomGetLevelIdChecked(hRoom);
 	if (!nLevelId)
 		return;
 	if (ptRegion->nRooms < 0)
-		ptRegion->nRooms = D2CommonDungeonActCountLevelRooms(ptGame->ptAct[ptRegion->bAct], nLevelId);
+		ptRegion->nRooms = DungeonActCountLevelRooms(ptGame->ptAct[ptRegion->bAct], nLevelId);
 	if (!ptRegion->dwMonDen || !ptRegion->nRooms)
 		return;
-	if (D2CommonDungeonRoomGetLevelId(hRoom) == 108 && A4Q2MonstersReleased(ptGame))
+	if (DungeonRoomGetLevelId(hRoom) == 108 && A4Q2MonstersReleased(ptGame))
 		return;
 	MonsterPopulateAreas(ptGame, hRoom);
 }
@@ -662,7 +662,7 @@ BOOL __fastcall MonsterFindFormationPoint(GAME *ptGame, GAMEROOM *hRoom, DRLGLOG
 
 	if (!ptArea)
 	{
-		D2CommonDungeonRoomCopyRects(hRoom, atRect);
+		DungeonRoomCopyRects(hRoom, atRect);
 		nX0 = atRect[0].left + 1;
 		nY0 = atRect[0].top + 1;
 		nWidth = atRect[0].right - 1;
@@ -673,8 +673,8 @@ BOOL __fastcall MonsterFindFormationPoint(GAME *ptGame, GAMEROOM *hRoom, DRLGLOG
 	else
 	{
 		CopyRect(&atRect[0], &ptArea->tRect);
-		D2CommonEnvTileToSubtile(&atRect[0].left, &atRect[0].top);
-		D2CommonEnvTileToSubtile(&atRect[0].right, &atRect[0].bottom);
+		EnvTileToSubtile((int *)&atRect[0].left, (int *)&atRect[0].top);
+		EnvTileToSubtile((int *)&atRect[0].right, (int *)&atRect[0].bottom);
 		bArea = TRUE;
 		nX0 = atRect[0].left + 1;
 		nY0 = atRect[0].top + 1;
@@ -690,13 +690,13 @@ BOOL __fastcall MonsterFindFormationPoint(GAME *ptGame, GAMEROOM *hRoom, DRLGLOG
 	ptFormation++;
 	for (nTry = 0; nTry < 20; nTry++)
 	{
-		nX = (int)D2CommonSeedRand(ptSeed, nWidth) + nX0;
-		nY = (int)D2CommonSeedRand(ptSeed, nHeight) + nY0;
+		nX = (int)SeedRand(ptSeed, nWidth) + nX0;
+		nY = (int)SeedRand(ptSeed, nHeight) + nY0;
 		for (ptPoint = ptFormation, i = 0; i < nCount; ptPoint++, i++)
 		{
 			if (bArea)
 			{
-				if (D2CommonDungeonGetLogicValue(hRoom, ptPoint->nX + nX, ptPoint->nY) != nLogic)
+				if (DungeonGetLogicValue(hRoom, ptPoint->nX + nX, ptPoint->nY) != nLogic)
 					break;
 				if (!MonsterSpawnInArea(ptGame, hRoom, ptArea, ptPoint->nX + nX, ptPoint->nY + nY, nClass, 1, -1, 1))
 					break;
@@ -724,17 +724,17 @@ void __fastcall MonsterSpawnCritter(GAME *ptGame, GAMEROOM *hRoom)
 	int nCount;
 	int nFirst;
 
-	if (D2CommonSeedNext(hRoom ? &ROOM5(hRoom)->tSeed : NULL) & 32767)
+	if (SeedNext(hRoom ? &ROOM5(hRoom)->tSeed : NULL) & 32767)
 		return;
 	if (hRoom->nNumClients)
 		return;
-	nLevelId = (int)D2CommonDungeonRoomGetLevelId(hRoom);
-	ptLevel = (LEVELSTXT *)D2CommonLvlTblsGetLevelData(nLevelId);
+	nLevelId = (int)DungeonRoomGetLevelId(hRoom);
+	ptLevel = (LEVELSTXT *)LvlTblsGetLevelData(nLevelId);
 	if (!ptLevel->bMonWndr || !ptLevel->nMonDen)
 		return;
-	if ((int)D2CommonSeedRand(hRoom ? &ROOM5(hRoom)->tSeed : NULL, 100) >= 3)
+	if ((int)SeedRand(hRoom ? &ROOM5(hRoom)->tSeed : NULL, 100) >= 3)
 		return;
-	ptRegion = (MONREGION *)D2CommonMonsterRegionArrayGetDword(&ptGame->pMonRegions, nLevelId);
+	ptRegion = (MONREGION *)MonsterRegionArrayGetDword((DWORD *)&ptGame->pMonRegions, nLevelId);
 	if (ptRegion->nCritters >= 3)
 		return;
 	{
@@ -743,7 +743,7 @@ void __fastcall MonsterSpawnCritter(GAME *ptGame, GAMEROOM *hRoom)
 		return;
 	nFirst = sgatCritterRun[bAct].bFirst; nCount = sgatCritterRun[bAct].bCount; }
 	if (!nCount) return;
-	nClass = sgnCritterClass[D2CommonSeedRand(hRoom ? &ROOM5(hRoom)->tSeed : NULL, nCount) + nFirst];
+	nClass = sgnCritterClass[SeedRand(hRoom ? &ROOM5(hRoom)->tSeed : NULL, nCount) + nFirst];
 	{ int nX; int nY;
 	if (!MonsterFindSpawnPoint(ptGame, hRoom, NULL, nClass, &nX, &nY, FALSE))
 		return;
@@ -759,11 +759,11 @@ void __fastcall MonsterRegionsInit(GAME *ptGame)
 	D2SEED tSeed;
 	DWORD dwSeed;
 
-	D2CommonSeedInit(&tSeed);
-	dwSeed = D2CommonSeedInvent(0);
-	D2CommonSeedSet(&tSeed, dwSeed);
+	SeedInit(&tSeed);
+	dwSeed = SeedInvent(0);
+	SeedSet(&tSeed, dwSeed);
 	ptGame->dwMonRegionSeed = dwSeed;
-	((DWORD (__fastcall *)(DWORD, DWORD, DWORD, DWORD, BYTE))D2CommonOrdinal11072)((DWORD)ptGame->pMemPool, (DWORD)&ptGame->pMonRegions, (DWORD)&tSeed, dwSeed, ptGame->bDifficultyLevel);
+	MonsterRegionCreatePopulation(ptGame->pMemPool, (MONPOPRECORD **)&ptGame->pMonRegions, (void *)&tSeed, dwSeed, ptGame->bDifficultyLevel);
 }
 
 void __fastcall MonsterRegionAdd(DWORD *padwRegions, GAMEROOM *hRoom, UNIT *hUnit, BOOL bFlag)
@@ -772,7 +772,7 @@ void __fastcall MonsterRegionAdd(DWORD *padwRegions, GAMEROOM *hRoom, UNIT *hUni
 	void *pRecord;
 
 	pRecord = ((MONSTERDATA *)hUnit->uTypeData)->pRegionRef;
-	ptRegion = (MONREGION *)D2CommonMonsterRegionArrayGetDword(padwRegions, D2CommonDungeonRoomGetLevelId(hRoom));
+	ptRegion = (MONREGION *)MonsterRegionArrayGetDword(padwRegions, DungeonRoomGetLevelId(hRoom));
 	if (bFlag)
 	{
 		AiRecordSetFlags((AIRECORDHEAD *)pRecord, AIFLAG_02, TRUE);
@@ -790,11 +790,10 @@ void __fastcall MonsterRegionModeChange(DWORD *padwRegions, UNIT *hUnit, int nMo
 		return;
 	if (SUnitIsDead(hUnit))
 		return;
-#line 680
 	pRecord = ((MONSTERDATA *)hUnit->uTypeData)->pRegionRef;
 	if (AiRecordTestFlags((AIRECORDHEAD *)pRecord, AIFLAG_02))
 		return;
-	ptRegion = (MONREGION *)D2CommonMonsterRegionArrayGetDword(padwRegions, MonsterRegionRefGetLevel(pRecord));
+	ptRegion = (MONREGION *)MonsterRegionArrayGetDword(padwRegions, MonsterRegionRefGetLevel(pRecord));
 	if (!ptRegion)
 		return;
 	if (ptRegion->bField138)
@@ -815,10 +814,11 @@ void __fastcall MonsterRegionAddAligned(DWORD *padwRegions, UNIT *hUnit)
 	pRecord = ((MONSTERDATA *)hUnit->uTypeData)->pRegionRef;
 	if (AiRecordTestFlags((AIRECORDHEAD *)pRecord, AIFLAG_02))
 		return;
-	ptRegion = (MONREGION *)D2CommonMonsterRegionArrayGetDword(padwRegions, MonsterRegionRefGetLevel(pRecord));
-	if (D2CommonStatsUnitGetAlignment(hUnit) == 2)
+	ptRegion = (MONREGION *)MonsterRegionArrayGetDword(padwRegions, MonsterRegionRefGetLevel(pRecord));
+	if (StatsUnitGetAlignment(hUnit) == 2)
 		ptRegion->field_130++;
 }
+
 void __fastcall MonsterRegionRemoveAligned(DWORD *padwRegions, UNIT *hUnit)
 {
 	MONREGION *ptRegion;
@@ -827,8 +827,8 @@ void __fastcall MonsterRegionRemoveAligned(DWORD *padwRegions, UNIT *hUnit)
 	pRecord = ((MONSTERDATA *)hUnit->uTypeData)->pRegionRef;
 	if (AiRecordTestFlags((AIRECORDHEAD *)pRecord, AIFLAG_02))
 		return;
-	ptRegion = (MONREGION *)D2CommonMonsterRegionArrayGetDword(padwRegions, MonsterRegionRefGetLevel(pRecord));
-	if (D2CommonStatsUnitGetAlignment(hUnit) == 2)
+	ptRegion = (MONREGION *)MonsterRegionArrayGetDword(padwRegions, MonsterRegionRefGetLevel(pRecord));
+	if (StatsUnitGetAlignment(hUnit) == 2)
 		ptRegion->field_130--;
 }
 
@@ -838,8 +838,8 @@ void __fastcall MonsterRegionRemove(DWORD *padwRegions, int nLevel, int nLevelOl
 	MONREGION *ptRegionOld;
 	MONSTERDATA *ptData;
 
-	ptRegion = (MONREGION *)D2CommonMonsterRegionArrayGetDword(padwRegions, nLevel);
-	ptRegionOld = (MONREGION *)D2CommonMonsterRegionArrayGetDword(padwRegions, nLevelOld);
+	ptRegion = (MONREGION *)MonsterRegionArrayGetDword(padwRegions, nLevel);
+	ptRegionOld = (MONREGION *)MonsterRegionArrayGetDword(padwRegions, nLevelOld);
 	if (hUnit)
 	{
 		ptData = (MONSTERDATA *)hUnit->uTypeData;
@@ -847,7 +847,7 @@ void __fastcall MonsterRegionRemove(DWORD *padwRegions, int nLevel, int nLevelOl
 			MonsterRegionRefSetLevel((MONSTERREGIONREF *)ptData->pRegionRef, (DWORD)nLevel);
 		if (fNoCount)
 			return;
-		if (D2CommonStatsUnitGetAlignment(hUnit) != 2)
+		if (StatsUnitGetAlignment(hUnit) != 2)
 			return;
 		ptRegionOld->nMonsters--;
 		if (MonsterUniqueIsUnique(ptData->ptUnique))

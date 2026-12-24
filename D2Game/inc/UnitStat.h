@@ -7,7 +7,7 @@ inline void __fastcall UnitStatSet(UNIT *hUnit, int nStat, int nValue)
 		return;
 	if (nValue < 0)
 	{
-		D2CommonStatsUnitSetValue(hUnit, nStat, 0);
+		StatsUnitSetValue(hUnit, nStat, 0);
 		return;
 	}
 	if (hUnit->eType == UNIT_PLAYER)
@@ -15,22 +15,22 @@ inline void __fastcall UnitStatSet(UNIT *hUnit, int nStat, int nValue)
 		switch (nStat)
 		{
 		case 14:
-			if (nValue > (int)D2CommonUnitCalcGoldLimit(hUnit))
+			if (nValue > (int)UnitCalcGoldLimit(hUnit))
 			{
-				D2CommonStatsUnitSetValue(hUnit, 14, 0);
+				StatsUnitSetValue(hUnit, 14, 0);
 				return;
 			}
 			break;
 		case 15:
-			if (nValue > (int)D2CommonUnitCalcGoldBankLimit(hUnit))
+			if (nValue > (int)UnitCalcGoldBankLimit(hUnit))
 			{
-				D2CommonStatsUnitSetValue(hUnit, 15, 0);
+				StatsUnitSetValue(hUnit, 15, 0);
 				return;
 			}
 			break;
 		}
 	}
-	D2CommonStatsUnitSetValue(hUnit, nStat, nValue);
+	StatsUnitSetValue(hUnit, nStat, nValue);
 }
 
 inline void __fastcall UnitStatAdd(UNIT *hUnit, int nStat, int nValue)
@@ -39,10 +39,10 @@ inline void __fastcall UnitStatAdd(UNIT *hUnit, int nStat, int nValue)
 
 	if (!hUnit)
 		return;
-	nNew = D2CommonStatsUnitGetValue(hUnit, nStat) + nValue;
+	nNew = StatsUnitGetValue(hUnit, nStat) + nValue;
 	if (nNew < 0)
 	{
-		D2CommonStatsUnitSetValue(hUnit, nStat, 0);
+		StatsUnitSetValue(hUnit, nStat, 0);
 		return;
 	}
 	if (hUnit->eType == UNIT_PLAYER)
@@ -50,22 +50,22 @@ inline void __fastcall UnitStatAdd(UNIT *hUnit, int nStat, int nValue)
 		switch (nStat)
 		{
 		case 14:
-			if (nNew > (int)D2CommonUnitCalcGoldLimit(hUnit))
+			if (nNew > (int)UnitCalcGoldLimit(hUnit))
 			{
-				D2CommonStatsUnitSetValue(hUnit, 14, 0);
+				StatsUnitSetValue(hUnit, 14, 0);
 				return;
 			}
 			break;
 		case 15:
-			if (nNew > (int)D2CommonUnitCalcGoldBankLimit(hUnit))
+			if (nNew > (int)UnitCalcGoldBankLimit(hUnit))
 			{
-				D2CommonStatsUnitSetValue(hUnit, 15, 0);
+				StatsUnitSetValue(hUnit, 15, 0);
 				return;
 			}
 			break;
 		}
 	}
-	D2CommonStatsUnitAddValue(hUnit, nStat, nValue);
+	StatsUnitAddValue(hUnit, nStat, nValue);
 }
 
 #endif

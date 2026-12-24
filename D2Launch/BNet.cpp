@@ -1,6 +1,6 @@
 #define D2_THIS_FILE "C:\\Projects\\Diablo2\\Source\\D2Launch\\Src\\BNet.cpp"
 #include "D2Launch.h"
-#include "D2Macros.h"
+#include "Macros.h"
 
 HMODULE ghBnclientLib = 0;
 D2COMINT * gptComInt = 0;
@@ -42,7 +42,7 @@ void __fastcall FreeBattleNetProvider(void)
 #line 97
 	D2ASSERT(ghBnclientLib);
 	if (!FreeLibrary(ghBnclientLib))
-		((void (__cdecl *)(const char *))FogErrorManagerLog)("FreeBattleNetProvider: FreeLibrary failed");
+		((void (__cdecl *)(const char *))ErrorManagerLog)("FreeBattleNetProvider: FreeLibrary failed");
 	ghBnclientLib = NULL;
 	gptComInt = NULL;
 }
@@ -67,7 +67,7 @@ BOOL __fastcall BNetLoggedIn(void)
 	return sgfLoggedIn;
 }
 
-BOOL __stdcall BNetPatchLoop(DWORD dwArg)
+BOOL __stdcall BNetPatchLoop(DWORD dwPass)
 {
 	if (gptComInt->pfnGetProgress() != 101 && !MainMenusPatchCancelled())
 	{
@@ -78,7 +78,7 @@ BOOL __stdcall BNetPatchLoop(DWORD dwArg)
 	return TRUE;
 }
 
-BOOL __stdcall BNetLoginLoop(DWORD dwArg)
+BOOL __stdcall BNetLoginLoop(DWORD dwPass)
 {
 	if (gptComInt->pfnLoginResult())
 		D2WinQuitLoop();
@@ -87,7 +87,7 @@ BOOL __stdcall BNetLoginLoop(DWORD dwArg)
 	return TRUE;
 }
 
-BOOL __stdcall BNetNewAccountLoop(DWORD dwArg)
+BOOL __stdcall BNetNewAccountLoop(DWORD dwPass)
 {
 	DWORD dwResult;
 
@@ -101,7 +101,7 @@ BOOL __stdcall BNetNewAccountLoop(DWORD dwArg)
 	return TRUE;
 }
 
-BOOL __stdcall BNetChangePasswordLoop(DWORD dwArg)
+BOOL __stdcall BNetChangePasswordLoop(DWORD dwPass)
 {
 	DWORD dwResult;
 
@@ -129,7 +129,7 @@ BOOL __fastcall BNetConnect(void)
 	gfHardcoreAvailable = FALSE;
 	MainMenusPatchReset();
 	OutputDebugStringA("------------------\nConnect to Battle.net\n------------------\n");
-	D2MCPClientD2MCPClose();
+	D2MCPClose();
 	if (!gptComInt->pfnDisconnect())
 	{
 		D2LAUNCHERRINFO tError;
@@ -172,8 +172,8 @@ BOOL __fastcall BNetConnect(void)
 			fSkipToOpen = FALSE;
 			if (geMode == LAUNCHMODE_OPENBATTLENET)
 				fSkipToOpen = TRUE;
-			StormSRegSaveValue("Diablo II", "UseCmdLine", 0, 1);
-			StormSRegSaveValue("Diablo II", "Skip To Open", 0, fSkipToOpen);
+			SRegSaveValue("Diablo II", "UseCmdLine", 0, 1);
+			SRegSaveValue("Diablo II", "Skip To Open", 0, fSkipToOpen);
 			D2WinCloseGraphics();
 			gptComInt->pfnDisconnect();
 			sgfConnecting = FALSE;
@@ -204,12 +204,12 @@ BOOL __fastcall BNetLogin(INIT_PARAMS *ptParams, BOOL fNewAccount, BOOL fChangeP
 
 	if (!gptComInt->pfnIsConnected())
 	{
-		MainMenusOkBox((const WORD *)D2LangStrGetStringByIndex(5347), MainMenusOpen);
+		MainMenusOkBox(StrGetStringByIndex(5347), MainMenusOpen);
 		return FALSE;
 	}
 	if (sgfLoggedIn)
 	{
-		((void (__cdecl *)(const char *))FogErrorManagerLog)("WARNING: Trying to log in when already logged in!.");
+		((void (__cdecl *)(const char *))ErrorManagerLog)("WARNING: Trying to log in when already logged in!.");
 		return TRUE;
 	}
 	MainMenusWaitBox();
@@ -316,12 +316,12 @@ BOOL __fastcall BNetLogin(INIT_PARAMS *ptParams, BOOL fNewAccount, BOOL fChangeP
 void __cdecl BNetDelete(void *pv)
 {
 	if (pv)
-		StormSMemFree(pv, "delete", -1, 0);
+		SMemFree(pv, "delete", -1, 0);
 }
 
 void * __cdecl BNetNew(DWORD dwSize)
 {
-	return StormSMemAlloc(dwSize, "new", -1, 0);
+	return SMemAlloc(dwSize, "new", -1, 0);
 }
 
 static BOOL __fastcall BNetError(D2LAUNCHERRINFO *errInfo)
@@ -340,8 +340,8 @@ static BOOL __fastcall BNetError(D2LAUNCHERRINFO *errInfo)
 	fLeave = TRUE;
 	pfnAfter = MainMenusOpen;
 	nText2 = -1;
-	awszTitle[0].wChar = 0;
-	awszText2[0].wChar = 0;
+	awszTitle[0].wUnit = 0;
+	awszText2[0].wUnit = 0;
 	switch (errInfo->dwReason)
 	{
 	case 1:
@@ -378,10 +378,10 @@ static BOOL __fastcall BNetError(D2LAUNCHERRINFO *errInfo)
 #line 626
 		D2ASSERT(errInfo->parm != NULL);
 		Unicode::win2Unicode(awszParm, errInfo->parm, 512);
-		D2LangUnicodestrncpy(awszTitle, (const WORD *)D2LangStrGetStringByIndex(5247), 512);
-		D2LangUnicodestrncpy(awszText, (const WORD *)D2LangStrGetStringByIndex(5200), 512);
-		D2LangUnicodestrncpy(awszText2, (const WORD *)D2LangStrGetStringByIndex(5201), 512);
-		MainMenusParmBox((const WORD *)awszTitle, (const WORD *)awszText, (const WORD *)awszParm, (const WORD *)awszText2, MainMenusOpen);
+		Unicode::strncpy(awszTitle, StrGetStringByIndex(5247), 512);
+		Unicode::strncpy(awszText, StrGetStringByIndex(5200), 512);
+		Unicode::strncpy(awszText2, StrGetStringByIndex(5201), 512);
+		MainMenusParmBox(awszTitle, awszText, awszParm, awszText2, MainMenusOpen);
 		return FALSE;
 	}
 	case 7:
@@ -494,20 +494,20 @@ static BOOL __fastcall BNetError(D2LAUNCHERRINFO *errInfo)
 		nKind = 2;
 		break;
 	}
-	D2LangUnicodestrncpy(awszText, (const WORD *)D2LangStrGetStringByIndex(nText), 512);
+	Unicode::strncpy(awszText, StrGetStringByIndex(nText), 512);
 	if (nText2 != -1)
-		D2LangUnicodestrncpy(awszText2, (const WORD *)D2LangStrGetStringByIndex(nText2), 512);
+		Unicode::strncpy(awszText2, StrGetStringByIndex(nText2), 512);
 	if (nTitle != -1)
-		D2LangUnicodestrncpy(awszTitle, (const WORD *)D2LangStrGetStringByIndex(nTitle), 512);
+		Unicode::strncpy(awszTitle, StrGetStringByIndex(nTitle), 512);
 	if (nKind == 0)
-		MainMenusOkBox((const WORD *)awszText, pfnAfter);
+		MainMenusOkBox(awszText, pfnAfter);
 	else if (nKind == 1)
-		MainMenusTitleBox((const WORD *)awszTitle, (const WORD *)awszText, pfnAfter);
+		MainMenusTitleBox(awszTitle, awszText, pfnAfter);
 	else
-		MainMenusTitleBoxLarge((const WORD *)awszTitle, (const WORD *)awszText, (const WORD *)awszText2, pfnAfter);
+		MainMenusTitleBoxLarge(awszTitle, awszText, awszText2, pfnAfter);
 	if (fLeave)
 	{
-		D2MCPClientD2MCPClose();
+		D2MCPClose();
 		gptComInt->pfnDisconnect();
 	}
 	return FALSE;
@@ -521,7 +521,7 @@ void __fastcall BNetLeave(void)
 		gptParams->abChannel[0] = 0;
 		gptParams->abFirstChannel[0] = 0;
 		OutputDebugStringA("Disconnect from BNET\n");
-		D2MCPClientD2MCPClose();
+		D2MCPClose();
 		gptComInt->pfnDisconnect();
 	}
 }

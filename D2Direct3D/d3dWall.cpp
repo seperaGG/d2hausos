@@ -1,14 +1,12 @@
 #define D2_THIS_FILE "C:\\Projects\\Diablo2\\Source\\D2Direct3D\\Src\\d3dWall.cpp"
 #include "d3dCaches.h"
-#include "StormImports.h"
+#include "Storm.h"
 #include "D2Direct3DImports.h"
-#include "D2Macros.h"
+#include "Macros.h"
+extern int PLACEHOLDER_WallCounterPad00; extern int PLACEHOLDER_WallCounterPad01; extern int PLACEHOLDER_WallCounterPad02; extern int PLACEHOLDER_WallCounterPad03; extern int PLACEHOLDER_WallCounterPad04; extern int PLACEHOLDER_WallCounterPad05; extern int PLACEHOLDER_WallCounterPad06; extern int PLACEHOLDER_WallCounterPad07; extern int PLACEHOLDER_WallCounterPad08; extern int PLACEHOLDER_WallCounterPad09; extern int PLACEHOLDER_WallCounterPad10; extern int PLACEHOLDER_WallCounterPad11; extern int PLACEHOLDER_WallCounterPad12; extern int PLACEHOLDER_WallCounterPad13; extern int PLACEHOLDER_WallCounterPad14; extern int PLACEHOLDER_WallCounterPad15; extern int PLACEHOLDER_WallCounterPad16; extern int PLACEHOLDER_WallCounterPad17; extern int PLACEHOLDER_WallCounterPad18; extern int PLACEHOLDER_WallCounterPad19; extern int PLACEHOLDER_WallCounterPad20; extern int PLACEHOLDER_WallCounterPad21; extern int PLACEHOLDER_WallCounterPad22;
 
 #define NUMBER_OF_SUPPORTED_TILE_TYPES	10
 
-extern int PLACEHOLDER_WallCounterPad08; extern int PLACEHOLDER_WallCounterPad09; extern int PLACEHOLDER_WallCounterPad10; extern int PLACEHOLDER_WallCounterPad11; extern int PLACEHOLDER_WallCounterPad12; extern int PLACEHOLDER_WallCounterPad13; extern int PLACEHOLDER_WallCounterPad14; extern int PLACEHOLDER_WallCounterPad15;
-extern int PLACEHOLDER_WallCounterPad16; extern int PLACEHOLDER_WallCounterPad17; extern int PLACEHOLDER_WallCounterPad18; extern int PLACEHOLDER_WallCounterPad19; extern int PLACEHOLDER_WallCounterPad20; extern int PLACEHOLDER_WallCounterPad21; extern int PLACEHOLDER_WallCounterPad22; extern int PLACEHOLDER_WallCounterPad23;
-extern int PLACEHOLDER_WallCounterPad24; extern int PLACEHOLDER_WallCounterPad25; extern int PLACEHOLDER_WallCounterPad26; extern int PLACEHOLDER_WallCounterPad27; extern int PLACEHOLDER_WallCounterPad28; extern int PLACEHOLDER_WallCounterPad29; extern int PLACEHOLDER_WallCounterPad30;
 static D3DTLVERTEX sgatWallGrid[15] = { 0 };
 static D3DTLVERTEX sgatWallQuad[4] = { 0 };
 static WORD sgawWallStrip[22] = { 0, 1, 3, 4, 6, 7, 9, 10, 12, 13, 13, 1, 1, 2, 4, 5, 7, 8, 10, 11, 13, 14 };
@@ -248,7 +246,7 @@ BOOL __fastcall D3DWallDrawFlatPerspective(D2TILE *pTile, int nX, int nY, BYTE b
 
 static inline BOOL D3DWallLoadTile(D2TILE *pTile)
 {
-	if (TileCacheLoadTile(pTile, 1, 0))
+	if (D2CMPTileCacheLoadTile(pTile, 1, 0))
 		return TRUE;
 	return FALSE;
 }
@@ -259,7 +257,7 @@ BOOL __fastcall D3DDrawWallLight(D2TILE *pTile, int nX, int nY, BYTE bLight, int
 	BOOL fDrawn;
 
 	fDrawn = FALSE;
-	if (!(!TileCacheLoadTile(pTile, 1, 0)))
+	if (!(!D2CMPTileCacheLoadTile(pTile, 1, 0)))
 	{
 		bAlpha = 255;
 		D3DSetBlendMode(1);

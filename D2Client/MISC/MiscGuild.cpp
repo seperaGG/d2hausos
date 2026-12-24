@@ -5,7 +5,7 @@ BOOL __fastcall GuildReceiveSavePiece(BYTE *pbArg1, WORD wChunkSize, WORD wOffse
 	if (!wTotalSize || !wChunkSize)
 		return FALSE;
 	if (!sgtGame.dwGuildData)
-		sgtGame.dwGuildData = D2CommonGuildsDataNew(0);
+		sgtGame.dwGuildData = GuildsDataNew(0);
 	D2CommonGuildsReceiveSave(sgtGame.dwGuildData, pbArg1, wChunkSize, wOffset, wTotalSize, pbArg5);
 	return TRUE;
 }
@@ -14,7 +14,7 @@ BOOL __fastcall GuildReceiveRosterPiece(BYTE *pbArg1, WORD wChunkSize, WORD wOff
 	if (!wTotalSize || !wChunkSize)
 		return FALSE;
 	if (!sgtGame.dwGuildData)
-		sgtGame.dwGuildData = D2CommonGuildsDataNew(0);
+		sgtGame.dwGuildData = GuildsDataNew(0);
 	D2CommonGuildsReceiveRoster(sgtGame.dwGuildData, pbArg1, wChunkSize, wOffset, wTotalSize, pbArg5);
 	return TRUE;
 }
@@ -32,10 +32,10 @@ BOOL __fastcall GuildReceiveCounter(BYTE bCounter, BYTE *pbArg2)
 	switch (bCounter)
 	{
 	case 0:
-		D2CommonGuildsSetCounterARaw(dwGuild, ((DWORD *)pbArg2)[0], ((DWORD *)pbArg2)[1]);
+		GuildsSetCounterARaw(dwGuild, ((DWORD *)pbArg2)[0], ((DWORD *)pbArg2)[1]);
 		return TRUE;
 	case 1:
-		D2CommonGuildsSetCounterBRaw(dwGuild, ((DWORD *)pbArg2)[0], ((DWORD *)pbArg2)[1]);
+		GuildsSetCounterBRaw(dwGuild, ((DWORD *)pbArg2)[0], ((DWORD *)pbArg2)[1]);
 		return TRUE;
 	default:
 		return FALSE;
@@ -46,7 +46,7 @@ BOOL __fastcall GuildReceivePostPiece(WORD wSize, WORD wOffset, WORD wTotalSize,
 {
 	if (!wTotalSize || !wSize || !sgtGame.dwGuildData)
 		return FALSE;
-	D2CommonGuildsPostReceive(sgtGame.dwGuildData, wSize, wOffset, wTotalSize, pbArg4);
+	GuildsPostReceive(sgtGame.dwGuildData, wSize, wOffset, wTotalSize, pbArg4);
 	return TRUE;
 }
 
@@ -54,6 +54,6 @@ BOOL __fastcall GuildReceivePost(BYTE *pbArg1)
 {
 	if (!sgtGame.dwGuildData)
 		return FALSE;
-	D2CommonGuildsPostAppend(sgtGame.dwGuildData, "", pbArg1);
+	GuildsPostAppend(sgtGame.dwGuildData, "", pbArg1);
 	return TRUE;
 }

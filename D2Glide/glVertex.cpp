@@ -1,8 +1,8 @@
 #define D2_THIS_FILE "C:\\Projects\\Diablo2\\Source\\D2Glide\\Src\\glVertex.cpp"
 #include "glCore.h"
-#include "StormImports.h"
+#include "Storm.h"
 #include "D2GlideImports.h"
-#include "D2Macros.h"
+#include "Macros.h"
 
 BYTE gbVertexGreen = 0;
 BYTE gbVertexRed = 0;

@@ -147,7 +147,7 @@ struct UNIT
  	DWORD		nSeqPos;
  	DWORD		nSeqRate;
  	DWORD		dwSeqMode;
- 	DWORD		nAnimPos;
+ 	int		nAnimPos;
  	int			nAnimLength;
  	DWORD		nAnimRate;
  	BYTE		bAnimEvent;

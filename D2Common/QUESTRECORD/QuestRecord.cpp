@@ -7,12 +7,12 @@
 
 void __stdcall QuestRecordSetBit(PTQUESTBITARRAY ptArray, DWORD nWord, DWORD nBit)
 {
-	FogBitManipSetBit(ptArray->pBits, nWord * 16 + nBit);
+	BitManipSetBit(ptArray->pBits, nWord * 16 + nBit);
 }
 
 void __stdcall QuestRecordClearBit(PTQUESTBITARRAY ptArray, DWORD nWord, DWORD nBit)
 {
-	FogBitManipClearBit(ptArray->pBits, nWord * 16 + nBit);
+	BitManipClearBit(ptArray->pBits, nWord * 16 + nBit);
 }
 
 void __stdcall QuestRecordClearMidBits(PTQUESTBITARRAY ptArray, DWORD nWord)
@@ -22,7 +22,7 @@ void __stdcall QuestRecordClearMidBits(PTQUESTBITARRAY ptArray, DWORD nWord)
 
 	nBit = nWord * 16 + 2;
 	for (nLeft = 10; nLeft != 0; nLeft--, nBit++)
-		FogBitManipClearBit(ptArray->pBits, nBit);
+		BitManipClearBit(ptArray->pBits, nBit);
 }
 
 PTQUESTBITARRAY __stdcall QuestRecordNew(void *pPool)
@@ -35,7 +35,7 @@ PTQUESTBITARRAY __stdcall QuestRecordNew(void *pPool)
 #line 75
 	pBits = (BYTE *)D2ALLOCPOOL(pPool, 96);
 	memset(pBits, 0, 96);
-	FogBitManipInitBuffer(hQuestRecord, pBits, 96);
+	BitManipInitBuffer(hQuestRecord, pBits, 96);
 	return hQuestRecord;
 }
 
@@ -60,10 +60,10 @@ void __stdcall QuestRecordCopyAndSweep(PTQUESTBITARRAY hQuestRecord, void *pSrc,
 		return;
 	for (i = 0; i < 41; i++)
 	{
-		FogBitManipClearBit(hQuestRecord->pBits, i * 16 + 13);
-		FogBitManipClearBit(hQuestRecord->pBits, i * 16 + 14);
-		if (FogBitManipTestBit(hQuestRecord->pBits, i * 16 + 1))
-			FogBitManipSetBit(hQuestRecord->pBits, i * 16 + 15);
+		BitManipClearBit(hQuestRecord->pBits, i * 16 + 13);
+		BitManipClearBit(hQuestRecord->pBits, i * 16 + 14);
+		if (BitManipTestBit(hQuestRecord->pBits, i * 16 + 1))
+			BitManipSetBit(hQuestRecord->pBits, i * 16 + 15);
 	}
 }
 

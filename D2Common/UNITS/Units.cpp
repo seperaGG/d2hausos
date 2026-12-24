@@ -924,9 +924,9 @@ void __stdcall UnitStepAnimState(PTUNIT ptUnit)
 		int i;
 
 		if ((int)ptUnit->nAnimRate >= 256)
-			nStart = ((int)ptUnit->nAnimPos >> 8) + 1;
+			nStart = (ptUnit->nAnimPos >> 8) + 1;
 		else
-			nStart = (int)ptUnit->nAnimPos >> 8;
+			nStart = ptUnit->nAnimPos >> 8;
 		dwLimit = ptUnit->nAnimLength;
 		dwAccum = ptUnit->nAnimPos + ptUnit->nAnimRate;
 		ptUnit->nAnimPos = dwAccum;
@@ -941,7 +941,7 @@ void __stdcall UnitStepAnimState(PTUNIT ptUnit)
 			dwAccum = ptUnit->nAnimPos;
 			dwLimit = ptUnit->nAnimLength;
 		}
-		nUpper = (int)ptUnit->nAnimPos >> 8;
+		nUpper = ptUnit->nAnimPos >> 8;
 		for (i = nStart; i <= nUpper; i++)
 			UnitSetAnimEventFlagByte(ptUnit, i);
 	}
@@ -950,7 +950,7 @@ void __stdcall UnitStepAnimState(PTUNIT ptUnit)
 void __stdcall UnitStepAnimPos(PTUNIT ptUnit)
 {
 	ptUnit->nAnimPos += ptUnit->nAnimRate;
-	if ((int)ptUnit->nAnimPos >= ptUnit->nAnimLength)
+	if (ptUnit->nAnimPos >= ptUnit->nAnimLength)
 		ptUnit->nAnimPos -= ptUnit->nAnimLength;
 }
 
@@ -1431,10 +1431,10 @@ void __stdcall UnitGetAnimFrameAndCount(PTUNIT ptUnit, DWORD *pdwFrame, DWORD *p
 #line 3491
 	D2ASSERT(ptUnit);
 	if (ptUnit->eType == UNIT_OBJECT) {
-		*pdwFrame = (DWORD)((int)ptUnit->nAnimPos >> 8);
+		*pdwFrame = (DWORD)(ptUnit->nAnimPos >> 8);
 		*pdwCount = (&((PTOBJECTUNITDATA)ptUnit->uTypeData)->ptClassInfo->FrameCnt0)[ptUnit->dwMode];
 	} else {
-		*pdwFrame = (DWORD)((int)ptUnit->nAnimPos >> 8);
+		*pdwFrame = (DWORD)(ptUnit->nAnimPos >> 8);
 		*pdwCount = (DWORD)((int)ptUnit->nAnimLength >> 8);
 	}
 }
@@ -1844,7 +1844,7 @@ void __stdcall UnitSetPlayerName(PTUNIT ptUnit, const char *pszName)
 	D2ASSERTMSG(ptUnit->uTypeData, "ptUnit->uTypeData.ptPlrInfo");
 #line 3965
 	D2ASSERT(ptUnit->eType == UNIT_PLAYER);
-	StormSStrCopy(((PTPLRINFO)ptUnit->uTypeData)->szName, pszName, 2147483647);
+	SStrCopy(((PTPLRINFO)ptUnit->uTypeData)->szName, pszName, 2147483647);
 }
 
 char * __stdcall UnitGetPlayerName(PTUNIT ptUnit)
@@ -2153,31 +2153,32 @@ DWORD __stdcall UnitGetWClassModeValue(PTUNIT ptUnit)
 	nClass = ptUnit->dwClassId;
 	nMode = ptUnit->dwMode;
 	SkillsClearFlagIfMatched(ptUnit, &eType, &nClass, &nMode);
-	if (eType == UNIT_PLAYER)
+	if (eType != UNIT_PLAYER)
+		return 0;
+	switch (nMode)
 	{
-		switch (nMode)
+	case 7:
+	case 8:
+		break;
+	case 15:
+	case 16:
+		if (UnitIsBarbarian(ptUnit))
 		{
-		case 7:
-		case 8:
 			hWeapon = UnitGetActiveWeapon(ptUnit, TRUE);
 			wIndex = 0;
 			if (hWeapon != NULL)
 				wIndex = ITEMSGetWClassIndex(hWeapon);
 			return sgadwWClassModeTbl[wIndex][nClass];
-		case 15:
-		case 16:
-			if (UnitIsBarbarian(ptUnit))
-			{
-				hWeapon = UnitGetActiveWeapon(ptUnit, TRUE);
-				wIndex = 0;
-				if (hWeapon != NULL)
-					wIndex = ITEMSGetWClassIndex(hWeapon);
-				return sgadwWClassModeTbl[wIndex][nClass];
-			}
-			break;
 		}
+		return 0;
+	default:
+		return 0;
 	}
-	return 0;
+	hWeapon = UnitGetActiveWeapon(ptUnit, TRUE);
+	wIndex = 0;
+	if (hWeapon != NULL)
+		wIndex = ITEMSGetWClassIndex(hWeapon);
+	return sgadwWClassModeTbl[wIndex][nClass];
 }
 
 DWORD __stdcall UnitGetWeaponNumber(HUNIT hUnit)

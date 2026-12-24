@@ -346,13 +346,6 @@ void __fastcall SBigBufferShl(BIGBUFFER *ptDest, const BIGBUFFER *ptSource, DWOR
 void __fastcall SBigBufferShr(BIGBUFFER *ptDest, const BIGBUFFER *ptSource, DWORD dwBits);
 void __fastcall SBigBufferSubtract(BIGBUFFER *ptDest, const BIGBUFFER *ptA, const BIGBUFFER *ptB);
 
-DWORD __fastcall SBigTopWord(const DWORD *pdwData, DWORD dwCount)
-{
-	while (dwCount && !pdwData[dwCount - 1])
-		dwCount--;
-	return dwCount;
-}
-
 void __fastcall SBigBufferDiv(BIGBUFFER *ptQuot, BIGBUFFER *ptRem, BIGBUFFER *ptA, BIGBUFFER *ptB, BIGSTACK *ptStack)
 {
 	DWORD dwCount;

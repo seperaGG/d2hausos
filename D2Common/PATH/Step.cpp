@@ -861,5 +861,5 @@ void __stdcall StepRideHorse(HUNIT hRiderUnit, HUNIT hHorseUnit)
 
 BOOL __stdcall StepTestGridBit(void **phGrid, DWORD nRow, DWORD nCol)
 {
-	return FogBitManipTestBit(*phGrid, nRow * 16 + nCol) != 0;
+	return BitManipTestBit(*phGrid, nRow * 16 + nCol) != 0;
 }

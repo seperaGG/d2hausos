@@ -215,68 +215,68 @@ int __stdcall ItemSaveUnpack(PTITEMSAVE ptItemSave, BYTE *pbBuffer)
 	BYTE bChar;
 
 	memset(ptItemSave, 0, sizeof(ITEMSAVE));
-	FogBitManipInitBuffer(&tBuffer, pbBuffer, ITEMSAVE_BUFFER);
-	ptItemSave->dwFlags = FogBitManipReadUnsigned(&tBuffer, 32);
+	BitManipInitBuffer(&tBuffer, pbBuffer, ITEMSAVE_BUFFER);
+	ptItemSave->dwFlags = BitManipReadUnsigned(&tBuffer, 32);
 	if (ITEMSMaskFlags(ptItemSave->dwFlags, ITEMSAVE_FLAG_NEW))
 	{
 		if (ITEMSMaskFlags(ptItemSave->dwFlags, ITEMSAVE_FLAG_COMPACT))
 		{
-			ptItemSave->wVersion = (BYTE)FogBitManipReadUnsigned(&tBuffer, 10);
-			ptItemSave->bLocation = (BYTE)FogBitManipReadUnsigned(&tBuffer, 5);
+			ptItemSave->wVersion = (BYTE)BitManipReadUnsigned(&tBuffer, 10);
+			ptItemSave->bLocation = (BYTE)BitManipReadUnsigned(&tBuffer, 5);
 			ptItemSave->nLevelId = 1;
-			ptItemSave->bMode = (BYTE)FogBitManipReadUnsigned(&tBuffer, 3);
-			ptItemSave->dwX = (BYTE)FogBitManipReadUnsigned(&tBuffer, 5);
-			ptItemSave->dwY = (BYTE)FogBitManipReadUnsigned(&tBuffer, 3);
-			ptItemSave->bPage = (BYTE)FogBitManipReadUnsigned(&tBuffer, 8);
+			ptItemSave->bMode = (BYTE)BitManipReadUnsigned(&tBuffer, 3);
+			ptItemSave->dwX = (BYTE)BitManipReadUnsigned(&tBuffer, 5);
+			ptItemSave->dwY = (BYTE)BitManipReadUnsigned(&tBuffer, 3);
+			ptItemSave->bPage = (BYTE)BitManipReadUnsigned(&tBuffer, 8);
 			if (ITEMSMaskFlags(ptItemSave->dwFlags, 65536))
 			{
 				ptItemSave->dwItemCode = ITEMSAVE_EAR_CODE;
-				ptItemSave->nModClass = FogBitManipReadUnsigned(&tBuffer, 3);
-				ptItemSave->bEarLevel = (BYTE)FogBitManipReadUnsigned(&tBuffer, 8);
+				ptItemSave->nModClass = BitManipReadUnsigned(&tBuffer, 3);
+				ptItemSave->bEarLevel = (BYTE)BitManipReadUnsigned(&tBuffer, 8);
 				for (i = 0; i < 16; i++)
-					ptItemSave->szPlayerName[i] = (BYTE)FogBitManipReadUnsigned(&tBuffer, 7);
+					ptItemSave->szPlayerName[i] = (BYTE)BitManipReadUnsigned(&tBuffer, 7);
 			}
 			else
-				ptItemSave->dwItemCode = FogBitManipReadUnsigned(&tBuffer, 32);
+				ptItemSave->dwItemCode = BitManipReadUnsigned(&tBuffer, 32);
 		}
 		else
 		{
-			ptItemSave->wVersion = (BYTE)FogBitManipReadUnsigned(&tBuffer, 10);
-			ptItemSave->dwItemCode = FogBitManipReadUnsigned(&tBuffer, 32);
-			ptItemSave->bLocation = (BYTE)FogBitManipReadUnsigned(&tBuffer, 5);
-			ptItemSave->bNumItemsAttached = (BYTE)FogBitManipReadUnsigned(&tBuffer, 3);
-			ptItemSave->nLevelId = (BYTE)FogBitManipReadUnsigned(&tBuffer, 12);
-			ptItemSave->bMode = (BYTE)FogBitManipReadUnsigned(&tBuffer, 3);
-			ptItemSave->bSpecMods = (BYTE)FogBitManipReadUnsigned(&tBuffer, 4);
-			ptItemSave->nValue = FogBitManipReadSigned(&tBuffer, 20);
-			ptItemSave->dwDurability = (BYTE)FogBitManipReadUnsigned(&tBuffer, 8);
-			ptItemSave->dwMaxDurability = (BYTE)FogBitManipReadUnsigned(&tBuffer, 8);
-			ptItemSave->dwX = (BYTE)FogBitManipReadUnsigned(&tBuffer, 5);
-			ptItemSave->dwY = (BYTE)FogBitManipReadUnsigned(&tBuffer, 3);
-			ptItemSave->nModClass = FogBitManipReadSigned(&tBuffer, 10);
-			ptItemSave->dwInitSeed = FogBitManipReadUnsigned(&tBuffer, 32);
-			ptItemSave->dwItemSeed = FogBitManipReadUnsigned(&tBuffer, 32);
-			ptItemSave->bPage = (BYTE)FogBitManipReadUnsigned(&tBuffer, 8);
+			ptItemSave->wVersion = (BYTE)BitManipReadUnsigned(&tBuffer, 10);
+			ptItemSave->dwItemCode = BitManipReadUnsigned(&tBuffer, 32);
+			ptItemSave->bLocation = (BYTE)BitManipReadUnsigned(&tBuffer, 5);
+			ptItemSave->bNumItemsAttached = (BYTE)BitManipReadUnsigned(&tBuffer, 3);
+			ptItemSave->nLevelId = (BYTE)BitManipReadUnsigned(&tBuffer, 12);
+			ptItemSave->bMode = (BYTE)BitManipReadUnsigned(&tBuffer, 3);
+			ptItemSave->bSpecMods = (BYTE)BitManipReadUnsigned(&tBuffer, 4);
+			ptItemSave->nValue = BitManipReadSigned(&tBuffer, 20);
+			ptItemSave->dwDurability = (BYTE)BitManipReadUnsigned(&tBuffer, 8);
+			ptItemSave->dwMaxDurability = (BYTE)BitManipReadUnsigned(&tBuffer, 8);
+			ptItemSave->dwX = (BYTE)BitManipReadUnsigned(&tBuffer, 5);
+			ptItemSave->dwY = (BYTE)BitManipReadUnsigned(&tBuffer, 3);
+			ptItemSave->nModClass = BitManipReadSigned(&tBuffer, 10);
+			ptItemSave->dwInitSeed = BitManipReadUnsigned(&tBuffer, 32);
+			ptItemSave->dwItemSeed = BitManipReadUnsigned(&tBuffer, 32);
+			ptItemSave->bPage = (BYTE)BitManipReadUnsigned(&tBuffer, 8);
 		}
 		ptItemSave->nId = ItemTblsFindItemIndexByCode(ptItemSave->dwItemCode);
-		return FogBitManipGetBytesUsed(&tBuffer);
+		return BitManipGetBytesUsed(&tBuffer);
 	}
 	ptItemSave->wVersion = 0;
 	if (ITEMSMaskFlags(ptItemSave->dwFlags, 65536))
 	{
-		ptItemSave->bLocation = (BYTE)FogBitManipReadUnsigned(&tBuffer, 5);
+		ptItemSave->bLocation = (BYTE)BitManipReadUnsigned(&tBuffer, 5);
 		ptItemSave->nLevelId = 1;
-		FogBitManipReadSigned(&tBuffer, 10);
+		BitManipReadSigned(&tBuffer, 10);
 		ptItemSave->nId = ItemTblsFindItemIndexByCode(ITEMSAVE_EAR_CODE);
-		ptItemSave->bMode = (BYTE)FogBitManipReadUnsigned(&tBuffer, 3);
-		ptItemSave->dwX = (BYTE)FogBitManipReadUnsigned(&tBuffer, 5);
-		ptItemSave->dwY = (BYTE)FogBitManipReadUnsigned(&tBuffer, 3);
-		ptItemSave->nModClass = FogBitManipReadSigned(&tBuffer, 10);
-		ptItemSave->bPage = (BYTE)FogBitManipReadUnsigned(&tBuffer, 8);
-		ptItemSave->bEarLevel = (BYTE)FogBitManipReadUnsigned(&tBuffer, 8);
+		ptItemSave->bMode = (BYTE)BitManipReadUnsigned(&tBuffer, 3);
+		ptItemSave->dwX = (BYTE)BitManipReadUnsigned(&tBuffer, 5);
+		ptItemSave->dwY = (BYTE)BitManipReadUnsigned(&tBuffer, 3);
+		ptItemSave->nModClass = BitManipReadSigned(&tBuffer, 10);
+		ptItemSave->bPage = (BYTE)BitManipReadUnsigned(&tBuffer, 8);
+		ptItemSave->bEarLevel = (BYTE)BitManipReadUnsigned(&tBuffer, 8);
 		for (i = 0; i < 16; i++)
 		{
-			bChar = (BYTE)FogBitManipReadUnsigned(&tBuffer, 7);
+			bChar = (BYTE)BitManipReadUnsigned(&tBuffer, 7);
 			ptItemSave->szPlayerName[i] = bChar;
 			if (!bChar)
 				break;
@@ -284,21 +284,21 @@ int __stdcall ItemSaveUnpack(PTITEMSAVE ptItemSave, BYTE *pbBuffer)
 		ptItemSave->dwItemCode = ITEMSAVE_EAR_CODE;
 		return ITEMSAVE_PACKED;
 	}
-	ptItemSave->bLocation = (BYTE)FogBitManipReadUnsigned(&tBuffer, 5);
-	ptItemSave->bNumItemsAttached = (BYTE)FogBitManipReadUnsigned(&tBuffer, 3);
-	ptItemSave->nLevelId = (BYTE)FogBitManipReadUnsigned(&tBuffer, 12);
-	nOldId = FogBitManipReadSigned(&tBuffer, 10);
-	ptItemSave->bMode = (BYTE)FogBitManipReadUnsigned(&tBuffer, 3);
-	ptItemSave->bSpecMods = (BYTE)FogBitManipReadUnsigned(&tBuffer, 4);
-	ptItemSave->nValue = FogBitManipReadSigned(&tBuffer, 20);
-	ptItemSave->dwDurability = (BYTE)FogBitManipReadUnsigned(&tBuffer, 8);
-	ptItemSave->dwMaxDurability = (BYTE)FogBitManipReadUnsigned(&tBuffer, 8);
-	ptItemSave->dwX = (BYTE)FogBitManipReadUnsigned(&tBuffer, 5);
-	ptItemSave->dwY = (BYTE)FogBitManipReadUnsigned(&tBuffer, 3);
-	ptItemSave->nModClass = FogBitManipReadSigned(&tBuffer, 10);
-	ptItemSave->dwInitSeed = FogBitManipReadUnsigned(&tBuffer, 32);
-	ptItemSave->dwItemSeed = FogBitManipReadUnsigned(&tBuffer, 32);
-	ptItemSave->bPage = (BYTE)FogBitManipReadUnsigned(&tBuffer, 8);
+	ptItemSave->bLocation = (BYTE)BitManipReadUnsigned(&tBuffer, 5);
+	ptItemSave->bNumItemsAttached = (BYTE)BitManipReadUnsigned(&tBuffer, 3);
+	ptItemSave->nLevelId = (BYTE)BitManipReadUnsigned(&tBuffer, 12);
+	nOldId = BitManipReadSigned(&tBuffer, 10);
+	ptItemSave->bMode = (BYTE)BitManipReadUnsigned(&tBuffer, 3);
+	ptItemSave->bSpecMods = (BYTE)BitManipReadUnsigned(&tBuffer, 4);
+	ptItemSave->nValue = BitManipReadSigned(&tBuffer, 20);
+	ptItemSave->dwDurability = (BYTE)BitManipReadUnsigned(&tBuffer, 8);
+	ptItemSave->dwMaxDurability = (BYTE)BitManipReadUnsigned(&tBuffer, 8);
+	ptItemSave->dwX = (BYTE)BitManipReadUnsigned(&tBuffer, 5);
+	ptItemSave->dwY = (BYTE)BitManipReadUnsigned(&tBuffer, 3);
+	ptItemSave->nModClass = BitManipReadSigned(&tBuffer, 10);
+	ptItemSave->dwInitSeed = BitManipReadUnsigned(&tBuffer, 32);
+	ptItemSave->dwItemSeed = BitManipReadUnsigned(&tBuffer, 32);
+	ptItemSave->bPage = (BYTE)BitManipReadUnsigned(&tBuffer, 8);
 	ptItemSave->nId = ItemTblsGetItemIndex(nOldId);
 	ptStats = ItemTblsGetItemStats(ptItemSave->nId);
 #line 516

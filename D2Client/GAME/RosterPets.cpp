@@ -126,7 +126,7 @@ void __fastcall RosterPetsAddOrUpdateInfo(DWORD dwId, DWORD dwOwner, DWORD dwKin
 		{
 			MonsterApplyPetRecord(ptUnit, &tUnique);
 			UnitSetAlive(ptUnit);
-			D2CommonUnitSetMode(ptUnit, 1);
+			UnitSetMode(ptUnit, 1);
 		}
 	}
 }
@@ -211,7 +211,7 @@ BOOL RosterPetsTestHostile(UNIT *ptUnit, UNIT *ptOther)
 	dwId = ptUnit->dwId;
 	if (!ptPet)
 	{
-		if (ptUnit->eType != UNIT_MONSTER || ptOther->eType != UNIT_MONSTER || !D2CommonStatsUnitsTestSameAlignment(ptUnit, ptOther))
+		if (ptUnit->eType != UNIT_MONSTER || ptOther->eType != UNIT_MONSTER || !StatsUnitsTestSameAlignment(ptUnit, ptOther))
 			return TRUE;
 		return FALSE;
 	}
@@ -257,7 +257,7 @@ DWORD __fastcall RosterPetsCalcKindCount(UNIT *ptUnit, DWORD dwKind)
 	default:
 		return (DWORD)nCount;
 	}
-	nLevel = (int)D2CommonSkillsCalcNodeLevel(ptUnit, D2CommonSkillsFindByKey(ptUnit, dwSkill), 1);
+	nLevel = (int)SkillsCalcNodeLevel(ptUnit, SkillsFindByKey(ptUnit, dwSkill), 1);
 	if (nLevel && nCount > nLevel)
 		nCount = nLevel;
 	return (DWORD)nCount;
@@ -327,7 +327,7 @@ void __fastcall RosterPetsSetLifeAndWord(DWORD dwId, DWORD dwLife, WORD wLevelId
 	{
 		ptUnit = UnitGetFromId(dwId, UNIT_MONSTER);
 		if (ptUnit)
-			D2CommonStatsUnitSetValue(ptUnit, 6, (int)(D2CommonStatsUnitCalcMaxHp(ptUnit) * dwLife) / 100);
+			StatsUnitSetValue(ptUnit, 6, (int)(StatsUnitCalcMaxHp(ptUnit) * dwLife) / 100);
 	}
 }
 

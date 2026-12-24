@@ -167,22 +167,22 @@ void __fastcall UIGuildStoneDrawPanel(void)
 		return;
 	tCelContext.hCelFile = sghGuildStoneBckg;
 	tCelContext.dwFrame = 0;
-	D2gfxScaleDrawCel(&tCelContext, 0, 258, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 0, 258, -1, 5, 0);
 	tCelContext.dwFrame = 1;
-	D2gfxScaleDrawCel(&tCelContext, 256, 258, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 256, 258, -1, 5, 0);
 	tCelContext.dwFrame = 2;
-	D2gfxScaleDrawCel(&tCelContext, 512, 258, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 512, 258, -1, 5, 0);
 	tCelContext.dwFrame = 3;
-	D2gfxScaleDrawCel(&tCelContext, 0, 434, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 0, 434, -1, 5, 0);
 	tCelContext.dwFrame = 4;
-	D2gfxScaleDrawCel(&tCelContext, 256, 434, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 256, 434, -1, 5, 0);
 	tCelContext.dwFrame = 5;
-	D2gfxScaleDrawCel(&tCelContext, 512, 434, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 512, 434, -1, 5, 0);
 	dwGuild = GuildGetData();
 	if (dwGuild)
 	{
 		Unicode wszText[512];
-		pszText = (const char *)D2CommonGuildGetName(dwGuild);
+		pszText = (const char *)GuildGetName(dwGuild);
 		if (pszText)
 		{
 			D2LangUnicodetoUnicode(wszText, pszText, 512);
@@ -201,7 +201,7 @@ void __fastcall UIGuildStoneDrawPanel(void)
 			tIconContext.hCelFile = sghGuildStoneIcon;
 			tIconContext.dwDirection = 0;
 			tIconContext.dwFrame = 0;
-			D2gfxScaleDrawCel(&tIconContext, 26, 127, -1, 1, abColors);
+			D2GfxScaleDrawCel(&tIconContext, 26, 127, -1, 1, abColors);
 		}
 		D2WinFontSet(sgdwGuildStoneFont1);
 		UIGuildStoneDrawText(D2LangStrGetStringByIndex(1661), sgnGuildStoneLeftX - 7, 340, sgdwGuildStoneColor, FALSE);
@@ -210,7 +210,7 @@ void __fastcall UIGuildStoneDrawPanel(void)
 			sgpGuildStoneEdit2->Draw();
 		else
 		{
-			pszText = (const char *)D2CommonGuildGetWebLink(dwGuild);
+			pszText = (const char *)GuildGetWebLink(dwGuild);
 			if (pszText)
 			{
 				D2LangUnicodetoUnicode(wszText, pszText, 512);
@@ -235,7 +235,7 @@ void __fastcall UIGuildStoneDrawPanel(void)
 			sgpGuildStoneEdit1->Draw();
 		else
 		{
-			pszText = (const char *)D2CommonGuildGetCharter(dwGuild);
+			pszText = (const char *)GuildGetCharter(dwGuild);
 			if (pszText)
 			{ DWORD dwLines;
 				D2LangUnicodetoUnicode(wszText, pszText, 512);
@@ -262,13 +262,13 @@ void __fastcall UIGuildStoneDrawPanel(void)
 		D2WinFontSet(sgdwGuildStoneFont1);
 		UIGuildStoneDrawText(D2LangStrGetStringByIndex(1663), sgnGuildStoneRightX, 64, sgdwGuildStoneColor, FALSE);
 		D2WinFontSet(sgdwGuildStoneFont4);
-		qwGold = D2CommonGuildsGetCounterB(dwGuild);
+		qwGold = GuildsGetCounterB(dwGuild);
 		UIGuildStoneDrawNumber(qwGold, sgnGuildStoneRightX, 85);
 		D2WinFontSet(sgdwGuildStoneFont1);
 		UIGuildStoneDrawText(D2LangStrGetStringByIndex(1664), sgnGuildStoneRightX, 109, sgdwGuildStoneColor, FALSE);
 		D2WinFontSet(sgdwGuildStoneFont4);
-		if (D2CommonGuildsGetNextRankThreshold(dwGuild) != 1600000 && D2CommonGuildsGetNextRankThreshold(dwGuild) != 0)
-			UIGuildStoneDrawNumber(D2CommonGuildsGetNextRankThreshold(dwGuild), sgnGuildStoneRightX, 128);
+		if (GuildsGetNextRankThreshold(dwGuild) != 1600000 && GuildsGetNextRankThreshold(dwGuild) != 0)
+			UIGuildStoneDrawNumber(GuildsGetNextRankThreshold(dwGuild), sgnGuildStoneRightX, 128);
 		if (qwGold < 35000)
 			dwString = 1692;
 		else if (qwGold < 100000)
@@ -294,19 +294,19 @@ void __fastcall UIGuildStoneDrawPanel(void)
 		UIGuildStoneDrawText(D2LangStrGetStringByIndex(1668), 510, nY, 7, FALSE);
 		nY = sgnGuildStoneListY;
 		UIGuildStoneDrawText(D2LangStrGetStringByIndex(1669), 565, nY, 7, FALSE);
-		sgnGuildStoneMembers = (int)D2CommonGuildsGetMembers(dwGuild);
-		dwMember = D2CommonGuildsListGetNext(dwGuild, 0);
+		sgnGuildStoneMembers = (int)GuildsGetMembers(dwGuild);
+		dwMember = GuildsListGetNext(dwGuild, 0);
 		nLeader = 0;
 		if (dwMember)
 		{
 			while (1)
 			{
-				if (D2CommonGuildsGetMemberRank(dwMember) - 2 == 0)
+				if (GuildsGetMemberRank(dwMember) - 2 == 0)
 				{
 					UIGuildStoneDrawMember(dwMember, 0, FALSE);
 					break;
 				}
-				dwMember = D2CommonGuildsListGetNext(dwGuild, dwMember);
+				dwMember = GuildsListGetNext(dwGuild, dwMember);
 				nLeader++;
 				if (!dwMember)
 					break;
@@ -315,7 +315,7 @@ void __fastcall UIGuildStoneDrawPanel(void)
 		nMember = 0;
 		nRow = 0;
 		nIndex = 0;
-		dwMember = D2CommonGuildsListGetNext(dwGuild, 0);
+		dwMember = GuildsListGetNext(dwGuild, 0);
 		while (dwMember)
 		{
 			if (nIndex != nLeader)
@@ -328,16 +328,16 @@ void __fastcall UIGuildStoneDrawPanel(void)
 				nMember++;
 			}
 			nIndex++;
-			dwMember = D2CommonGuildsListGetNext(dwGuild, dwMember);
+			dwMember = GuildsListGetNext(dwGuild, dwMember);
 			if (nRow >= 11)
 				break;
 		}
-		D2CommonGuildsListGetNext(dwGuild, 0);
+		GuildsListGetNext(dwGuild, 0);
 		tCelContext.hCelFile = sghGuildStoneScrollBar;
 		tCelContext.dwFrame = sgdwGuildStoneUpHeld ? 2 : 0;
-		D2gfxScaleDrawCel(&tCelContext, 601, 121, -1, 5, 0);
+		D2GfxScaleDrawCel(&tCelContext, 601, 121, -1, 5, 0);
 		tCelContext.dwFrame = (sgdwGuildStoneDownHeld ? 2 : 0) + 1;
-		D2gfxScaleDrawCel(&tCelContext, 601, 369, -1, 5, 0);
+		D2GfxScaleDrawCel(&tCelContext, 601, 369, -1, 5, 0);
 		if (sgnGuildStoneMembers > 11)
 		{
 			sgnGuildStoneThumbStart = 0;
@@ -349,7 +349,7 @@ void __fastcall UIGuildStoneDrawPanel(void)
 			tIconContext.dwFrame = 4;
 			sgnGuildStoneThumbEnd = 0;
 			nEnd = UIGuildStoneThumbRange(nTop, nStep, &nStart);
-			D2gfxScaleDrawCel(&tIconContext, 601, (nStart * 5 + 65) * 2, -1, 5, 0);
+			D2GfxScaleDrawCel(&tIconContext, 601, (nStart * 5 + 65) * 2, -1, 5, 0);
 			nLast = nStart;
 			if (nStart < nEnd)
 			{
@@ -358,12 +358,12 @@ void __fastcall UIGuildStoneDrawPanel(void)
 				nLast = nStart + nCount;
 				do
 				{
-					D2gfxScaleDrawCel(&tIconContext, 601, nY, -1, 5, 0);
+					D2GfxScaleDrawCel(&tIconContext, 601, nY, -1, 5, 0);
 					nY += 10;
 				}
 				while (--nCount);
 			}
-			D2gfxScaleDrawCel(&tIconContext, 601, (nLast * 5 + 70) * 2, -1, 5, 0);
+			D2GfxScaleDrawCel(&tIconContext, 601, (nLast * 5 + 70) * 2, -1, 5, 0);
 			sgnGuildStoneThumbStart = nStart;
 			sgnGuildStoneThumbEnd = nEnd;
 		}
@@ -371,14 +371,14 @@ void __fastcall UIGuildStoneDrawPanel(void)
 	}
 	tCelContext.hCelFile = UILoadBuySellFile();
 	tCelContext.dwFrame = sgdwGuildStone1013d888 + 10;
-	D2gfxScaleDrawCel(&tCelContext, 270, 419, -1, 5, 0);
+	D2GfxScaleDrawCel(&tCelContext, 270, 419, -1, 5, 0);
 	if (sgfGuildStoneLeader)
 	{
 		D2WinFontSet(10);
 		pwszText = (const WORD *)D2LangStrGetStringByIndex(1671);
 		tCelContext.hCelFile = sghGuildStoneButton;
 		tCelContext.dwFrame = sgdwGuildStone1013d89c;
-		D2gfxScaleDrawCel(&tCelContext, 330, 420, -1, 5, 0);
+		D2GfxScaleDrawCel(&tCelContext, 330, 420, -1, 5, 0);
 		nWidth = D2WinFontGetTextWidth(pwszText);
 		if (sgdwGuildStone1013d89c)
 			D2WinFontDrawTextWithMode(pwszText, 393 - nWidth / 2, 408, 0, 0, 4);
@@ -476,10 +476,10 @@ static void __fastcall UIGuildStoneDrawMember(DWORD dwMember, int nRow, BOOL fSe
 	__int64 nValue;
 	int nX, nY;
 
-	D2CommonGuildsMemberSnapshot(dwMember, &tCopy);
+	GuildsMemberSnapshot(dwMember, &tCopy);
 	fLeader = FALSE;
 	fRank1 = FALSE;
-	switch (D2CommonGuildsGetMemberRank(dwMember))
+	switch (GuildsGetMemberRank(dwMember))
 	{
 	case 1:
 		fRank1 = TRUE;
@@ -488,7 +488,7 @@ static void __fastcall UIGuildStoneDrawMember(DWORD dwMember, int nRow, BOOL fSe
 		fLeader = TRUE;
 		break;
 	}
-	switch (D2CommonGuildsGetMemberClass(dwMember))
+	switch (GuildsGetMemberClass(dwMember))
 	{
 	case 1:
 		dwString = 1673;
@@ -527,7 +527,7 @@ static void __fastcall UIGuildStoneDrawMember(DWORD dwMember, int nRow, BOOL fSe
 		tCelContext.dwFrame = fRank1 != 0;
 		nY = sgnGuildStoneRowH * nRow + sgnGuildStoneListY + sgnGuildStoneRowY;
 		tCelContext.dwDirection = 0;
-		D2gfxScaleDrawCel(&tCelContext, sgnGuildStoneListX + 15, nY, -1, 5, 0);
+		D2GfxScaleDrawCel(&tCelContext, sgnGuildStoneListX + 15, nY, -1, 5, 0);
 	}
 	else
 	{
@@ -604,9 +604,9 @@ void __fastcall UIGuildStoneInitPanel(void)
 	sgnGuildStoneSelected = -1;
 	sgnGuildStoneTop = 0;
 	sgnGuildStoneThumb = 0;
-	dwMember = D2CommonGuildsListFindByName(dwGuild, D2CommonUnitGetPlrInfo(UnitGetPlayer()));
+	dwMember = GuildsListFindByName(dwGuild, UnitGetPlrInfo(UnitGetPlayer()));
 	if (dwMember)
-		sgfGuildStoneLeader = D2CommonGuildsGetMemberRank(dwMember) == 2;
+		sgfGuildStoneLeader = GuildsGetMemberRank(dwMember) == 2;
 	else
 		sgfGuildStoneLeader = FALSE;
 }
@@ -734,9 +734,9 @@ void __stdcall UIGuildStoneOnMouseDown(_PARAMS *ptMsg)
 					if (dwGuild)
 					{
 						n = 0;
-						for (dwMember = D2CommonGuildsListGetNext(dwGuild, 0); dwMember; dwMember = D2CommonGuildsListGetNext(dwGuild, dwMember))
+						for (dwMember = GuildsListGetNext(dwGuild, 0); dwMember; dwMember = GuildsListGetNext(dwGuild, dwMember))
 						{
-							if (D2CommonGuildsGetMemberRank(dwMember) == 2)
+							if (GuildsGetMemberRank(dwMember) == 2)
 								continue;
 							if (n == sgnGuildStoneSelected)
 								break;
@@ -744,8 +744,8 @@ void __stdcall UIGuildStoneOnMouseDown(_PARAMS *ptMsg)
 						}
 						if (dwMember)
 						{
-							D2CommonGuildsMemberSnapshot(dwMember, &tCopy);
-							dwRank = D2CommonGuildsUnpackField(tCopy.field_08);
+							GuildsMemberSnapshot(dwMember, &tCopy);
+							dwRank = GuildsUnpackField(tCopy.field_08);
 							fSend = TRUE;
 							if (dwRank == 1)
 								dwRank = 0;
@@ -756,7 +756,7 @@ void __stdcall UIGuildStoneOnMouseDown(_PARAMS *ptMsg)
 							if (fSend)
 							{
 								MsgSendGuildMember(0, tCopy.pszName, dwRank);
-								D2CommonGuildsSetMemberRank(dwMember, dwRank);
+								GuildsSetMemberRank(dwMember, dwRank);
 							}
 						}
 					}
@@ -767,13 +767,13 @@ void __stdcall UIGuildStoneOnMouseDown(_PARAMS *ptMsg)
 		{
 			ptMsg->dwHandled = 1;
 			ptMsg->dwResult = 0;
-			StormSMsgBreakHandlerChain(ptMsg);
+			SMsgBreakHandlerChain(ptMsg);
 			return;
 		}
 	}
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 static void UIGuildStoneCommitEditText(void)
@@ -790,7 +790,7 @@ static void UIGuildStoneCommitEditText(void)
 		else
 			szText[0] = '\0';
 		MsgSendGuildSetText(1, szText);
-		D2CommonGuildSetCharter(dwGuild, szText);
+		GuildSetCharter(dwGuild, szText);
 		if (sgpGuildStoneEdit1)
 			delete sgpGuildStoneEdit1;
 		sgpGuildStoneEdit1 = NULL;
@@ -804,7 +804,7 @@ static void UIGuildStoneCommitEditText(void)
 		else
 			szText[0] = '\0';
 		MsgSendGuildSetText(0, szText);
-		D2CommonGuildSetWebLink(dwGuild, szText);
+		GuildSetWebLink(dwGuild, szText);
 		if (sgpGuildStoneEdit2)
 			delete sgpGuildStoneEdit2;
 		sgpGuildStoneEdit2 = NULL;
@@ -856,7 +856,7 @@ void __stdcall UIGuildStoneOnMouseUp(_PARAMS *ptMsg)
 		if (sgfGuildStoneLeader)
 		{
 			sgpGuildStoneEdit2 = new EditBoxWrapper(34, 363, 260, 1, 0, 218, UIGuildStoneOnEditEnd, sgdwGuildStoneFont4);
-			pszText = (const char *)D2CommonGuildGetWebLink(dwGuild);
+			pszText = (const char *)GuildGetWebLink(dwGuild);
 			if (strlen(pszText))
 				sgpGuildStoneEdit2->SetText((DWORD)pszText);
 			sgpGuildStoneEdit2->SetDigitsOnly(0);
@@ -865,7 +865,7 @@ void __stdcall UIGuildStoneOnMouseUp(_PARAMS *ptMsg)
 		}
 		else
 		{
-			pszAddress = (const char *)D2CommonGuildGetWebLink(dwGuild);
+			pszAddress = (const char *)GuildGetWebLink(dwGuild);
 			if (pszAddress)
 			{
 				HKEY hKey;
@@ -897,7 +897,7 @@ void __stdcall UIGuildStoneOnMouseUp(_PARAMS *ptMsg)
 							{
 								strcat(szCommand, " ");
 								strcat(szCommand, pszAddress);
-								StormSMemZero(&tStartup, sizeof(STARTUPINFOA));
+								SMemZero(&tStartup, sizeof(STARTUPINFOA));
 								tStartup.cb = sizeof(STARTUPINFOA);
 								if (CreateProcessA(NULL, szCommand, NULL, NULL, FALSE, NORMAL_PRIORITY_CLASS, NULL, NULL, &tStartup, &tProcess))
 								{
@@ -920,7 +920,7 @@ void __stdcall UIGuildStoneOnMouseUp(_PARAMS *ptMsg)
 	else if (sgdwGuildStone1013d894 && sgfGuildStoneLeader && nX > 26 && nX < 300 && nY > 226 && nY < 320)
 	{
 		sgpGuildStoneEdit1 = new EditBoxWrapper(34, 232, 260, 5, 0, 256, UIGuildStoneOnEditEnd, sgdwGuildStoneFont4);
-		pszText = (const char *)D2CommonGuildGetCharter(dwGuild);
+		pszText = (const char *)GuildGetCharter(dwGuild);
 		if (strlen(pszText))
 			sgpGuildStoneEdit1->SetText((DWORD)pszText);
 		sgpGuildStoneEdit1->SetDigitsOnly(0);
@@ -935,9 +935,9 @@ void __stdcall UIGuildStoneOnMouseUp(_PARAMS *ptMsg)
 			if (dwGuild)
 			{
 				n = 0;
-				for (dwMember = D2CommonGuildsListGetNext(dwGuild, 0); dwMember; dwMember = D2CommonGuildsListGetNext(dwGuild, dwMember))
+				for (dwMember = GuildsListGetNext(dwGuild, 0); dwMember; dwMember = GuildsListGetNext(dwGuild, dwMember))
 				{
-					if (D2CommonGuildsGetMemberRank(dwMember) == 2)
+					if (GuildsGetMemberRank(dwMember) == 2)
 						continue;
 					if (n == sgnGuildStoneSelected)
 						break;
@@ -946,7 +946,7 @@ void __stdcall UIGuildStoneOnMouseUp(_PARAMS *ptMsg)
 				if (dwMember)
 				{
 					GUILDMEMBERCOPY tCopy;
-					D2CommonGuildsMemberSnapshot(dwMember, &tCopy);
+					GuildsMemberSnapshot(dwMember, &tCopy);
 					MsgSendGuildMember(1, tCopy.pszName, 0);
 				}
 			}
@@ -1001,7 +1001,7 @@ void __stdcall UIGuildStoneOnMouseUp(_PARAMS *ptMsg)
 	sgdwGuildStone1013d870 = 0;
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 static BOOL __fastcall UIGuildStoneOnEditEnd(void)
@@ -1015,12 +1015,12 @@ void __stdcall UIGuildStoneOnKeyClose(_PARAMS *ptMsg)
 {
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 	if (sgdwGuildStoneBusy)
 	{
 		ptMsg->dwHandled = 1;
 		ptMsg->dwResult = 0;
-		StormSMsgBreakHandlerChain(ptMsg);
+		SMsgBreakHandlerChain(ptMsg);
 		return;
 	}
 	UIChangeState(27, 1, 0);
@@ -1032,7 +1032,7 @@ void __stdcall UIGuildStoneOnKeyClose(_PARAMS *ptMsg)
 	UIGuildStoneFree();
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 void __stdcall UIGuildStoneOnRightKey(_PARAMS *ptMsg)
@@ -1049,7 +1049,7 @@ void __stdcall UIGuildStoneOnRightKey(_PARAMS *ptMsg)
 	}
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 void __stdcall UIGuildStoneOnLeftKey(_PARAMS *ptMsg)
@@ -1066,7 +1066,7 @@ void __stdcall UIGuildStoneOnLeftKey(_PARAMS *ptMsg)
 	}
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 void __stdcall UIGuildStoneOnChar(_PARAMS *ptMsg)
@@ -1083,7 +1083,7 @@ void __stdcall UIGuildStoneOnChar(_PARAMS *ptMsg)
 	}
 	ptMsg->dwHandled = 1;
 	ptMsg->dwResult = 0;
-	StormSMsgBreakHandlerChain(ptMsg);
+	SMsgBreakHandlerChain(ptMsg);
 }
 
 DWORD __fastcall UIGuildStoneDrawEmblem(BYTE nIcon, BYTE bColor1, BYTE bColor2)
@@ -1099,7 +1099,7 @@ DWORD __fastcall UIGuildStoneDrawEmblem(BYTE nIcon, BYTE bColor1, BYTE bColor2)
 	abColors[1] = bColor1;
 	tCelContext.dwDirection = 0;
 	tCelContext.dwFrame = 0;
-	return D2gfxScaleDrawCel(&tCelContext, 26, 127, -1, 1, abColors);
+	return D2GfxScaleDrawCel(&tCelContext, 26, 127, -1, 1, abColors);
 }
 
 void __fastcall UIGuildStoneOnGoldBoxEnd(void)

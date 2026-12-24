@@ -1,8 +1,8 @@
 #define D2_THIS_FILE "C:\\Projects\\Diablo2\\Source\\D2CMP\\SRC\\LRUCache.cpp"
 #include "D2Cmp.h"
-#include "D2Macros.h"
+#include "Macros.h"
 
-void __fastcall LRUCacheInit(D2LRUCACHE *ptCache, void *pPool, DWORD dwMaxAllocated, void (__fastcall *pfnFree)(D2LRUBLOCK *ptBlock), DWORD dwMaxBlocks)
+void __fastcall LRUCacheInit(D2LRUCACHE *ptCache, D2POOLSYSTEM *pPool, DWORD dwMaxAllocated, void (__fastcall *pfnFree)(D2LRUBLOCK *ptBlock), DWORD dwMaxBlocks)
 {
 	DWORD i;
 	D2LRUBLOCK *ptBlocks;
@@ -87,7 +87,6 @@ static __inline D2LRUBLOCK *LRUCacheUseFree(D2LRUCACHE *ptCache, DWORD dwSize)
 		return NULL;
 	ptBlock = LRUCacheTakeFree(ptCache);
 	LRUCacheAppendUsed(ptCache, ptBlock);
-	D2_OPAQUE(ptBlock);
 #line 158
 	D2ASSERT(ptBlock);
 	ptCache->dwNumUsedBlocks++;

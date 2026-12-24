@@ -60,7 +60,7 @@ GAMEROOM *__stdcall DebugFindRoom(BYTE bAct  , int nX, int nY )
 	ptGame = GameLockFirst();
 #line 156
 	D2ASSERT(bAct < NUM_ACTS);
-	hRoom = (GAMEROOM *)D2CommonDungeonActFindRoomByPoint(ptGame->ptAct[bAct], nX, nY);
+	hRoom = (GAMEROOM *)DungeonActFindRoomByPoint(ptGame->ptAct[bAct], nX, nY);
 	GameUnlockFirst();
 	return hRoom;
 }
@@ -70,13 +70,11 @@ void __cdecl DebugQuestsClearGate(void)
 	QuestsClearGate();
 }
 
-#line 25
 void __fastcall DebugUnitValue(GAME *ptGame, UNIT *hAttacker, UNIT *hTarget, int nValue, DWORD dwArg)
 {
 }
 
-#line 17
-void __fastcall DebugRoll(GAME *ptGame, UNIT *hAttacker, UNIT *hTarget, int nChance, int nRoll, const char *pszName)
+void __fastcall DebugRoll(GAME *ptGame, UNIT *hAttacker, UNIT *hTarget, int nChance, int nRoll, char *pszName)
 {
 }
 

@@ -34,7 +34,7 @@ void __fastcall DataTblsResolveNames(void *pRecords, int nRows, int nStride, int
 		pszKey = (char *)pRecords + nKeyOffset;
 		pwszDest = (Unicode *)((BYTE *)pRecords + nNameOffset);
 		memset(pwszDest, 0, nNameLength);
-		pwszString = (Unicode *)D2LangStrGetStringByKey(pszKey);
+		pwszString = (Unicode *)StrGetStringByKey(pszKey);
 		if (pwszString == NULL)
 		{
 			Unicode::strcpy(wszName, wszOpen);
@@ -193,14 +193,14 @@ void * __stdcall DataTblsAllocAndTokenize(HD2ARCHIVE hArchive, char *pszName, vo
 			pbData = (BYTE *)DataTblsLoadExcelFile(hArchive, pszName, ".txt", &nSize);
 #line 973
 		D2ASSERT(pbData);
-		hExcel = FogExcelOpen(pbData, nSize);
-		nRows = (int)FogExcelGetRowCount(hExcel);
+		hExcel = ExcelOpen(pbData, nSize);
+		nRows = (int)ExcelGetRowCount(hExcel);
 		nByteSize = nRows * nStride;
 #line 980
 		pRecords = D2ALLOCPOOL(NULL, nByteSize);
 		memset(pRecords, 0, nByteSize);
-		FogExcelReadRecords(hExcel, pDescriptors, pRecords, nRows, nStride);
-		FogExcelClose(hExcel);
+		ExcelReadRecords(hExcel, pDescriptors, pRecords, nRows, nStride);
+		ExcelClose(hExcel);
 		strcpy(szBinName, pszName);
 		strcat(szBinName, ".bin");
 		DataTblsWriteBinFile(szBinName, pRecords, nByteSize, nRows);
@@ -222,14 +222,14 @@ void * __stdcall DataTblsAllocAndTokenize(HD2ARCHIVE hArchive, char *pszName, vo
 	}
 	else
 	{
-		hExcel = FogExcelOpen(pbData, nSize);
-		nRows = (int)FogExcelGetRowCount(hExcel);
+		hExcel = ExcelOpen(pbData, nSize);
+		nRows = (int)ExcelGetRowCount(hExcel);
 		nByteSize = nRows * nStride;
 #line 1030
 		pRecords = D2ALLOCPOOL(NULL, nByteSize);
 		memset(pRecords, 0, nByteSize);
-		FogExcelReadRecords(hExcel, pDescriptors, pRecords, nRows, nStride);
-		FogExcelClose(hExcel);
+		ExcelReadRecords(hExcel, pDescriptors, pRecords, nRows, nStride);
+		ExcelClose(hExcel);
 	}
 	if (pnRows)
 		*pnRows = nRows;
@@ -266,25 +266,25 @@ void __fastcall DataTblsLoadSkills(HD2ARCHIVE hArchive);
 static void __fastcall DataTblsFreeCodeTables(void)
 {
 	DataTblsFreeBlock(sgtDataTables.ptPlayerClassTxt);
-	FogExcelIndexFree(sgtDataTables.ptPlayerClassIndex);
+	ExcelIndexFree(sgtDataTables.ptPlayerClassIndex);
 	DataTblsFreeBlock(sgtDataTables.ptBodyLocsTxt);
-	FogExcelIndexFree(sgtDataTables.ptBodyLocsIndex);
+	ExcelIndexFree(sgtDataTables.ptBodyLocsIndex);
 	DataTblsFreeBlock(sgtDataTables.ptStorePageTxt);
-	FogExcelIndexFree(sgtDataTables.ptStorePageIndex);
+	ExcelIndexFree(sgtDataTables.ptStorePageIndex);
 	DataTblsFreeBlock(sgtDataTables.ptElemTypesTxt);
-	FogExcelIndexFree(sgtDataTables.ptElemTypesIndex);
+	ExcelIndexFree(sgtDataTables.ptElemTypesIndex);
 	DataTblsFreeBlock(sgtDataTables.ptHitClassTxt);
-	FogExcelIndexFree(sgtDataTables.ptHitClassIndex);
+	ExcelIndexFree(sgtDataTables.ptHitClassIndex);
 	DataTblsFreeBlock(sgtDataTables.ptPropertiesTxt);
-	FogExcelIndexFree(sgtDataTables.ptPropertiesIndex);
+	ExcelIndexFree(sgtDataTables.ptPropertiesIndex);
 	DataTblsFreeBlock(sgtDataTables.ptCubeModTxt);
-	FogExcelIndexFree(sgtDataTables.ptCubeModIndex);
+	ExcelIndexFree(sgtDataTables.ptCubeModIndex);
 	DataTblsFreeBlock(sgtDataTables.ptColorsTxt);
-	FogExcelIndexFree(sgtDataTables.ptColorsIndex);
+	ExcelIndexFree(sgtDataTables.ptColorsIndex);
 	DataTblsFreeBlock(sgtDataTables.ptHireDescTxt);
-	FogExcelIndexFree(sgtDataTables.ptHireDescIndex);
+	ExcelIndexFree(sgtDataTables.ptHireDescIndex);
 	DataTblsFreeBlock(sgtDataTables.ptStatesTxt);
-	FogExcelIndexFree(sgtDataTables.ptStatesIndex);
+	ExcelIndexFree(sgtDataTables.ptStatesIndex);
 }
 
 void __stdcall DataTblsFreeAll(void)
@@ -294,7 +294,7 @@ void __stdcall DataTblsFreeAll(void)
 	MissileTblsFree();
 	OverlayTblsFree();
 	DataTblsFreeBlock(sgtDataTables.ptSkillsTxt);
-	FogExcelIndexFree(sgtDataTables.ptSkillsIndex);
+	ExcelIndexFree(sgtDataTables.ptSkillsIndex);
 	ItemTblsFreeItemStatCost();
 	ItemTblsFreeItems();
 	ItemTblsFreeMagicAffixes();
@@ -444,7 +444,7 @@ void __fastcall DataTblsLoadCodeTables(HD2ARCHIVE hArchive)
 		{ "code", EXCEL_TYPE_ADDCODE, 0, offsetof(CODETXT, code), &sgtDataTables.ptPlayerClassIndex },
 		{ "end", EXCEL_TYPE_END, 0, 0, NULL },
 	};
-	sgtDataTables.ptPlayerClassIndex = FogExcelIndexCreate();
+	sgtDataTables.ptPlayerClassIndex = ExcelIndexCreate();
 	sgtDataTables.ptPlayerClassTxt = (PTCODETXT)DataTblsAllocAndTokenize(hArchive, "playerclass", tPlayerClassDesc, &nRows, sizeof(CODETXT));
 
 	EXCELCOLDESC tBodyLocsDesc[] =
@@ -452,7 +452,7 @@ void __fastcall DataTblsLoadCodeTables(HD2ARCHIVE hArchive)
 		{ "code", EXCEL_TYPE_ADDCODE, 0, offsetof(CODETXT, code), &sgtDataTables.ptBodyLocsIndex },
 		{ "end", EXCEL_TYPE_END, 0, 0, NULL },
 	};
-	sgtDataTables.ptBodyLocsIndex = FogExcelIndexCreate();
+	sgtDataTables.ptBodyLocsIndex = ExcelIndexCreate();
 	sgtDataTables.ptBodyLocsTxt = (PTCODETXT)DataTblsAllocAndTokenize(hArchive, "bodylocs", tBodyLocsDesc, &nRows, sizeof(CODETXT));
 
 	EXCELCOLDESC tStorePageDesc[] =
@@ -460,7 +460,7 @@ void __fastcall DataTblsLoadCodeTables(HD2ARCHIVE hArchive)
 		{ "code", EXCEL_TYPE_ADDCODE, 0, offsetof(CODETXT, code), &sgtDataTables.ptStorePageIndex },
 		{ "end", EXCEL_TYPE_END, 0, 0, NULL },
 	};
-	sgtDataTables.ptStorePageIndex = FogExcelIndexCreate();
+	sgtDataTables.ptStorePageIndex = ExcelIndexCreate();
 	sgtDataTables.ptStorePageTxt = (PTCODETXT)DataTblsAllocAndTokenize(hArchive, "storepage", tStorePageDesc, &nRows, sizeof(CODETXT));
 
 	EXCELCOLDESC tElemTypesDesc[] =
@@ -468,7 +468,7 @@ void __fastcall DataTblsLoadCodeTables(HD2ARCHIVE hArchive)
 		{ "code", EXCEL_TYPE_ADDCODE, 0, offsetof(CODETXT, code), &sgtDataTables.ptElemTypesIndex },
 		{ "end", EXCEL_TYPE_END, 0, 0, NULL },
 	};
-	sgtDataTables.ptElemTypesIndex = FogExcelIndexCreate();
+	sgtDataTables.ptElemTypesIndex = ExcelIndexCreate();
 	sgtDataTables.ptElemTypesTxt = (PTCODETXT)DataTblsAllocAndTokenize(hArchive, "elemtypes", tElemTypesDesc, &nRows, sizeof(CODETXT));
 
 	EXCELCOLDESC tHitClassDesc[] =
@@ -476,7 +476,7 @@ void __fastcall DataTblsLoadCodeTables(HD2ARCHIVE hArchive)
 		{ "code", EXCEL_TYPE_ADDCODE, 0, offsetof(CODETXT, code), &sgtDataTables.ptHitClassIndex },
 		{ "end", EXCEL_TYPE_END, 0, 0, NULL },
 	};
-	sgtDataTables.ptHitClassIndex = FogExcelIndexCreate();
+	sgtDataTables.ptHitClassIndex = ExcelIndexCreate();
 	sgtDataTables.ptHitClassTxt = (PTCODETXT)DataTblsAllocAndTokenize(hArchive, "hitclass", tHitClassDesc, &nRows, sizeof(CODETXT));
 
 	EXCELCOLDESC tPropertiesDesc[] =
@@ -484,7 +484,7 @@ void __fastcall DataTblsLoadCodeTables(HD2ARCHIVE hArchive)
 		{ "code", EXCEL_TYPE_ADDNAME, 0, offsetof(NAMETXT, name), &sgtDataTables.ptPropertiesIndex },
 		{ "end", EXCEL_TYPE_END, 0, 0, NULL },
 	};
-	sgtDataTables.ptPropertiesIndex = FogExcelIndexCreate();
+	sgtDataTables.ptPropertiesIndex = ExcelIndexCreate();
 	sgtDataTables.ptPropertiesTxt = (PTNAMETXT)DataTblsAllocAndTokenize(hArchive, "properties", tPropertiesDesc, &nRows, sizeof(NAMETXT));
 
 	EXCELCOLDESC tCubeTypeDesc[] =
@@ -492,7 +492,7 @@ void __fastcall DataTblsLoadCodeTables(HD2ARCHIVE hArchive)
 		{ "code", EXCEL_TYPE_ADDCODE, 0, offsetof(CODETXT, code), &sgtDataTables.ptCubeTypeIndex },
 		{ "end", EXCEL_TYPE_END, 0, 0, NULL },
 	};
-	sgtDataTables.ptCubeTypeIndex = FogExcelIndexCreate();
+	sgtDataTables.ptCubeTypeIndex = ExcelIndexCreate();
 	sgtDataTables.ptCubeTypeTxt = (PTCODETXT)DataTblsAllocAndTokenize(hArchive, "cubetype", tCubeTypeDesc, &nRows, sizeof(CODETXT));
 
 	EXCELCOLDESC tCubeModDesc[] =
@@ -500,7 +500,7 @@ void __fastcall DataTblsLoadCodeTables(HD2ARCHIVE hArchive)
 		{ "code", EXCEL_TYPE_ADDCODE, 0, offsetof(CODETXT, code), &sgtDataTables.ptCubeModIndex },
 		{ "end", EXCEL_TYPE_END, 0, 0, NULL },
 	};
-	sgtDataTables.ptCubeModIndex = FogExcelIndexCreate();
+	sgtDataTables.ptCubeModIndex = ExcelIndexCreate();
 	sgtDataTables.ptCubeModTxt = (PTCODETXT)DataTblsAllocAndTokenize(hArchive, "cubemod", tCubeModDesc, &nRows, sizeof(CODETXT));
 
 	EXCELCOLDESC tColorsDesc[] =
@@ -508,7 +508,7 @@ void __fastcall DataTblsLoadCodeTables(HD2ARCHIVE hArchive)
 		{ "code", EXCEL_TYPE_ADDCODE, 0, offsetof(CODETXT, code), &sgtDataTables.ptColorsIndex },
 		{ "end", EXCEL_TYPE_END, 0, 0, NULL },
 	};
-	sgtDataTables.ptColorsIndex = FogExcelIndexCreate();
+	sgtDataTables.ptColorsIndex = ExcelIndexCreate();
 	sgtDataTables.ptColorsTxt = (PTCODETXT)DataTblsAllocAndTokenize(hArchive, "colors", tColorsDesc, &nRows, sizeof(CODETXT));
 
 	EXCELCOLDESC tHireDescDesc[] =
@@ -516,7 +516,7 @@ void __fastcall DataTblsLoadCodeTables(HD2ARCHIVE hArchive)
 		{ "code", EXCEL_TYPE_ADDCODE, 0, offsetof(CODETXT, code), &sgtDataTables.ptHireDescIndex },
 		{ "end", EXCEL_TYPE_END, 0, 0, NULL },
 	};
-	sgtDataTables.ptHireDescIndex = FogExcelIndexCreate();
+	sgtDataTables.ptHireDescIndex = ExcelIndexCreate();
 	sgtDataTables.ptHireDescTxt = (PTCODETXT)DataTblsAllocAndTokenize(hArchive, "hiredesc", tHireDescDesc, &nRows, sizeof(CODETXT));
 
 	EXCELCOLDESC tStatesDesc[] =
@@ -524,7 +524,7 @@ void __fastcall DataTblsLoadCodeTables(HD2ARCHIVE hArchive)
 		{ "state", EXCEL_TYPE_ADDNAME, 0, offsetof(NAMETXT, name), &sgtDataTables.ptStatesIndex },
 		{ "end", EXCEL_TYPE_END, 0, 0, NULL },
 	};
-	sgtDataTables.ptStatesIndex = FogExcelIndexCreate();
+	sgtDataTables.ptStatesIndex = ExcelIndexCreate();
 	sgtDataTables.ptStatesTxt = (PTNAMETXT)DataTblsAllocAndTokenize(hArchive, "states", tStatesDesc, &nRows, sizeof(NAMETXT));
 }
 
@@ -697,7 +697,7 @@ void __fastcall DataTblsLoadSkills(HD2ARCHIVE hArchive)
 	int i;
 	int k;
 
-	sgtDataTables.ptSkillsIndex = FogExcelIndexCreate();
+	sgtDataTables.ptSkillsIndex = ExcelIndexCreate();
 	sgtDataTables.ptSkillsTxt = (PTSKILLSTXT)DataTblsAllocAndTokenize(hArchive, "skills", tDesc, &sgtDataTables.nNumSkills, sizeof(SKILLSTXT));
 	ptSkills = sgtDataTables.ptSkillsTxt;
 	ptSkill = ptSkills;

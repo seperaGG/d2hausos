@@ -26,17 +26,17 @@ void __fastcall CritterSpawnNear(UNIT *ptUnit, DWORD dwMissile, int nCount)
 	int nX;
 	int nY;
 
-	dwRoom = D2CommonUnitGetPathRoom(ptUnit);
-	ptMonStats = (MONSTATS *)D2CommonMonsterTblsGetStats(dwMissile);
+	dwRoom = UnitGetPathRoom(ptUnit);
+	ptMonStats = (MONSTATS *)MonsterTblsGetStats(dwMissile);
 	ptSeed = (D2SEED *)&ptUnit->tSeed;
-	D2CommonUnitGetPosition(ptUnit, &tPos);
+	UnitGetPosition(ptUnit, &tPos);
 	i = 0;
 	do
 	{
-		nX = (int)D2CommonSeedRand(ptSeed, 5) + tPos.x - 2;
-		nY = (int)D2CommonSeedRand(ptSeed, 5) + tPos.y - 2;
+		nX = (int)SeedRand(ptSeed, 5) + tPos.x - 2;
+		nY = (int)SeedRand(ptSeed, 5) + tPos.y - 2;
 		dwRoom = (DWORD)D2CommonDungeonFindRoomGame(dwRoom, nX, nY);
-		if (!D2CommonCollisnTestSize(dwRoom, nX, nY, ptMonStats->dwSizeX, 16145))
+		if (!CollisnTestSize(dwRoom, nX, nY, ptMonStats->dwSizeX, 16145))
 		{
 			UnitCreateWithClientId(dwMissile, nX, nY, UNIT_MONSTER, 0);
 			nCount--;
@@ -71,7 +71,7 @@ void __fastcall CritterSpawnRoom(GAMEROOM *ptRoom)
 	dwLevel = D2CommonDungeonRoomGetLevelId(ptRoom);
 	if (!dwLevel)
 		return;
-	ptLevel = (LEVELDATAREC *)D2CommonLvlTblsGetLevelData(dwLevel);
+	ptLevel = (LEVELDATAREC *)LvlTblsGetLevelData(dwLevel);
 	if (ptRoom)
 		ptSeed = (D2SEED *)&((DUNGEONROOM *)ptRoom)->unobserved_3c;
 	else
@@ -80,11 +80,11 @@ void __fastcall CritterSpawnRoom(GAMEROOM *ptRoom)
 	{
 		if (!ptLevel->C[i])
 			return;
-		if (D2CommonSeedRand(ptSeed, 100) >= (DWORD)ptLevel->CA[i])
+		if (SeedRand(ptSeed, 100) >= (DWORD)ptLevel->CA[i])
 			continue;
-		ptMonStats = (MONSTATS *)D2CommonMonsterTblsGetStats(ptLevel->C[i]);
+		ptMonStats = (MONSTATS *)MonsterTblsGetStats(ptLevel->C[i]);
 		nRange = (int)ptMonStats->bMaxGrp - (int)ptMonStats->bMinGrp;
-		nCount = (nRange ? (int)D2CommonSeedRand(ptSeed, nRange) : 0) + ptMonStats->bMinGrp;
+		nCount = (nRange ? (int)SeedRand(ptSeed, nRange) : 0) + ptMonStats->bMinGrp;
 		if (ptLevel->CD[i])
 			nCount = ptLevel->CD[i] * nCount;
 		if (nCount <= 0)
@@ -98,12 +98,12 @@ void __fastcall CritterSpawnRoom(GAMEROOM *ptRoom)
 			nLeft = atRect[0].nX;
 			nWidth = atRect[0].nWidth - 1;
 			nHeight = atRect[0].nHeight - 1;
-			dwSizeX = ((MONSTATS *)D2CommonMonsterTblsGetStats(dwClass))->dwSizeX;
+			dwSizeX = ((MONSTATS *)MonsterTblsGetStats(dwClass))->dwSizeX;
 			for (j = 0; j < 10; j++)
 			{
-				nX = (nWidth ? (int)D2CommonSeedRand(ptSeed, nWidth) : 0) + nLeft;
-				nY = (nHeight ? (int)D2CommonSeedRand(ptSeed, nHeight) : 0) + nTop;
-				if (!D2CommonCollisnTestSize(ptRoom, nX, nY, dwSizeX, 16145))
+				nX = (nWidth ? (int)SeedRand(ptSeed, nWidth) : 0) + nLeft;
+				nY = (nHeight ? (int)SeedRand(ptSeed, nHeight) : 0) + nTop;
+				if (!CollisnTestSize(ptRoom, nX, nY, dwSizeX, 16145))
 					break;
 			}
 			if (j < 10)
@@ -120,7 +120,7 @@ DWORD __fastcall CritterFindInNearRooms(UNIT *ptUnit, DWORD dwContext1, DWORD dw
 	DWORD i;
 	UNIT *ptOther;
 	DWORD dwFound;
-	dwRoom = D2CommonUnitGetPathRoom(ptUnit);
+	dwRoom = UnitGetPathRoom(ptUnit);
 	if (!dwRoom)
 		return 0;
 	D2CommonDungeonRoomGetNear(dwRoom, &pptNear, &dwNumNear);
@@ -187,15 +187,16 @@ static __inline void CritterModeHere(DWORD dwMode, UNIT *ptUnit)
 	MonsterOnMode(dwMode, ptUnit, &tArgs);
 }
 
-static __inline UNIT *CritterFindNearestSlot(UNIT *ptUnit, int *pnNear)
+static __inline int CritterFindNearestSlot(UNIT *ptUnit, UNIT **pptNear)
 {
-	UNIT *ptNear;
 	UNIT **pptSlot;
 	UNIT *ptOther;
+	int nNear;
 	int nDist;
 	int nLeft;
 
-	ptNear = NULL;
+	nNear = 2147483647;
+	*pptNear = NULL;
 	pptSlot = sgahNear;
 	nLeft = 8;
 	do
@@ -203,17 +204,17 @@ static __inline UNIT *CritterFindNearestSlot(UNIT *ptUnit, int *pnNear)
 		ptOther = *pptSlot;
 		if (ptOther && ptOther->dwMode != 0 && ptOther->dwMode != 12)
 		{
-			nDist = (int)D2CommonUnitGetProximityMetric(ptUnit, ptOther);
-			if (nDist < *pnNear)
+			nDist = (int)UnitGetProximityMetric(ptUnit, ptOther);
+			if (nDist < nNear)
 			{
-				ptNear = *pptSlot;
-				*pnNear = nDist;
+				*pptNear = *pptSlot;
+				nNear = nDist;
 			}
 		}
 		pptSlot++;
 		nLeft--;
 	} while (nLeft);
-	return ptNear;
+	return nNear;
 }
 
 void __fastcall CritterUpdate(UNIT *ptUnit)
@@ -231,8 +232,7 @@ void __fastcall CritterUpdate(UNIT *ptUnit)
 		(*pnWait)--;
 		return;
 	}
-	nNear = 2147483647;
-	ptNear = CritterFindNearestSlot(ptUnit, &nNear);
+	nNear = CritterFindNearestSlot(ptUnit, &ptNear);
 	if (!ptNear)
 	{
 		ptNear = UnitGetPlayer();
@@ -252,18 +252,18 @@ void __fastcall CritterUpdate(UNIT *ptUnit)
 		CritterModeHere(7, ptUnit);
 		return;
 	}
-	if (((MONSTATS *)D2CommonMonsterTblsGetStats(ptUnit->dwClassId))->Zoo)
+	if (((MONSTATS *)MonsterTblsGetStats(ptUnit->dwClassId))->Zoo)
 	{
 		dwMode = ptUnit->dwMode;
-		if (D2CommonMonsterUnitTestFieldC(ptUnit) || dwMode != 1)
+		if (MonsterUnitTestFieldC(ptUnit) || dwMode != 1)
 			return;
-		if (!((MONSTATS *)D2CommonMonsterTblsGetStats(ptUnit->dwClassId))->bModeW)
+		if (!((MONSTATS *)MonsterTblsGetStats(ptUnit->dwClassId))->bModeW)
 		{
 			CritterSetWait(ptUnit, 20);
 			CritterCastHere(ptUnit);
 			return;
 		}
-		nRandom = (int)D2CommonSeedRand(&ptUnit->tSeed, 100);
+		nRandom = (int)SeedRand(&ptUnit->tSeed, 100);
 		if (nRandom >= 40)
 		{
 			if (nRandom < 60 && ptNear)
@@ -300,16 +300,16 @@ void __fastcall CritterUpdate(UNIT *ptUnit)
 		if (!hFound)
 			return;
 		hPath = ptUnit->ptPath;
-		D2CommonPathSetCollisionMask(hPath, 15361);
+		PathSetCollisionMask(hPath, 15361);
 		if (nFound < 4)
 		{
-			D2CommonPathSetCollisionMask(hPath, 3073);
+			PathSetCollisionMask(hPath, 3073);
 			if (CritterStepAway(ptUnit, hFound, 4, 12, 120))
 				return;
 			CritterStepRandom(ptUnit, 4, 12, 120);
 			return;
 		}
-		if (D2CommonSeedRand(&ptUnit->tSeed, 100) < 30)
+		if (SeedRand(&ptUnit->tSeed, 100) < 30)
 		{
 			CritterStepRandom(ptUnit, 2, 1, 0);
 			return;
@@ -322,7 +322,7 @@ void __fastcall CritterUpdate(UNIT *ptUnit)
 			return;
 		if ((DWORD)nNear < 5)
 		{
-			if (D2CommonSeedRand(&ptUnit->tSeed, 100) < 66)
+			if (SeedRand(&ptUnit->tSeed, 100) < 66)
 			{
 				CritterStepAway(ptUnit, ptNear, 8, 1, 30);
 				return;
@@ -376,7 +376,7 @@ static DWORD __fastcall CritterFindNearest(UNIT *ptUnit, UNIT *ptOther, UNIT **p
 
 	if (ptUnit != ptOther && (ptOther->eType == UNIT_PLAYER || (ptOther->eType == UNIT_MONSTER && ptOther->dwClassId != 149 && ptOther->dwClassId != 556)) && !UnitIsDead(ptUnit))
 	{
-		nDist = (int)D2CommonUnitGetProximityMetric(ptUnit, ptOther);
+		nDist = (int)UnitGetProximityMetric(ptUnit, ptOther);
 		if (nDist < *pnDist)
 		{
 			*phFound = ptOther;
@@ -395,9 +395,9 @@ static void __fastcall CritterModeAtUnit(UNIT *ptUnit, UNIT *ptTarget, DWORD dwM
 	tArgs.field_00 = ptTarget->eType;
 	tArgs.field_04 = ptTarget->dwId;
 	tArgs.field_08 = 0;
-	tArgs.field_0c = D2CommonPathGetType(hPath);
+	tArgs.field_0c = PathGetType(hPath);
 	tArgs.field_10 = dwArg;
-	tArgs.field_14 = D2CommonPathGetDistMax(hPath);
+	tArgs.field_14 = PathGetDistMax(hPath);
 	MonsterOnMode(dwMode, ptUnit, &tArgs);
 }
 
@@ -428,15 +428,15 @@ static BOOL __fastcall CritterStepAway(UNIT *ptUnit, UNIT *ptTarget, BYTE bStep,
 	if (dwTargetY < dwY)
 		nStepY = 1;
 	hPath = ptUnit->ptPath;
-	dwSize = D2CommonPathGetCollisionMask(hPath);
-	if (D2CommonCollisnTestSize(D2CommonUnitGetPathRoom(ptUnit), dwX + nStepX, dwY + nStepY, 1, dwSize))
+	dwSize = PathGetCollisionMask(hPath);
+	if (CollisnTestSize(UnitGetPathRoom(ptUnit), dwX + nStepX, dwY + nStepY, 1, dwSize))
 		return FALSE;
 	tArgs.field_08 = 0;
 	tArgs.field_00 = bStep * nStepX + dwX;
 	tArgs.field_04 = bStep * nStepY + dwY;
-	tArgs.field_0c = D2CommonPathGetType(hPath);
+	tArgs.field_0c = PathGetType(hPath);
 	tArgs.field_10 = dwArg5;
-	tArgs.field_14 = D2CommonPathGetDistMax(hPath);
+	tArgs.field_14 = PathGetDistMax(hPath);
 	MonsterOnMode(dwMode, ptUnit, &tArgs);
 	return TRUE;
 }
@@ -454,17 +454,17 @@ static void __fastcall CritterStepRandom(UNIT *ptUnit, BYTE bStep, DWORD dwMode,
 	dwY = D2CommonUnitGetY(ptUnit);
 	nStepX = bStep;
 	nStepY = bStep;
-	if (D2CommonSeedRand(&ptUnit->tSeed, 2))
+	if (SeedRand(&ptUnit->tSeed, 2))
 		nStepX = -nStepX;
-	if (D2CommonSeedRand(&ptUnit->tSeed, 2))
+	if (SeedRand(&ptUnit->tSeed, 2))
 		nStepY = -nStepY;
 	hPath = ptUnit->ptPath;
 	tArgs.field_00 = nStepX + dwX;
 	tArgs.field_04 = nStepY + dwY;
 	tArgs.field_08 = 0;
-	tArgs.field_0c = D2CommonPathGetType(hPath);
+	tArgs.field_0c = PathGetType(hPath);
 	tArgs.field_10 = dwArg4;
-	tArgs.field_14 = D2CommonPathGetDistMax(hPath);
+	tArgs.field_14 = PathGetDistMax(hPath);
 	MonsterOnMode(dwMode, ptUnit, &tArgs);
 }
 
@@ -505,9 +505,9 @@ static __inline void CritterModeToSpot(DWORD dwMode, UNIT *ptUnit, DWORD dwX, DW
 	tArgs.field_00 = dwX;
 	tArgs.field_04 = dwY;
 	tArgs.field_08 = 0;
-	tArgs.field_0c = D2CommonPathGetType(hPath);
+	tArgs.field_0c = PathGetType(hPath);
 	tArgs.field_10 = dwArg;
-	tArgs.field_14 = D2CommonPathGetDistMax(hPath);
+	tArgs.field_14 = PathGetDistMax(hPath);
 	MonsterOnMode(dwMode, ptUnit, &tArgs);
 }
 
@@ -530,7 +530,7 @@ static void __fastcall CritterUpdateBird(UNIT *ptUnit, DWORD dwEdx, DWORD dwUnus
 	ptAi = MonsterGetAi(CMonsterData(ptUnit));
 	pdwDone = MonsterGetAiDoneFlag(ptAi);
 	ptPlayer = UnitGetPlayer();
-	nDist = (int)D2CommonUnitGetProximityMetric(ptUnit, ptPlayer);
+	nDist = (int)UnitGetProximityMetric(ptUnit, ptPlayer);
 	if (*pdwDone && nDist > 25)
 	{
 		UnitDestroyClientById(ptUnit->dwId, UNIT_MONSTER);
@@ -538,19 +538,19 @@ static void __fastcall CritterUpdateBird(UNIT *ptUnit, DWORD dwEdx, DWORD dwUnus
 	}
 	*pdwDone = 1;
 	ptSeed = (D2SEED *)&ptUnit->tSeed;
-	if (D2CommonSeedRand(ptSeed, 2))
+	if (SeedRand(ptSeed, 2))
 	{
 		nOffX = 40;
-		nOffY = (int)D2CommonSeedRand(ptSeed, 40);
+		nOffY = (int)SeedRand(ptSeed, 40);
 	}
 	else
 	{
-		nOffX = (int)D2CommonSeedRand(ptSeed, 40);
+		nOffX = (int)SeedRand(ptSeed, 40);
 		nOffY = 40;
 	}
-	if (D2CommonSeedRand(ptSeed, 2))
+	if (SeedRand(ptSeed, 2))
 		nOffX = -nOffX;
-	if (D2CommonSeedRand(ptSeed, 2))
+	if (SeedRand(ptSeed, 2))
 	{
 		nOffY = -nOffY;
 		dwX = D2CommonUnitGetX(ptPlayer);
@@ -563,7 +563,7 @@ static void __fastcall CritterUpdateBird(UNIT *ptUnit, DWORD dwEdx, DWORD dwUnus
 	dwY = D2CommonUnitGetY(ptPlayer) + nOffY;
 	dwUnitX = D2CommonUnitGetX(ptUnit);
 	dwUnitY = D2CommonUnitGetY(ptUnit);
-	D2CommonPathSetDistMax(ptUnit->ptPath, 90);
+	PathSetDistMax(ptUnit->ptPath, 90);
 	nOffX = (int)(dwX - dwUnitX);
 	nOffY = (int)(dwY - dwUnitY);
 	CritterModeToSpot(1, ptUnit, dwX + nOffX * 2, 0, dwY + nOffY * 2);
@@ -574,7 +574,7 @@ static void __fastcall CritterUpdateClass227(UNIT *ptUnit, UNIT *ptNear, DWORD d
 	DWORD dwMode;
 
 	dwMode = ptUnit->dwMode;
-	if (D2CommonMonsterUnitTestFieldC(ptUnit))
+	if (MonsterUnitTestFieldC(ptUnit))
 		return;
 	if (CritterTestSamePosition(ptUnit, ptNear))
 	{
@@ -583,7 +583,7 @@ static void __fastcall CritterUpdateClass227(UNIT *ptUnit, UNIT *ptNear, DWORD d
 	}
 	if (dwMode != 1)
 		return;
-	if (D2CommonSeedRand(&ptUnit->tSeed, 100) < 40)
+	if (SeedRand(&ptUnit->tSeed, 100) < 40)
 	{
 		*MonsterGetAiWaitCounter(MonsterGetAi(CMonsterData(ptUnit))) = 20;
 		CritterModeHere(7, ptUnit);
@@ -601,9 +601,9 @@ static __inline void CritterModeOnUnit(DWORD dwMode, DWORD dwArg, UNIT *ptUnit, 
 	tArgs.field_00 = ptTarget->eType;
 	tArgs.field_04 = ptTarget->dwId;
 	tArgs.field_08 = 0;
-	tArgs.field_0c = D2CommonPathGetType(hPath);
+	tArgs.field_0c = PathGetType(hPath);
 	tArgs.field_10 = dwArg;
-	tArgs.field_14 = D2CommonPathGetDistMax(hPath);
+	tArgs.field_14 = PathGetDistMax(hPath);
 	MonsterOnMode(dwMode, ptUnit, &tArgs);
 }
 
@@ -615,7 +615,7 @@ static __inline void CritterFindDeadNear(UNIT *ptUnit, UNIT **phFound, int *pnFo
 	DWORD i;
 	UNIT *ptOther;
 
-	hRoom = D2CommonUnitGetPathRoom(ptUnit);
+	hRoom = UnitGetPathRoom(ptUnit);
 	if (!hRoom)
 		return;
 	D2CommonDungeonRoomGetNear(hRoom, &pptNear, &dwNumNear);
@@ -677,13 +677,13 @@ static void __fastcall CritterStepAwayOrSeekDead(UNIT *ptUnit, UNIT *ptTarget, D
 			*pdwBusy = 1;
 			return;
 		}
-		if (D2CommonSeedRand(ptSeed, 100) < 20)
+		if (SeedRand(ptSeed, 100) < 20)
 			*pdwBusy = 0;
 		*MonsterGetAiWaitCounter(MonsterGetAi(CMonsterData(ptUnit))) = 32;
 		CritterModeHere(7, ptUnit);
 		return;
 	}
-	if (D2CommonSeedRand(ptSeed, 100) < 75)
+	if (SeedRand(ptSeed, 100) < 75)
 	{
 		*MonsterGetAiWaitCounter(MonsterGetAi(CMonsterData(ptUnit))) = 30;
 		CritterModeHere(7, ptUnit);
@@ -710,13 +710,13 @@ static DWORD __fastcall CritterFindDead(UNIT *ptUnit, UNIT *ptOther, UNIT **phFo
 	}
 	else if (dwMode != 0 && dwMode != 12)
 		return 0;
-	nDist = (int)D2CommonUnitGetProximityMetric(ptUnit, ptOther);
+	nDist = (int)UnitGetProximityMetric(ptUnit, ptOther);
 	if (nDist < 3 || nDist > 25)
 		return 0;
 	ptPlayer = UnitGetPlayer();
-	if (D2CommonUnitGetProximityMetric(ptOther, ptPlayer) <= 7)
+	if (UnitGetProximityMetric(ptOther, ptPlayer) <= 7)
 		return 0;
-	if (!D2CommonSeedRand(&ptUnit->tSeed, 2))
+	if (!SeedRand(&ptUnit->tSeed, 2))
 		return 0;
 	*pnDist = nDist;
 	*phFound = ptOther;
@@ -725,7 +725,7 @@ static DWORD __fastcall CritterFindDead(UNIT *ptUnit, UNIT *ptOther, UNIT **phFo
 
 static void __fastcall CritterUpdateClass318(UNIT *ptUnit, UNIT *ptNear, DWORD dwDist)
 {
-	if (D2CommonMonsterUnitTestFieldC(ptUnit))
+	if (MonsterUnitTestFieldC(ptUnit))
 		return;
 	if (CritterTestSamePosition(ptUnit, ptNear))
 	{
@@ -739,7 +739,7 @@ static void __fastcall CritterUpdateClass318(UNIT *ptUnit, UNIT *ptNear, DWORD d
 		CritterStepAway(ptUnit, ptNear, 4, 1, 0);
 		return;
 	}
-	if (D2CommonSeedRand(&ptUnit->tSeed, 100) < 75)
+	if (SeedRand(&ptUnit->tSeed, 100) < 75)
 	{
 		*MonsterGetAiWaitCounter(MonsterGetAi(CMonsterData(ptUnit))) = 32;
 		CritterModeHere(7, ptUnit);
@@ -754,7 +754,7 @@ static __inline DWORD CritterTestNearer(UNIT *ptUnit, UNIT *ptOther, UNIT **phFo
 
 	if (ptUnit != ptOther && (ptOther->eType == UNIT_PLAYER || (ptOther->eType == UNIT_MONSTER && ptOther->dwClassId != 149 && ptOther->dwClassId != 556)) && !UnitIsDead(ptUnit))
 	{
-		nDist = (int)D2CommonUnitGetProximityMetric(ptUnit, ptOther);
+		nDist = (int)UnitGetProximityMetric(ptUnit, ptOther);
 		if (nDist < *pnDist)
 		{
 			*phFound = ptOther;
@@ -772,7 +772,7 @@ static __inline void CritterFindNearestNear(UNIT *ptUnit, UNIT **phFound, int *p
 	DWORD i;
 	UNIT *ptOther;
 
-	hRoom = D2CommonUnitGetPathRoom(ptUnit);
+	hRoom = UnitGetPathRoom(ptUnit);
 	if (!hRoom)
 		return;
 	D2CommonDungeonRoomGetNear(hRoom, &pptNear, &dwNumNear);
@@ -794,7 +794,7 @@ static void __fastcall CritterUpdateClass556(UNIT *ptUnit, UNIT *ptNear, DWORD d
 
 	if (ptUnit->dwMode != 1)
 		return;
-	if (D2CommonCollisnTestPoint(D2CommonUnitGetPathRoom(ptUnit), D2CommonUnitGetX(ptUnit), D2CommonUnitGetY(ptUnit), 448))
+	if (CollisnTestPoint(UnitGetPathRoom(ptUnit), D2CommonUnitGetX(ptUnit), D2CommonUnitGetY(ptUnit), 448))
 	{
 		CritterModeHere(8, ptUnit);
 		return;
@@ -805,16 +805,16 @@ static void __fastcall CritterUpdateClass556(UNIT *ptUnit, UNIT *ptNear, DWORD d
 	if (!hFound)
 		return;
 	hPath = ptUnit->ptPath;
-	D2CommonPathSetCollisionMask(hPath, 15361);
+	PathSetCollisionMask(hPath, 15361);
 	if (nFound < 6)
 	{
-		D2CommonPathSetCollisionMask(hPath, 3073);
+		PathSetCollisionMask(hPath, 3073);
 		if (CritterStepAway(ptUnit, hFound, 6, 1, 120))
 			return;
 		CritterStepRandom(ptUnit, 6, 1, 120);
 		return;
 	}
-	if (D2CommonSeedRand(&ptUnit->tSeed, 100) < 30)
+	if (SeedRand(&ptUnit->tSeed, 100) < 30)
 	{
 		CritterStepRandom(ptUnit, 2, 1, 0);
 		return;
@@ -836,15 +836,15 @@ static void __fastcall CritterUpdateClass574(UNIT *ptUnit, UNIT *ptNear, DWORD d
 		*MonsterGetAiWaitCounter(MonsterGetAi(CMonsterData(ptUnit))) = 5;
 		return;
 	}
-	if (D2CommonSeedRand(ptSeed, 100) >= 5)
+	if (SeedRand(ptSeed, 100) >= 5)
 		return;
-	dwMissile = D2CommonSeedRand(ptSeed, 4) + 570;
-	nX = (int)D2CommonUnitGetX(ptUnit) + (int)D2CommonSeedRand(ptSeed, 60) - 30;
-	nY = (int)D2CommonUnitGetY(ptUnit) + (int)D2CommonSeedRand(ptSeed, 60) - 30;
+	dwMissile = SeedRand(ptSeed, 4) + 570;
+	nX = (int)D2CommonUnitGetX(ptUnit) + (int)SeedRand(ptSeed, 60) - 30;
+	nY = (int)D2CommonUnitGetY(ptUnit) + (int)SeedRand(ptSeed, 60) - 30;
 	ptMissile = MissileSpawnAtPosition(ptUnit, dwMissile, nX, nY, 1);
 	if (!ptMissile)
 		return;
-	if (D2CommonSeedRand(ptSeed, 2))
+	if (SeedRand(ptSeed, 2))
 	{
 		ParticleSetPlace(ptMissile, 0, 0, -100);
 		ParticleSetSpeed(ptMissile, 0, 0, 6, 1);
@@ -859,8 +859,8 @@ static void __fastcall CritterUpdateClass574(UNIT *ptUnit, UNIT *ptNear, DWORD d
 		ParticleSetEndFromBelow(ptMissile, 0);
 	}
 	ParticleUpdate(ptMissile);
-	D2CommonMissileSetRange(ptMissile, 60);
-	D2CommonMissileSetRangeLeft(ptMissile, 60);
-	D2CommonMissileSetScratchFirst(ptMissile, 100);
-	D2CommonMissileSetScratchSecond(ptMissile, 300);
+	MissileSetRange(ptMissile, 60);
+	MissileSetRangeLeft(ptMissile, 60);
+	MissileSetScratchFirst(ptMissile, 100);
+	MissileSetScratchSecond(ptMissile, 300);
 }

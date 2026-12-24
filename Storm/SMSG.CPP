@@ -226,49 +226,6 @@ BOOL __stdcall SMsgUnregisterKeyDown(HWND hWnd, DWORD dwId, PFNEVTHANDLER pfnHan
 	return SMsgUnregister(MSG_TYPE_KEYDOWN, hWnd, dwId, pfnHandler);
 }
 
-DWORD __fastcall SMsgKeyFlags(LPARAM lParam, BYTE *pbKeyState, DWORD dwVirtKey)
-{
-	DWORD dwFlags;
-
-	dwFlags = 0;
-	if (lParam & 16777216)
-		dwFlags |= 1;
-	if (lParam & 536870912)
-		dwFlags |= 2;
-	if (lParam & 1073741824)
-		dwFlags |= 4;
-	if (lParam & 0x80000000)
-		dwFlags |= 8;
-	if (pbKeyState[16] & 128)
-		dwFlags |= 16;
-	if (pbKeyState[17] & 128)
-		dwFlags |= 32;
-	if (pbKeyState[18] & 128)
-		dwFlags |= 64;
-	if (pbKeyState[20] & 1)
-		dwFlags |= 128;
-	if (pbKeyState[144] & 1)
-		dwFlags |= 256;
-	if (pbKeyState[145] & 1)
-		dwFlags |= 512;
-	if (pbKeyState[91] & 128)
-		dwFlags |= 4096;
-	if (pbKeyState[92] & 128)
-		dwFlags |= 8192;
-	if (pbKeyState[93] & 128)
-		dwFlags |= 16384;
-	if (pbKeyState[45] & 1)
-		dwFlags |= 32768;
-	if (pbKeyState[46] & 128)
-		dwFlags |= 65536;
-	if (dwVirtKey >= 96 && dwVirtKey <= 111)
-		dwFlags |= 1024;
-	if (dwVirtKey >= 112 && dwVirtKey <= 135)
-		dwFlags |= 2048;
-	pbKeyState[dwVirtKey & 255] |= 128;
-	return dwFlags;
-}
-
 BOOL __stdcall SMsgUnregisterKeyUp(HWND hWnd, DWORD dwId, PFNEVTHANDLER pfnHandler)
 {
 	return SMsgUnregister(MSG_TYPE_KEYUP, hWnd, dwId, pfnHandler);

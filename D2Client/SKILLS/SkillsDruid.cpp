@@ -69,7 +69,7 @@ void __fastcall SkillsDruidOnFirestormUse(UNIT *ptUnit, int nLevel)
 {
 	int nCount;
 
-	nCount = D2CommonSkillsCalcParamOneByLevel(225, nLevel);
+	nCount = SkillsCalcParamOneByLevel(225, nLevel);
 	SkillsDruidSpawnMissileFan(ptUnit, 458, nCount, nLevel, FALSE, 512, TRUE);
 }
 
@@ -87,8 +87,8 @@ void __fastcall SkillsDruidSpawnMissileFan(UNIT *ptUnit, DWORD dwMissile, int nC
 		if (ptMissile)
 		{
 			if (fFreeFacing)
-				D2CommonPathSetFacingFree(ptMissile->ptPath, 0);
-			D2CommonUnitSetMissileAnimRate(ptMissile, dwAnimRate);
+				PathSetFacingFree(ptMissile->ptPath, 0);
+			UnitSetMissileAnimRate(ptMissile, dwAnimRate);
 		}
 	}
 	memset(&tCreateMissile, 0, sizeof(tCreateMissile));
@@ -112,8 +112,8 @@ void __fastcall SkillsDruidSpawnMissileFan(UNIT *ptUnit, DWORD dwMissile, int nC
 		if (ptMissile)
 		{
 			if (fFreeFacing)
-				D2CommonPathSetFacingFree(ptMissile->ptPath, 0);
-			D2CommonUnitSetMissileAnimRate(ptMissile, dwAnimRate);
+				PathSetFacingFree(ptMissile->ptPath, 0);
+			UnitSetMissileAnimRate(ptMissile, dwAnimRate);
 		}
 	}
 }
@@ -129,23 +129,23 @@ static void __fastcall SkillsDruidOnMissileMadeSetPath(UNIT *ptMissile, DWORD dw
 		return;
 	ptPath = ptMissile->ptPath;
 	ptSeed = &ptMissile->tSeed;
-	D2CommonSeedSet(ptSeed, D2CommonPathGetTargetXRaw((DWORD)ptPath) + dwMissileIndex);
-	nRange = (int)D2CommonMissileGetRange(ptMissile);
-	nRange += (int)D2CommonSeedRand(ptSeed, nRange);
+	SeedSet(ptSeed, PathGetTargetXRaw((DWORD)ptPath) + dwMissileIndex);
+	nRange = (int)MissileGetRange(ptMissile);
+	nRange += (int)SeedRand(ptSeed, nRange);
 	nDist = nRange;
 	if (nRange >= 78)
 		nDist = 77;
-	D2CommonMissileSetRange(ptMissile, nRange);
-	D2CommonMissileSetRangeLeft(ptMissile, nRange);
-	D2CommonMissileSetActivateAt(ptMissile, nRange);
-	D2CommonPathSetType(ptPath, 10);
-	D2CommonPathSetDistMax(ptPath, nDist);
-	D2CommonPathCompute(ptPath, ptMissile);
+	MissileSetRange(ptMissile, nRange);
+	MissileSetRangeLeft(ptMissile, nRange);
+	MissileSetActivateAt(ptMissile, nRange);
+	PathSetType(ptPath, 10);
+	PathSetDistMax(ptPath, nDist);
+	PathCompute(ptPath, ptMissile);
 }
 
 static BOOL __fastcall SkillsDruidOnArcticBlastStart(UNIT *ptUnit, int nLevel)
 {
-	if (!D2CommonStatsGetState(ptUnit, 12))
+	if (!StatsGetState(ptUnit, 12))
 	{
 		GfxUnitAddOverlay(ptUnit, 196, 2, 0, 0, 0, 0, 0);
 		SoundInstCreateOrReuse(2352, NULL, 0, 0, 0);
@@ -166,7 +166,7 @@ static void __fastcall SkillsDruidOnArcticBlastUse(UNIT *ptUnit, int nLevel)
 		dwMissile = 459;
 	else if (ptUnit->eType == UNIT_MONSTER)
 	{
-		switch (D2CommonMonsterUnitGetTypeLocalIndex(ptUnit))
+		switch (MonsterUnitGetTypeLocalIndex(ptUnit))
 		{
 		case 501:
 		case 526:
@@ -192,7 +192,7 @@ void __fastcall SkillsDruidOnTwisterUse(UNIT *ptUnit, int nLevel)
 {
 	int nCount;
 
-	nCount = (int)D2CommonSkillsGetTypeParamOne(240);
+	nCount = (int)SkillsGetTypeParamOne(240);
 	SkillsDruidSpawnMissileFan(ptUnit, 477, nCount, nLevel, TRUE, 512, FALSE);
 }
 
@@ -255,7 +255,7 @@ void __fastcall SkillsDruidOnVolcanoHit(UNIT *ptUnit, UNIT *ptTarget, int nLevel
 	tCreate.dwMissile = 479;
 	ptMissile = MissileSpawnFromArgs(&tCreate);
 	if (ptMissile)
-		D2CommonMissileSetScratchFirst(ptMissile, (DWORD)nCharges);
+		MissileSetScratchFirst(ptMissile, (DWORD)nCharges);
 }
 
 static BOOL __fastcall SkillsDruidOnHungerStart(UNIT *ptUnit, int nLevel)
@@ -272,13 +272,13 @@ void __fastcall SkillsDruidUpdateHurricane(UNIT *ptUnit)
 	int nLevel;
 	DWORD hSound;
 
-	hSkill = D2CommonSkillsFindByKey(ptUnit, 250);
-	hRoom = D2CommonUnitGetPathRoom(ptUnit);
-	nLevel = (int)D2CommonSkillsCalcNodeLevel(ptUnit, hSkill, 1);
+	hSkill = SkillsFindByKey(ptUnit, 250);
+	hRoom = UnitGetPathRoom(ptUnit);
+	nLevel = (int)SkillsCalcNodeLevel(ptUnit, hSkill, 1);
 	if (!ptUnit || !hSkill || !nLevel)
 		return;
 	hSound = UnitSndFindInstanceInGroup(ptUnit, 2335);
-	if (hRoom && !D2CommonDungeonRoomIsTown(hRoom))
+	if (hRoom && !DungeonRoomIsTown(hRoom))
 	{
 		if (!hSound)
 			SoundInstCreateOrReuse(2335, ptUnit, 0, 0, 0);
@@ -309,15 +309,15 @@ static void __fastcall SkillsDruidSpawnHurricaneMissile(UNIT *ptUnit, int nLevel
 	DWORD dwMissile;
 
 	ptSeed = &ptUnit->tSeed;
-	nHeight = (int)D2CommonSeedRand(ptSeed, 75);
-	nDir = (int)D2CommonSeedRand(ptSeed, 8);
+	nHeight = (int)SeedRand(ptSeed, 75);
+	nDir = (int)SeedRand(ptSeed, 8);
 	nX = (int)D2CommonUnitGetX(ptUnit);
 	nY = (int)D2CommonUnitGetY(ptUnit);
 	nPosX = anAroundX[nDir] + nX;
 	nPosY = anAroundY[nDir] + nY;
 	nDX = nPosX - nX;
 	nDY = nPosY - nY;
-	switch (D2CommonSeedRand(ptSeed, 3))
+	switch (SeedRand(ptSeed, 3))
 	{
 	case 1:
 		dwMissile = 583;
@@ -342,17 +342,17 @@ static void __fastcall SkillsDruidSpawnHurricaneMissile(UNIT *ptUnit, int nLevel
 	if (!ptMissile)
 		return;
 	ParticleSetPlace(ptMissile, 0, 0, nHeight);
-	D2CommonMissileSetScratchFirst(ptMissile, D2CommonUnitGetX(ptUnit));
-	D2CommonMissileSetScratchSecond(ptMissile, D2CommonUnitGetY(ptUnit));
+	MissileSetScratchFirst(ptMissile, D2CommonUnitGetX(ptUnit));
+	MissileSetScratchSecond(ptMissile, D2CommonUnitGetY(ptUnit));
 }
 
 void __fastcall SkillsDruidOnArmageddonHit(UNIT *ptUnit, UNIT *ptTarget, int nLevel, DWORD dwSeed, DWORD dwY, int nCharges)
 {
 	DWORD hSkill;
 
-	hSkill = D2CommonSkillsFindByKey(ptUnit, 249);
+	hSkill = SkillsFindByKey(ptUnit, 249);
 	if (hSkill)
-		D2CommonSkillsSetNodeScratchC(hSkill, dwSeed);
+		SkillsSetNodeScratchC(hSkill, dwSeed);
 }
 
 void __fastcall SkillsDruidUpdateArmageddon(UNIT *ptUnit)
@@ -368,24 +368,24 @@ void __fastcall SkillsDruidUpdateArmageddon(UNIT *ptUnit)
 	UNIT *ptMissile;
 
 	ptSeed = &ptUnit->tSeed;
-	hSkill = D2CommonSkillsFindByKey(ptUnit, 249);
-	hRoom = D2CommonUnitGetPathRoom(ptUnit);
-	nRadius = (int)D2CommonSkillsGetTypeParamThree(249);
-	nLevel = (int)D2CommonSkillsCalcNodeLevel(ptUnit, hSkill, 1);
-	if (D2CommonDungeonRoomIsTown(hRoom) || !hSkill || !ptSeed)
+	hSkill = SkillsFindByKey(ptUnit, 249);
+	hRoom = UnitGetPathRoom(ptUnit);
+	nRadius = (int)SkillsGetTypeParamThree(249);
+	nLevel = (int)SkillsCalcNodeLevel(ptUnit, hSkill, 1);
+	if (DungeonRoomIsTown(hRoom) || !hSkill || !ptSeed)
 		return;
-	if (GameGetFrame() % D2CommonSkillsGetTypeParamFour(249))
+	if (GameGetFrame() % SkillsGetTypeParamFour(249))
 		return;
-	D2CommonSeedSet(ptSeed, D2CommonSkillsGetNodeScratchC(hSkill));
-	D2CommonSkillsSetNodeScratchC(hSkill, D2CommonSeedRand(ptSeed, 1000000));
-	nX = nRadius - (int)D2CommonSeedRand(ptSeed, nRadius * 2) + (int)D2CommonUnitGetX(ptUnit);
-	nY = nRadius - (int)D2CommonSeedRand(ptSeed, nRadius * 2) + (int)D2CommonUnitGetY(ptUnit);
+	SeedSet(ptSeed, SkillsGetNodeScratchC(hSkill));
+	SkillsSetNodeScratchC(hSkill, SeedRand(ptSeed, 1000000));
+	nX = nRadius - (int)SeedRand(ptSeed, nRadius * 2) + (int)D2CommonUnitGetX(ptUnit);
+	nY = nRadius - (int)SeedRand(ptSeed, nRadius * 2) + (int)D2CommonUnitGetY(ptUnit);
 	hRoom = (DWORD)D2CommonDungeonFindRoomGame(hRoom, nX, nY);
 	if (!hRoom)
 		return;
-	if (D2CommonCollisnTestPoint(hRoom, nX, nY, 1))
+	if (CollisnTestPoint(hRoom, nX, nY, 1))
 		return;
-	if (!D2CommonSkillsAddFieldB(nX, nY, ptUnit, 2053))
+	if (!SkillsAddFieldB(nX, nY, ptUnit, 2053))
 		return;
 	memset(&tCreate, 0, sizeof(tCreate));
 	tCreate.dwFlags = 1;
@@ -412,7 +412,7 @@ static BOOL __fastcall SkillsDruidOnWerewolfStart(UNIT *ptUnit, int nLevel)
 {
 	DWORD dwOverlay;
 
-	dwOverlay = D2CommonStatsGetState(ptUnit, 139) ? 199 : 198;
+	dwOverlay = StatsGetState(ptUnit, 139) ? 199 : 198;
 	GfxUnitAddOverlay(ptUnit, dwOverlay, 2, 0, 0, 0, 0, 0);
 	return TRUE;
 }
@@ -421,7 +421,7 @@ static BOOL __fastcall SkillsDruidOnWerebearStart(UNIT *ptUnit, int nLevel)
 {
 	DWORD dwOverlay;
 
-	dwOverlay = D2CommonStatsGetState(ptUnit, 140) ? 201 : 200;
+	dwOverlay = StatsGetState(ptUnit, 140) ? 201 : 200;
 	GfxUnitAddOverlay(ptUnit, dwOverlay, 2, 0, 0, 0, 0, 0);
 	return TRUE;
 }
@@ -431,7 +431,7 @@ void __fastcall SkillsDruidOnSkillUse(UNIT *ptUnit, int nSkillId, int nLevel)
 	DWORD hSkill;
 	DWORD dwLight;
 
-	hSkill = D2CommonUnitGetSkillThirdCached(ptUnit);
+	hSkill = UnitGetSkillThirdCached(ptUnit);
 	nSkillId -= SKILL_DRUID_FIRST;
 #line 594
 	D2ASSERTEXPR(nSkillId >= 0 && nSkillId < NUM_DRUID_SKILLS);
@@ -450,7 +450,7 @@ void __fastcall SkillsDruidOnSkillUse(UNIT *ptUnit, int nSkillId, int nLevel)
 	}
 	else
 		ptUnit->dwFlags0 |= 64;
-	dwLight = D2CommonSkillsExchangeSelected(ptUnit, 0);
+	dwLight = SkillsExchangeSelected(ptUnit, 0);
 	if (dwLight)
 		DLightMapDestroyLight((LIGHT *)dwLight);
 }
@@ -466,7 +466,7 @@ void __fastcall SkillsDruidOnSkillStart(UNIT *ptUnit, int nSkillId, int nLevel)
 		D2ASSERTMSG(!IsBadCodePtr((FARPROC)sgpctSkillChartDruid[nSkillId].pfnStart), "sgpctSkillChartDruid[nSkillId].pfnStartSkill");
 		if (!sgpctSkillChartDruid[nSkillId].pfnStart(ptUnit, nLevel))
 		{
-			D2CommonUnitSetSkillThirdCached(ptUnit, 0);
+			UnitSetSkillThirdCached(ptUnit, 0);
 			if (ptUnit->eType == UNIT_PLAYER)
 				UnitSndChangeMode(ptUnit, 1);
 			if (ptUnit->eType == UNIT_MONSTER)

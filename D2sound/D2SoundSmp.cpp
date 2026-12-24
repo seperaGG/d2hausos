@@ -2,7 +2,7 @@
 #include <string.h>
 #include <stdlib.h>
 #include "D2Sound.h"
-#include "D2Macros.h"
+#include "Macros.h"
 #include "D2soundImports.h"
 
 #define MIN_VOLUME	0
@@ -58,7 +58,7 @@ static DWORD WINAPI D2SoundSmpThreadProc(LPVOID pParameter)
 	{
 		EnterCriticalSection(&sgtCriticalSection);
 		fWasIconic = sgfIconic;
-		sgfIconic = IsIconic((HWND)WindowGetHandle());
+		sgfIconic = IsIconic(D2GfxWindowGetHandle());
 		if (D2SoundSmpGetState() && !D2SoundSmpMusicIsPlaying())
 			D2SoundSmpMusicNext();
 		for (ptNode = gptSamples; ptNode; ptNode = ptNode->ptNext)
@@ -685,12 +685,12 @@ BOOL __fastcall D2SoundSmpPlayStream(D2SAMPLE *ptSample, const char *pszFile, DW
 
 #line 975
 	D2ASSERT(ptSample);
-	if (!FogSafesockOpenStormFile(pszFile, &hFile))
+	if (!SafesockOpenStormFile(pszFile, &hFile))
 		return FALSE;
 	EnterCriticalSection(&sgtCriticalSection);
 	if (!SFileDdaBeginEx(hFile, ptSample->dwBufferBytes, fFlag40000 ? 262144 : 0, dwPosition * 4, 2147483647, 2147483647, ptSample->ptSoundBuffer))
 	{
-		FogSafesockCloseStormFile(hFile);
+		SafesockCloseStormFile(hFile);
 		LeaveCriticalSection(&sgtCriticalSection);
 		return FALSE;
 	}
@@ -713,7 +713,7 @@ void __fastcall D2SoundSmpStopStream(D2SAMPLE *ptSample)
 	}
 	SFileDdaEnd(ptSample->hStreamFile);
 	ptSample->ptSoundBuffer->Stop();
-	FogSafesockCloseStormFile(ptSample->hStreamFile);
+	SafesockCloseStormFile(ptSample->hStreamFile);
 	ptSample->hStreamFile = NULL;
 	ptSample->fPlaying = FALSE;
 	LeaveCriticalSection(&sgtCriticalSection);

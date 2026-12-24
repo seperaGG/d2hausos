@@ -201,611 +201,480 @@ static struct
 };
 static WORD sgwNpcMenuHireName = 65535;
 
-static struct
+static NPCENTRY sgatNpcEntries6fbb4d08[12] =
 {
-	NPCENTRY atNpcEntries6fbb4d08[12];
-	BYTE field_b4[4];
-	NPCENTRY atNpcEntries6fbb4dc0[11];
-	BYTE field_15d[3];
-	NPCENTRY atNpcEntries6fbb4e68[9];
-	BYTE field_1e7[1];
-	NPCENTRY atNpcEntries6fbb4ef0[7];
-	BYTE field_251[7];
-	NPCENTRY atNpcEntries6fbb4f60[7];
-	BYTE field_2c1[7];
-	NPCENTRY atNpcEntries6fbb4fd0[8];
-	NPCENTRY atNpcEntries6fbb5048[9];
-	BYTE field_3c7[1];
-	NPCENTRY atNpcEntries6fbb50d0[13];
-	BYTE field_48b[5];
-	NPCENTRY atNpcEntries6fbb5198[10];
-	BYTE field_526[2];
-	NPCENTRY atNpcEntries6fbb5230[12];
-	BYTE field_5dc[4];
-	NPCENTRY atNpcEntries6fbb52e8[14];
-	BYTE field_6b2[6];
-	NPCENTRY atNpcEntries6fbb53c0[12];
-	BYTE field_76c[4];
-	NPCENTRY atNpcEntries6fbb5478[11];
-	BYTE field_815[3];
-	NPCENTRY atNpcEntries6fbb5520[10];
-	BYTE field_8ae[2];
-	NPCENTRY atNpcEntries6fbb55b8[12];
-	BYTE field_964[4];
-	NPCENTRY atNpcEntries6fbb5670[11];
-	BYTE field_a0d[3];
-	NPCENTRY atNpcEntries6fbb5718[12];
-	BYTE field_ac4[4];
-	NPCENTRY atNpcEntries6fbb57d0[7];
-	BYTE field_b31[7];
-	NPCENTRY atNpcEntries6fbb5840[11];
-	BYTE field_bdd[3];
-	NPCENTRY atNpcEntries6fbb58e8[12];
-	BYTE field_c94[4];
-	NPCENTRY atNpcEntries6fbb59a0[9];
-	BYTE field_d1f[1];
-	NPCENTRY atNpcEntries6fbb5a28[11];
-	BYTE field_dc5[3];
-	NPCENTRY atNpcEntries6fbb5ad0[12];
-	BYTE field_e7c[4];
-	NPCENTRY atNpcEntries6fbb5b88[3];
-	BYTE field_ead[3];
-	NPCENTRY atNpcEntries6fbb5bb8[3];
-	BYTE field_edd[3];
-	NPCENTRY atNpcEntries6fbb5be8[6];
-	BYTE field_f3a[6];
-	NPCENTRY atNpcEntries6fbb5c48[12];
-	BYTE field_ff4[4];
-	NPCENTRY atNpcEntries6fbb5d00[12];
-	BYTE field_10ac[4];
-	NPCENTRY atNpcEntries6fbb5db8[12];
-	BYTE field_1164[4];
-	NPCENTRY atNpcEntries6fbb5e70[16];
-	NPCENTRY atNpcEntries6fbb5f60[12];
-	BYTE field_130c[4];
-	NPCENTRY atNpcEntries6fbb6018[11];
-	BYTE field_13b5[3];
-	NPCRECORD atNpcRecords[46];
-} sgtNpcEntryBlock =
-{
-	{
-		{ 24, 0, 1, 7, 7 },
-		{ 25, 0, 1, 7, 0 },
-		{ 26, 0, 1, 7, 0 },
-		{ 27, 1, 0, 4, 7 },
-		{ 28, 1, 0, 7, 7 },
-		{ 29, 0, 1, 7, 7 },
-		{ 30, 1, 0, 3, 7 },
-		{ 31, 0, 1, 7, 7 },
-		{ 32, 0, 1, 7, 7 },
-		{ 33, 0, 1, 7, 7 },
-		{ 34, 0, 1, 7, 7 },
-		{ 35, 0, 1, 7, 7 },
-	},
-	{ 0 },
-	{
-		{ 0, 0, 1, 7, 7 },
-		{ 1, 0, 1, 7, 3 },
-		{ 2, 0, 1, 7, 3 },
-		{ 3, 1, 1, 4, 7 },
-		{ 4, 0, 1, 7, 7 },
-		{ 5, 0, 1, 7, 7 },
-		{ 6, 0, 1, 7, 7 },
-		{ 7, 0, 1, 7, 7 },
-		{ 8, 0, 1, 7, 7 },
-		{ 9, 1, 0, 6, 7 },
-		{ 10, 1, 0, 4, 7 },
-	},
-	{ 0 },
-	{
-		{ 45, 0, 1, 7, 7 },
-		{ 46, 0, 1, 7, 2 },
-		{ 47, 0, 1, 7, 2 },
-		{ 48, 1, 0, 4, 7 },
-		{ 49, 0, 1, 7, 7 },
-		{ 50, 0, 1, 7, 7 },
-		{ 51, 0, 1, 7, 7 },
-		{ 52, 1, 0, 6, 7 },
-		{ 53, 0, 1, 7, 7 },
-	},
-	{ 0 },
-	{
-		{ 54, 0, 1, 7, 7 },
-		{ 54, 0, 1, 7, 7 },
-		{ 54, 0, 1, 7, 7 },
-		{ 55, 0, 1, 7, 7 },
-		{ 56, 0, 1, 7, 7 },
-		{ 57, 0, 1, 7, 7 },
-		{ 58, 0, 1, 7, 7 },
-	},
-	{ 0 },
-	{
-		{ 297, 0, 1, 7, 7 },
-		{ 297, 0, 1, 7, 7 },
-		{ 297, 0, 1, 7, 7 },
-		{ 298, 0, 1, 7, 7 },
-		{ 299, 0, 1, 7, 7 },
-		{ 300, 0, 1, 7, 7 },
-		{ 301, 0, 1, 7, 7 },
-	},
-	{ 0 },
-	{
-		{ 458, 0, 1, 7, 7 },
-		{ 458, 0, 1, 7, 7 },
-		{ 459, 0, 1, 7, 7 },
-		{ 460, 0, 1, 7, 7 },
-		{ 461, 0, 1, 7, 7 },
-		{ 462, 0, 1, 7, 7 },
-		{ 463, 0, 1, 7, 7 },
-		{ 464, 0, 1, 7, 7 },
-	},
-	{
-		{ 36, 0, 1, 7, 7 },
-		{ 37, 0, 1, 7, 4 },
-		{ 38, 0, 1, 7, 4 },
-		{ 39, 1, 1, 4, 7 },
-		{ 40, 0, 1, 7, 7 },
-		{ 41, 0, 1, 7, 7 },
-		{ 42, 0, 1, 7, 7 },
-		{ 43, 0, 1, 7, 7 },
-		{ 44, 0, 1, 7, 7 },
-	},
-	{ 0 },
-	{
-		{ 11, 0, 1, 7, 7 },
-		{ 12, 0, 1, 7, 1 },
-		{ 13, 0, 1, 7, 1 },
-		{ 14, 0, 1, 7, 7 },
-		{ 15, 0, 1, 7, 7 },
-		{ 16, 0, 1, 7, 7 },
-		{ 17, 0, 1, 7, 7 },
-		{ 18, 0, 1, 7, 7 },
-		{ 19, 0, 1, 7, 7 },
-		{ 20, 0, 1, 7, 7 },
-		{ 21, 0, 1, 7, 7 },
-		{ 22, 0, 1, 7, 7 },
-		{ 23, 1, 0, 6, 7 },
-	},
-	{ 0 },
-	{
-		{ 221, 0, 1, 15, 7 },
-		{ 221, 0, 1, 15, 7 },
-		{ 222, 0, 1, 15, 7 },
-		{ 223, 0, 1, 15, 7 },
-		{ 224, 1, 0, 11, 7 },
-		{ 225, 0, 1, 15, 7 },
-		{ 226, 0, 1, 15, 7 },
-		{ 227, 0, 1, 15, 7 },
-		{ 228, 0, 1, 15, 7 },
-		{ 229, 0, 1, 15, 7 },
-	},
-	{ 0 },
-	{
-		{ 285, 0, 1, 15, 7 },
-		{ 286, 0, 1, 15, 1 },
-		{ 287, 0, 1, 15, 1 },
-		{ 288, 0, 1, 15, 7 },
-		{ 289, 0, 1, 15, 7 },
-		{ 290, 1, 0, 13, 7 },
-		{ 291, 0, 1, 15, 7 },
-		{ 292, 0, 1, 15, 7 },
-		{ 293, 0, 1, 15, 7 },
-		{ 294, 1, 0, 14, 7 },
-		{ 295, 1, 0, 11, 7 },
-		{ 296, 0, 1, 15, 7 },
-	},
-	{ 0 },
-	{
-		{ 190, 0, 1, 15, 7 },
-		{ 190, 0, 1, 15, 7 },
-		{ 191, 0, 1, 15, 7 },
-		{ 192, 1, 0, 11, 7 },
-		{ 193, 0, 1, 15, 7 },
-		{ 194, 0, 1, 15, 7 },
-		{ 195, 0, 1, 15, 7 },
-		{ 196, 0, 1, 15, 7 },
-		{ 197, 0, 1, 15, 7 },
-		{ 198, 0, 1, 15, 7 },
-		{ 199, 1, 0, 14, 7 },
-		{ 200, 0, 1, 15, 7 },
-		{ 201, 0, 1, 15, 7 },
-		{ 202, 0, 1, 15, 7 },
-	},
-	{ 0 },
-	{
-		{ 203, 0, 1, 15, 7 },
-		{ 204, 0, 1, 15, 2 },
-		{ 205, 0, 1, 15, 2 },
-		{ 206, 0, 1, 15, 7 },
-		{ 207, 0, 1, 15, 7 },
-		{ 208, 1, 0, 11, 7 },
-		{ 209, 1, 0, 9, 7 },
-		{ 210, 1, 0, 11, 7 },
-		{ 211, 0, 1, 15, 7 },
-		{ 212, 0, 1, 15, 7 },
-		{ 213, 0, 1, 15, 7 },
-		{ 214, 0, 1, 15, 7 },
-	},
-	{ 0 },
-	{
-		{ 230, 0, 1, 15, 7 },
-		{ 231, 0, 1, 15, 4 },
-		{ 232, 0, 1, 15, 4 },
-		{ 233, 1, 0, 11, 7 },
-		{ 234, 0, 1, 15, 7 },
-		{ 235, 0, 1, 15, 7 },
-		{ 236, 0, 1, 15, 7 },
-		{ 237, 0, 1, 15, 7 },
-		{ 238, 1, 0, 11, 7 },
-		{ 239, 0, 1, 15, 7 },
-		{ 240, 0, 1, 15, 7 },
-	},
-	{ 0 },
-	{
-		{ 253, 0, 1, 15, 7 },
-		{ 253, 0, 1, 15, 7 },
-		{ 255, 1, 0, 9, 7 },
-		{ 256, 1, 0, 9, 7 },
-		{ 257, 0, 1, 15, 7 },
-		{ 258, 1, 0, 11, 7 },
-		{ 259, 0, 1, 15, 7 },
-		{ 260, 0, 1, 15, 7 },
-		{ 261, 1, 0, 14, 7 },
-		{ 262, 0, 1, 15, 7 },
-	},
-	{ 0 },
-	{
-		{ 274, 0, 1, 15, 7 },
-		{ 274, 0, 1, 15, 7 },
-		{ 275, 0, 1, 15, 7 },
-		{ 276, 0, 1, 15, 7 },
-		{ 277, 0, 1, 15, 7 },
-		{ 278, 0, 1, 15, 7 },
-		{ 279, 1, 0, 11, 7 },
-		{ 280, 0, 1, 15, 7 },
-		{ 281, 0, 1, 15, 7 },
-		{ 282, 0, 1, 15, 7 },
-		{ 283, 1, 0, 11, 7 },
-		{ 284, 0, 1, 15, 7 },
-	},
-	{ 0 },
-	{
-		{ 263, 0, 1, 15, 7 },
-		{ 264, 0, 1, 15, 3 },
-		{ 265, 0, 1, 15, 3 },
-		{ 266, 0, 1, 15, 7 },
-		{ 267, 1, 0, 11, 7 },
-		{ 268, 0, 1, 15, 7 },
-		{ 269, 0, 1, 15, 7 },
-		{ 270, 0, 1, 15, 7 },
-		{ 271, 0, 1, 15, 7 },
-		{ 272, 0, 1, 15, 7 },
-		{ 273, 0, 1, 15, 7 },
-	},
-	{ 0 },
-	{
-		{ 241, 0, 1, 15, 7 },
-		{ 242, 0, 1, 15, 0 },
-		{ 243, 0, 1, 15, 0 },
-		{ 244, 1, 0, 11, 7 },
-		{ 245, 0, 1, 15, 7 },
-		{ 246, 1, 0, 14, 7 },
-		{ 247, 0, 1, 15, 7 },
-		{ 248, 0, 1, 15, 7 },
-		{ 249, 0, 1, 15, 7 },
-		{ 250, 0, 1, 15, 7 },
-		{ 251, 0, 1, 15, 7 },
-		{ 252, 0, 1, 15, 7 },
-	},
-	{ 0 },
-	{
-		{ 215, 0, 1, 15, 7 },
-		{ 216, 0, 1, 15, 7 },
-		{ 216, 0, 1, 15, 7 },
-		{ 217, 0, 1, 15, 7 },
-		{ 218, 1, 0, 11, 7 },
-		{ 219, 0, 1, 15, 7 },
-		{ 220, 0, 1, 15, 7 },
-	},
-	{ 0 },
-	{
-		{ 478, 0, 1, 23, 7 },
-		{ 479, 0, 1, 23, 4 },
-		{ 480, 0, 1, 23, 4 },
-		{ 481, 0, 1, 23, 7 },
-		{ 482, 0, 1, 23, 7 },
-		{ 483, 0, 1, 23, 7 },
-		{ 484, 0, 1, 23, 7 },
-		{ 485, 0, 1, 23, 7 },
-		{ 486, 0, 1, 23, 7 },
-		{ 487, 0, 1, 23, 7 },
-		{ 488, 0, 1, 23, 7 },
-	},
-	{ 0 },
-	{
-		{ 465, 0, 1, 23, 7 },
-		{ 466, 0, 1, 23, 1 },
-		{ 467, 0, 1, 23, 1 },
-		{ 468, 1, 0, 22, 7 },
-		{ 469, 0, 1, 23, 7 },
-		{ 470, 0, 1, 23, 7 },
-		{ 471, 0, 1, 23, 7 },
-		{ 472, 0, 1, 23, 7 },
-		{ 473, 0, 1, 23, 7 },
-		{ 474, 0, 1, 23, 7 },
-		{ 475, 0, 1, 23, 7 },
-		{ 476, 1, 1, 32, 7 },
-	},
-	{ 0 },
-	{
-		{ 490, 0, 1, 23, 7 },
-		{ 491, 0, 1, 23, 0 },
-		{ 492, 0, 1, 23, 0 },
-		{ 493, 0, 1, 23, 7 },
-		{ 494, 0, 1, 23, 7 },
-		{ 495, 0, 1, 23, 7 },
-		{ 496, 0, 1, 23, 7 },
-		{ 497, 0, 1, 23, 7 },
-		{ 498, 0, 1, 23, 7 },
-	},
-	{ 0 },
-	{
-		{ 501, 0, 1, 23, 7 },
-		{ 502, 0, 1, 23, 2 },
-		{ 503, 0, 1, 23, 2 },
-		{ 504, 0, 1, 23, 7 },
-		{ 505, 0, 1, 23, 7 },
-		{ 506, 0, 1, 23, 7 },
-		{ 508, 0, 1, 23, 7 },
-		{ 509, 0, 1, 23, 7 },
-		{ 510, 0, 1, 23, 7 },
-		{ 511, 0, 1, 23, 7 },
-		{ 512, 0, 1, 23, 7 },
-	},
-	{ 0 },
-	{
-		{ 514, 0, 1, 23, 7 },
-		{ 515, 0, 1, 23, 3 },
-		{ 516, 0, 1, 23, 3 },
-		{ 518, 0, 1, 23, 7 },
-		{ 519, 0, 1, 23, 7 },
-		{ 520, 0, 1, 23, 7 },
-		{ 521, 1, 0, 22, 7 },
-		{ 522, 0, 1, 23, 7 },
-		{ 523, 0, 1, 23, 7 },
-		{ 524, 0, 1, 23, 7 },
-		{ 525, 0, 1, 23, 7 },
-		{ 526, 0, 1, 23, 7 },
-	},
-	{ 0 },
-	{
-		{ 664, 0, 1, 23, 7 },
-		{ 664, 0, 1, 23, 7 },
-		{ 665, 0, 1, 23, 7 },
-	},
-	{ 0 },
-	{
-		{ 666, 0, 1, 23, 7 },
-		{ 666, 0, 1, 23, 7 },
-		{ 667, 0, 1, 23, 7 },
-	},
-	{ 0 },
-	{
-		{ 453, 0, 1, 23, 7 },
-		{ 453, 0, 1, 23, 7 },
-		{ 454, 0, 1, 23, 7 },
-		{ 455, 0, 1, 23, 7 },
-		{ 456, 0, 1, 23, 7 },
-		{ 457, 0, 1, 23, 7 },
-	},
-	{ 0 },
-	{
-		{ 20003, 0, 1, 28, 7 },
-		{ 20003, 0, 1, 28, 7 },
-		{ 20004, 0, 1, 28, 7 },
-		{ 20005, 0, 1, 28, 7 },
-		{ 20006, 0, 1, 28, 7 },
-		{ 20007, 0, 1, 28, 7 },
-		{ 20008, 0, 1, 28, 7 },
-		{ 20009, 0, 1, 28, 7 },
-		{ 20010, 0, 1, 28, 7 },
-		{ 20011, 0, 1, 28, 7 },
-		{ 20012, 0, 1, 28, 7 },
-		{ 20013, 0, 1, 28, 7 },
-	},
-	{ 0 },
-	{
-		{ 20014, 0, 1, 28, 7 },
-		{ 20014, 0, 1, 28, 7 },
-		{ 20015, 0, 1, 28, 7 },
-		{ 20016, 0, 1, 28, 7 },
-		{ 20017, 0, 1, 28, 7 },
-		{ 20018, 0, 1, 28, 7 },
-		{ 20019, 0, 1, 28, 7 },
-		{ 20020, 0, 1, 28, 7 },
-		{ 20021, 0, 1, 28, 7 },
-		{ 20022, 0, 1, 28, 7 },
-		{ 20023, 0, 1, 28, 7 },
-		{ 20024, 0, 1, 28, 7 },
-	},
-	{ 0 },
-	{
-		{ 20025, 0, 1, 28, 7 },
-		{ 20026, 0, 1, 28, 0 },
-		{ 20027, 0, 1, 28, 0 },
-		{ 20028, 0, 1, 28, 0 },
-		{ 20029, 0, 1, 28, 7 },
-		{ 20030, 0, 1, 28, 7 },
-		{ 20031, 0, 1, 28, 7 },
-		{ 20032, 0, 1, 28, 7 },
-		{ 20033, 0, 1, 28, 7 },
-		{ 20034, 0, 1, 28, 7 },
-		{ 20035, 0, 1, 28, 7 },
-		{ 20036, 0, 1, 28, 7 },
-	},
-	{ 0 },
-	{
-		{ 20037, 0, 1, 28, 7 },
-		{ 20038, 0, 1, 28, 1 },
-		{ 20040, 0, 1, 28, 1 },
-		{ 20041, 0, 1, 28, 4 },
-		{ 20042, 0, 1, 28, 7 },
-		{ 20043, 0, 1, 28, 7 },
-		{ 20044, 0, 1, 28, 7 },
-		{ 20045, 0, 1, 28, 7 },
-		{ 20046, 0, 1, 28, 7 },
-		{ 20047, 0, 1, 28, 7 },
-		{ 20048, 0, 1, 28, 7 },
-		{ 20049, 0, 1, 28, 7 },
-		{ 20050, 0, 1, 28, 7 },
-		{ 20051, 0, 1, 28, 7 },
-		{ 20052, 0, 1, 28, 7 },
-		{ 20039, 0, 1, 28, 4 },
-	},
-	{
-		{ 20053, 0, 1, 28, 7 },
-		{ 20054, 0, 1, 28, 6 },
-		{ 20056, 0, 1, 28, 6 },
-		{ 20057, 0, 1, 28, 2 },
-		{ 20058, 0, 1, 28, 7 },
-		{ 20059, 0, 1, 28, 7 },
-		{ 20060, 0, 1, 28, 7 },
-		{ 20061, 0, 1, 28, 7 },
-		{ 20062, 0, 1, 28, 7 },
-		{ 20063, 0, 1, 28, 7 },
-		{ 20064, 0, 1, 28, 7 },
-		{ 20055, 0, 1, 28, 2 },
-	},
-	{ 0 },
-	{
-		{ 20065, 0, 1, 28, 7 },
-		{ 20067, 0, 1, 28, 5 },
-		{ 20068, 0, 1, 28, 3 },
-		{ 20069, 0, 1, 28, 5 },
-		{ 20070, 0, 1, 28, 7 },
-		{ 20071, 0, 1, 28, 7 },
-		{ 20072, 0, 1, 28, 7 },
-		{ 20073, 0, 1, 28, 7 },
-		{ 20074, 0, 1, 28, 7 },
-		{ 20075, 0, 1, 28, 7 },
-		{ 20066, 0, 1, 28, 3 },
-	},
-	{ 0 },
-	{
-		{ 148, 0, sgtNpcEntryBlock.atNpcEntries6fbb50d0, 13, 0, 0, 0, 0, 0, 1 },
-		{ 154, 0, sgtNpcEntryBlock.atNpcEntries6fbb5048, 9, 0, 0, 0, 0, 0, 1 },
-		{ 146, 0, sgtNpcEntryBlock.atNpcEntries6fbb4ef0, 7, 0, 0, 0, 0, 1, 1 },
-		{ 147, 0, sgtNpcEntryBlock.atNpcEntries6fbb4e68, 9, 0, 0, 0, 0, 0, 1 },
-		{ 150, 0, sgtNpcEntryBlock.atNpcEntries6fbb4d08, 12, 0, 0, 0, 0, 0, 1 },
-		{ 155, 0, sgtNpcEntryBlock.atNpcEntries6fbb4dc0, 11, 0, 0, 0, 1, 0, 1 },
-		{ 331, 0, sgtNpcEntryBlock.atNpcEntries6fbb4dc0, 0, 0, 0, 0, 0, 0, 1 },
-		{ 266, 0, sgtNpcEntryBlock.atNpcEntries6fbb4dc0, 0, 0, 0, 0, 0, 0, 1 },
-		{ 408, 3, sgtNpcEntryBlock.atNpcEntries6fbb4dc0, 0, 0, 0, 0, 0, 0, 1 },
-		{ 175, 1, sgtNpcEntryBlock.atNpcEntries6fbb57d0, 7, 0, 0, 0, 0, 1, 1 },
-		{ 176, 1, sgtNpcEntryBlock.atNpcEntries6fbb5198, 10, 0, 0, 0, 0, 1, 1 },
-		{ 177, 1, sgtNpcEntryBlock.atNpcEntries6fbb5230, 12, 0, 0, 0, 0, 0, 1 },
-		{ 199, 1, sgtNpcEntryBlock.atNpcEntries6fbb53c0, 12, 0, 0, 0, 0, 0, 1 },
-		{ 200, 1, sgtNpcEntryBlock.atNpcEntries6fbb5478, 11, 0, 0, 0, 0, 0, 1 },
-		{ 198, 1, sgtNpcEntryBlock.atNpcEntries6fbb52e8, 14, 0, 0, 0, 0, 0, 1 },
-		{ 201, 1, sgtNpcEntryBlock.atNpcEntries6fbb5520, 10, 0, 0, 0, 0, 0, 1 },
-		{ 202, 1, sgtNpcEntryBlock.atNpcEntries6fbb55b8, 12, 0, 0, 0, 0, 0, 1 },
-		{ 178, 1, sgtNpcEntryBlock.atNpcEntries6fbb5670, 11, 0, 0, 0, 0, 0, 1 },
-		{ 210, 1, sgtNpcEntryBlock.atNpcEntries6fbb5718, 12, 0, 0, 0, 1, 0, 1 },
-		{ 265, 0, sgtNpcEntryBlock.atNpcEntries6fbb4ef0, 7, 0, 0, 0, 0, 1, 1 },
-		{ 244, 1, sgtNpcEntryBlock.atNpcEntries6fbb4f60, 7, 0, 0, 0, 0, 1, 1 },
-		{ 245, 2, sgtNpcEntryBlock.atNpcEntries6fbb4fd0, 8, 0, 0, 0, 0, 0, 1 },
-		{ 246, 3, sgtNpcEntryBlock.atNpcEntries6fbb5bb8, 3, 0, 0, 0, 0, 0, 1 },
-		{ 251, 1, sgtNpcEntryBlock.atNpcEntries6fbb5b88, 3, 0, 0, 0, 0, 0, 1 },
-		{ 252, 2, sgtNpcEntryBlock.atNpcEntries6fbb59a0, 9, 0, 0, 0, 0, 0, 1 },
-		{ 253, 2, sgtNpcEntryBlock.atNpcEntries6fbb58e8, 12, 0, 0, 0, 0, 0, 1 },
-		{ 254, 2, sgtNpcEntryBlock.atNpcEntries6fbb5a28, 11, 0, 0, 0, 0, 0, 1 },
-		{ 255, 2, sgtNpcEntryBlock.atNpcEntries6fbb5ad0, 12, 0, 0, 0, 0, 0, 1 },
-		{ 406, 2, sgtNpcEntryBlock.atNpcEntries6fbb5670, 11, 0, 0, 0, 0, 0, 1 },
-		{ 257, 2, sgtNpcEntryBlock.atNpcEntries6fbb5670, 11, 0, 0, 0, 0, 0, 1 },
-		{ 264, 2, sgtNpcEntryBlock.atNpcEntries6fbb5840, 11, 0, 0, 0, 0, 0, 1 },
-		{ 297, 2, sgtNpcEntryBlock.atNpcEntries6fbb5be8, 6, 0, 0, 0, 0, 0, 1 },
-		{ 367, 3, sgtNpcEntryBlock.atNpcEntries6fbb5b88, 3, 0, 0, 0, 1, 0, 1 },
-		{ 405, 3, sgtNpcEntryBlock.atNpcEntries6fbb5b88, 3, 0, 0, 0, 0, 0, 1 },
-		{ 257, 3, sgtNpcEntryBlock.atNpcEntries6fbb5b88, 3, 0, 0, 0, 0, 0, 1 },
-		{ 511, 4, sgtNpcEntryBlock.atNpcEntries6fbb5db8, 12, 0, 0, 0, 0, 0, 1 },
-		{ 512, 4, sgtNpcEntryBlock.atNpcEntries6fbb5d00, 12, 0, 0, 0, 0, 0, 1 },
-		{ 513, 4, sgtNpcEntryBlock.atNpcEntries6fbb5e70, 16, 0, 0, 0, 0, 0, 1 },
-		{ 514, 4, sgtNpcEntryBlock.atNpcEntries6fbb5f60, 12, 0, 0, 0, 0, 0, 1 },
-		{ 515, 4, sgtNpcEntryBlock.atNpcEntries6fbb6018, 11, 0, 0, 0, 0, 0, 1 },
-		{ 521, 4, sgtNpcEntryBlock.atNpcEntries6fbb5b88, 3, 0, 0, 0, 1, 0, 1 },
-		{ 520, 4, sgtNpcEntryBlock.atNpcEntries6fbb5c48, 12, 0, 0, 0, 0, 0, 1 },
-		{ 527, 4, sgtNpcEntryBlock.atNpcEntries6fbb5d00, 12, 0, 0, 0, 0, 0, 1 },
-		{ 537, 4, sgtNpcEntryBlock.atNpcEntries6fbb5d00, 12, 0, 0, 0, 0, 0, 1 },
-		{ 538, 4, sgtNpcEntryBlock.atNpcEntries6fbb5d00, 12, 0, 0, 0, 0, 0, 1 },
-		{ 539, 4, sgtNpcEntryBlock.atNpcEntries6fbb5d00, 12, 0, 0, 0, 0, 0, 1 },
-	},
+	{ 24, 0, 1, 7, 7 },
+	{ 25, 0, 1, 7, 0 },
+	{ 26, 0, 1, 7, 0 },
+	{ 27, 1, 0, 4, 7 },
+	{ 28, 1, 0, 7, 7 },
+	{ 29, 0, 1, 7, 7 },
+	{ 30, 1, 0, 3, 7 },
+	{ 31, 0, 1, 7, 7 },
+	{ 32, 0, 1, 7, 7 },
+	{ 33, 0, 1, 7, 7 },
+	{ 34, 0, 1, 7, 7 },
+	{ 35, 0, 1, 7, 7 },
 };
-typedef NPCENTRY T_sgatNpcEntries6fbb4d08[12];
-#define sgatNpcEntries6fbb4d08 (*(T_sgatNpcEntries6fbb4d08 *)((BYTE *)&sgtNpcEntryBlock + 0))
-typedef NPCENTRY T_sgatNpcEntries6fbb4dc0[11];
-#define sgatNpcEntries6fbb4dc0 (*(T_sgatNpcEntries6fbb4dc0 *)((BYTE *)&sgtNpcEntryBlock + 184))
-typedef NPCENTRY T_sgatNpcEntries6fbb4e68[9];
-#define sgatNpcEntries6fbb4e68 (*(T_sgatNpcEntries6fbb4e68 *)((BYTE *)&sgtNpcEntryBlock + 352))
-typedef NPCENTRY T_sgatNpcEntries6fbb4ef0[7];
-#define sgatNpcEntries6fbb4ef0 (*(T_sgatNpcEntries6fbb4ef0 *)((BYTE *)&sgtNpcEntryBlock + 488))
-typedef NPCENTRY T_sgatNpcEntries6fbb4f60[7];
-#define sgatNpcEntries6fbb4f60 (*(T_sgatNpcEntries6fbb4f60 *)((BYTE *)&sgtNpcEntryBlock + 600))
-typedef NPCENTRY T_sgatNpcEntries6fbb4fd0[8];
-#define sgatNpcEntries6fbb4fd0 (*(T_sgatNpcEntries6fbb4fd0 *)((BYTE *)&sgtNpcEntryBlock + 712))
-typedef NPCENTRY T_sgatNpcEntries6fbb5048[9];
-#define sgatNpcEntries6fbb5048 (*(T_sgatNpcEntries6fbb5048 *)((BYTE *)&sgtNpcEntryBlock + 832))
-typedef NPCENTRY T_sgatNpcEntries6fbb50d0[13];
-#define sgatNpcEntries6fbb50d0 (*(T_sgatNpcEntries6fbb50d0 *)((BYTE *)&sgtNpcEntryBlock + 968))
-typedef NPCENTRY T_sgatNpcEntries6fbb5198[10];
-#define sgatNpcEntries6fbb5198 (*(T_sgatNpcEntries6fbb5198 *)((BYTE *)&sgtNpcEntryBlock + 1168))
-typedef NPCENTRY T_sgatNpcEntries6fbb5230[12];
-#define sgatNpcEntries6fbb5230 (*(T_sgatNpcEntries6fbb5230 *)((BYTE *)&sgtNpcEntryBlock + 1320))
-typedef NPCENTRY T_sgatNpcEntries6fbb52e8[14];
-#define sgatNpcEntries6fbb52e8 (*(T_sgatNpcEntries6fbb52e8 *)((BYTE *)&sgtNpcEntryBlock + 1504))
-typedef NPCENTRY T_sgatNpcEntries6fbb53c0[12];
-#define sgatNpcEntries6fbb53c0 (*(T_sgatNpcEntries6fbb53c0 *)((BYTE *)&sgtNpcEntryBlock + 1720))
-typedef NPCENTRY T_sgatNpcEntries6fbb5478[11];
-#define sgatNpcEntries6fbb5478 (*(T_sgatNpcEntries6fbb5478 *)((BYTE *)&sgtNpcEntryBlock + 1904))
-typedef NPCENTRY T_sgatNpcEntries6fbb5520[10];
-#define sgatNpcEntries6fbb5520 (*(T_sgatNpcEntries6fbb5520 *)((BYTE *)&sgtNpcEntryBlock + 2072))
-typedef NPCENTRY T_sgatNpcEntries6fbb55b8[12];
-#define sgatNpcEntries6fbb55b8 (*(T_sgatNpcEntries6fbb55b8 *)((BYTE *)&sgtNpcEntryBlock + 2224))
-typedef NPCENTRY T_sgatNpcEntries6fbb5670[11];
-#define sgatNpcEntries6fbb5670 (*(T_sgatNpcEntries6fbb5670 *)((BYTE *)&sgtNpcEntryBlock + 2408))
-typedef NPCENTRY T_sgatNpcEntries6fbb5718[12];
-#define sgatNpcEntries6fbb5718 (*(T_sgatNpcEntries6fbb5718 *)((BYTE *)&sgtNpcEntryBlock + 2576))
-typedef NPCENTRY T_sgatNpcEntries6fbb57d0[7];
-#define sgatNpcEntries6fbb57d0 (*(T_sgatNpcEntries6fbb57d0 *)((BYTE *)&sgtNpcEntryBlock + 2760))
-typedef NPCENTRY T_sgatNpcEntries6fbb5840[11];
-#define sgatNpcEntries6fbb5840 (*(T_sgatNpcEntries6fbb5840 *)((BYTE *)&sgtNpcEntryBlock + 2872))
-typedef NPCENTRY T_sgatNpcEntries6fbb58e8[12];
-#define sgatNpcEntries6fbb58e8 (*(T_sgatNpcEntries6fbb58e8 *)((BYTE *)&sgtNpcEntryBlock + 3040))
-typedef NPCENTRY T_sgatNpcEntries6fbb59a0[9];
-#define sgatNpcEntries6fbb59a0 (*(T_sgatNpcEntries6fbb59a0 *)((BYTE *)&sgtNpcEntryBlock + 3224))
-typedef NPCENTRY T_sgatNpcEntries6fbb5a28[11];
-#define sgatNpcEntries6fbb5a28 (*(T_sgatNpcEntries6fbb5a28 *)((BYTE *)&sgtNpcEntryBlock + 3360))
-typedef NPCENTRY T_sgatNpcEntries6fbb5ad0[12];
-#define sgatNpcEntries6fbb5ad0 (*(T_sgatNpcEntries6fbb5ad0 *)((BYTE *)&sgtNpcEntryBlock + 3528))
-typedef NPCENTRY T_sgatNpcEntries6fbb5b88[3];
-#define sgatNpcEntries6fbb5b88 (*(T_sgatNpcEntries6fbb5b88 *)((BYTE *)&sgtNpcEntryBlock + 3712))
-typedef NPCENTRY T_sgatNpcEntries6fbb5bb8[3];
-#define sgatNpcEntries6fbb5bb8 (*(T_sgatNpcEntries6fbb5bb8 *)((BYTE *)&sgtNpcEntryBlock + 3760))
-typedef NPCENTRY T_sgatNpcEntries6fbb5be8[6];
-#define sgatNpcEntries6fbb5be8 (*(T_sgatNpcEntries6fbb5be8 *)((BYTE *)&sgtNpcEntryBlock + 3808))
-typedef NPCENTRY T_sgatNpcEntries6fbb5c48[12];
-#define sgatNpcEntries6fbb5c48 (*(T_sgatNpcEntries6fbb5c48 *)((BYTE *)&sgtNpcEntryBlock + 3904))
-typedef NPCENTRY T_sgatNpcEntries6fbb5d00[12];
-#define sgatNpcEntries6fbb5d00 (*(T_sgatNpcEntries6fbb5d00 *)((BYTE *)&sgtNpcEntryBlock + 4088))
-typedef NPCENTRY T_sgatNpcEntries6fbb5db8[12];
-#define sgatNpcEntries6fbb5db8 (*(T_sgatNpcEntries6fbb5db8 *)((BYTE *)&sgtNpcEntryBlock + 4272))
-typedef NPCENTRY T_sgatNpcEntries6fbb5e70[16];
-#define sgatNpcEntries6fbb5e70 (*(T_sgatNpcEntries6fbb5e70 *)((BYTE *)&sgtNpcEntryBlock + 4456))
-typedef NPCENTRY T_sgatNpcEntries6fbb5f60[12];
-#define sgatNpcEntries6fbb5f60 (*(T_sgatNpcEntries6fbb5f60 *)((BYTE *)&sgtNpcEntryBlock + 4696))
-typedef NPCENTRY T_sgatNpcEntries6fbb6018[11];
-#define sgatNpcEntries6fbb6018 (*(T_sgatNpcEntries6fbb6018 *)((BYTE *)&sgtNpcEntryBlock + 4880))
-typedef NPCRECORD T_sgatNpcRecords[46];
-#define sgatNpcRecords (*(T_sgatNpcRecords *)((BYTE *)&sgtNpcEntryBlock + 5048))
+static NPCENTRY sgatNpcEntries6fbb4dc0[11] =
+{
+	{ 0, 0, 1, 7, 7 },
+	{ 1, 0, 1, 7, 3 },
+	{ 2, 0, 1, 7, 3 },
+	{ 3, 1, 1, 4, 7 },
+	{ 4, 0, 1, 7, 7 },
+	{ 5, 0, 1, 7, 7 },
+	{ 6, 0, 1, 7, 7 },
+	{ 7, 0, 1, 7, 7 },
+	{ 8, 0, 1, 7, 7 },
+	{ 9, 1, 0, 6, 7 },
+	{ 10, 1, 0, 4, 7 },
+};
+static NPCENTRY sgatNpcEntries6fbb4e68[9] =
+{
+	{ 45, 0, 1, 7, 7 },
+	{ 46, 0, 1, 7, 2 },
+	{ 47, 0, 1, 7, 2 },
+	{ 48, 1, 0, 4, 7 },
+	{ 49, 0, 1, 7, 7 },
+	{ 50, 0, 1, 7, 7 },
+	{ 51, 0, 1, 7, 7 },
+	{ 52, 1, 0, 6, 7 },
+	{ 53, 0, 1, 7, 7 },
+};
+static NPCENTRY sgatNpcEntries6fbb4ef0[7] =
+{
+	{ 54, 0, 1, 7, 7 },
+	{ 54, 0, 1, 7, 7 },
+	{ 54, 0, 1, 7, 7 },
+	{ 55, 0, 1, 7, 7 },
+	{ 56, 0, 1, 7, 7 },
+	{ 57, 0, 1, 7, 7 },
+	{ 58, 0, 1, 7, 7 },
+};
+static NPCENTRY sgatNpcEntries6fbb4f60[7] =
+{
+	{ 297, 0, 1, 7, 7 },
+	{ 297, 0, 1, 7, 7 },
+	{ 297, 0, 1, 7, 7 },
+	{ 298, 0, 1, 7, 7 },
+	{ 299, 0, 1, 7, 7 },
+	{ 300, 0, 1, 7, 7 },
+	{ 301, 0, 1, 7, 7 },
+};
+static NPCENTRY sgatNpcEntries6fbb4fd0[8] =
+{
+	{ 458, 0, 1, 7, 7 },
+	{ 458, 0, 1, 7, 7 },
+	{ 459, 0, 1, 7, 7 },
+	{ 460, 0, 1, 7, 7 },
+	{ 461, 0, 1, 7, 7 },
+	{ 462, 0, 1, 7, 7 },
+	{ 463, 0, 1, 7, 7 },
+	{ 464, 0, 1, 7, 7 },
+};
+static NPCENTRY sgatNpcEntries6fbb5048[9] =
+{
+	{ 36, 0, 1, 7, 7 },
+	{ 37, 0, 1, 7, 4 },
+	{ 38, 0, 1, 7, 4 },
+	{ 39, 1, 1, 4, 7 },
+	{ 40, 0, 1, 7, 7 },
+	{ 41, 0, 1, 7, 7 },
+	{ 42, 0, 1, 7, 7 },
+	{ 43, 0, 1, 7, 7 },
+	{ 44, 0, 1, 7, 7 },
+};
+static NPCENTRY sgatNpcEntries6fbb50d0[13] =
+{
+	{ 11, 0, 1, 7, 7 },
+	{ 12, 0, 1, 7, 1 },
+	{ 13, 0, 1, 7, 1 },
+	{ 14, 0, 1, 7, 7 },
+	{ 15, 0, 1, 7, 7 },
+	{ 16, 0, 1, 7, 7 },
+	{ 17, 0, 1, 7, 7 },
+	{ 18, 0, 1, 7, 7 },
+	{ 19, 0, 1, 7, 7 },
+	{ 20, 0, 1, 7, 7 },
+	{ 21, 0, 1, 7, 7 },
+	{ 22, 0, 1, 7, 7 },
+	{ 23, 1, 0, 6, 7 },
+};
+static NPCENTRY sgatNpcEntries6fbb5198[10] =
+{
+	{ 221, 0, 1, 15, 7 },
+	{ 221, 0, 1, 15, 7 },
+	{ 222, 0, 1, 15, 7 },
+	{ 223, 0, 1, 15, 7 },
+	{ 224, 1, 0, 11, 7 },
+	{ 225, 0, 1, 15, 7 },
+	{ 226, 0, 1, 15, 7 },
+	{ 227, 0, 1, 15, 7 },
+	{ 228, 0, 1, 15, 7 },
+	{ 229, 0, 1, 15, 7 },
+};
+static NPCENTRY sgatNpcEntries6fbb5230[12] =
+{
+	{ 285, 0, 1, 15, 7 },
+	{ 286, 0, 1, 15, 1 },
+	{ 287, 0, 1, 15, 1 },
+	{ 288, 0, 1, 15, 7 },
+	{ 289, 0, 1, 15, 7 },
+	{ 290, 1, 0, 13, 7 },
+	{ 291, 0, 1, 15, 7 },
+	{ 292, 0, 1, 15, 7 },
+	{ 293, 0, 1, 15, 7 },
+	{ 294, 1, 0, 14, 7 },
+	{ 295, 1, 0, 11, 7 },
+	{ 296, 0, 1, 15, 7 },
+};
+static NPCENTRY sgatNpcEntries6fbb52e8[14] =
+{
+	{ 190, 0, 1, 15, 7 },
+	{ 190, 0, 1, 15, 7 },
+	{ 191, 0, 1, 15, 7 },
+	{ 192, 1, 0, 11, 7 },
+	{ 193, 0, 1, 15, 7 },
+	{ 194, 0, 1, 15, 7 },
+	{ 195, 0, 1, 15, 7 },
+	{ 196, 0, 1, 15, 7 },
+	{ 197, 0, 1, 15, 7 },
+	{ 198, 0, 1, 15, 7 },
+	{ 199, 1, 0, 14, 7 },
+	{ 200, 0, 1, 15, 7 },
+	{ 201, 0, 1, 15, 7 },
+	{ 202, 0, 1, 15, 7 },
+};
+static NPCENTRY sgatNpcEntries6fbb53c0[12] =
+{
+	{ 203, 0, 1, 15, 7 },
+	{ 204, 0, 1, 15, 2 },
+	{ 205, 0, 1, 15, 2 },
+	{ 206, 0, 1, 15, 7 },
+	{ 207, 0, 1, 15, 7 },
+	{ 208, 1, 0, 11, 7 },
+	{ 209, 1, 0, 9, 7 },
+	{ 210, 1, 0, 11, 7 },
+	{ 211, 0, 1, 15, 7 },
+	{ 212, 0, 1, 15, 7 },
+	{ 213, 0, 1, 15, 7 },
+	{ 214, 0, 1, 15, 7 },
+};
+static NPCENTRY sgatNpcEntries6fbb5478[11] =
+{
+	{ 230, 0, 1, 15, 7 },
+	{ 231, 0, 1, 15, 4 },
+	{ 232, 0, 1, 15, 4 },
+	{ 233, 1, 0, 11, 7 },
+	{ 234, 0, 1, 15, 7 },
+	{ 235, 0, 1, 15, 7 },
+	{ 236, 0, 1, 15, 7 },
+	{ 237, 0, 1, 15, 7 },
+	{ 238, 1, 0, 11, 7 },
+	{ 239, 0, 1, 15, 7 },
+	{ 240, 0, 1, 15, 7 },
+};
+static NPCENTRY sgatNpcEntries6fbb5520[10] =
+{
+	{ 253, 0, 1, 15, 7 },
+	{ 253, 0, 1, 15, 7 },
+	{ 255, 1, 0, 9, 7 },
+	{ 256, 1, 0, 9, 7 },
+	{ 257, 0, 1, 15, 7 },
+	{ 258, 1, 0, 11, 7 },
+	{ 259, 0, 1, 15, 7 },
+	{ 260, 0, 1, 15, 7 },
+	{ 261, 1, 0, 14, 7 },
+	{ 262, 0, 1, 15, 7 },
+};
+static NPCENTRY sgatNpcEntries6fbb55b8[12] =
+{
+	{ 274, 0, 1, 15, 7 },
+	{ 274, 0, 1, 15, 7 },
+	{ 275, 0, 1, 15, 7 },
+	{ 276, 0, 1, 15, 7 },
+	{ 277, 0, 1, 15, 7 },
+	{ 278, 0, 1, 15, 7 },
+	{ 279, 1, 0, 11, 7 },
+	{ 280, 0, 1, 15, 7 },
+	{ 281, 0, 1, 15, 7 },
+	{ 282, 0, 1, 15, 7 },
+	{ 283, 1, 0, 11, 7 },
+	{ 284, 0, 1, 15, 7 },
+};
+static NPCENTRY sgatNpcEntries6fbb5670[11] =
+{
+	{ 263, 0, 1, 15, 7 },
+	{ 264, 0, 1, 15, 3 },
+	{ 265, 0, 1, 15, 3 },
+	{ 266, 0, 1, 15, 7 },
+	{ 267, 1, 0, 11, 7 },
+	{ 268, 0, 1, 15, 7 },
+	{ 269, 0, 1, 15, 7 },
+	{ 270, 0, 1, 15, 7 },
+	{ 271, 0, 1, 15, 7 },
+	{ 272, 0, 1, 15, 7 },
+	{ 273, 0, 1, 15, 7 },
+};
+static NPCENTRY sgatNpcEntries6fbb5718[12] =
+{
+	{ 241, 0, 1, 15, 7 },
+	{ 242, 0, 1, 15, 0 },
+	{ 243, 0, 1, 15, 0 },
+	{ 244, 1, 0, 11, 7 },
+	{ 245, 0, 1, 15, 7 },
+	{ 246, 1, 0, 14, 7 },
+	{ 247, 0, 1, 15, 7 },
+	{ 248, 0, 1, 15, 7 },
+	{ 249, 0, 1, 15, 7 },
+	{ 250, 0, 1, 15, 7 },
+	{ 251, 0, 1, 15, 7 },
+	{ 252, 0, 1, 15, 7 },
+};
+static NPCENTRY sgatNpcEntries6fbb57d0[7] =
+{
+	{ 215, 0, 1, 15, 7 },
+	{ 216, 0, 1, 15, 7 },
+	{ 216, 0, 1, 15, 7 },
+	{ 217, 0, 1, 15, 7 },
+	{ 218, 1, 0, 11, 7 },
+	{ 219, 0, 1, 15, 7 },
+	{ 220, 0, 1, 15, 7 },
+};
+static NPCENTRY sgatNpcEntries6fbb5840[11] =
+{
+	{ 478, 0, 1, 23, 7 },
+	{ 479, 0, 1, 23, 4 },
+	{ 480, 0, 1, 23, 4 },
+	{ 481, 0, 1, 23, 7 },
+	{ 482, 0, 1, 23, 7 },
+	{ 483, 0, 1, 23, 7 },
+	{ 484, 0, 1, 23, 7 },
+	{ 485, 0, 1, 23, 7 },
+	{ 486, 0, 1, 23, 7 },
+	{ 487, 0, 1, 23, 7 },
+	{ 488, 0, 1, 23, 7 },
+};
+static NPCENTRY sgatNpcEntries6fbb58e8[12] =
+{
+	{ 465, 0, 1, 23, 7 },
+	{ 466, 0, 1, 23, 1 },
+	{ 467, 0, 1, 23, 1 },
+	{ 468, 1, 0, 22, 7 },
+	{ 469, 0, 1, 23, 7 },
+	{ 470, 0, 1, 23, 7 },
+	{ 471, 0, 1, 23, 7 },
+	{ 472, 0, 1, 23, 7 },
+	{ 473, 0, 1, 23, 7 },
+	{ 474, 0, 1, 23, 7 },
+	{ 475, 0, 1, 23, 7 },
+	{ 476, 1, 1, 32, 7 },
+};
+static NPCENTRY sgatNpcEntries6fbb59a0[9] =
+{
+	{ 490, 0, 1, 23, 7 },
+	{ 491, 0, 1, 23, 0 },
+	{ 492, 0, 1, 23, 0 },
+	{ 493, 0, 1, 23, 7 },
+	{ 494, 0, 1, 23, 7 },
+	{ 495, 0, 1, 23, 7 },
+	{ 496, 0, 1, 23, 7 },
+	{ 497, 0, 1, 23, 7 },
+	{ 498, 0, 1, 23, 7 },
+};
+static NPCENTRY sgatNpcEntries6fbb5a28[11] =
+{
+	{ 501, 0, 1, 23, 7 },
+	{ 502, 0, 1, 23, 2 },
+	{ 503, 0, 1, 23, 2 },
+	{ 504, 0, 1, 23, 7 },
+	{ 505, 0, 1, 23, 7 },
+	{ 506, 0, 1, 23, 7 },
+	{ 508, 0, 1, 23, 7 },
+	{ 509, 0, 1, 23, 7 },
+	{ 510, 0, 1, 23, 7 },
+	{ 511, 0, 1, 23, 7 },
+	{ 512, 0, 1, 23, 7 },
+};
+static NPCENTRY sgatNpcEntries6fbb5ad0[12] =
+{
+	{ 514, 0, 1, 23, 7 },
+	{ 515, 0, 1, 23, 3 },
+	{ 516, 0, 1, 23, 3 },
+	{ 518, 0, 1, 23, 7 },
+	{ 519, 0, 1, 23, 7 },
+	{ 520, 0, 1, 23, 7 },
+	{ 521, 1, 0, 22, 7 },
+	{ 522, 0, 1, 23, 7 },
+	{ 523, 0, 1, 23, 7 },
+	{ 524, 0, 1, 23, 7 },
+	{ 525, 0, 1, 23, 7 },
+	{ 526, 0, 1, 23, 7 },
+};
+static NPCENTRY sgatNpcEntries6fbb5b88[3] =
+{
+	{ 664, 0, 1, 23, 7 },
+	{ 664, 0, 1, 23, 7 },
+	{ 665, 0, 1, 23, 7 },
+};
+static NPCENTRY sgatNpcEntries6fbb5bb8[3] =
+{
+	{ 666, 0, 1, 23, 7 },
+	{ 666, 0, 1, 23, 7 },
+	{ 667, 0, 1, 23, 7 },
+};
+static NPCENTRY sgatNpcEntries6fbb5be8[6] =
+{
+	{ 453, 0, 1, 23, 7 },
+	{ 453, 0, 1, 23, 7 },
+	{ 454, 0, 1, 23, 7 },
+	{ 455, 0, 1, 23, 7 },
+	{ 456, 0, 1, 23, 7 },
+	{ 457, 0, 1, 23, 7 },
+};
+static NPCENTRY sgatNpcEntries6fbb5c48[12] =
+{
+	{ 20003, 0, 1, 28, 7 },
+	{ 20003, 0, 1, 28, 7 },
+	{ 20004, 0, 1, 28, 7 },
+	{ 20005, 0, 1, 28, 7 },
+	{ 20006, 0, 1, 28, 7 },
+	{ 20007, 0, 1, 28, 7 },
+	{ 20008, 0, 1, 28, 7 },
+	{ 20009, 0, 1, 28, 7 },
+	{ 20010, 0, 1, 28, 7 },
+	{ 20011, 0, 1, 28, 7 },
+	{ 20012, 0, 1, 28, 7 },
+	{ 20013, 0, 1, 28, 7 },
+};
+static NPCENTRY sgatNpcEntries6fbb5d00[12] =
+{
+	{ 20014, 0, 1, 28, 7 },
+	{ 20014, 0, 1, 28, 7 },
+	{ 20015, 0, 1, 28, 7 },
+	{ 20016, 0, 1, 28, 7 },
+	{ 20017, 0, 1, 28, 7 },
+	{ 20018, 0, 1, 28, 7 },
+	{ 20019, 0, 1, 28, 7 },
+	{ 20020, 0, 1, 28, 7 },
+	{ 20021, 0, 1, 28, 7 },
+	{ 20022, 0, 1, 28, 7 },
+	{ 20023, 0, 1, 28, 7 },
+	{ 20024, 0, 1, 28, 7 },
+};
+static NPCENTRY sgatNpcEntries6fbb5db8[12] =
+{
+	{ 20025, 0, 1, 28, 7 },
+	{ 20026, 0, 1, 28, 0 },
+	{ 20027, 0, 1, 28, 0 },
+	{ 20028, 0, 1, 28, 0 },
+	{ 20029, 0, 1, 28, 7 },
+	{ 20030, 0, 1, 28, 7 },
+	{ 20031, 0, 1, 28, 7 },
+	{ 20032, 0, 1, 28, 7 },
+	{ 20033, 0, 1, 28, 7 },
+	{ 20034, 0, 1, 28, 7 },
+	{ 20035, 0, 1, 28, 7 },
+	{ 20036, 0, 1, 28, 7 },
+};
+static NPCENTRY sgatNpcEntries6fbb5e70[16] =
+{
+	{ 20037, 0, 1, 28, 7 },
+	{ 20038, 0, 1, 28, 1 },
+	{ 20040, 0, 1, 28, 1 },
+	{ 20041, 0, 1, 28, 4 },
+	{ 20042, 0, 1, 28, 7 },
+	{ 20043, 0, 1, 28, 7 },
+	{ 20044, 0, 1, 28, 7 },
+	{ 20045, 0, 1, 28, 7 },
+	{ 20046, 0, 1, 28, 7 },
+	{ 20047, 0, 1, 28, 7 },
+	{ 20048, 0, 1, 28, 7 },
+	{ 20049, 0, 1, 28, 7 },
+	{ 20050, 0, 1, 28, 7 },
+	{ 20051, 0, 1, 28, 7 },
+	{ 20052, 0, 1, 28, 7 },
+	{ 20039, 0, 1, 28, 4 },
+};
+static NPCENTRY sgatNpcEntries6fbb5f60[12] =
+{
+	{ 20053, 0, 1, 28, 7 },
+	{ 20054, 0, 1, 28, 6 },
+	{ 20056, 0, 1, 28, 6 },
+	{ 20057, 0, 1, 28, 2 },
+	{ 20058, 0, 1, 28, 7 },
+	{ 20059, 0, 1, 28, 7 },
+	{ 20060, 0, 1, 28, 7 },
+	{ 20061, 0, 1, 28, 7 },
+	{ 20062, 0, 1, 28, 7 },
+	{ 20063, 0, 1, 28, 7 },
+	{ 20064, 0, 1, 28, 7 },
+	{ 20055, 0, 1, 28, 2 },
+};
+static NPCENTRY sgatNpcEntries6fbb6018[11] =
+{
+	{ 20065, 0, 1, 28, 7 },
+	{ 20067, 0, 1, 28, 5 },
+	{ 20068, 0, 1, 28, 3 },
+	{ 20069, 0, 1, 28, 5 },
+	{ 20070, 0, 1, 28, 7 },
+	{ 20071, 0, 1, 28, 7 },
+	{ 20072, 0, 1, 28, 7 },
+	{ 20073, 0, 1, 28, 7 },
+	{ 20074, 0, 1, 28, 7 },
+	{ 20075, 0, 1, 28, 7 },
+	{ 20066, 0, 1, 28, 3 },
+};
+static NPCRECORD sgatNpcRecords[46] =
+{
+	{ 148, 0, sgatNpcEntries6fbb50d0, 13, 0, 0, 0, 0, 0, 1 },
+	{ 154, 0, sgatNpcEntries6fbb5048, 9, 0, 0, 0, 0, 0, 1 },
+	{ 146, 0, sgatNpcEntries6fbb4ef0, 7, 0, 0, 0, 0, 1, 1 },
+	{ 147, 0, sgatNpcEntries6fbb4e68, 9, 0, 0, 0, 0, 0, 1 },
+	{ 150, 0, sgatNpcEntries6fbb4d08, 12, 0, 0, 0, 0, 0, 1 },
+	{ 155, 0, sgatNpcEntries6fbb4dc0, 11, 0, 0, 0, 1, 0, 1 },
+	{ 331, 0, sgatNpcEntries6fbb4dc0, 0, 0, 0, 0, 0, 0, 1 },
+	{ 266, 0, sgatNpcEntries6fbb4dc0, 0, 0, 0, 0, 0, 0, 1 },
+	{ 408, 3, sgatNpcEntries6fbb4dc0, 0, 0, 0, 0, 0, 0, 1 },
+	{ 175, 1, sgatNpcEntries6fbb57d0, 7, 0, 0, 0, 0, 1, 1 },
+	{ 176, 1, sgatNpcEntries6fbb5198, 10, 0, 0, 0, 0, 1, 1 },
+	{ 177, 1, sgatNpcEntries6fbb5230, 12, 0, 0, 0, 0, 0, 1 },
+	{ 199, 1, sgatNpcEntries6fbb53c0, 12, 0, 0, 0, 0, 0, 1 },
+	{ 200, 1, sgatNpcEntries6fbb5478, 11, 0, 0, 0, 0, 0, 1 },
+	{ 198, 1, sgatNpcEntries6fbb52e8, 14, 0, 0, 0, 0, 0, 1 },
+	{ 201, 1, sgatNpcEntries6fbb5520, 10, 0, 0, 0, 0, 0, 1 },
+	{ 202, 1, sgatNpcEntries6fbb55b8, 12, 0, 0, 0, 0, 0, 1 },
+	{ 178, 1, sgatNpcEntries6fbb5670, 11, 0, 0, 0, 0, 0, 1 },
+	{ 210, 1, sgatNpcEntries6fbb5718, 12, 0, 0, 0, 1, 0, 1 },
+	{ 265, 0, sgatNpcEntries6fbb4ef0, 7, 0, 0, 0, 0, 1, 1 },
+	{ 244, 1, sgatNpcEntries6fbb4f60, 7, 0, 0, 0, 0, 1, 1 },
+	{ 245, 2, sgatNpcEntries6fbb4fd0, 8, 0, 0, 0, 0, 0, 1 },
+	{ 246, 3, sgatNpcEntries6fbb5bb8, 3, 0, 0, 0, 0, 0, 1 },
+	{ 251, 1, sgatNpcEntries6fbb5b88, 3, 0, 0, 0, 0, 0, 1 },
+	{ 252, 2, sgatNpcEntries6fbb59a0, 9, 0, 0, 0, 0, 0, 1 },
+	{ 253, 2, sgatNpcEntries6fbb58e8, 12, 0, 0, 0, 0, 0, 1 },
+	{ 254, 2, sgatNpcEntries6fbb5a28, 11, 0, 0, 0, 0, 0, 1 },
+	{ 255, 2, sgatNpcEntries6fbb5ad0, 12, 0, 0, 0, 0, 0, 1 },
+	{ 406, 2, sgatNpcEntries6fbb5670, 11, 0, 0, 0, 0, 0, 1 },
+	{ 257, 2, sgatNpcEntries6fbb5670, 11, 0, 0, 0, 0, 0, 1 },
+	{ 264, 2, sgatNpcEntries6fbb5840, 11, 0, 0, 0, 0, 0, 1 },
+	{ 297, 2, sgatNpcEntries6fbb5be8, 6, 0, 0, 0, 0, 0, 1 },
+	{ 367, 3, sgatNpcEntries6fbb5b88, 3, 0, 0, 0, 1, 0, 1 },
+	{ 405, 3, sgatNpcEntries6fbb5b88, 3, 0, 0, 0, 0, 0, 1 },
+	{ 257, 3, sgatNpcEntries6fbb5b88, 3, 0, 0, 0, 0, 0, 1 },
+	{ 511, 4, sgatNpcEntries6fbb5db8, 12, 0, 0, 0, 0, 0, 1 },
+	{ 512, 4, sgatNpcEntries6fbb5d00, 12, 0, 0, 0, 0, 0, 1 },
+	{ 513, 4, sgatNpcEntries6fbb5e70, 16, 0, 0, 0, 0, 0, 1 },
+	{ 514, 4, sgatNpcEntries6fbb5f60, 12, 0, 0, 0, 0, 0, 1 },
+	{ 515, 4, sgatNpcEntries6fbb6018, 11, 0, 0, 0, 0, 0, 1 },
+	{ 521, 4, sgatNpcEntries6fbb5b88, 3, 0, 0, 0, 1, 0, 1 },
+	{ 520, 4, sgatNpcEntries6fbb5c48, 12, 0, 0, 0, 0, 0, 1 },
+	{ 527, 4, sgatNpcEntries6fbb5d00, 12, 0, 0, 0, 0, 0, 1 },
+	{ 537, 4, sgatNpcEntries6fbb5d00, 12, 0, 0, 0, 0, 0, 1 },
+	{ 538, 4, sgatNpcEntries6fbb5d00, 12, 0, 0, 0, 0, 0, 1 },
+	{ 539, 4, sgatNpcEntries6fbb5d00, 12, 0, 0, 0, 0, 0, 1 },
+};
 static int sgnNpcRecords = 46;
 static DWORD sgdwNpcMenu1013de08;
 static HCELFILE sghNpcMenuGoldBtn;
@@ -1085,13 +954,13 @@ WORD __fastcall UINPCMenuFindFollowUpText(WORD wString)
 	}
 	dwList = UITextGetTextList();
 	dwIndex = 0;
-	wText = D2CommonTextListFindOpeningTextId(dwList, dwIndex);
+	wText = TextListFindOpeningTextId(dwList, dwIndex);
 	while (wText != 65535)
 	{
 		if (wText != wString && wText != 65535 && UINPCMenuTestTextNotShown(wText))
 			return wText;
 		dwIndex++;
-		wText = D2CommonTextListFindOpeningTextId(dwList, dwIndex);
+		wText = TextListFindOpeningTextId(dwList, dwIndex);
 	}
 	return 65535;
 }
@@ -1121,7 +990,7 @@ static BOOL UINPCMenuGetDialogPos(GAMECOORD *ptPos)
 
 	if (UINPCMenuGetActive())
 	{
-		D2CommonUnitGetScreenPosition(UINPCMenuGetActive(), (GAMECOORD *)ptPos);
+		UnitGetScreenPosition(UINPCMenuGetActive(), (GAMECOORD *)ptPos);
 		ViewGetRect(sgdwView, &tRect.left, &tRect.top, &tRect.right, &tRect.bottom);
 		ViewGetPosition(sgdwView, &nViewX, &nViewY);
 		SetRect(&tView, nViewX, nViewY, tRect.right - tRect.left + nViewX, nViewY - tRect.top + tRect.bottom);
@@ -1169,14 +1038,14 @@ static void __fastcall UINPCMenuCreateTalkMenu(DWORD dwUnused1, DWORD dwString, 
 	hTextList = UITextGetTextList();
 #line 1859
 	D2ASSERT(hTextList != NULL);
-	nTexts = (int)D2CommonTextListCountMenuLines(hTextList);
+	nTexts = (int)TextListCountMenuLines(hTextList);
 	sgUIState.dwRecordIndex = (DWORD)nRecord;
 	if (!sgatNpcRecords[nRecord].bNoIntroduction)
 		UIDialogAddLine(sgUIState.hDialogTalkMenu, (const WCHAR *)D2LangStrGetStringByIndex(3399), 15, 0, 0, 1, UINPCMenuOnIntroduction, TRUE);
 	UIDialogAddLine(sgUIState.hDialogTalkMenu, (const WCHAR *)D2LangStrGetStringByIndex(3395), 15, 0, 0, 1, UINPCMenuOnGossip, TRUE);
 	for (i = 0; i < nTexts; i++)
 	{
-		wLine = D2CommonTextListFindMenuLineId(hTextList, i);
+		wLine = TextListFindMenuLineId(hTextList, i);
 		UIDialogAddLine(sgUIState.hDialogTalkMenu, (const WCHAR *)UITextGetKeyString(wLine), 15, 0, 0, 1, UINPCMenuOnTalkTextLine, TRUE);
 	}
 	if (sgUIState.dwNpcClass == 201)
@@ -1186,10 +1055,10 @@ static void __fastcall UINPCMenuCreateTalkMenu(DWORD dwUnused1, DWORD dwString, 
 		dwInventory = ptPlayer->ptInventory;
 		if (dwInventory)
 		{
-			for (dwNode = (DWORD)D2CommonINVENTORYGetCategoryListHead(dwInventory); dwNode; dwNode = D2CommonINVENTORYNodeGetNext(dwNode))
+			for (dwNode = (DWORD)INVENTORYGetCategoryListHead(dwInventory); dwNode; dwNode = D2CommonINVENTORYNodeGetNext(dwNode))
 			{
 				hItem = (UNIT *)D2CommonINVENTORYNodeGetKeyA(dwNode);
-				if (hItem && D2CommonITEMSGetTypeCode(hItem) == 544763746)
+				if (hItem && ITEMSGetTypeCode(hItem) == 544763746)
 				{
 					UIDialogAddLine(sgUIState.hDialogTalkMenu, (const WCHAR *)D2LangStrGetStringByIndex(2231), 15, 0, 0, 1, UINPCMenuOnHoradricCube, TRUE);
 					break;
@@ -1268,7 +1137,7 @@ static void __fastcall UINPCMenuRollEntry(NPCRECORD *ptRecord)
 	{
 		nDraws--;
 		if (ptRecord->dwEntries)
-			dwEntry = D2CommonSeedRand(pdwSeed, ptRecord->dwEntries);
+			dwEntry = SeedRand(pdwSeed, ptRecord->dwEntries);
 		else
 			dwEntry = 0;
 		ptRecord->dwEntry = dwEntry;
@@ -1278,7 +1147,7 @@ static void __fastcall UINPCMenuRollEntry(NPCRECORD *ptRecord)
 			{
 				if (!ptRecord->ptEntries[dwEntry].bQuestTest)
 					return;
-				if ((DWORD)D2CommonStepTestGridBit(sgUIState.dwPlayerQuestRecord, ptRecord->ptEntries[dwEntry].dwQuest, 0) == ptRecord->ptEntries[ptRecord->dwEntry].dwQuestTestWanted)
+				if ((DWORD)StepTestGridBit(sgUIState.dwPlayerQuestRecord, ptRecord->ptEntries[dwEntry].dwQuest, 0) == ptRecord->ptEntries[ptRecord->dwEntry].dwQuestTestWanted)
 					break;
 			}
 		}
@@ -1288,7 +1157,7 @@ static void __fastcall UINPCMenuRollEntry(NPCRECORD *ptRecord)
 			return;
 		}
 	}
-	if (ptRecord->ptEntries == sgatNpcEntries6fbb5520 && ptRecord->ptEntries[ptRecord->dwEntry].wText == 255 && D2CommonStepTestGridBit(sgUIState.dwGameQuestRecord, 12, 13) == 1)
+	if (ptRecord->ptEntries == sgatNpcEntries6fbb5520 && ptRecord->ptEntries[ptRecord->dwEntry].wText == 255 && StepTestGridBit(sgUIState.dwGameQuestRecord, 12, 13) == 1)
 		ptRecord->dwEntry = 2;
 }
 
@@ -1406,7 +1275,7 @@ static BOOL __fastcall UINPCMenuOnTalkTextLine(void)
 	hTextList = UITextGetTextList();
 #line 1757
 	D2ASSERT(hTextList != NULL);
-	wText = D2CommonTextListFindMenuLineId(hTextList, nText);
+	wText = TextListFindMenuLineId(hTextList, nText);
 	sgUIState.wChosenText = wText;
 	UITextBeginNpcScroll(UINPCMenuGetActive(), wText, 0);
 	UINPCMenuSetTalkTextDone();
@@ -1474,8 +1343,8 @@ static BOOL __fastcall UINPCMenuOnHire(void)
 	sgUIState.hDialogHireList = UIDialogCreateWithFrame((gnScreenWidth - 490) / 2, gnVisibleHeight / 2 - 195, UINPCMenuOnHireListCancel, 0, 0, 0, 0, 490, 350, 0, 1);
 	UIDialogSetHighlightMode(sgUIState.hDialogHireList, 1);
 	Unicode wszTitle[300];
-	nStat = D2CommonStatsUnitGetValue(UnitGetPlayer(), 15);
-	nStat += D2CommonStatsUnitGetValue(UnitGetPlayer(), 14);
+	nStat = StatsUnitGetValue(UnitGetPlayer(), 15);
+	nStat += StatsUnitGetValue(UnitGetPlayer(), 14);
 	D2LangUnicodesprintf(300, wszTitle, (DWORD)D2LangStrGetStringByIndex(3364), nStat);
 	UIDialogAddLine(sgUIState.hDialogHireList, (const WCHAR *)wszTitle, 21, 0, 4, 1, NULL, FALSE);
 	UIDialogAddLine(sgUIState.hDialogHireList, (const WCHAR *)D2LangStrGetStringByIndex(3400), 315, 0, 0, 1, UINPCMenuOnHireListCancel, TRUE);
@@ -1500,9 +1369,9 @@ static BOOL __fastcall UINPCMenuOnHire(void)
 	{
 		if (!ptRow->fUsed)
 			continue;
-		nHireling = D2CommonMonsterKillsLogClassify(0, ptRow->wNameString);
+		nHireling = MonsterKillsLogClassify(0, ptRow->wNameString);
 		nDifficulty = GameGetDifficulty();
-		if (!D2CommonMonsterKillsLogRollHireling(ptRow->dwSeed, nHireling, nDifficulty, &tOffer))
+		if (!MonsterKillsLogRollHireling(ptRow->dwSeed, nHireling, nDifficulty, &tOffer))
 			return FALSE;
 		nLevel = tOffer.nLevel;
 		nLife = tOffer.nLife;
@@ -1556,12 +1425,12 @@ static BOOL __fastcall UINPCMenuOnHire(void)
 		D2LangUnicodestrcat(wszName, wszNumber);
 		D2LangUnicodestrcat(wszInfo, (const WORD *)D2LangStrGetStringByIndex(3995));
 		D2LangUnicodestrcat(wszInfo, (const WORD *)D2LangStrGetStringByIndex(3995));
-		if (D2CommonMonsterKillsLogGetString(nDescription))
+		if (MonsterKillsLogGetString(nDescription))
 		{
 			Unicode wszSpecial[150];
 			Unicode wszFormat[6] = { 'a', '0', ':', '%', '0', 0 };
 
-			UIInvFormatText((WORD *)wszSpecial, (const WORD *)wszFormat, D2CommonMonsterKillsLogGetString(nDescription), NULL);
+			UIInvFormatText((WORD *)wszSpecial, (const WORD *)wszFormat, MonsterKillsLogGetString(nDescription), NULL);
 			D2LangUnicodestrcat(wszInfo, wszSpecial);
 		}
 		sgUIState.ptList->AddEntry((const WORD *)wszName, (const WORD *)wszInfo, NULL, NULL, NULL, NULL, (DWORD)i, 0, 1, 14);
@@ -1660,7 +1529,7 @@ void __fastcall UINPCMenuOnTransactionResult(SCMD_23 *ptCmd)
 	WORD wString;
 
 	sgUIState.tCmd = *ptCmd;
-	sgUIState.dwPlayerGold = D2CommonStatsUnitGetValue(UnitGetPlayer(), 14);
+	sgUIState.dwPlayerGold = StatsUnitGetValue(UnitGetPlayer(), 14);
 	if (sgUIState.CurrentState == 5)
 	{
 		dwInventory = UnitGetPlayer()->ptInventory;
@@ -1740,7 +1609,7 @@ void __fastcall UINPCMenuOnTransactionResult(SCMD_23 *ptCmd)
 			D2ASSERT(sgUIState.hDialogResults == NULL);
 			if (sgUIState.Transaction == 2)
 			{
-				hItem = (UNIT *)D2CommonINVENTORYGetCursorItem(dwInventory);
+				hItem = (UNIT *)INVENTORYGetCursorItem(dwInventory);
 				if (sgUIState.dwSoldFromCursor == 1 && hItem && !CursorGetHeldItem())
 					CursorSetHeldItem(hItem);
 			}
@@ -1901,7 +1770,7 @@ void __fastcall UINPCMenuUpdate(void)
 	}
 	if (sgUIState.hDialogConfirm)
 	{
-		if (D2CommonINVENTORYGetCursorItem(UnitGetPlayer()->ptInventory) || CursorGetHeldItem())
+		if (INVENTORYGetCursorItem(UnitGetPlayer()->ptInventory) || CursorGetHeldItem())
 		{
 			UINPCMenuRestoreTrade();
 			UINPCMenuCountCancelled();
@@ -2131,10 +2000,10 @@ static void __fastcall UINPCMenuCreateMainMenu(void)
 		}
 		else if (sgatNpcMenus[nMenu].awString[i] == 3337)
 		{
-			nStat = D2CommonStatsUnitGetValue(UnitGetPlayer(), 6);
-			if (nStat >= D2CommonStatsUnitCalcMaxHp(UnitGetPlayer()))
+			nStat = StatsUnitGetValue(UnitGetPlayer(), 6);
+			if (nStat >= StatsUnitCalcMaxHp(UnitGetPlayer()))
 				continue;
-			nCost = (int)D2CommonUnitGetCombinedStatDelta(UnitGetPlayer());
+			nCost = (int)UnitGetCombinedStatDelta(UnitGetPlayer());
 			if (!nCost)
 				nCost = 1;
 			D2LangUnicodestrcpy(wszLine, (const WORD *)D2LangStrGetStringByIndex(sgatNpcMenus[nMenu].awString[i]));
@@ -2149,9 +2018,9 @@ static void __fastcall UINPCMenuCreateMainMenu(void)
 		else if (sgatNpcMenus[nMenu].awString[i] == 4020)
 		{
 			fNone = FALSE;
-			if (!D2CommonStepTestGridBit(sgUIState.dwPlayerQuestRecord, 4, 0) && !D2CommonStepTestGridBit(sgUIState.dwPlayerQuestRecord, 4, 1))
+			if (!StepTestGridBit(sgUIState.dwPlayerQuestRecord, 4, 0) && !StepTestGridBit(sgUIState.dwPlayerQuestRecord, 4, 1))
 				fNone = TRUE;
-			dwPrice = D2CommonITEMSCountUnidentified(UnitGetPlayer());
+			dwPrice = ITEMSCountUnidentified(UnitGetPlayer());
 			if (dwPrice)
 			{
 				sgatNpcMenus[nMenu].nItems = 3;
@@ -2322,7 +2191,7 @@ __inline void __fastcall UINPCMenuClearRowsAndItems(UNIT *ptUnit)
 	dwInventory = ptUnit->ptInventory;
 	if (!dwInventory)
 		return;
-	dwNode = (DWORD)D2CommonINVENTORYGetCategoryListHead(dwInventory);
+	dwNode = (DWORD)INVENTORYGetCategoryListHead(dwInventory);
 	if (dwNode)
 	{
 		do
@@ -2335,8 +2204,8 @@ __inline void __fastcall UINPCMenuClearRowsAndItems(UNIT *ptUnit)
 		}
 		while (dwNext);
 	}
-	D2CommonINVENTORYClearCategoryList(dwInventory);
-	D2CommonINVENTORYClearGrid(dwInventory);
+	INVENTORYClearCategoryList(dwInventory);
+	INVENTORYClearGrid(dwInventory);
 }
 
 void __fastcall UINPCMenuDropItemsStopSpeech(DWORD dwUnitId)
@@ -2344,7 +2213,7 @@ void __fastcall UINPCMenuDropItemsStopSpeech(DWORD dwUnitId)
 	UNIT *ptNpc;
 
 	if (dwUnitId != sgUIState.dwNpcId)
-		FogErrorManagerLog("mismatch npc ids\n");
+		ErrorManagerLog("mismatch npc ids\n");
 	ptNpc = UnitGetFromId(dwUnitId, UNIT_MONSTER);
 	if (ptNpc)
 		UINPCMenuClearRowsAndItems(ptNpc);
@@ -2356,7 +2225,7 @@ void __fastcall UINPCMenuDropItemsStopSpeech(DWORD dwUnitId)
 
 void __fastcall UINPCMenuRemoveNpcOverlay(UNIT *ptUnit)
 {
-	if (((MONSTATS *)D2CommonMonsterTblsGetStats(ptUnit->dwClassId))->bIsNPC)
+	if (((MONSTATS *)MonsterTblsGetStats(ptUnit->dwClassId))->bIsNPC)
 		GfxUnitRemoveOverlayClass(ptUnit, 0, 72);
 }
 
@@ -2382,8 +2251,8 @@ void __fastcall UINPCMenuInit(void)
 	sgUIState.dwUpdateTick = GetTickCount();
 	sgUIState.dwTradeKind = 0;
 	memset(&sgUIState, 0, sizeof(UISTATE));
-	sgUIState.dwPlayerQuestRecord = D2CommonQuestRecordNew(0);
-	sgUIState.dwGameQuestRecord = D2CommonQuestRecordNew(0);
+	sgUIState.dwPlayerQuestRecord = QuestRecordNew(0);
+	sgUIState.dwGameQuestRecord = QuestRecordNew(0);
 	sgUIState.CurrentState = 0;
 	sprintf(szPath, "%s\\ui\\panel\\buysell", "DATA\\GLOBAL");
 	sghNpcMenu1013dfcc = ArchiveLoadCel(szPath, 0);
@@ -2398,8 +2267,8 @@ void __fastcall UINPCMenuInit(void)
 
 void __fastcall UINPCMenuShutdown(void)
 {
-	D2CommonQuestRecordFree(0, sgUIState.dwPlayerQuestRecord);
-	D2CommonQuestRecordFree(0, sgUIState.dwGameQuestRecord);
+	QuestRecordFree(0, sgUIState.dwPlayerQuestRecord);
+	QuestRecordFree(0, sgUIState.dwGameQuestRecord);
 	sgUIState.dwPlayerQuestRecord = 0;
 	sgUIState.dwGameQuestRecord = 0;
 	if (sghNpcMenu1013dfcc)
@@ -2497,19 +2366,19 @@ void __fastcall UINPCMenuOnQuestMessage(SCMD_49 *ptCmd)
 		if (sgUIState.dwQuestMessagePending == 1)
 		{
 #line 3907
-			FogErrorManagerLog("%d %s\n", __LINE__, D2_THIS_FILE);
+			ErrorManagerLog("%d %s\n", __LINE__, D2_THIS_FILE);
 		}
 		sgUIState.dwQuestMessagePending = 1;
 		sgUIState.wQuestMessageKind = ptCmd->wKind;
 		return;
 	}
 #line 3916
-	FogErrorManagerLog("%d %s\n", __LINE__, D2_THIS_FILE);
+	ErrorManagerLog("%d %s\n", __LINE__, D2_THIS_FILE);
 }
 
 void __fastcall UINPCMenuCopyQuestRecord(BYTE *pbData)
 {
-	D2CommonQuestRecordCopyAndSweep(sgUIState.dwGameQuestRecord, pbData, 96, 0);
+	QuestRecordCopyAndSweep(sgUIState.dwGameQuestRecord, pbData, 96, 0);
 }
 
 void __fastcall UINPCMenuOnInteractionStop(BYTE bUnitType, DWORD dwUnitId)
@@ -2528,21 +2397,21 @@ void __fastcall UINPCMenuOnInteractionStop(BYTE bUnitType, DWORD dwUnitId)
 		if (nState == 1)
 		{
 			sgUIState.fText = 0;
-			FogErrorManagerLog("SCMD_INTERACTION_STOP while menus active");
+			ErrorManagerLog("SCMD_INTERACTION_STOP while menus active");
 			UINPCMenuEndInteraction();
 		}
 		else if (nState >= 3 && nState <= 6)
 		{
 			UINPCMenuClosePanelAndEnd();
 			UIInvClearModeAndPoint();
-			FogErrorManagerLog("SCMD_INTERACTION_STOP");
+			ErrorManagerLog("SCMD_INTERACTION_STOP");
 		}
 		else if (nState == 7)
 			UIUseItemCancel();
 		else if (sgUIState.fText)
 		{
 			sgUIState.fText = 0;
-			FogErrorManagerLog("SCMD_INTERACTION_STOP while text active");
+			ErrorManagerLog("SCMD_INTERACTION_STOP while text active");
 			UINPCMenuEndInteraction();
 		}
 		UINPCMenuCloseDialogs();
@@ -2591,7 +2460,7 @@ static void UINPCMenuStartTalk(UNIT *ptUnit)
 	}
 	sgUIState.CurrentState = 1;
 	sgUIState.Transaction = 0;
-	sgUIState.dwPlayerGold = D2CommonStatsUnitGetValue(UnitGetPlayer(), 14);
+	sgUIState.dwPlayerGold = StatsUnitGetValue(UnitGetPlayer(), 14);
 	UICloseOpenPanels(0, 0);
 	GameButtonsRelease();
 #line 3394
@@ -2630,7 +2499,7 @@ void __fastcall UINPCMenuOnInteractionStart(BYTE bUnitType, DWORD dwUnitId, BYTE
 
 	if (bUnitType == 6)
 	{
-		D2CommonQuestRecordCopyAndSweep(sgUIState.dwPlayerQuestRecord, pbArg3, 96, 0);
+		QuestRecordCopyAndSweep(sgUIState.dwPlayerQuestRecord, pbArg3, 96, 0);
 		return;
 	}
 	if (!(ptUnit = UnitGetFromId(dwUnitId, bUnitType)))
@@ -2642,7 +2511,7 @@ void __fastcall UINPCMenuOnInteractionStart(BYTE bUnitType, DWORD dwUnitId, BYTE
 	}
 	UnitWalkMonsters(UINPCMenuRemoveNpcOverlay);
 	ptUnit->dwFlags0 |= CUNITFLAG_02;
-	D2CommonQuestRecordCopyAndSweep(sgUIState.dwPlayerQuestRecord, pbArg3, 96, 0);
+	QuestRecordCopyAndSweep(sgUIState.dwPlayerQuestRecord, pbArg3, 96, 0);
 	UINPCMenuInitMenuLines();
 	MsgSendCommandTwoDwords(47, bUnitType, dwUnitId);
 	GameButtonsRelease();
@@ -2658,12 +2527,12 @@ void __fastcall UINPCMenuOnInteractionStart(BYTE bUnitType, DWORD dwUnitId, BYTE
 	hTextList = UITextGetTextList();
 #line 4039
 	D2ASSERT(hTextList != NULL);
-	wText = D2CommonTextListFindOpeningTextId(hTextList, 0);
-	ptMonStats = (MONSTATS *)D2CommonMonsterTblsGetStats(ptUnit->dwClassId);
+	wText = TextListFindOpeningTextId(hTextList, 0);
+	ptMonStats = (MONSTATS *)MonsterTblsGetStats(ptUnit->dwClassId);
 	if (ptMonStats->bInteract && ptUnit->dwClassId != 537 && ptUnit->dwClassId != 538 && ptUnit->dwClassId != 539 && ptUnit->dwClassId != 527)
 		UnitSetModeFacingControlUnit(ptUnit);
 	dwInventory = UnitGetPlayer()->ptInventory;
-	if (D2CommonINVENTORYGetCursorItem(dwInventory))
+	if (INVENTORYGetCursorItem(dwInventory))
 	{
 		UINPCMenuSetActive(ptUnit);
 		UINPCMenuEndInteractionForId(sgUIState.dwNpcId);
@@ -2685,11 +2554,11 @@ void __fastcall UINPCMenuOnInteractionStart(BYTE bUnitType, DWORD dwUnitId, BYTE
 	}
 	else
 	{
-		wText = D2CommonTextListFindFallbackTextId(hTextList, 0);
+		wText = TextListFindFallbackTextId(hTextList, 0);
 		if (ptUnit->dwClassId != 527)
 			UnitTurnControlUnitToUnit(ptUnit);
 		if (ptUnit->ptPath)
-			D2CommonPathClearSteps(ptUnit->ptPath);
+			PathClearSteps(ptUnit->ptPath);
 		if (wText != 65535)
 		{
 			UIInvClearDescAndSelection();
@@ -2874,7 +2743,7 @@ static void __fastcall UINPCMenuAddIdentifyLine(int nMenu)
 
 static DWORD UINPCMenuSeedRand(DWORD *ptSeed, DWORD nMax)
 {
-	return D2CommonSeedRand(ptSeed, nMax);
+	return SeedRand(ptSeed, nMax);
 }
 
 WORD UINPCMenuToLower(WORD wChar)
@@ -2995,7 +2864,7 @@ static void __fastcall UINPCMenuOpenForUnit(UNIT *ptUnit, DWORD dwAfterText)
 	}
 	sgUIState.CurrentState = 1;
 	sgUIState.Transaction = 0;
-	sgUIState.dwPlayerGold = D2CommonStatsUnitGetValue(UnitGetPlayer(), 14);
+	sgUIState.dwPlayerGold = StatsUnitGetValue(UnitGetPlayer(), 14);
 	UICloseOpenPanels(0, 0);
 	if (!dwAfterText)
 	{
@@ -3010,7 +2879,7 @@ static void __fastcall UINPCMenuOpenForUnit(UNIT *ptUnit, DWORD dwAfterText)
 	else if (ptUnit != UINPCMenuGetActive())
 	{
 #line 3455
-		FogErrorManagerLog("log at %d %s\n", __LINE__, D2_THIS_FILE);
+		ErrorManagerLog("log at %d %s\n", __LINE__, D2_THIS_FILE);
 	}
 	UINPCMenuSetActive(ptUnit);
 	ptUnit->dwFlags0 &= ~CUNITFLAG_02;
@@ -3020,7 +2889,7 @@ static void __fastcall UINPCMenuOpenForUnit(UNIT *ptUnit, DWORD dwAfterText)
 	switch (ptUnit->dwClassId)
 	{
 	case 150:
-		if (D2CommonStatsUnitGetValue(UnitGetPlayer(), 12) >= 8)
+		if (StatsUnitGetValue(UnitGetPlayer(), 12) >= 8)
 		{
 			sgatNpcMenus[11].nItems = 3;
 			sgatNpcMenus[11].apfn[1] = UINPCMenuOnHire;
@@ -3150,12 +3019,12 @@ static BOOL __fastcall UINPCMenuAddClassLines(DWORD dwClass, DWORD dwRecord, con
 		{
 			if (ptLines[i].fSet)
 			{
-				if (D2CommonStepTestGridBit(dwRecord, ptLines[i].dwQuest, ptLines[i].dwQuestFlag))
+				if (StepTestGridBit(dwRecord, ptLines[i].dwQuest, ptLines[i].dwQuestFlag))
 					fResult = ptLines[i].pfn();
 			}
 			else
 			{
-				if (!D2CommonStepTestGridBit(dwRecord, ptLines[i].dwQuest, ptLines[i].dwQuestFlag))
+				if (!StepTestGridBit(dwRecord, ptLines[i].dwQuest, ptLines[i].dwQuestFlag))
 					fResult = ptLines[i].pfn();
 			}
 		}
@@ -3204,17 +3073,17 @@ static BOOL UINPCMenuTestRepairable(UNIT *hItem)
 	int nMax;
 	BOOL fFull;
 
-	if (D2CommonITEMSGetType(hItem) == 4 || !D2CommonITEMSTestRepairable(hItem))
+	if (D2CommonITEMSGetType(hItem) == 4 || !ITEMSTestRepairable(hItem))
 		return FALSE;
-	if (D2CommonITEMSTestTypeHasDurability(hItem))
+	if (ITEMSTestTypeHasDurability(hItem))
 	{
-		nMax = (int)D2CommonStatsUnitCalcMaxDurability(hItem);
-		if (nMax && D2CommonStatsUnitGetValue(hItem, 72) < nMax)
+		nMax = (int)StatsUnitCalcMaxDurability(hItem);
+		if (nMax && StatsUnitGetValue(hItem, 72) < nMax)
 			return TRUE;
 	}
-	if (D2CommonITEMSGetTypeStackable(hItem) && D2CommonStatsUnitGetValue(hItem, 70) < (int)D2CommonITEMSGetTypeMaxStack(hItem))
+	if (ITEMSGetTypeStackable(hItem) && StatsUnitGetValue(hItem, 70) < (int)ITEMSGetTypeMaxStack(hItem))
 		return TRUE;
-	if (D2CommonITEMSTestHasCharges(hItem, &fFull) && !fFull)
+	if (ITEMSTestHasCharges(hItem, &fFull) && !fFull)
 		return TRUE;
 	return FALSE;
 }
@@ -3224,11 +3093,11 @@ static BOOL UINPCMenuTestNotIdentifiable(UNIT *hItem)
 	if (D2CommonITEMSGetType(hItem) == 4)
 		return TRUE;
 #line 2354
-	if (D2CommonITEMSDataTestFlags(hItem, 16) == 1)
+	if (ITEMSDataTestFlagsDebug(hItem, 16) == 1)
 		return TRUE;
-	if (D2CommonITEMSGetTypeQuest(hItem))
+	if (ITEMSGetTypeQuest(hItem))
 		return TRUE;
-	return !D2CommonITEMSTestTypeIdentifiable(D2CommonITEMSGetType(hItem));
+	return !ITEMSTestTypeIdentifiable(D2CommonITEMSGetType(hItem));
 }
 
 BOOL __fastcall UINPCMenuStartTransaction(UNIT *ptPlayer, UNIT *hItem, BOOL fOwn, int nX, int nY, DWORD dwKeyFlags, DWORD dwFromGrid, DWORD dwRepairAll)
@@ -3250,7 +3119,7 @@ BOOL __fastcall UINPCMenuStartTransaction(UNIT *ptPlayer, UNIT *hItem, BOOL fOwn
 		case 511:
 			if (!UIInvGetUnused6fbf8ac8())
 				return TRUE;
-			sgUIState.dwPrice = D2CommonITEMSGetAllRepairCosts(0, ptPlayer, nClassId, GameGetDifficulty(), sgUIState.dwPlayerQuestRecord, 0);
+			sgUIState.dwPrice = ITEMSGetAllRepairCosts(0, ptPlayer, nClassId, GameGetDifficulty(), sgUIState.dwPlayerQuestRecord, 0);
 			sgUIState.Transaction = 3;
 			sgNpcMenuTrade.bHasItem = 1;
 			sgNpcMenuTrade.dwItemId = 0;
@@ -3283,13 +3152,13 @@ BOOL __fastcall UINPCMenuStartTransaction(UNIT *ptPlayer, UNIT *hItem, BOOL fOwn
 				if (!UINPCMenuTestRepairable(hItem))
 					return FALSE;
 				sgUIState.Transaction = 3;
-				nLevel = D2CommonStatsUnitGetValue(UnitGetPlayer(), 12);
-				sgUIState.dwPrice = D2CommonITEMSGetPrice(hItem, GameGetDifficulty(), sgUIState.dwPlayerQuestRecord, nClassId, 3, nLevel);
+				nLevel = StatsUnitGetValue(UnitGetPlayer(), 12);
+				sgUIState.dwPrice = ITEMSGetPrice(hItem, GameGetDifficulty(), sgUIState.dwPlayerQuestRecord, nClassId, 3, nLevel);
 				break;
 			}
-			nLevel = D2CommonStatsUnitGetValue(UnitGetPlayer(), 12);
-			sgUIState.dwPrice = D2CommonITEMSGetPrice(hItem, GameGetDifficulty(), sgUIState.dwPlayerQuestRecord, nClassId, 1, nLevel);
-			if (!D2CommonITEMSTestSellable(hItem))
+			nLevel = StatsUnitGetValue(UnitGetPlayer(), 12);
+			sgUIState.dwPrice = ITEMSGetPrice(hItem, GameGetDifficulty(), sgUIState.dwPlayerQuestRecord, nClassId, 1, nLevel);
+			if (!ITEMSTestSellable(hItem))
 				return FALSE;
 			sgUIState.Transaction = 2;
 			break;
@@ -3305,9 +3174,9 @@ BOOL __fastcall UINPCMenuStartTransaction(UNIT *ptPlayer, UNIT *hItem, BOOL fOwn
 		case 512:
 		case 513:
 		case 514:
-			nLevel = D2CommonStatsUnitGetValue(UnitGetPlayer(), 12);
-			sgUIState.dwPrice = D2CommonITEMSGetPrice(hItem, GameGetDifficulty(), sgUIState.dwPlayerQuestRecord, nClassId, 1, nLevel);
-			if (!D2CommonITEMSTestSellable(hItem))
+			nLevel = StatsUnitGetValue(UnitGetPlayer(), 12);
+			sgUIState.dwPrice = ITEMSGetPrice(hItem, GameGetDifficulty(), sgUIState.dwPlayerQuestRecord, nClassId, 1, nLevel);
+			if (!ITEMSTestSellable(hItem))
 				return FALSE;
 			sgUIState.Transaction = 2;
 			break;
@@ -3327,14 +3196,14 @@ BOOL __fastcall UINPCMenuStartTransaction(UNIT *ptPlayer, UNIT *hItem, BOOL fOwn
 	else
 	{
 		dwInventory = UnitGetPlayer()->ptInventory;
-		if (D2CommonINVENTORYGetCursorItem(dwInventory))
+		if (INVENTORYGetCursorItem(dwInventory))
 			return FALSE;
 		sgUIState.Transaction = 1;
 		dwKind = 0;
 		if (sgUIState.dwTradeKind)
 			dwKind = 2;
-		nLevel = D2CommonStatsUnitGetValue(UnitGetPlayer(), 12);
-		sgUIState.dwPrice = D2CommonITEMSGetPrice(hItem, GameGetDifficulty(), sgUIState.dwPlayerQuestRecord, nClassId, dwKind, nLevel);
+		nLevel = StatsUnitGetValue(UnitGetPlayer(), 12);
+		sgUIState.dwPrice = ITEMSGetPrice(hItem, GameGetDifficulty(), sgUIState.dwPlayerQuestRecord, nClassId, dwKind, nLevel);
 	}
 	sgNpcMenuTrade.bHasItem = 1;
 	sgNpcMenuTrade.dwItemId = hItem->dwId;
@@ -3367,7 +3236,7 @@ static void __fastcall UINPCMenuSendTransaction(BOOL fArg, DWORD dwKeyFlags)
 	if (!sgNpcMenuTrade.bHasItem)
 	{
 #line 4211
-		FogErrorManagerLog("Error at line %d of file %s\n", __LINE__, D2_THIS_FILE);
+		ErrorManagerLog("Error at line %d of file %s\n", __LINE__, D2_THIS_FILE);
 		UIInvEndBuySellVerify();
 		return;
 	}
@@ -3401,7 +3270,7 @@ static void __fastcall UINPCMenuSendTransaction(BOOL fArg, DWORD dwKeyFlags)
 			if (sgUIState.Transaction == 2)
 			{
 				dwInventory = ((UNIT *)sgdwNpcMenu1013dfd0)->ptInventory;
-				sgUIState.dwSoldFromCursor = D2CommonINVENTORYGetCursorItem(dwInventory) == (DWORD)hItem;
+				sgUIState.dwSoldFromCursor = INVENTORYGetCursorItem(dwInventory) == (DWORD)hItem;
 			}
 		}
 		else
@@ -3432,7 +3301,7 @@ static void __fastcall UINPCMenuSendTransaction(BOOL fArg, DWORD dwKeyFlags)
 				MsgSendCommandFourDwords(bCmd, sgUIState.dwNpcId, sgNpcMenuTrade.dwItemId, wWord, 0x80000000);
 			else if (hItem)
 			{
-				dwStat = D2CommonStatsUnitGetValue(hItem, 72);
+				dwStat = StatsUnitGetValue(hItem, 72);
 				MsgSendCommandFourDwords(53, sgUIState.dwNpcId, sgNpcMenuTrade.dwItemId, wWord, dwStat);
 			}
 			else
@@ -3455,7 +3324,7 @@ static void __fastcall UINPCMenuSendTransaction(BOOL fArg, DWORD dwKeyFlags)
 	{
 		sgUIState.CurrentState = 3;
 		UIInvRestoreNPCModeNotify();
-		FogErrorManagerLog("buy cancelled for non existant item?");
+		ErrorManagerLog("buy cancelled for non existant item?");
 		sgNpcMenuTrade.dwCancelTick = GetTickCount();
 		sgNpcMenuTrade.dwNumCancelled++;
 		sgNpcMenuTrade.bHasItem = 0;
@@ -3485,7 +3354,7 @@ static inline void UINPCMenuItemAnswered(DWORD dwItemId, BYTE bKind)
 	if (!sgNpcMenuTrade.bHasItem)
 	{
 #line 4608
-		FogErrorManagerLog("got overlapping item msgs at line %d of file %s\n", __LINE__, D2_THIS_FILE);
+		ErrorManagerLog("got overlapping item msgs at line %d of file %s\n", __LINE__, D2_THIS_FILE);
 	}
 	sgNpcMenuTrade.bHasItem = 0;
 	sgNpcMenuTrade.dwItemClassId = 0;
@@ -3617,8 +3486,8 @@ DWORD UINPCMenuGetPrice(UNIT *hItem, DWORD dwKind)
 {
 	int nLevel;
 
-	nLevel = D2CommonStatsUnitGetValue(UnitGetPlayer(), 12);
-	return D2CommonITEMSGetPrice(hItem, GameGetDifficulty(), sgUIState.dwPlayerQuestRecord, UINPCMenuGetActive()->dwClassId, dwKind, nLevel);
+	nLevel = StatsUnitGetValue(UnitGetPlayer(), 12);
+	return ITEMSGetPrice(hItem, GameGetDifficulty(), sgUIState.dwPlayerQuestRecord, UINPCMenuGetActive()->dwClassId, dwKind, nLevel);
 }
 
 BOOL __fastcall UINPCMenuFormatItemPrice(UNIT *ptItem, DWORD dwOwn, DWORD *pdwValue, WORD *pwszOut, int nMax)
@@ -3643,7 +3512,7 @@ BOOL __fastcall UINPCMenuFormatItemPrice(UNIT *ptItem, DWORD dwOwn, DWORD *pdwVa
 		if (!UINPCMenuGetActive())
 			return FALSE;
 		dwClass = UINPCMenuGetActive()->dwClassId;
-		D2CommonItemTblsGetItemStats(dwItemClass);
+		ItemTblsGetItemStats(dwItemClass);
 		switch (dwClass)
 		{
 		case 147:
@@ -3659,7 +3528,7 @@ BOOL __fastcall UINPCMenuFormatItemPrice(UNIT *ptItem, DWORD dwOwn, DWORD *pdwVa
 		case 512:
 		case 513:
 		case 514:
-			if (!D2CommonITEMSTestSellable(ptItem))
+			if (!ITEMSTestSellable(ptItem))
 				return FALSE;
 			*pdwValue = UINPCMenuGetPrice(ptItem, 1);
 			wString = 3331;
@@ -3672,7 +3541,7 @@ BOOL __fastcall UINPCMenuFormatItemPrice(UNIT *ptItem, DWORD dwOwn, DWORD *pdwVa
 				*(DWORD *)pwszOut = 0;
 				return TRUE;
 			}
-			*pdwValue = D2CommonStepTestGridBit(sgUIState.dwPlayerQuestRecord, 4, 0) ? 0 : 100;
+			*pdwValue = StepTestGridBit(sgUIState.dwPlayerQuestRecord, 4, 0) ? 0 : 100;
 			wString = 3332;
 			break;
 		case 154:
@@ -3683,7 +3552,7 @@ BOOL __fastcall UINPCMenuFormatItemPrice(UNIT *ptItem, DWORD dwOwn, DWORD *pdwVa
 			if (UIInvTestRepairMode())
 			{
 #line 5079
-				if (!D2CommonITEMSDataTestFlags(ptItem, 16))
+				if (!ITEMSDataTestFlagsDebug(ptItem, 16))
 				{
 					D2LangUnicodestrcat(pwszOut, (const WORD *)D2LangStrGetStringByIndex(4022));
 					UIPrependColorCode(pwszOut, 1);
@@ -3695,7 +3564,7 @@ BOOL __fastcall UINPCMenuFormatItemPrice(UNIT *ptItem, DWORD dwOwn, DWORD *pdwVa
 				wString = 3330;
 				break;
 			}
-			if (!D2CommonITEMSTestSellable(ptItem))
+			if (!ITEMSTestSellable(ptItem))
 				return FALSE;
 			*pdwValue = UINPCMenuGetPrice(ptItem, 1);
 			wString = 3331;
@@ -3774,7 +3643,7 @@ static void __fastcall UINPCMenuCreateConfirm(void)
 	if (!sgNpcMenuTrade.bHasItem)
 	{
 #line 5303
-		FogErrorManagerLog("Error at line %d of file %s\n", __LINE__, D2_THIS_FILE);
+		ErrorManagerLog("Error at line %d of file %s\n", __LINE__, D2_THIS_FILE);
 	}
 	hItem = UnitGetFromId(sgNpcMenuTrade.dwItemId, UNIT_ITEM);
 	if (!hItem)
@@ -3931,8 +3800,8 @@ void __fastcall UINPCMenuResetState(void)
 	sgUIState.dwUpdateTick = GetTickCount();
 	sgUIState.dwTradeKind = 0;
 	memset(&sgUIState, 0, sizeof(sgUIState));
-	sgUIState.dwPlayerQuestRecord = D2CommonQuestRecordNew(0);
-	sgUIState.dwGameQuestRecord = D2CommonQuestRecordNew(0);
+	sgUIState.dwPlayerQuestRecord = QuestRecordNew(0);
+	sgUIState.dwGameQuestRecord = QuestRecordNew(0);
 	sgUIState.CurrentState = 0;
 	sprintf(szPath, "%s\\ui\\panel\\buysell", "DATA\\GLOBAL");
 	sghNpcMenu1013dfcc = ArchiveLoadCel(szPath, 0);
@@ -3999,9 +3868,9 @@ void __fastcall UINPCMenuOnNpcHail(SCMD_7D *ptCmd)
 		return;
 	if (!sgUIState.dwPlayerQuestRecord)
 		return;
-	if (D2CommonStepTestGridBit(sgUIState.dwPlayerQuestRecord, 12, 8))
+	if (StepTestGridBit(sgUIState.dwPlayerQuestRecord, 12, 8))
 		return;
-	if (D2CommonStepTestGridBit(sgUIState.dwPlayerQuestRecord, 12, 1))
+	if (StepTestGridBit(sgUIState.dwPlayerQuestRecord, 12, 1))
 		return;
 	sgbNpcMenu1013dfd6 = 0;
 	UnitWalkObjects(UINPCMenuMarkUnitOfClassMode);
@@ -4017,7 +3886,7 @@ void __fastcall UINPCMenuOnScrollTextEnd(DWORD dwUnitId)
 	if (dwUnitId != sgUIState.dwNpcId)
 	{
 #line 5582
-		FogErrorManagerLog(" different ids at line %d file %s\n", __LINE__, D2_THIS_FILE);
+		ErrorManagerLog(" different ids at line %d file %s\n", __LINE__, D2_THIS_FILE);
 	}
 	UINPCMenuEndInteractionForId(dwUnitId);
 	ptNpc = UnitGetFromId(dwUnitId, UNIT_MONSTER);

@@ -1,6 +1,6 @@
 #define D2_THIS_FILE "C:\\Projects\\Diablo2\\Source\\D2MCPClient\\Src\\McpConnect.cpp"
 #include "D2MCPClient.h"
-#include "D2Macros.h"
+#include "Macros.h"
 
 D2MCPGLOBALS gtMCP;
 
@@ -162,9 +162,9 @@ DWORD __cdecl D2MCPGetGameToken(void)
 	return gtMCP.dwGameToken;
 }
 
-BOOL __stdcall ToMCPCreateCharacter(const char *pszName, DWORD dwClass, DWORD dwFlags)
+BOOL __stdcall ToMCPCreateCharacter(const char *pszName, DWORD dwClass, WORD wFlags)
 {
-	return ToMCPSendCreateCharacter(pszName, dwClass, (WORD)dwFlags);
+	return ToMCPSendCreateCharacter(pszName, dwClass, wFlags);
 }
 
 BOOL __stdcall ToMCPSelectCharacter(const char *pszName)

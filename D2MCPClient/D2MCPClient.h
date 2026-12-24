@@ -127,7 +127,7 @@ extern D2MCPGLOBALS gtMCP;
 extern "C" BOOL WINAPI DllMain(HINSTANCE hInstance, DWORD dwReason, LPVOID lpReserved);
 HANDLE __cdecl D2MCPGetThread(void);
 HANDLE __stdcall D2MCPConnect(D2MCPCONNECT *ptConnect);
-void __cdecl D2MCPClose(void);
+void __stdcall D2MCPClose(void);
 BOOL __cdecl D2MCPIsConnected(void);
 BOOL __cdecl D2MCPPoll(void);
 void __fastcall D2MCPSetCallbackSecond(D2MCPWORDCALLBACK pfn);
@@ -169,7 +169,7 @@ void __stdcall D2MCPSetQueueReply(BOOL f);
 BYTE *__cdecl D2MCPGetLastCharacterData(void);
 void __stdcall D2MCPSetLastCharacterData(BYTE *pbMsg, DWORD dwLength);
 
-BOOL __stdcall ToMCPCreateCharacter(const char *pszName, DWORD dwClass, DWORD dwFlags);
+BOOL __stdcall ToMCPCreateCharacter(const char *pszName, DWORD dwClass, WORD wFlags);
 BOOL __stdcall ToMCPSelectCharacter(const char *pszName);
 BOOL __fastcall ToMCPSendHandshake(D2MCPCONNECT *ptConnect);
 BOOL __fastcall ToMCPSendCreateCharacter(const char *pszName, DWORD dwClass, WORD wFlags);

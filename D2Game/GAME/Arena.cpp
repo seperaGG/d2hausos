@@ -2,7 +2,6 @@
 #include "../D2game.h"
 #include "../StormNew.h"
 #include "D2Macros.h"
-#include "../D2gameImports.h"
 #include "Arena.h"
 #include "Game.h"
 #include "Clients.h"
@@ -52,7 +51,7 @@ void __fastcall ArenaUnitNew(GAME *ptGame, UNIT *hUnit)
 	ptArenaUnit = (ARENAUNIT *)D2ALLOCPOOL(ptGame->pMemPool, sizeof(ARENAUNIT));
 	for (i = 0; i < (int)(sizeof(ARENAUNIT) / sizeof(DWORD)); i++)
 		((DWORD *)ptArenaUnit)[i] = 0;
-	ptPlayerInfo = (PLRINFO *)D2CommonUnitGetPlrInfo(hUnit);
+	ptPlayerInfo = (PLRINFO *)UnitGetPlrInfo(hUnit);
 #line 72
 	D2ASSERT(ptPlayerInfo);
 	ptPlayerInfo->ptArenaUnit = ptArenaUnit;
@@ -62,7 +61,7 @@ void __fastcall ArenaUnitFree(GAME *ptGame, UNIT *hUnit)
 {
 	PLRINFO *ptPlayerInfo;
 
-	ptPlayerInfo = (PLRINFO *)D2CommonUnitGetPlrInfo(hUnit);
+	ptPlayerInfo = (PLRINFO *)UnitGetPlrInfo(hUnit);
 #line 80
 	D2ASSERT(ptPlayerInfo);
 	if (ptPlayerInfo->ptArenaUnit)
@@ -95,9 +94,50 @@ static __inline DWORD ArenaGetScoreType(GAME *ptGame)
 
 #define NUM_ARENA_SCORES	7
 
-void __fastcall ArenaAddScore(GAME *ptGame, UNIT *hDestUnit, UNIT *hSrcUnit, int eScore);
+static void __fastcall ArenaAddScore(GAME *ptGame, UNIT *hDestUnit, UNIT *hSrcUnit, int eScore);
 
-#line 152
+static void __fastcall ArenaAddScore(GAME *ptGame, UNIT *hDestUnit, UNIT *hSrcUnit, int eScore)
+{
+	ARENAUNIT *ptArenaUnit;
+	ARENAUNIT *ptSrcArenaUnit;
+	ARENA *ptArena;
+	int *pnScores;
+	PLRINFO *ptInfo;
+
+#line 113
+	D2ASSERT(UnitGetType ( hDestUnit ) == UNIT_PLAYER);
+	ptArenaUnit = ((PLRINFO *)UnitGetPlrInfo(hDestUnit))->ptArenaUnit;
+#line 117
+	D2ASSERT(ptArenaUnit);
+	pnScores = (int *)ArenaGetArena(ArenaGetScoreType(ptGame));
+#line 123
+	D2ASSERT(eScore < NUM_ARENA_SCORES);
+	switch (eScore)
+	{
+	case 0:
+	case 1:
+	case 3:
+	case 4:
+	case 6:
+		ptArenaUnit->nScore += pnScores[eScore];
+		break;
+	case 2:
+	case 5:
+		ptInfo = (PLRINFO *)UnitGetPlrInfo(hSrcUnit);
+		ptSrcArenaUnit = ptInfo->ptArenaUnit;
+#line 138
+		D2ASSERT(ptSrcArenaUnit);
+		ptArenaUnit->nScore += pnScores[eScore] * ptSrcArenaUnit->nScore / 100;
+		break;
+	}
+	ptArenaUnit->field_04 = 1;
+	ptArena = ptGame->ptArena;
+#line 146
+	D2ASSERT(ptArena);
+	ptArena->dwFlags |= 1024;
+	UnitRoomAddToChangedList(hSrcUnit);
+}
+
 void __fastcall ArenaUnitKilled(GAME *ptGame, UNIT *hKiller, UNIT *hUnit)
 {
 	ARENAUNIT *ptArenaUnit;
@@ -108,7 +148,7 @@ void __fastcall ArenaUnitKilled(GAME *ptGame, UNIT *hKiller, UNIT *hUnit)
 	switch (hKiller->eType)
 	{
 	case UNIT_PLAYER:
-		ptPlrInfo = (PLRINFO *)D2CommonUnitGetPlrInfo(hKiller);
+		ptPlrInfo = (PLRINFO *)UnitGetPlrInfo(hKiller);
 		ptArenaUnit = ptPlrInfo->ptArenaUnit;
 #line 170
 		D2ASSERT(ptArenaUnit);
@@ -134,57 +174,13 @@ void __fastcall ArenaUnitKilled(GAME *ptGame, UNIT *hKiller, UNIT *hUnit)
 	}
 }
 
-#line 114
-void __fastcall ArenaAddScore(GAME *ptGame, UNIT *hDestUnit, UNIT *hSrcUnit, int eScore)
-{
-	ARENAUNIT *ptArenaUnit;
-	ARENAUNIT *ptSrcArenaUnit;
-	ARENA *ptArena;
-	int *pnScores;
-	PLRINFO *ptInfo;
-
-#line 113
-	D2ASSERT(UnitGetType ( hDestUnit ) == UNIT_PLAYER);
-	ptArenaUnit = ((PLRINFO *)D2CommonUnitGetPlrInfo(hDestUnit))->ptArenaUnit;
-#line 117
-	D2ASSERT(ptArenaUnit);
-	pnScores = (int *)D2CommonArenaGetArena(ArenaGetScoreType(ptGame));
-#line 123
-	D2ASSERT(eScore < NUM_ARENA_SCORES);
-	switch (eScore)
-	{
-	case 0:
-	case 1:
-	case 3:
-	case 4:
-	case 6:
-		ptArenaUnit->nScore += pnScores[eScore];
-		break;
-	case 2:
-	case 5:
-		ptInfo = (PLRINFO *)D2CommonUnitGetPlrInfo(hSrcUnit);
-		ptSrcArenaUnit = ptInfo->ptArenaUnit;
-#line 138
-		D2ASSERT(ptSrcArenaUnit);
-		ptArenaUnit->nScore += pnScores[eScore] * ptSrcArenaUnit->nScore / 100;
-		break;
-	}
-	ptArenaUnit->field_04 = 1;
-	ptArena = ptGame->ptArena;
-#line 146
-	D2ASSERT(ptArena);
-	ptArena->dwFlags |= 1024;
-	D2CommonUnitRoomAddToChangedList(hSrcUnit);
-}
-
-#line 193
 void __fastcall ArenaUnitClear(GAME *ptGame, UNIT *hUnit)
 {
 	ARENAUNIT *ptArenaUnit;
 
 #line 195
 	D2ASSERT(UnitGetType ( hUnit ) == UNIT_PLAYER);
-	ptArenaUnit = ((PLRINFO *)D2CommonUnitGetPlrInfo(hUnit))->ptArenaUnit;
+	ptArenaUnit = ((PLRINFO *)UnitGetPlrInfo(hUnit))->ptArenaUnit;
 #line 199
 	D2ASSERT(ptArenaUnit);
 	ptArenaUnit->field_04 = 0;
@@ -201,7 +197,7 @@ __inline DWORD ArenaUnitGetTagGate(UNIT *hUnit)
 {
 	ARENAUNIT *ptArenaUnit;
 
-	ptArenaUnit = ((PLRINFO *)D2CommonUnitGetPlrInfo(hUnit))->ptArenaUnit;
+	ptArenaUnit = ((PLRINFO *)UnitGetPlrInfo(hUnit))->ptArenaUnit;
 #line 217
 	D2ASSERT(ptArenaUnit);
 	return ptArenaUnit->field_04;
@@ -212,7 +208,7 @@ __inline WORD ArenaUnitGetTag(UNIT *hUnit)
 {
 	ARENAUNIT *ptArenaUnit;
 
-	ptArenaUnit = ((PLRINFO *)D2CommonUnitGetPlrInfo(hUnit))->ptArenaUnit;
+	ptArenaUnit = ((PLRINFO *)UnitGetPlrInfo(hUnit))->ptArenaUnit;
 #line 227
 	D2ASSERT(ptArenaUnit);
 	return (WORD)ptArenaUnit->nScore;

@@ -3,11 +3,8 @@
 
 #include <winsock.h>
 #include <windows.h>
-#include "D2NetLinkNames.h"
 
 #define MAX_MSG_SIZE 516U
-
-DWORD __stdcall SStrLen(const char *pszString);
 
 struct D2NETMSG
 {
@@ -30,6 +27,6 @@ void __fastcall ClientLocalReceive(const BYTE *pbData, int nBytes);
 
 BOOL __fastcall ServerLocalSend(const BYTE *pbData, WORD wSize);
 BOOL __fastcall ServerInject(const BYTE *pbData, WORD wSize);
-DWORD WINAPI ServerSend(BYTE bQueue, SOCKET hSocket, const BYTE *pbData, int nLen);
+DWORD WINAPI D2NetServerSend(BYTE bQueue, SOCKET hSocket, const BYTE *pbData, int nLen);
 
 #endif

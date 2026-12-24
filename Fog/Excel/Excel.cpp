@@ -5,6 +5,11 @@
 #include "D2Macros.h"
 #include <limits.h>
 #include <string.h>
+
+extern "C" int __stdcall ExcelIndexGetIndexFromCode(struct EXCELINDEX *hIndex, DWORD dwCode, int nUnused);
+extern "C" int __stdcall ExcelIndexAddCode(struct EXCELINDEX *hIndex, DWORD dwCode);
+extern "C" int __stdcall ExcelIndexGetIndexFromStr(struct EXCELINDEX *hIndex, const char *pszStr, int nUnused);
+extern "C" int __stdcall ExcelIndexAddStr(struct EXCELINDEX *hIndex, const char *pszStr);
 #define EXCELMAXCELLS 280
 #define SYM_TAB '\t'
 #define SYM_CR '\r'
@@ -66,12 +71,6 @@ void __stdcall SMemZero(void *pDest, DWORD dwBytes);
 int __stdcall SStrCmpI(const char *pszString1, const char *pszString2, DWORD dwMaxLength);
 int __stdcall SStrCmp(const char *pszString1, const char *pszString2, DWORD dwMaxLength);
 
-extern "C" DWORD __stdcall StormOrdinal501(DWORD, DWORD, DWORD);
-#define StormSStrCopy(pszDest, pszSource, dwMaxLength) \
-	StormOrdinal501((DWORD)(pszDest), (DWORD)(pszSource), (DWORD)(dwMaxLength))
-extern "C" DWORD __stdcall StormOrdinal502(DWORD, DWORD, DWORD);
-#define StormSStrHash(pszString, dwFlags, dwSeed) \
-	StormOrdinal502((DWORD)(pszString), (DWORD)(dwFlags), (DWORD)(dwSeed))
 static inline DWORD ExcelHashBucket(DWORD dwHash)
 {
 	return (((((dwHash & 16711680) ^ (dwHash >> 8)) >> 8) ^ (dwHash & 65280)) >> 8) ^ (dwHash & 255);
@@ -200,7 +199,7 @@ static int __stdcall ExcelMapColumns(WORD *pwColumns, EXCELFILE *file, EXCELFIEL
 		D2ASSERT(nameCount < EXCELMAXCELLS);
 		ptName = &atNames[nameCount++];
 		pszName = ptData->pszName;
-		dwHash = StormSStrHash(pszName, 0, 0);
+		dwHash = SStrHash(pszName, 0, 0);
 		ptName->dwHash = dwHash;
 		ptName->ptData = ptData;
 		dwBucket = ExcelHashBucket(dwHash);
@@ -210,7 +209,7 @@ static int __stdcall ExcelMapColumns(WORD *pwColumns, EXCELFILE *file, EXCELFIEL
 	data = file->pData;
 	for (i = 0; i < file->nCellCount; i++)
 	{
-		dwHash = StormSStrHash(data, 0, 0);
+		dwHash = SStrHash(data, 0, 0);
 		for (ptName = aptBuckets[ExcelHashBucket(dwHash)]; ptName; ptName = ptName->pNext)
 		{
 			if (ptName->dwHash == dwHash && !SStrCmpI(data, ptName->ptData->pszName, 2147483647))
@@ -671,7 +670,7 @@ extern "C" int __stdcall ExcelIndexGetIndexFromStr(EXCELINDEX *hIndex, const cha
 #line 840
 	D2ASSERT(hIndex);
 	ptIndex = hIndex;
-	StormSStrCopy(szName, pszStr, sizeof(szName));
+	SStrCopy(szName, pszStr, sizeof(szName));
 	FogStringLower(szName, sizeof(szName));
 	pNode = ptIndex->pStrTbl;
 #line 849
@@ -721,7 +720,7 @@ extern "C" int __stdcall ExcelIndexAddStr(EXCELINDEX *hIndex, const char *pszStr
 #line 910
 	pNode = (EXCELNODE *)D2ALLOCPOOL(NULL, sizeof(EXCELNODE));
 	memset(pNode, 0, sizeof(EXCELNODE));
-	StormSStrCopy(pNode->szName, pszStr, sizeof(pNode->szName));
+	SStrCopy(pNode->szName, pszStr, sizeof(pNode->szName));
 	FogStringLower(pNode->szName, sizeof(pNode->szName));
 	pNode->nIndex = ptIndex->nSize;
 	ExcelIndexAddNode(&ptIndex->pStrTbl, pNode);

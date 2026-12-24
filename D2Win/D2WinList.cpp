@@ -1,6 +1,6 @@
 #define D2_THIS_FILE "C:\\Projects\\Diablo2\\Source\\D2Win\\Src\\D2WinList.cpp"
 #include "D2Win.h"
-#include "D2Macros.h"
+#include "Macros.h"
 
 static const int sganLineHeights[NUM_FONTS] = { 8, 16, 30, 42 };
 
@@ -8,7 +8,7 @@ static HCELFILE sghPentagram = NULL;
 static DWORD sgdwLastClickTick = 0;
 static DWORD sgdwListUnread = 0;
 
-void __fastcall D2WinListAddItemUnicode(D2WINLIST *ptListData, const WORD *pszStr, PFNWINMSG pfnCallback, BYTE bChar, DWORD dwKey, BOOL fFirst, BOOL fSelect);
+void __fastcall D2WinListAddItemUnicode(void *hChild, const Unicode *pszStr, PFNWINMSG pfnCallback, BYTE bChar, DWORD dwKey, BOOL fFirst, BOOL fSelect);
 BOOL __fastcall D2WinListDraw(D2WINLIST *ptListData);
 static BOOL __stdcall D2WinListMouseDown(_PARAMS *ptMsg);
 static BOOL __stdcall D2WinListChar(_PARAMS *ptMsg);
@@ -20,7 +20,7 @@ D2WINLIST * __fastcall D2WinListCreate(int nX, int nY, int nWidth, int nHeight, 
 	D2WINLISTITEM *ptItem;
 	D2WINLISTITEM *ptLast;
 	D2WINLISTENTRY *ptEntry;
-	const WORD *pszStr;
+	const Unicode *pszStr;
 
 #line 46
 	ptListData = (D2WINLIST *)D2ALLOC2(sizeof(D2WINLIST));
@@ -56,7 +56,7 @@ D2WINLIST * __fastcall D2WinListCreate(int nX, int nY, int nWidth, int nHeight, 
 		int nTextWidth, nTextHeight;
 #line 86
 		ptItem = (D2WINLISTITEM *)D2ALLOC2(sizeof(D2WINLISTITEM));
-		pszStr = (const WORD *)D2LangStrGetStringByIndex((WORD)ptEntry->dwStringId);
+		pszStr = StrGetStringByIndex((WORD)ptEntry->dwStringId);
 #line 88
 		D2ASSERT(Unicode::strlen( pszStr ) < MAX_LIST_STRCHARS);
 		Unicode::strcpy(ptItem->wszText, pszStr);
@@ -91,11 +91,13 @@ D2WINLIST * __fastcall D2WinListCreate(int nX, int nY, int nWidth, int nHeight, 
 	return ptListData;
 }
 
-DWORD __fastcall D2WinListDestroy(D2WINLIST *ptListData)
+DWORD __fastcall D2WinListDestroy(void *hChild)
 {
 	D2WINLISTITEM *ptItem;
 	D2WINLISTITEM *ptNext;
+	D2WINLIST *ptListData;
 
+	ptListData = (D2WINLIST *)hChild;
 #line 128
 	D2ASSERT(ptListData->eType == D2WIN_LIST);
 	for (ptItem = ptListData->ptFirst; ptItem; ptItem = ptNext)
@@ -107,16 +109,22 @@ DWORD __fastcall D2WinListDestroy(D2WINLIST *ptListData)
 	return D2WinMainFreeChild(ptListData);
 }
 
-void __fastcall D2WinListAddItemUTF(D2WINLIST *ptListData, const char *pszStr, PFNWINMSG pfnCallback, BYTE bChar, DWORD dwKey, BOOL fFirst, BOOL fSelect)
+void __fastcall D2WinListAddItemUTF(void *hChild, const char *pszStr, PFNWINMSG pfnCallback, BYTE bChar, DWORD dwKey, BOOL fFirst, BOOL fSelect)
 {
+	D2WINLIST *ptListData;
+
+	ptListData = (D2WINLIST *)hChild;
 
 	Unicode wszStr[MAX_LIST_STRCHARS];
 	Unicode::win2Unicode(wszStr, pszStr, MAX_LIST_STRCHARS);
-	D2WinListAddItemUnicode(ptListData, (const WORD *)wszStr, pfnCallback, bChar, dwKey, fFirst, fSelect);
+	D2WinListAddItemUnicode(ptListData, wszStr, pfnCallback, bChar, dwKey, fFirst, fSelect);
 }
 
-void __fastcall D2WinListAddItemUnicode(D2WINLIST *ptListData, const WORD *pszStr, PFNWINMSG pfnCallback, BYTE bChar, DWORD dwKey, BOOL fFirst, BOOL fSelect)
+void __fastcall D2WinListAddItemUnicode(void *hChild, const Unicode *pszStr, PFNWINMSG pfnCallback, BYTE bChar, DWORD dwKey, BOOL fFirst, BOOL fSelect)
 {
+	D2WINLIST *ptListData;
+
+	ptListData = (D2WINLIST *)hChild;
 	D2WINLISTITEM *ptItem;
 	D2WINLISTITEM *ptLast;
 	int nTextWidth, nTextHeight;
@@ -169,11 +177,13 @@ void __fastcall D2WinListAddItemUnicode(D2WINLIST *ptListData, const WORD *pszSt
 	}
 }
 
-int __fastcall D2WinListGetSelected(D2WINLIST *ptListData)
+int __fastcall D2WinListGetSelected(void *hChild)
 {
 	D2WINLISTITEM *ptItem;
 	int i;
+	D2WINLIST *ptListData;
 
+	ptListData = (D2WINLIST *)hChild;
 #line 210
 	D2ASSERT(ptListData->eType == D2WIN_LIST);
 	for (i = 0, ptItem = ptListData->ptFirst; ptItem; ptItem = ptItem->ptNext, i++)
@@ -186,11 +196,13 @@ int __fastcall D2WinListGetSelected(D2WINLIST *ptListData)
 	return -1;
 }
 
-D2WINLISTITEM * __fastcall D2WinListGetItem(D2WINLIST *ptListData, int nItem)
+D2WINLISTITEM * __fastcall D2WinListGetItem(void *hChild, int nItem)
 {
 	D2WINLISTITEM *ptItem;
 	int i;
+	D2WINLIST *ptListData;
 
+	ptListData = (D2WINLIST *)hChild;
 #line 229
 	D2ASSERT(ptListData->eType == D2WIN_LIST);
 	for (i = 0, ptItem = ptListData->ptFirst; ptItem; ptItem = ptItem->ptNext, i++)
@@ -203,8 +215,11 @@ D2WINLISTITEM * __fastcall D2WinListGetItem(D2WINLIST *ptListData, int nItem)
 	return NULL;
 }
 
-int __fastcall D2WinListGetCount(D2WINLIST *ptListData)
+int __fastcall D2WinListGetCount(void *hChild)
 {
+	D2WINLIST *ptListData;
+
+	ptListData = (D2WINLIST *)hChild;
 #line 248
 	D2ASSERT(ptListData->eType == D2WIN_LIST);
 	return ptListData->nNumItems;
@@ -263,8 +278,8 @@ BOOL __fastcall D2WinListDraw(D2WINLIST *ptListData)
 				nPentY += 6;
 			nPentOffset = (ptListData->nWidth - ptListData->nMaxTextWidth) >> 2;
 			nPentRightX = ptListData->nX - nPentOffset + ptListData->nWidth - 25;
-			D2gfxScaleDrawCel(&tCelContext, ptListData->nX + nPentOffset - 25, nPentY, -1, 5, 0);
-			D2gfxScaleDrawCel(&tCelContext, nPentRightX, nPentY, -1, 5, 0);
+			D2GfxScaleDrawCel(&tCelContext, ptListData->nX + nPentOffset - 25, nPentY, -1, 5, 0);
+			D2GfxScaleDrawCel(&tCelContext, nPentRightX, nPentY, -1, 5, 0);
 		}
 		D2WinFontDrawText(ptItem->wszText, nTextX, nY, 0, FALSE);
 		ptItem->nLeft = ptListData->nX;
@@ -372,11 +387,6 @@ static BOOL __stdcall D2WinListKey(_PARAMS *ptMsg)
 		return FALSE;
 	switch (ptMsg->dwWParam)
 	{
-	case VK_DOWN:
-		ptItem = ptListData->ptSelected->ptNext;
-		if (!ptItem)
-			ptItem = ptListData->ptFirst;
-		return D2WinListSetSelected(ptListData, ptItem);
 	case VK_UP:
 		ptItem = ptListData->ptFirst;
 		if (ptListData->ptFirst == ptListData->ptSelected)
@@ -389,6 +399,11 @@ static BOOL __stdcall D2WinListKey(_PARAMS *ptMsg)
 			while (ptItem->ptNext != ptListData->ptSelected)
 				ptItem = ptItem->ptNext;
 		}
+		return D2WinListSetSelected(ptListData, ptItem);
+	case VK_DOWN:
+		ptItem = ptListData->ptSelected->ptNext;
+		if (!ptItem)
+			ptItem = ptListData->ptFirst;
 		return D2WinListSetSelected(ptListData, ptItem);
 	case VK_RETURN:
 		D2WinSetKeyFocus(NULL);

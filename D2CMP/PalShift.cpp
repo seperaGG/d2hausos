@@ -1,6 +1,6 @@
 #define D2_THIS_FILE "C:\\Projects\\Diablo2\\Source\\D2CMP\\SRC\\PalShift.cpp"
 #include "D2Cmp.h"
-#include "D2Macros.h"
+#include "Macros.h"
 #line 9
 
 #define NUM_ICLASSES 9
@@ -11,7 +11,7 @@ static BYTE sgabItemTransforms[NUM_ICLASSES][5 * NUM_ITRANSFORMS][256];
 
 static void __fastcall PalShiftLoadClass(const char *pszName, int eClass);
 
-void __fastcall PalShiftLoad(void)
+void __fastcall D2CMPPalShiftLoad(void)
 {
 	PalShiftLoadClass("grey", 1);
 	PalShiftLoadClass("grey2", 2);
@@ -45,13 +45,13 @@ static void __fastcall PalShiftLoadClass(const char *pszName, int eClass)
 
 static int sgnPalShiftLevel = 1;
 
-void WINAPI PalShiftSetLevel(int nLevel)
+void WINAPI D2CMPPalShiftSetLevel(int nLevel)
 {
 	if (nLevel > 0 && nLevel <= 5)
 		sgnPalShiftLevel = nLevel;
 }
 
-BYTE *WINAPI PalShiftGetTransform(int eClass, int eTransform)
+BYTE *WINAPI D2CMPPalShiftGetTransform(int eClass, int eTransform)
 {
 #line 100
 	D2ASSERT(eClass < NUM_ICLASSES && eTransform < NUM_ITRANSFORMS);
